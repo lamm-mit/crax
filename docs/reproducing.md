@@ -35,12 +35,12 @@ The figures are set in GNU FreeSans, which the repository does not ship (GPL wit
 ## Level 0: check the install
 
 ```bash
-pytest -m "not gpu" tests                      # about 10 min on a CPU; -m "not gpu and not slow" is quicker
+for d in core cli reproduce; do pytest -m "not gpu" tests/$d; done   # about 10 min on a CPU
 bash reproduce/run_all.sh --quick              # every reproduction script at tiny size on a CPU (about 5 min)
 ```
 
-One pytest process over all of `tests/` grows beyond 6 GB of host memory (JAX keeps the compiled solvers of every
-test); on a small machine run `tests/core`, `tests/cli` and `tests/reproduce` as separate processes.
+Each test folder runs in its own process because JAX keeps the compiled solvers of every test: one folder peaks at
+about 4.5 GB of host memory, one process over all of `tests/` at more than 7 GB. `-m "not gpu and not slow"` is quicker.
 
 `tests/core/` compares the packaged solver with stored outputs of the original solver (forward solves, gradients,
 optimizer iterations, certification, specimens; bitwise identical on the same machine and JAX version),

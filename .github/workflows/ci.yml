@@ -47,5 +47,15 @@ jobs:
           crax --version
           for f in agents/examples/*.json; do crax "$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['command'])" "$f")" --validate-only "$f" > /dev/null; done
 
-      - name: Tests (CPU, excluding GPU-marked tests)
-        run: python -m pytest -m "not gpu" tests
+      # One pytest process per test folder: each folder peaks at about 4.5 GB of compiled JAX programs, and a single
+      # process over all tests exceeds the 7 GB of a standard runner. Every folder runs even if an earlier one fails.
+      - name: Tests, core (CPU, excluding GPU-marked tests)
+        run: python -m pytest -m "not gpu" tests/core
+
+      - name: Tests, command line
+        if: ${{ !cancelled() }}
+        run: python -m pytest -m "not gpu" tests/cli
+
+      - name: Tests, paper tables
+        if: ${{ !cancelled() }}
+        run: python -m pytest -m "not gpu" tests/reproduce
