@@ -9,18 +9,21 @@ Data (no simulation is run here):
        (4 realizations, 4 random load directions, 20 x 2 load steps to 2 % strain): strength fields, final damage,
        load histories, work per realization
   d    data/gradient_checks/exact_adjoint/S1.json ... S5.json: batch-work derivative predicted by the exact adjoint
-       against central finite differences along three directions, at five design states
+       against central finite differences along three directions, at five design states; plotted as the discrepancy
+       delta of SI Eq. S8
   e    data/optimization/continuation_frames.npz: density frames and the beta trace of each optimization
 
 Output: out/fig1_framework.pdf / .png (panels in out/panels/fig1_framework/).
 """
 import json
 
+import matplotlib.transforms as mtrans
 import numpy as np
 from cmcrameri import cm as ccm
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator
 
 import style as st
 
@@ -41,6 +44,7 @@ H2 = 2.95                                         # row 2 height
 WB, WC = 2.15, 2.00
 WD = st.FULL_W - WB - WC - 2 * GAP
 IND = st.LETTER_W
+D_LEG2, D_TOP = 0.31, 1.02                        # (d) offset of the 2nd legend row; axes top below panel top
 
 
 # ------------------------------------------------------------------ data
@@ -339,70 +343,85 @@ def panel_c(W, curves):
 
 
 # ------------------------------------------------------------------ (d) exact adjoint vs finite differences
+D_ORDER = ("S5", "S4", "S2", "S3", "S1")          # start, mid-run stand-in, CRAX-WΩ x and y, CRAX-WU-LV
+D_DIRS = ("exact_grad", "straight_through_grad", "random")   # adjoint, optimization (straight-through), random
+D_MK = {"exact_grad": "o", "straight_through_grad": "s", "random": "^"}
+D_MS = {"exact_grad": 5.0, "straight_through_grad": 4.4, "random": 5.2}
+D_DODGE = {"exact_grad": -0.2, "straight_through_grad": 0.0, "random": 0.2}
+D_X = {"S5": 0.0, "S4": 0.92, "S2": 1.9, "S3": 2.8, "S1": 4.05}   # grouped: stand-ins | CRAX-WΩ x, y | CRAX-WU-LV
+
+
+def fd_discrepancy(rows):
+    """SI Eq. S8: delta(v) = |g_ex . v - D(v)| / |D(g_ex / |g_ex|)| for each direction v, with D(v) the median over the
+    three step sizes of the central difference of the exact forward map"""
+    def fd_med(direction):
+        v = sorted(r["fd_exact_forward"] for r in rows if r["direction"] == direction)
+        return v[len(v) // 2]
+    scale = abs(fd_med("exact_grad"))
+    return {dn: abs(next(r["pred_exact_grad"] for r in rows if r["direction"] == dn) - fd_med(dn)) / scale
+            for dn in D_DIRS}
+
+
 def panel_d():
     D = {}
-    for s in ("S1", "S2", "S3", "S4", "S5"):
+    for s in D_ORDER:
         d = json.loads((st.DATA / "gradient_checks" / "exact_adjoint" / f"{s}.json").read_text())
-        D[d["id"]] = d
-    # the two states that are not designs in neutral greys; the final designs in their palette colour; CRAX-WΩ's x and
-    # y loading told apart by filled vs open markers
-    c_womega, c_wu_lv = st.color("crax_womega"), st.color("crax_wu_lv")
-    STATE = {"S5": ("start (uniform)", GREY_L, True), "S4": ("mid-run stand-in", GREY_M, True),
-             "S2": (st.label("crax_womega") + ", x load", c_womega, True),
-             "S3": (st.label("crax_womega") + ", y load", c_womega, False),
-             "S1": (st.label("crax_wu_lv") + ", x load", c_wu_lv, True)}
-    MK = {"exact_grad": "o", "straight_through_grad": "s", "random": "^"}
+        D[d["id"]] = dict(fd_discrepancy(d["fd"]), beta=d["beta"])
+    # marker shape = direction only; the design state is the column, labelled in its colour (the two states that are
+    # not designs in neutral greys, the "start" label darker than its markers so that it stays legible)
+    WO, WL = st.color("crax_womega"), st.color("crax_wu_lv")
+    COL = {"S5": GREY_L, "S4": GREY_M, "S2": WO, "S3": WO, "S1": WL}
+    LCOL = dict(COL, S5=GREY_M)
     FW, FH = WD, H2
     fig = st.new_fig(FW, FH)
     st.letter(fig, "d")
     st.text_in(fig, IND, FH, "is the adjoint gradient exact?", fontsize=TT, va="top")
-    st.text_in(fig, IND, FH - 0.185, "batch-work derivative ÷ its FD\nalong the adjoint gradient", fontsize=B8,
-               va="top", linespacing=1.15)
-    sz, ax_x = 1.08, 0.33
-    a = st.ax_in(fig, ax_x, 0.36, sz, sz)
-    a.plot([-0.15, 1.15], [-0.15, 1.15], color=RULE, lw=1.0, zorder=0)
-    errs, hs, labs = [], [], []
-    for sid in ("S5", "S4", "S2", "S3", "S1"):
-        d = D[sid]
-        rows = d["fd"]
-        name, col, filled = STATE[sid]
-
-        def fd_med(direction):
-            v = sorted(r["fd_exact_forward"] for r in rows if r["direction"] == direction)
-            return v[len(v) // 2]                                   # median over the three step sizes
-        scale = fd_med("exact_grad")
-        for dn in ("exact_grad", "straight_through_grad", "random"):
-            fd = fd_med(dn)
-            pred = next(r["pred_exact_grad"] for r in rows if r["direction"] == dn)
-            a.plot(fd / scale, pred / scale, MK[dn], ms=5.0, color=col, mfc=col if filled else "white",
-                   mec="white" if filled else col, mew=0.5 if filled else 1.0, zorder=3)
-            if dn == "exact_grad":
-                errs.append(abs(pred - fd) / abs(fd))
-        hs.append(Line2D([], [], ls="none", marker="o", ms=5.0, color=col, mfc=col if filled else "white",
-                         mec="white" if filled else col, mew=0.4 if filled else 1.0))
-        labs.append(f"{name}\n{'final, ' if sid in ('S1', 'S2', 'S3') else ''}$\\beta$ = {d['beta']:.0f}")
-    a.set_xlim(-0.12, 1.12)
-    a.set_ylim(-0.12, 1.12)
-    a.set_aspect("equal")
-    a.set_xticks([0, 0.5, 1])
-    a.set_yticks([0, 0.5, 1])
-    a.set_xticklabels(["0", "0.5", "1"])
-    a.set_yticklabels(["0", "0.5", "1"])
-    a.set_xlabel("finite difference", fontsize=B8, labelpad=1)
-    a.set_ylabel("adjoint", fontsize=B8, labelpad=1)
-    a.tick_params(labelsize=B8, length=2, pad=1.5)
-    a.text(0.03, 0.98, f"error along the\nadjoint gradient\n{100 * min(errs):.2f}–{100 * max(errs):.1f} %",
-           transform=a.transAxes, ha="left", va="top", fontsize=B7, color=TXT, linespacing=1.12)
-    xl = ax_x + sz + 0.05
-    kw = dict(fontsize=B8, title_fontsize=B8, frameon=False, handletextpad=0.3, borderaxespad=0, borderpad=0,
+    st.text_in(fig, IND, FH - 0.185, "error δ against finite differences", fontsize=B8, va="top")
+    hs = {k: Line2D([], [], ls="none", marker=D_MK[k], ms=D_MS[k], color="#555555", mec="white", mew=0.5)
+          for k in D_DIRS}
+    kw = dict(fontsize=B8, title_fontsize=B8, frameon=False, handletextpad=0.35, borderaxespad=0, borderpad=0,
               handlelength=0.8, alignment="left")
-    fig.legend(hs, labs, title="design state", loc="upper left", bbox_to_anchor=(xl / FW, (FH - 0.55) / FH),
-               labelspacing=0.32, **kw)
-    h2 = [Line2D([], [], ls="none", marker=MK[k], ms=5.0, color="#555555", mfc="none", mew=0.9) for k in MK]
-    fig.legend(h2, ["adjoint gradient", "optimization gradient", "random"], title="direction", loc="upper left",
-               bbox_to_anchor=(0.04 / FW, (FH - 0.55) / FH), labelspacing=0.25, **kw)
+    y_l = FH - 0.37
+    fig.legend([hs["exact_grad"], hs["random"]], ["adjoint gradient", "random direction"], ncol=2,
+               columnspacing=1.2, title="derivative along:", loc="upper left", bbox_to_anchor=(IND / FW, y_l / FH),
+               **kw)
+    fig.legend([hs["straight_through_grad"]], ["optimization (straight-through) gradient"], loc="upper left",
+               bbox_to_anchor=(IND / FW, (y_l - D_LEG2) / FH), **kw)
+    ax_x, ax_y = 0.42, 0.42
+    ax_w = FW - ax_x - 0.17
+    ax_h = FH - D_TOP - ax_y
+    a = st.ax_in(fig, ax_x, ax_y, ax_w, ax_h)
+    a.set_yscale("log")
+    a.set_ylim(1e-4, 1e2)
+    a.set_xlim(-0.45, 4.5)
+    ex = [100 * D[s]["exact_grad"] for s in D_ORDER]
+    a.axhspan(min(ex), max(ex), color="#ececec", lw=0, zorder=0)        # the adjoint-gradient range, all states
+    a.text(4.5, max(ex) * 1.3, f"adjoint gradient, all states:\n{min(ex):.2f}–{max(ex):.1f} %", ha="right",
+           va="bottom", fontsize=B7, color=TXT, linespacing=1.1)
+    for s in D_ORDER:
+        for dn in D_DIRS:
+            a.plot(D_X[s] + D_DODGE[dn], 100 * D[s][dn], D_MK[dn], ms=D_MS[dn], color=COL[s], mec="white", mew=0.5,
+                   zorder=3)
+    a.yaxis.set_major_locator(FixedLocator([1e-4, 1e-3, 1e-2, 1e-1, 1, 10, 100]))
+    a.yaxis.set_major_formatter(FixedFormatter(["0.0001", "0.001", "0.01", "0.1", "1", "10", "100"]))
+    a.yaxis.set_minor_locator(NullLocator())
+    a.tick_params(axis="y", labelsize=B8, length=2, pad=1.5)
+    st.text_in(fig, ax_x - 0.045, ax_y + ax_h + 0.065, "δ (%)", fontsize=B8, ha="right", va="bottom")
+    a.set_xticks([])
+    # categorical x: column labels in the state colours; CRAX-WΩ's two loadings grouped under one name
+    tr = mtrans.blended_transform_factory(a.transData, a.transAxes)
+    dy1, dy2 = -0.05 / ax_h, -(0.05 + 0.155) / ax_h
+    row1 = {"S5": "start", "S4": "mid-run", "S2": "x load", "S3": "y load", "S1": "x load"}
+    for s in D_ORDER:
+        a.text(D_X[s], dy1, row1[s], transform=tr, ha="center", va="top", fontsize=B8, color=LCOL[s])
+    a.text(D_X["S4"], dy2, f"(β {D['S4']['beta']:.0f})", transform=tr, ha="center", va="top", fontsize=B8,
+           color=LCOL["S4"])
+    a.text(2.35, dy2, st.label("crax_womega"), transform=tr, ha="center", va="top", fontsize=B8, color=WO)
+    yb = dy2 + 0.02 / ax_h
+    a.plot([1.68, 3.02], [yb, yb], transform=tr, color=WO, lw=0.6, clip_on=False, solid_capstyle="butt")
+    a.text(D_X["S1"], dy2, st.label("crax_wu_lv"), transform=tr, ha="center", va="top", fontsize=B8, color=WL)
     st.check_bounds(fig, "d")
-    return st.save_panel(fig, NAME, "d"), errs
+    return st.save_panel(fig, NAME, "d"), D
 
 
 # ------------------------------------------------------------------ (e) density histories
@@ -458,10 +477,12 @@ def main():
     pa = panel_a(rho, dmg, curves, Sf, W, ang)
     pb = panel_b(rho, Sf, ang)
     pc = panel_c(W, curves)
-    pd, errs = panel_d()
+    pd, D = panel_d()
     pe = panel_e()
     st.stack(NAME, [[(pa, 0)], [(pb, 0), (pc, GAP), (pd, GAP)], [(pe, 0)]], gaps=[0.10, 0.10])
-    st.write_numbers(NAME, {"d": {"adjoint_error_along_gradient_pct": [100 * min(errs), 100 * max(errs)]},
+    ex = [100 * D[s]["exact_grad"] for s in D_ORDER]
+    st.write_numbers(NAME, {"d": {"adjoint_error_along_gradient_pct": [min(ex), max(ex)],
+                                  "delta_pct": {s: {dn: 100 * D[s][dn] for dn in D_DIRS} for s in D_ORDER}},
                             "b": {"angles_deg": [float(a % 180) for a in ang]},
                             "c": {"work": [float(w) for w in W], "cvar50": float(W[worst_mask(W)].mean())}})
 
