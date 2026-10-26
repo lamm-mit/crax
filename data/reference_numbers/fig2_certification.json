@@ -1,0 +1,711 @@
+{
+ "_about": "every number drawn in PNAS Fig. 2 (pnas/pnas_fig2.py); identical-to-current checks at the end",
+ "a": {
+  "V-notch TPB": {
+   "peak_load": {
+    "recipe": "peak-optimized, warm start",
+    "W_gm": 4.1,
+    "P_gm": 3.43
+   },
+   "work": {
+    "recipe": "work-optimized, uniform start",
+    "W_gm": 3.16,
+    "P_gm": 2.36
+   }
+  },
+  "cantilever": {
+   "peak_load": {
+    "recipe": "peak-optimized, warm start",
+    "W_gm": 1.4,
+    "P_gm": 1.35
+   },
+   "work": {
+    "recipe": "work-optimized, warm start",
+    "W_gm": 1.43,
+    "P_gm": 1.37
+   }
+  },
+  "SENT shear": {
+   "peak_load": {
+    "recipe": "peak-optimized, uniform start",
+    "W_gm": 2.51,
+    "P_gm": 2.56
+   },
+   "work": {
+    "recipe": "work-optimized, uniform start",
+    "W_gm": 2.09,
+    "P_gm": 2.06
+   }
+  },
+  "L-bracket (Winkler)": {
+   "peak_load": {
+    "recipe": "peak-optimized, uniform start",
+    "W_gm": 1.69,
+    "P_gm": 1.11
+   },
+   "work": {
+    "recipe": "work-optimized, uniform start",
+    "W_gm": 1.59,
+    "P_gm": 1.05
+   }
+  },
+  "_geometry": {
+   "design_row_height_in": 0.639
+  }
+ },
+ "b": {
+  "V-notch TPB": {
+   "recipe": "peak-optimized, warm start",
+   "work": {
+    "gm": 4.1,
+    "wins": 4,
+    "det": 4.2552,
+    "fields": [
+     5.3033,
+     3.1883,
+     4.1579,
+     4.0146
+    ]
+   },
+   "peak_load": {
+    "gm": 3.43,
+    "wins": 4,
+    "det": 3.7821,
+    "fields": [
+     3.716,
+     2.9306,
+     3.2721,
+     3.9011
+    ]
+   }
+  },
+  "slot-notch TPB": {
+   "recipe": "work-optimized, warm start",
+   "work": {
+    "gm": 2.92,
+    "wins": 4,
+    "det": 2.7546,
+    "fields": [
+     3.0359,
+     2.4612,
+     3.3174,
+     2.9354
+    ]
+   },
+   "peak_load": {
+    "gm": 1.88,
+    "wins": 4,
+    "det": 1.9682,
+    "fields": [
+     1.8906,
+     1.8938,
+     1.7073,
+     2.0498
+    ]
+   }
+  },
+  "SENT shear": {
+   "recipe": "peak-optimized, uniform start",
+   "work": {
+    "gm": 2.51,
+    "wins": 4,
+    "det": 1.7314,
+    "fields": [
+     1.6213,
+     2.869,
+     2.1913,
+     3.9045
+    ]
+   },
+   "peak_load": {
+    "gm": 2.56,
+    "wins": 4,
+    "det": 2.2435,
+    "fields": [
+     2.3446,
+     2.9744,
+     2.1333,
+     2.9073
+    ]
+   }
+  },
+  "unnotched TPB": {
+   "recipe": "peak-optimized, uniform start",
+   "work": {
+    "gm": 2.32,
+    "wins": 4,
+    "det": 2.0618,
+    "fields": [
+     2.6922,
+     2.7214,
+     1.7748,
+     2.2398
+    ]
+   },
+   "peak_load": {
+    "gm": 1.56,
+    "wins": 4,
+    "det": 1.3302,
+    "fields": [
+     1.5612,
+     1.8179,
+     1.4073,
+     1.4944
+    ]
+   }
+  },
+  "L-bracket (Winkler)": {
+   "recipe": "peak-optimized, uniform start",
+   "work": {
+    "gm": 1.69,
+    "wins": 4,
+    "det": 1.6202,
+    "fields": [
+     1.6041,
+     1.6961,
+     2.0465,
+     1.4726
+    ]
+   },
+   "peak_load": {
+    "gm": 1.11,
+    "wins": 3,
+    "det": 1.0706,
+    "fields": [
+     0.8305,
+     1.0891,
+     1.1029,
+     1.4961
+    ]
+   }
+  },
+  "cantilever": {
+   "recipe": "work-optimized, warm start",
+   "work": {
+    "gm": 1.43,
+    "wins": 4,
+    "det": 1.4076,
+    "fields": [
+     1.4147,
+     1.4336,
+     1.4502,
+     1.4248
+    ]
+   },
+   "peak_load": {
+    "gm": 1.37,
+    "wins": 4,
+    "det": 1.3623,
+    "fields": [
+     1.3747,
+     1.3861,
+     1.3613,
+     1.3664
+    ]
+   }
+  },
+  "pre-cracked cantilever": {
+   "recipe": "work-optimized, warm start",
+   "work": {
+    "gm": 1.31,
+    "wins": 4,
+    "det": 1.2195,
+    "fields": [
+     1.2181,
+     1.3235,
+     1.3585,
+     1.3514
+    ]
+   },
+   "peak_load": {
+    "gm": 1.44,
+    "wins": 4,
+    "det": 1.4987,
+    "fields": [
+     1.4686,
+     1.4453,
+     1.418,
+     1.4268
+    ]
+   }
+  },
+  "mixed-mode SENT": {
+   "recipe": "peak-optimized, uniform start",
+   "work": {
+    "gm": 1.1,
+    "wins": 2,
+    "det": 1.1283,
+    "fields": [
+     0.9459,
+     1.2989,
+     0.9827,
+     1.2038
+    ]
+   },
+   "peak_load": {
+    "gm": 1.05,
+    "wins": 3,
+    "det": 1.0259,
+    "fields": [
+     1.071,
+     1.0992,
+     0.9191,
+     1.1105
+    ]
+   }
+  }
+ },
+ "c": {
+  "CRAX-WU": {
+   "solid_fraction": 0.352,
+   "raster": "designs/crax_wu/design.npy",
+   "lch_over_L": 1.64
+  },
+  "CRAX-WU-LV": {
+   "solid_fraction": 0.366,
+   "raster": "designs/crax_wu_lv/design.npy",
+   "lch_over_L": 1.64
+  },
+  "CRAX-W\u03a9": {
+   "solid_fraction": 0.3543,
+   "raster": "designs/crax_womega/design.npy",
+   "lch_over_L": 1.64
+  },
+  "CRAX-MW\u03a9": {
+   "solid_fraction": 0.3501,
+   "raster": "designs/crax_mwomega/unbinarized_physical_density.npy (> 0.5)",
+   "lch_over_L": 0.1
+  },
+  "SIMP-KU": {
+   "solid_fraction": 0.3504,
+   "raster": "designs/simp_ku/design.npy"
+  },
+  "SIMP-KU-LV": {
+   "solid_fraction": 0.3504,
+   "raster": "designs/simp_ku_lv/evaluated_structure.npy"
+  },
+  "SIMP-K\u03a9": {
+   "solid_fraction": 0.3508,
+   "raster": "designs/simp_komega/design.npy"
+  },
+  "running bond": {
+   "solid_fraction": 0.384,
+   "raster": "designs/running_bond/design.npy"
+  },
+  "squashed honeycomb": {
+   "solid_fraction": 0.3506,
+   "raster": "designs/squashed_honeycomb/design.npy"
+  },
+  "regular hexagon": {
+   "solid_fraction": 0.3545,
+   "raster": "designs/regular_hexagon/design.npy"
+  },
+  "Voronoi foam": {
+   "solid_fraction": 0.3509,
+   "raster": "designs/voronoi_foam/design.npy"
+  }
+ },
+ "d": {
+  "SIMP-KU": {
+   "mean": {
+    "rel": 0.10754262762726263,
+    "ci95": [
+     -0.004930609515942009,
+     0.23079642217271606
+    ],
+    "p_holm": 0.15358464153584642,
+    "resolved": false,
+    "crax_wu_lv_rel": 0.09782621840559313,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.simp_ku.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 0.23466705408853739,
+    "ci95": [
+     0.10993510257671377,
+     0.3571418050743155
+    ],
+    "p_holm": 0.001999800019998,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.22808196457386765,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.simp_ku.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": -0.3441239843055004,
+    "ci95": [
+     -0.3679919979149208,
+     -0.3200225797936484
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": -0.5049186316679586,
+    "source": "computed here: cert_l025_stats.paired on peak_load / volume, Holm over 7 references"
+   }
+  },
+  "SIMP-KU-LV": {
+   "mean": {
+    "rel": 0.26139168492070075,
+    "ci95": [
+     0.16474296748400064,
+     0.3600160298907096
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.2503255665666311,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.simp_ku_lv.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 0.21344817882124656,
+    "ci95": [
+     0.1111915372918563,
+     0.3224469319052543
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.20697626005376146,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.simp_ku_lv.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": -0.3167478840000505,
+    "ci95": [
+     -0.33459420568028597,
+     -0.2982114529784031
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": -0.4842540595926009,
+    "source": "computed here: cert_l025_stats.paired on peak_load / volume, Holm over 7 references"
+   }
+  },
+  "SIMP-KOmega": {
+   "mean": {
+    "rel": 0.4457708446195876,
+    "ci95": [
+     0.3134587395343547,
+     0.5840858413129272
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.43308717826068843,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.simp_komega.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 0.5498912110679934,
+    "ci95": [
+     0.41794967141759043,
+     0.6856363146513706
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.5416248753549884,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.simp_komega.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": 0.28944213643175143,
+    "ci95": [
+     0.2646947461588822,
+     0.31418363306934394
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": -0.02667766161009788,
+    "source": "computed here: cert_l025_stats.paired on peak_load / volume, Holm over 7 references"
+   }
+  },
+  "running bond": {
+   "mean": {
+    "rel": 0.06691921124604794,
+    "ci95": [
+     0.0003238644086039083,
+     0.13775827478931887
+    ],
+    "p_holm": 0.15358464153584642,
+    "resolved": false,
+    "crax_wu_lv_rel": 0.05755918897301249,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.running_bond.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 0.021221631674618324,
+    "ci95": [
+     -0.07221452610620713,
+     0.13409695020752385
+    ],
+    "p_holm": 0.8799120087991201,
+    "resolved": false,
+    "crax_wu_lv_rel": 0.015774952072513893,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.running_bond.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": 1.0897511850427333,
+    "ci95": [
+     1.046480457901009,
+     1.1337811871428904
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.5774275189327345,
+    "source": "computed here: cert_l025_stats.paired on peak_load / volume, Holm over 7 references"
+   }
+  },
+  "squashed honeycomb": {
+   "mean": {
+    "rel": -0.017492237978651848,
+    "ci95": [
+     -0.09608364839157131,
+     0.06765824469837439
+    ],
+    "p_holm": 0.688031196880312,
+    "resolved": false,
+    "crax_wu_lv_rel": -0.02611172335206613,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.squashed_honeycomb.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 0.04441003231002538,
+    "ci95": [
+     -0.06439021556519563,
+     0.1573998885179677
+    ],
+    "p_holm": 0.8799120087991201,
+    "resolved": false,
+    "crax_wu_lv_rel": 0.03883967750869988,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.squashed_honeycomb.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": 0.28125023517481806,
+    "ci95": [
+     0.2534799661474441,
+     0.3090701996367365
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": -0.032861235313778825,
+    "source": "computed here: cert_l025_stats.paired on peak_load / volume, Holm over 7 references"
+   }
+  },
+  "regular hexagon": {
+   "mean": {
+    "rel": 0.11812681595029861,
+    "ci95": [
+     0.039669508023481674,
+     0.20214622418857225
+    ],
+    "p_holm": 0.017998200179982,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.10831755223936557,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.regular_hexagon.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 0.0872646775281507,
+    "ci95": [
+     -0.010667502220755383,
+     0.1979570686404675
+    ],
+    "p_holm": 0.26757324267573246,
+    "resolved": false,
+    "crax_wu_lv_rel": 0.08146575772709808,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.regular_hexagon.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": 0.3743593748784795,
+    "ci95": [
+     0.32848504249934785,
+     0.41997897049620614
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.03742125586696177,
+    "source": "computed here: cert_l025_stats.unpaired on peak_load / volume, Holm over 7 references"
+   }
+  },
+  "Voronoi": {
+   "mean": {
+    "rel": 0.9041115534439734,
+    "ci95": [
+     0.6612385419020946,
+     1.189872571857835
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.8874068898080409,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.voronoi_foam.vs_anchor.mean"
+   },
+   "cvar50": {
+    "rel": 1.4208536794227866,
+    "ci95": [
+     1.183934803659488,
+     1.6704588726392309
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 1.407942070476774,
+    "source": "data/certification/statistics_anchor_crax_wu.json refs.voronoi_foam.vs_anchor.cvar50"
+   },
+   "peak": {
+    "rel": 0.741759676604139,
+    "ci95": [
+     0.6710289938114583,
+     0.8174441473587348
+    ],
+    "p_holm": 0.0006999300069993001,
+    "resolved": true,
+    "crax_wu_lv_rel": 0.31474965292892754,
+    "source": "computed here: cert_l025_stats.paired on peak_load / volume, Holm over 7 references"
+   }
+  }
+ },
+ "e": {
+  "CRAX-WU": {
+   "mean_specific_work": 0.0007999152439990424,
+   "ci95_work": [
+    0.0007557443291087872,
+    0.000843791534761011
+   ],
+   "mean_specific_peak_stress": 0.15779854823789852,
+   "ci95_peak": [
+    0.1533878551841551,
+    0.16221849207150452
+   ]
+  },
+  "CRAX-WU-LV": {
+   "mean_specific_work": 0.0007928976325234487,
+   "ci95_work": [
+    0.0007492235035891414,
+    0.0008359755342891007
+   ],
+   "mean_specific_peak_stress": 0.1191126360973953,
+   "ci95_peak": [
+    0.11575687564122937,
+    0.12239965583329625
+   ]
+  },
+  "SIMP-KU": {
+   "mean_specific_work": 0.0007222433015627905,
+   "ci95_work": [
+    0.0006599964382190906,
+    0.0007880859289787481
+   ],
+   "mean_specific_peak_stress": 0.24059203944331986,
+   "ci95_peak": [
+    0.2318837306812171,
+    0.24976469184374345
+   ]
+  },
+  "SIMP-KU-LV": {
+   "mean_specific_work": 0.0006341529388227498,
+   "ci95_work": [
+    0.0006049923666473697,
+    0.000668042525341864
+   ],
+   "mean_specific_peak_stress": 0.23095215447223025,
+   "ci95_peak": [
+    0.2237435915721109,
+    0.23858381816050678
+   ]
+  },
+  "SIMP-K\u03a9": {
+   "mean_specific_work": 0.0005532794128308188,
+   "ci95_work": [
+    0.0005095954922288628,
+    0.0005996792474825861
+   ],
+   "mean_specific_peak_stress": 0.12237737838672731,
+   "ci95_peak": [
+    0.11876062898170431,
+    0.12602321362708974
+   ]
+  },
+  "running bond": {
+   "mean_specific_work": 0.0007497430316816834,
+   "ci95_work": [
+    0.0007131641330435106,
+    0.0007854983272792651
+   ],
+   "mean_specific_peak_stress": 0.07551068728532469,
+   "ci95_peak": [
+    0.07335983176915435,
+    0.07783521410984023
+   ]
+  },
+  "squashed honeycomb": {
+   "mean_specific_work": 0.0008141566661553374,
+   "ci95_work": [
+    0.0007560478826409475,
+    0.0008736963312279857
+   ],
+   "mean_specific_peak_stress": 0.12315981992102265,
+   "ci95_peak": [
+    0.11942208756087719,
+    0.12687384671051127
+   ]
+  },
+  "regular hexagon": {
+   "mean_specific_work": 0.0007154065465456104,
+   "ci95_work": [
+    0.0006819703698358561,
+    0.0007482774866855398
+   ],
+   "mean_specific_peak_stress": 0.11481607439964603,
+   "ci95_peak": [
+    0.11274933814154285,
+    0.11685226497749918
+   ]
+  },
+  "Voronoi foam": {
+   "mean_specific_work": 0.00042009893934640165,
+   "ci95_work": [
+    0.0003668857693724126,
+    0.00047565500135208697
+   ],
+   "mean_specific_peak_stress": 0.09059719911851101,
+   "ci95_peak": [
+    0.08674374976005023,
+    0.09439242910463075
+   ]
+  }
+ },
+ "e_pareto_front": [
+  "SIMP-KU",
+  "CRAX-WU",
+  "squashed honeycomb"
+ ],
+ "identity_check": [
+  "e SIMP-KU-LV differs from fig3_numbers.json",
+  "c SIMP-KU-LV differs"
+ ],
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ],
+  "crax_wu": [
+   "v7b_bin_support"
+  ],
+  "crax_wu_lv": [
+   "v6c_bin_support"
+  ],
+  "regular_hexagon": [
+   "hex_binsup",
+   "hex_binsup_l025"
+  ],
+  "running_bond": [
+   "rb_binsup",
+   "rb_binsup_l025"
+  ],
+  "simp_komega": [
+   "isostiff_binsup_l025"
+  ],
+  "simp_ku": [
+   "slab_nolv_binsup",
+   "slab_nolv_binsup_l025"
+  ],
+  "simp_ku_lv": [
+   "slab_lv_binsup_l025"
+  ],
+  "squashed_honeycomb": [
+   "hc_binsup",
+   "hc_binsup_l025"
+  ],
+  "voronoi_foam": [
+   "voronoi_binsup",
+   "voronoi_binsup_l025"
+  ]
+ }
+}

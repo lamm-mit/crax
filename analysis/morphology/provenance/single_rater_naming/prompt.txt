@@ -1,0 +1,23 @@
+You are looking at twelve images with fresh eyes. Each is a binary image of a periodic 2D material microstructure (dark = solid material, white = void). You have no other information about them, and that is intentional — answer purely from what you see.
+
+The images are at:
+[folder]/sample_01.png
+through sample_12.png (twelve files, same directory, numbered consecutively). View each with the Read tool.
+
+For EACH image, answer three questions. Think as a mechanician describing load-bearing architecture, not surface patterns.
+
+1. MOTIF: describe the microstructural motif in 1-5 words.
+2. CLASS: which class of cellular solid does it most resemble? Choose the best-fitting term from standard cellular-solids vocabulary (for example: regular honeycomb, closed-cell foam, open-cell foam / network solid, laminate, brick-and-mortar composite, truss lattice, stochastic foam — or a better standard term if one fits). One term plus at most 8 words of reason.
+3. BIO: which LOAD-BEARING biological material does it most resemble structurally (for example: trabecular bone, cortical bone, nacre, wood, cork, glass-sponge skeleton, plant parenchyma, enamel — or a better structural example)? One name plus at most 8 words of reason. Do not use animal coat or skin patterns; only structural materials.
+
+Respond in English. Answer from visual appearance; do not speculate about how the images were made.
+
+Format your final report EXACTLY as twelve blocks like this, nothing else:
+
+sample_01
+MOTIF: ...
+CLASS: ...
+BIO: ...
+
+sample_02
+...

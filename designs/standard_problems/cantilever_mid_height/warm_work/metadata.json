@@ -1,0 +1,37 @@
+{
+  "problem": "cantilever_mid_height",
+  "problem_paper_name": "Cantilever (mid-height; text only)",
+  "variant": "warm_work",
+  "variant_description": "warm start, work objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/cantilever_mid_height/warm_work.json",
+  "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/work",
+  "sha256": {
+    "design.npy": "b9d65cf0847b50d00bce89636d38c0b6509d7c6ddc69227c46daa25a3ec195b1",
+    "physical_density.npy": "ac1f63cf020de98add0cde00a8bad3b1e83217282f8c99bf0f7a1d21a9b5c1ce"
+  }
+}

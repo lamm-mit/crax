@@ -1,0 +1,56 @@
+{
+  "key": "crax_womega_certification_steps",
+  "paper_name": "CRAX-WΩ, re-optimized at the certification discretization",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization"
+  },
+  "solid_fraction_binary": 0.3503,
+  "physical_density_mean": 0.3528,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.3503,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "half_density",
+    "threshold": 0.5,
+    "description": "solid where the physical density at the final beta exceeds 0.5",
+    "final_beta": 194.6195068359375
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX-WΩ recipe at 136 load steps x 6 sweeps with rematerialized load steps, 600 MMA iterations (exploratory, SI Optimization fidelity)",
+  "config": "configs/optimization/crax_womega_certification_steps.json",
+  "used_in": "SI optimization fidelity; S17 morphology",
+  "notes": "the stored design is the final physical density > 0.5 (verified), whereas the SI morphology section groups it with the support-rule designs",
+  "recorded_label": "wqc_bin_support",
+  "unbinarized_recorded_label": "CRAX_WQ_Conv",
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "design == (physical density of unbinarized_variables at beta 194.6) > 0.5",
+    "design == unbinarized_physical_density > 0.5",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "3c488ee286b879c3d8a9c247945a0c927cf80f1b14dc5c0628fc185c233f5113",
+    "unbinarized_physical_density.npy": "71376f1605d8e739c5c9b9bfb2d121101fddb025519ff98d2ac2f8b1c3f1c4f3",
+    "unbinarized_variables.npy": "090e81105a27bc379a005b1cb30627789e8d2193182381f8844784c08f4f67df"
+  }
+}

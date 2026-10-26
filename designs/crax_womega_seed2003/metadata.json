@@ -1,0 +1,55 @@
+{
+  "key": "crax_womega_seed2003",
+  "paper_name": "CRAX-WΩ, seed 2003",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization"
+  },
+  "solid_fraction_binary": 0.355,
+  "physical_density_mean": 0.3574,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.355,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 194.6195068359375
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX-WΩ recipe with optimization seed 2003 (optimization stream), every other setting as the original, 1000 MMA iterations",
+  "config": "configs/optimization/crax_womega_seed2003.json",
+  "used_in": "SI repeated runs; Tables S-dirprofile, S-rosecert",
+  "notes": null,
+  "recorded_label": "wq_seed2003_bin_support",
+  "unbinarized_recorded_label": "wq_seed2003",
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "design == (physical density of unbinarized_variables at beta 194.6) > 0.01",
+    "design == unbinarized_physical_density > 0.01"
+  ],
+  "sha256": {
+    "design.npy": "612f340165510d0571e8858042c9ea1547c1fae0e20c9f64f8c3c1634ec834fd",
+    "unbinarized_physical_density.npy": "8242e24794f28b7469cafd4efc852d3cd122d2329091ac0729ab309bb6b0d773",
+    "unbinarized_variables.npy": "178cb8c812d7385bbd350cf23019ce776756c8f1bb4fec2925f4b4863f2864b2"
+  }
+}

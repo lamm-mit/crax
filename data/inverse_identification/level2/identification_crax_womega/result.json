@@ -1,0 +1,282 @@
+{
+ "name": "L2W_ftcov_r100s68_g1",
+ "level": "L2",
+ "status": "max_iters",
+ "n_iters": 48,
+ "n_evals": 60,
+ "wall_total_s": 63502.641969919205,
+ "gpus": [
+  {
+   "id": 0,
+   "platform": "gpu",
+   "kind": "NVIDIA A100-SXM4-80GB"
+  }
+ ],
+ "gpu_model": "NVIDIA A100-SXM4-80GB",
+ "gpu_models_all_segments": [
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "loss_type": "L2_EDV_OSWR",
+ "batch_sampling": "iid_with_replacement",
+ "estimate": {
+  "source": "polish",
+  "z": [
+   5.3471075307174685,
+   -7.1308988302963465,
+   -0.9680116152770122,
+   -1.0074300333487813,
+   -1.8971199848858813,
+   0.9729550745276566
+  ],
+  "params": {
+   "E": 209.99999999999994,
+   "Gc": 0.0008000000000000003,
+   "ft": 0.37983755090738236,
+   "cov": 0.36515621401755016,
+   "ell": 0.15,
+   "rho": 0.75
+  },
+  "rel_err": {
+   "E": -2.220446049250313e-16,
+   "Gc": 2.220446049250313e-16,
+   "ft": 0.18699234658556985,
+   "cov": 0.46062485607020065,
+   "ell": 0.0,
+   "rho": 0.0
+  }
+ },
+ "polyak": {
+  "z": [
+   5.3471075307174685,
+   -7.1308988302963465,
+   -1.1757258045427015,
+   -1.5238400945791433,
+   -1.8971199848858813,
+   0.9729550745276566
+  ],
+  "params": {
+   "E": 209.99999999999994,
+   "Gc": 0.0008000000000000003,
+   "ft": 0.3085949187917342,
+   "cov": 0.2178736231569724,
+   "ell": 0.15,
+   "rho": 0.75
+  },
+  "rel_err": {
+   "E": -2.220446049250313e-16,
+   "Gc": 2.220446049250313e-16,
+   "ft": -0.035640878775830775,
+   "cov": -0.12850550737211042,
+   "ell": 0.0,
+   "rho": 0.0
+  },
+  "avg_last": 16
+ },
+ "polish": {
+  "ran": true,
+  "n_evals": 12,
+  "stop_reason": "max_evals",
+  "n_accepted": 8,
+  "J2_pool_path": [
+   0.14298459460623603,
+   0.12468843026173111,
+   0.08942445877028116,
+   0.07122542099115556,
+   0.059095842128828666,
+   0.056769832763838166,
+   0.05361564417627729,
+   0.05162754561958898
+  ],
+  "last_accepted_step_inf": 0.09999997921501302,
+  "x": [
+   -0.9680116152770122,
+   -1.0074300333487813
+  ],
+  "legacy_restart": null,
+  "method": "newton_fd",
+  "version": 2,
+  "settings": {
+   "max_evals": 12,
+   "max_dz": 0.1,
+   "c1": 0.0001,
+   "max_backtracks": 3,
+   "backtrack_clip": [
+    0.1,
+    0.5
+   ],
+   "method": "newton_fd",
+   "version": 2,
+   "fd_h": 0.01,
+   "tol_newton_dz": 0.001,
+   "fd_trust_dz": 0.005,
+   "eig_floor_rel": 0.001,
+   "eig_replace_rel": 0.01,
+   "step_cap": "levenberg_marquardt",
+   "model_ratio_band": [
+    0.25,
+    4.0
+   ],
+   "bfgs_damping": 0.2,
+   "ignored_legacy_keys": []
+  },
+  "n_fd_rounds": 2,
+  "n_bfgs_updates": 7,
+  "n_newton_steps": 7,
+  "n_gradient_steps": 0,
+  "last_model_ratio": 0.25231792369982226,
+  "converged": false,
+  "convergence": {
+   "at_x": [
+    -0.9680116152770122,
+    -1.0074300333487813
+   ],
+   "names": [
+    "ft",
+    "cov"
+   ],
+   "newton_step": {
+    "ft": -0.006368431240727501,
+    "cov": -0.009378861942217265
+   },
+   "newton_step_inf": 0.009378861942217265,
+   "decrement2": 0.0005833148206172831,
+   "proj_grad_inf": 0.12857036589029452,
+   "grad": {
+    "ft": 0.12857036589029452,
+    "cov": -0.025107173514334107
+   },
+   "free": [
+    true,
+    true
+   ],
+   "hessian": [
+    [
+     89.6669752234536,
+     -47.17710987860874
+    ],
+    [
+     -47.17710987860874,
+     29.35718731975906
+    ]
+   ],
+   "hessian_eig": [
+    3.5210344360141477,
+    115.50312810719852
+   ],
+   "hessian_src": "fd",
+   "hessian_eig_raw_last_fd": [
+    3.5210344360141512,
+    115.50312810719853
+   ],
+   "hessian_pd_raw_last_fd": true,
+   "fd_hessian_dist": 0.0,
+   "fd_hessian_at_estimate": true,
+   "hessian_pd_at_estimate": true,
+   "fd_trust_dz": 0.005,
+   "tol_newton_dz": 0.001,
+   "newton_test_pass": false,
+   "rule": "projected Newton step |H^-1 grad J2_pool|inf at the estimate <= tol_newton_dz, with an FD Hessian of the pool gradient taken at the estimate (or within fd_trust_dz of it) that is positive definite; otherwise H is the damped-BFGS-updated FD Hessian (fd_hessian_at_estimate false)"
+  }
+ },
+ "last": {
+  "z": [
+   5.3471075307174685,
+   -7.1308988302963465,
+   -1.1641082760019552,
+   -1.5166339048281092,
+   -1.8971199848858813,
+   0.9729550745276566
+  ],
+  "params": {
+   "E": 209.99999999999994,
+   "Gc": 0.0008000000000000003,
+   "ft": 0.3122009350088211,
+   "cov": 0.21944933243845713,
+   "ell": 0.15,
+   "rho": 0.75
+  }
+ },
+ "start": {
+  "z": [
+   5.3471075307174685,
+   -7.1308988302963465,
+   -0.9571127263944101,
+   -1.8971199848858813,
+   -1.8971199848858813,
+   0.9729550745276566
+  ],
+  "params": {
+   "E": 209.99999999999994,
+   "Gc": 0.0008000000000000003,
+   "ft": 0.384,
+   "cov": 0.15,
+   "ell": 0.15,
+   "rho": 0.75
+  }
+ },
+ "sd_last_third": {
+  "ft": 0.011613085788192272,
+  "cov": 0.003791578558149008
+ },
+ "drift": {
+  "ft": 0.03693469748994837,
+  "cov": 0.011636375960362181
+ },
+ "drift_role": "informational (not an acceptance criterion)",
+ "drift_pass": {
+  "ft": false,
+  "cov": false
+ },
+ "drift_ar1": {
+  "calibrated": false,
+  "note": "UNCALIBRATED, informational only: z = slope / (iid SE x sqrt((1 + phi) / (1 - phi))) with the lag-1 phi of ~avg_last detrended momentum-Adam iterates, which underestimates their autocorrelation.  At stationarity (R5 toy, Adam started at the argmin, 60 replicates) SD(z) was 1.9 / 2.4 and |z| > 2 in 25 % / 28 % of replicates (nominal 5 %); do not read z as N(0, 1).",
+  "ft": {
+   "slope_x_window": 0.03693469748994837,
+   "se_slope_x_window": 0.007807889007179395,
+   "phi_lag1": 0.685928719125073,
+   "z_uncalibrated": 4.7304332138926055
+  },
+  "cov": {
+   "slope_x_window": 0.011636375960362181,
+   "se_slope_x_window": 0.0032154603131111293,
+   "phi_lag1": 0.6859819835572796,
+   "z_uncalibrated": 3.6188834030743693
+  }
+ },
+ "J2_pool_estimate": {
+  "J": 0.051627545644773475,
+  "ed": 0.035539971312212426,
+  "osx": 0.01608757433256105
+ },
+ "J2_pool_start": {
+  "J": 4.446835811849424,
+  "ed": 2.1138940777010804,
+  "osx": 2.332941734148344
+ },
+ "perm_tests": {
+  "validation_vs_obs": {
+   "p": 0.4242,
+   "stat": 0.08699360540689938
+  },
+  "start_vs_obs": {
+   "p": 0.0001,
+   "stat": 2.1138940777010804
+  }
+ },
+ "perm_pass": {
+  "validation_p_gt_0.05": true,
+  "start_p_lt_0.05": true
+ },
+ "pass_mismatch_total": 0,
+ "nan_retries_total": 0,
+ "noise_bank_sha": "49e82f766411a6fedfbed3097a98893d8ccbb34969f68bf3023d5a81fb998dd0",
+ "obs_sha": "513a6684dcc411cd52ea168a3082a0b1c69e3911a6a4bdad2c0f3e1341b48b1b",
+ "cfg_sha": "02e32f5749c51538cddbf658d36da703bfb74a80ef7269c3fd8b5f41df3ac136",
+ "protocol_sha": "32c5009e64c96d099975b943d1a930d504c8f34406a62730078bf4c4aa14be56",
+ "features": [
+  "log_peak",
+  "log_work"
+ ],
+ "tau": 0.01,
+ "P_ref": 0.04324612129733485
+}

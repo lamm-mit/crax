@@ -1,0 +1,191 @@
+{
+  "design": "simp_ku",
+  "paper_name": "SIMP-KU",
+  "problem": {
+    "type": "periodic_cell",
+    "nelx": 100,
+    "nely": 100,
+    "cell_width": 1.0,
+    "volume_fraction": 0.35
+  },
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "note": "no fracture solve during the optimization; the length is used only when the design is evaluated"
+  },
+  "interpolation": {
+    "penal_E": 3.0,
+    "E_min_ratio": 1e-09
+  },
+  "objective": {
+    "quantity": "pre-damage homogenized modulus K = |R(e1)| / e1 of the undamaged cell",
+    "strain_amplitude_e1": 0.001,
+    "load_cases": [
+      "uniaxial_x"
+    ],
+    "aggregation": "single case",
+    "deterministic": true,
+    "gray_penalty_weight": 0.04
+  },
+  "constraints": {
+    "volume": {
+      "kind": "physical volume fraction, equality",
+      "value": 0.35
+    },
+    "local_volume": null
+  },
+  "filter_projection": {
+    "filter": "periodic linear hat",
+    "rmin": 2.5,
+    "eta": 0.5,
+    "beta_schedule": {
+      "type": "gated",
+      "beta_start": 1.0,
+      "factor": 1.5,
+      "beta_max": 1024.0
+    },
+    "final_projection_beta": 64.0
+  },
+  "optimizer": {
+    "type": "mma",
+    "move_limit": 0.012,
+    "max_iterations": 1000,
+    "convergence_stop": {
+      "enabled": true,
+      "density_change_tol": 0.015,
+      "patience": 8,
+      "min_iterations": 150
+    }
+  },
+  "start": {
+    "type": "uniform_with_centered_dip",
+    "density": 0.35,
+    "dip_depth_fraction": 0.5,
+    "dip_width": 0.15,
+    "dip_width_units": "cell widths L"
+  },
+  "precision": "float64",
+  "outcome": {
+    "iterations_completed": 157,
+    "optimized_beta": 17.0859375,
+    "final_projection_beta": 64.0,
+    "gray_fraction": 0.0032,
+    "termination": "converged"
+  },
+  "source": "run summary.json; SI Table S2 and section \"Baselines\"",
+  "crax": {
+    "problem": {
+      "nelx": 100,
+      "nely": 100,
+      "width": 1.0,
+      "specimen": "periodic_cell",
+      "material": {
+        "E": 210.0,
+        "nu": 0.3,
+        "Gc": 0.0008,
+        "ft": 0.32,
+        "E_min_ratio": 1e-09,
+        "Gc_min_ratio": 0.05,
+        "ft_min_ratio": 0.02,
+        "simp_exponent": 3.0
+      },
+      "phase_field_length": 0.025,
+      "residual_stiffness": 1e-09,
+      "damage_newton_iterations": 4,
+      "differentiation": "straight-through",
+      "ste_temperature": 0.001,
+      "adjoint_polish_sweeps": 4,
+      "filter_radius": 2.5,
+      "projection_threshold": 0.5,
+      "local_volume_radius": 6.0,
+      "grip_elements": 2,
+      "remat_load_steps": false,
+      "cg_maxiter": 5000
+    },
+    "loading": {
+      "amplitude": 0.02,
+      "steps": 20,
+      "sweeps": 2,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "disorder": {
+      "correlation_length": 0.15,
+      "strength_cov": 0.25,
+      "toughness_cov": 0.25,
+      "cross_correlation": 0.75,
+      "energy_fraction": 0.99,
+      "max_modes": 256,
+      "periodic": true
+    },
+    "objective": "stiffness",
+    "volume_fraction": 0.35,
+    "load_mode": "fixed",
+    "load_cases": null,
+    "batch_size": 1,
+    "cvar_fraction": 0.5,
+    "resample": false,
+    "optimization_seed": 12345,
+    "monitor_samples": 1,
+    "monitor_seed": 7,
+    "scale_samples": 1,
+    "validation_every": 1,
+    "max_iterations": 1000,
+    "move_limit": 0.012,
+    "gray_weight": 0.04,
+    "local_volume_min": 0.0,
+    "local_volume_weight": 0.0,
+    "local_volume_pnorm": 16.0,
+    "connectivity_weight": 0.0,
+    "connectivity_target": 0.8,
+    "connectivity_iterations": 24,
+    "connectivity_power": 4.0,
+    "stiffness_target": 0.0,
+    "stiffness_reference": null,
+    "stiffness_tolerance": 0.0001,
+    "objective_smoothing": "straight-through",
+    "peak_temperature": 0.05,
+    "onset_threshold": 0.02,
+    "onset_temperature": 0.005,
+    "beta_schedule": "gated",
+    "beta_interval": 15,
+    "beta_start": 1.0,
+    "beta_factor": 1.5,
+    "beta_max": 1024.0,
+    "gate_min_iterations": 8,
+    "gate_max_iterations": 20,
+    "gate_change_tol": 0.005,
+    "gate_volume_tol": 0.005,
+    "gate_gray_target": 0.0,
+    "gate_require_stiffness": true,
+    "slope_cap": 0.5,
+    "local_volume_preview_tol": 0.001,
+    "final_projection_beta": 64.0,
+    "convergence_stop": true,
+    "convergence_change_tol": 0.015,
+    "convergence_patience": 8,
+    "convergence_min_iterations": 150,
+    "convergence_gray_tol": 0.03,
+    "convergence_require_beta_max": false,
+    "asymptote_width": 0.35,
+    "asymptote_increase": 1.2,
+    "asymptote_decrease": 0.7,
+    "dual_iterations": 80,
+    "dual_step": 5.0,
+    "dual_max": 1000000.0,
+    "initial_dip_amplitude": 0.5,
+    "initial_design": null
+  }
+}

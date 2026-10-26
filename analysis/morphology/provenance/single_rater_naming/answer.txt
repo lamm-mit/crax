@@ -1,0 +1,59 @@
+sample_01
+MOTIF: aligned square-cell grid
+CLASS: square honeycomb — prismatic square cells, uniform straight walls
+BIO: cork — Hooke's aligned rectangular cell rows
+
+sample_02
+MOTIF: staggered vertical slot voids
+CLASS: staggered rectangular honeycomb — running-bond offset cells, continuous walls
+BIO: nacre — running-bond stagger like aragonite tablets
+
+sample_03
+MOTIF: irregular elongated curved-wall cells
+CLASS: stochastic closed-cell foam — irregular closed cells, thin curved walls
+BIO: trabecular bone — irregular curved struts, varied pore sizes
+
+sample_04
+MOTIF: diagonal diamond strut mesh
+CLASS: truss lattice — slender struts, square cells rotated 45°
+BIO: glass-sponge skeleton — regular diagonal strut lattice, gridlike bracing
+
+sample_05
+MOTIF: rounded Voronoi polygonal cells
+CLASS: irregular (Voronoi) honeycomb — equiaxed convex cells, near-uniform walls
+BIO: plant parenchyma — equiaxed rounded thin-walled cells
+
+sample_06
+MOTIF: thick-walled hexagonal honeycomb
+CLASS: regular honeycomb — periodic hexagons, relatively thick walls
+BIO: wood — end-grain honeycomb of tracheid cells
+
+sample_07
+MOTIF: bimodal pores, strutted interstices
+CLASS: closed-cell foam — bimodal, hierarchical cell sizes
+BIO: diatom frustule — hierarchical large-and-small pore arrays
+
+sample_08
+MOTIF: thin-walled hexagonal honeycomb
+CLASS: regular honeycomb — uniform hexagons, slender walls
+BIO: bee honeycomb — literal thin-walled hexagonal comb geometry
+
+sample_09
+MOTIF: checkerboard X-braced grid
+CLASS: truss lattice — square frames, alternating diagonal bracing
+BIO: glass-sponge skeleton — Euplectella's alternate-cell checkerboard bracing
+
+sample_10
+MOTIF: wavy staggered horizontal lamellae
+CLASS: anisotropic closed-cell foam — flattened, aligned, staggered cells
+BIO: cuttlebone — wavy horizontal plates connected by pillars
+
+sample_11
+MOTIF: X-braced square frames
+CLASS: truss lattice — fully triangulated, stretching-dominated frames
+BIO: bird wing bone — Warren-truss bracing between cortical walls
+
+sample_12
+MOTIF: alternating solid-void layers
+CLASS: laminate — parallel continuous layers, rank-1 structure
+BIO: wood (growth rings) — dense latewood alternating with porous earlywood

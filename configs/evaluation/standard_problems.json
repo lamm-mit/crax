@@ -1,0 +1,214 @@
+{
+  "protocol": "standard_problems",
+  "paper": "Fig. 2a,b; SI Table \"All fracture-optimized twins\"",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": "five elements of the evaluation mesh (2.5 elements of the optimization mesh): 0.0390625 for the 64 x 32 problems, 0.0520833 for the 48 x 48 problems (lengths in units of the domain width)",
+    "same_for_both_twins": true
+  },
+  "design_processing": {
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 64.0,
+    "refinement_factor": 2,
+    "note": "physical density at the final projection beta, exact block upsampling x2"
+  },
+  "loading": {
+    "steps": 136,
+    "sweeps": 6,
+    "window": "displacement window of the evaluation run, in domain widths (evaluation_runs.<run>.max_displacement: 0.006; SENT-shear run 0.02; L-bracket runs 0.03), within which every specimen fractures"
+  },
+  "realizations": {
+    "deterministic": true,
+    "disorder_seed": 424242,
+    "disorder_samples": 4,
+    "note": "one deterministic field (all multipliers 1) plus four disorder realizations"
+  },
+  "metrics": {
+    "ratio": "fracture twin / stiffness twin of the same problem for work and peak load; geometric mean over the four realizations"
+  },
+  "evaluation_runs": {
+    "vnotch_bending": {
+      "max_displacement": 0.006,
+      "problems": [
+        "vnotch_bending"
+      ],
+      "designs": [
+        "vnotch_bending/stiffness_twin",
+        "vnotch_bending/warm_work",
+        "vnotch_bending/warm_peak",
+        "vnotch_bending/uniform_work",
+        "vnotch_bending/uniform_peak"
+      ]
+    },
+    "bending_warm": {
+      "max_displacement": 0.006,
+      "problems": [
+        "slot_notch_bending",
+        "unnotched_bending"
+      ],
+      "designs": [
+        "slot_notch_bending/stiffness_twin",
+        "slot_notch_bending/warm_work",
+        "slot_notch_bending/warm_peak",
+        "unnotched_bending/stiffness_twin",
+        "unnotched_bending/warm_work",
+        "unnotched_bending/warm_peak"
+      ]
+    },
+    "bending_uniform": {
+      "max_displacement": 0.006,
+      "problems": [
+        "unnotched_bending",
+        "slot_notch_bending"
+      ],
+      "designs": [
+        "unnotched_bending/uniform_work",
+        "slot_notch_bending/uniform_work",
+        "unnotched_bending/uniform_peak",
+        "slot_notch_bending/uniform_peak"
+      ]
+    },
+    "sent_shear": {
+      "max_displacement": 0.02,
+      "problems": [
+        "sent_shear"
+      ],
+      "designs": [
+        "sent_shear/stiffness_twin",
+        "sent_shear/warm_work",
+        "sent_shear/warm_peak",
+        "sent_shear/uniform_work",
+        "sent_shear/uniform_peak"
+      ]
+    },
+    "cantilever_work_warm": {
+      "max_displacement": 0.006,
+      "problems": [
+        "cantilever_mid_height",
+        "cantilever_bottom_corner"
+      ],
+      "designs": [
+        "cantilever_mid_height/stiffness_twin",
+        "cantilever_mid_height/warm_work",
+        "cantilever_bottom_corner/stiffness_twin",
+        "cantilever_bottom_corner/warm_work"
+      ]
+    },
+    "cantilever_work_uniform": {
+      "max_displacement": 0.006,
+      "problems": [
+        "cantilever_top_corner",
+        "cantilever_mid_height",
+        "cantilever_bottom_corner"
+      ],
+      "designs": [
+        "cantilever_top_corner/uniform_work",
+        "cantilever_mid_height/uniform_work",
+        "cantilever_bottom_corner/uniform_work"
+      ]
+    },
+    "cantilever_peak": {
+      "max_displacement": 0.006,
+      "problems": [
+        "cantilever_bottom_corner"
+      ],
+      "designs": [
+        "cantilever_bottom_corner/stiffness_twin",
+        "cantilever_bottom_corner/warm_peak",
+        "cantilever_bottom_corner/uniform_peak"
+      ]
+    },
+    "precracked_cantilever_work": {
+      "max_displacement": 0.006,
+      "problems": [
+        "precracked_cantilever"
+      ],
+      "designs": [
+        "precracked_cantilever/stiffness_twin",
+        "precracked_cantilever/warm_work",
+        "precracked_cantilever/uniform_work"
+      ]
+    },
+    "precracked_cantilever_peak": {
+      "max_displacement": 0.006,
+      "problems": [
+        "precracked_cantilever"
+      ],
+      "designs": [
+        "precracked_cantilever/stiffness_twin",
+        "precracked_cantilever/warm_peak",
+        "precracked_cantilever/uniform_peak"
+      ]
+    },
+    "l_bracket_work": {
+      "max_displacement": 0.03,
+      "problems": [
+        "l_bracket"
+      ],
+      "designs": [
+        "l_bracket/stiffness_twin",
+        "l_bracket/warm_work",
+        "l_bracket/uniform_work"
+      ]
+    },
+    "l_bracket_peak": {
+      "max_displacement": 0.03,
+      "problems": [
+        "l_bracket"
+      ],
+      "designs": [
+        "l_bracket/stiffness_twin",
+        "l_bracket/warm_peak",
+        "l_bracket/uniform_peak"
+      ]
+    },
+    "sent_mixed_mode_warm": {
+      "max_displacement": 0.006,
+      "problems": [
+        "sent_shear",
+        "sent_mixed_mode"
+      ],
+      "designs": [
+        "sent_shear/stiffness_twin",
+        "sent_shear/warm_work",
+        "sent_shear/warm_peak",
+        "sent_mixed_mode/stiffness_twin",
+        "sent_mixed_mode/warm_work",
+        "sent_mixed_mode/warm_peak"
+      ]
+    },
+    "sent_mixed_mode_uniform": {
+      "max_displacement": 0.006,
+      "problems": [
+        "sent_shear",
+        "sent_mixed_mode"
+      ],
+      "designs": [
+        "sent_shear/uniform_work",
+        "sent_shear/uniform_peak",
+        "sent_mixed_mode/uniform_work",
+        "sent_mixed_mode/uniform_peak"
+      ]
+    }
+  },
+  "evaluation_runs_note": "one entry per evaluation run of the twins: displacement window and the designs (problem/variant under designs/standard_problems/) it evaluated, as in data/standard_problems/twin_rows.csv"
+}

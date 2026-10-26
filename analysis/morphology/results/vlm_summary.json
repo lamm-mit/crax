@@ -1,0 +1,56 @@
+{
+ "n_images": 69,
+ "biomatch_all_three_orders_agree": [
+  50,
+  69
+ ],
+ "spongy_bone_bimodal_foams": [
+  6,
+  8
+ ],
+ "spongy_bone_crax": [
+  6,
+  12
+ ],
+ "cuttlebone_labyrinths": [
+  16,
+  16
+ ],
+ "nacre_jittered_running_bond": [
+  8,
+  8
+ ],
+ "computer_optimized_crax": [
+  9,
+  12
+ ],
+ "computer_optimized_random": [
+  31,
+  48
+ ],
+ "computer_optimized_motifs": [
+  2,
+  7
+ ],
+ "gives_up_name_crax": [
+  8,
+  12
+ ],
+ "gives_up_name_random": [
+  29,
+  48
+ ],
+ "random_computer_generated_any": [
+  0,
+  69
+ ],
+ "ties": [
+  "crax_wu prov: three-way tie, choice of the original run 'a biological or natural structure'",
+  "crax_womega_certification_steps prov: three-way tie, choice of the original run 'a biological or natural structure'",
+  "simp_ku biomatch: three-way tie, choice of the original run 'honeycomb'",
+  "bimodal_foam_03 biomatch: three-way tie, choice of the original run 'glass sponge (square lattice with diagonal braces)'",
+  "bimodal_foam_03 prov: three-way tie, choice of the original run 'a biological or natural structure'",
+  "bimodal_foam_06 biomatch: three-way tie, choice of the original run 'glass sponge (square lattice with diagonal braces)'",
+  "stretched_labyrinth_07 prov: three-way tie, choice of the original run 'a biological or natural structure'"
+ ]
+}

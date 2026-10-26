@@ -1,0 +1,58 @@
+{
+  "key": "regular_hexagon",
+  "paper_name": "regular hexagon",
+  "kind": "canonical",
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 100,
+    "nely": 173,
+    "width": 1.0,
+    "height": 1.73,
+    "periodic": true,
+    "note": "regular hexagonal lattice: 2 x 4 hexagons; aspect 1.7300, 0.12 % from sqrt(3)"
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)"
+  },
+  "solid_fraction_binary": 0.3545,
+  "physical_density_mean": 0.3545,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.354,
+    "physical": 0.354
+  },
+  "specific_value_divisor": 0.3545,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "Voronoi walls of a triangular lattice in a rectangular 100 x 173 cell (two columns, four rows), wall half-width bisected to the target solid fraction; support rule at beta 64",
+  "config": null,
+  "used_in": "Figs. 2-6; SI",
+  "notes": "rectangular cell: evaluated on its own realizations; work per unit cell area (area 1.73)",
+  "recorded_label": "hex_binsup",
+  "unbinarized_recorded_label": "hex_regular_rect",
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "solid fractions match SI Table S3 (0.354 binary, 0.354 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "6914b9447fb01fd521cc93d16320dfe9d42280909c998296493734845200ae0f",
+    "unbinarized_variables.npy": "bb217d28a770d6c2532bfd462edaee6f3b4183cc784ed4f0c12482461f42e0f3"
+  }
+}

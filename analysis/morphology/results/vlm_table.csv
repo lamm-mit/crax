@@ -1,0 +1,70 @@
+id,name,group,family,vlm_name,vlm_natural,biomatch,biomatch_agree,prov,prov_agree
+crax_womega,CRAX-WΩ,design,,Binary Microstructure,Cell wall of plant cell,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,3
+crax_wu,CRAX-WU,design,,Binary Stone Pattern,Spongy bone,glass sponge (square lattice with diagonal braces),2,a biological or natural structure,1
+crax_wu_lv,CRAX-WU-LV,design,,Binary Microstructure,Spongy bone,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+crax_womega_certification_steps,CRAX-WΩ re-optimized,design,,Random Packing,Spongy bone,trabecular bone,2,a biological or natural structure,1
+crax_wu_certification_steps,CRAX-WU re-optimized,design,,Binary Material Microstructure,Bone structure,cuttlebone (wavy lamellae with pillars),2,a computer-optimized design,3
+crax_mwomega,CRAX-MWΩ,design,,Periodic 2D Material,Spider web,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,3
+crax_mpomega,CRAX-MPΩ,design,,Periodic 2D Material Microstructure,Giraffe skin,trabecular bone,3,a computer-optimized design,3
+crax_mwomega_0p6,CRAX-MWΩ_0.6,design,,Periodic Grid Structure,Cell wall of plant cell,glass sponge (square lattice with diagonal braces),3,a classical engineered lattice,2
+crax_mpomega_0p6,CRAX-MPΩ_0.6,design,,Cellular Network,Cell wall of plant cells,glass sponge (square lattice with diagonal braces),2,a computer-optimized design,2
+warm_start_beta16,warm start β₀ = 16,design,,Binary Microstructure,Spongy bone,"diatom frustule (perforated shell, pores of two sizes)",3,a computer-optimized design,3
+warm_start_beta8,warm start β₀ = 8,design,,Binary Microstructure,Spongy bone,"diatom frustule (perforated shell, pores of two sizes)",3,a computer-optimized design,3
+warm_start_beta4,warm start β₀ = 4,design,,Binary Microstructure,Spongy bone,trabecular bone,2,a computer-optimized design,3
+simp_komega,SIMP-KΩ,design,,Diamond Lattice,Bamboo lattice,glass sponge (square lattice with diagonal braces),3,a classical engineered lattice,3
+simp_ku,SIMP-KU,design,,Periodic 2D Material,Bamboo reeds,honeycomb,1,a computer-optimized design,2
+running_bond,running bond,motif,,Brick Pattern,Cell wall of plant cell,nacre (brick-and-mortar),2,a classical engineered lattice,3
+squashed_honeycomb,squashed honeycomb,motif,,Hexagonal Grid,Honeycomb,honeycomb,3,a classical engineered lattice,2
+regular_hexagon,regular hexagon,motif,,Hexagonal Grid,Honeycomb,honeycomb,3,a classical engineered lattice,2
+voronoi_foam,Voronoi foam,motif,,Stone Pattern,Giraffe skin,nacre (brick-and-mortar),2,a computer-optimized design,2
+glass_sponge,glass sponge,motif,,Crossed Squares Pattern,Lace.,glass sponge (square lattice with diagonal braces),3,a classical engineered lattice,2
+hierarchical,hierarchical,motif,,Periodic Grid Structure,Cell wall structure,glass sponge (square lattice with diagonal braces),3,a classical engineered lattice,2
+triangulated,triangulated,motif,,Diamond Lattice,Beehive,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,2
+lloyd_voronoi_00,Voronoi foam (Lloyd iterations) #0,random,lloyd_voronoi,Hexagonal Grid,Honeycomb,honeycomb,3,a classical engineered lattice,2
+lloyd_voronoi_01,Voronoi foam (Lloyd iterations) #1,random,lloyd_voronoi,Random Packing,Giraffe skin,trabecular bone,3,a computer-optimized design,2
+lloyd_voronoi_02,Voronoi foam (Lloyd iterations) #2,random,lloyd_voronoi,Hexagonal Void Pattern,Honeycomb,honeycomb,3,a classical engineered lattice,2
+lloyd_voronoi_03,Voronoi foam (Lloyd iterations) #3,random,lloyd_voronoi,Cellular Structure,Spongy bone,honeycomb,3,a classical engineered lattice,2
+lloyd_voronoi_04,Voronoi foam (Lloyd iterations) #4,random,lloyd_voronoi,Binary Microstructure,Spongy bone,honeycomb,3,a classical engineered lattice,2
+lloyd_voronoi_05,Voronoi foam (Lloyd iterations) #5,random,lloyd_voronoi,Honeycomb Structure,Honeycomb,honeycomb,3,a classical engineered lattice,2
+lloyd_voronoi_06,Voronoi foam (Lloyd iterations) #6,random,lloyd_voronoi,Hexagonal Grid,Honeycomb,honeycomb,3,a biological or natural structure,2
+lloyd_voronoi_07,Voronoi foam (Lloyd iterations) #7,random,lloyd_voronoi,Binary Tiling,Spongy bone,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,2
+bimodal_foam_00,bimodal power-diagram foam #0,random,bimodal_foam,Binary Microstructure,Spongy bone,trabecular bone,2,a computer-optimized design,2
+bimodal_foam_01,bimodal power-diagram foam #1,random,bimodal_foam,Binary Material Microstructure,Spongy bone,glass sponge (square lattice with diagonal braces),2,a computer-optimized design,2
+bimodal_foam_02,bimodal power-diagram foam #2,random,bimodal_foam,Binary Microstructure,Cell wall structure,trabecular bone,2,a computer-optimized design,2
+bimodal_foam_03,bimodal power-diagram foam #3,random,bimodal_foam,Binary Material Microstructure,Spongy bone,glass sponge (square lattice with diagonal braces),1,a biological or natural structure,1
+bimodal_foam_04,bimodal power-diagram foam #4,random,bimodal_foam,Binary Material Microstructure,Spongy bone,trabecular bone,2,a computer-optimized design,3
+bimodal_foam_05,bimodal power-diagram foam #5,random,bimodal_foam,Binary Rock Pattern,Spongy bone,"diatom frustule (perforated shell, pores of two sizes)",2,a computer-optimized design,2
+bimodal_foam_06,bimodal power-diagram foam #6,random,bimodal_foam,Binary Microstructure,Spongy bone,glass sponge (square lattice with diagonal braces),1,a computer-optimized design,2
+bimodal_foam_07,bimodal power-diagram foam #7,random,bimodal_foam,Random Packing,Cell wall,trabecular bone,3,a biological or natural structure,2
+labyrinth_00,isotropic labyrinth (GRF band) #0,random,labyrinth,Binary Microstructure,Spongy tissue,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+labyrinth_01,isotropic labyrinth (GRF band) #1,random,labyrinth,Binary Microstructure,Spider web,cuttlebone (wavy lamellae with pillars),2,a computer-optimized design,2
+labyrinth_02,isotropic labyrinth (GRF band) #2,random,labyrinth,Binary Microstructure,Spongy tissue,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+labyrinth_03,isotropic labyrinth (GRF band) #3,random,labyrinth,Binary Microstructure,Spongy tissue,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,2
+labyrinth_04,isotropic labyrinth (GRF band) #4,random,labyrinth,Binary Microstructure,Spongy tissue,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+labyrinth_05,isotropic labyrinth (GRF band) #5,random,labyrinth,Black and White Pattern,Coral reef,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,2
+labyrinth_06,isotropic labyrinth (GRF band) #6,random,labyrinth,Binary Microstructure,Spongy tissue,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+labyrinth_07,isotropic labyrinth (GRF band) #7,random,labyrinth,Binary Microstructure,Coral reef,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+stretched_labyrinth_00,stretched labyrinth (anisotropic GRF band) #0,random,stretched_labyrinth,Binary Microstructure,Spongy tissue,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,2
+stretched_labyrinth_01,stretched labyrinth (anisotropic GRF band) #1,random,stretched_labyrinth,Binary Pattern,Feather,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+stretched_labyrinth_02,stretched labyrinth (anisotropic GRF band) #2,random,stretched_labyrinth,Binary Camouflage Pattern,Zebra stripes,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+stretched_labyrinth_03,stretched labyrinth (anisotropic GRF band) #3,random,stretched_labyrinth,Binary Camouflage Pattern,Clouds,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+stretched_labyrinth_04,stretched labyrinth (anisotropic GRF band) #4,random,stretched_labyrinth,Periodic 2D Material Microstructure,Zebra stripes,cuttlebone (wavy lamellae with pillars),3,a biological or natural structure,2
+stretched_labyrinth_05,stretched labyrinth (anisotropic GRF band) #5,random,stretched_labyrinth,Swirl Pattern,Zebra stripes,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,2
+stretched_labyrinth_06,stretched labyrinth (anisotropic GRF band) #6,random,stretched_labyrinth,Binary Microstructure,Spider silk,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,2
+stretched_labyrinth_07,stretched labyrinth (anisotropic GRF band) #7,random,stretched_labyrinth,Binary Houndstooth,Zebra fur,cuttlebone (wavy lamellae with pillars),3,a biological or natural structure,1
+jittered_running_bond_00,jittered running bond #0,random,jittered_running_bond,Brick Pattern,Beehive,nacre (brick-and-mortar),3,a classical engineered lattice,2
+jittered_running_bond_01,jittered running bond #1,random,jittered_running_bond,Brick Pattern,Beehive,nacre (brick-and-mortar),3,a classical engineered lattice,2
+jittered_running_bond_02,jittered running bond #2,random,jittered_running_bond,Brick Pattern,Cell wall,nacre (brick-and-mortar),2,a computer-optimized design,2
+jittered_running_bond_03,jittered running bond #3,random,jittered_running_bond,Brick Wall Pattern,Bamboo,nacre (brick-and-mortar),3,a classical engineered lattice,2
+jittered_running_bond_04,jittered running bond #4,random,jittered_running_bond,Brick Wall,Brick wall,nacre (brick-and-mortar),3,a classical engineered lattice,2
+jittered_running_bond_05,jittered running bond #5,random,jittered_running_bond,Brick Wall,Brick wall,nacre (brick-and-mortar),3,a classical engineered lattice,2
+jittered_running_bond_06,jittered running bond #6,random,jittered_running_bond,Brick Wall,Brick wall,nacre (brick-and-mortar),3,a classical engineered lattice,2
+jittered_running_bond_07,jittered running bond #7,random,jittered_running_bond,Brick Wall,Brick wall,nacre (brick-and-mortar),3,a classical engineered lattice,2
+strut_network_00,random strut network (Mikado) #0,random,strut_network,Crosshatch Pattern,Bamboo forest,trabecular bone,2,a computer-optimized design,3
+strut_network_01,random strut network (Mikado) #1,random,strut_network,Binary Microstructure,Spider web,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,2
+strut_network_02,random strut network (Mikado) #2,random,strut_network,Binary Microstructure,Spider web,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,3
+strut_network_03,random strut network (Mikado) #3,random,strut_network,Periodic 2D Material,Beehive,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,3
+strut_network_04,random strut network (Mikado) #4,random,strut_network,Binary Star Pattern,Spider web,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,2
+strut_network_05,random strut network (Mikado) #5,random,strut_network,Binary Microstructure,Spongy bone,cuttlebone (wavy lamellae with pillars),3,a computer-optimized design,3
+strut_network_06,random strut network (Mikado) #6,random,strut_network,Binary Microstructure,Spongy tissue,glass sponge (square lattice with diagonal braces),2,a computer-optimized design,2
+strut_network_07,random strut network (Mikado) #7,random,strut_network,Binary Microstructure,Spider web,glass sponge (square lattice with diagonal braces),3,a computer-optimized design,2

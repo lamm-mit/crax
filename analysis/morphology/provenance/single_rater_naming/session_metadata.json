@@ -1,0 +1,19 @@
+{
+ "note": "Session metadata of the single rater, read from the Claude Code session transcript (session and agent identifiers and local paths removed).",
+ "rater": {
+  "task_description": "Blind motif naming round 2",
+  "agent_type": "general-purpose",
+  "model_parameter": "fable",
+  "model_ids_recorded": [
+   "claude-fable-5"
+  ],
+  "launched_utc": "2026-08-26T17:49:39.592Z",
+  "first_message_utc": "2026-08-26T17:49:46.087Z",
+  "last_message_utc": "2026-08-26T17:53:30.550Z",
+  "image_reads": 12,
+  "folders_read": [
+   "[folder] (its 12 images, nothing else)"
+  ],
+  "other_tool_calls": 0
+ }
+}

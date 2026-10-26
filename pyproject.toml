@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crax"
+version = "1.0.0"
+description = "Forward fracture simulation and risk-averse fracture topology optimization of periodic cells (phase-field cohesive zone model in JAX)"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "CRAX authors" }]
+keywords = ["fracture", "phase field", "topology optimization", "metamaterials", "JAX", "homogenization"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+# The paper's results were computed with JAX 0.6.2. Random realizations depend on JAX's PRNG implementation, which
+# is stable within 0.6.x; other versions run but may draw different realizations.
+dependencies = [
+    "jax>=0.6.2,<0.7",
+    "jaxlib>=0.6.2,<0.7",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    # input validation of the JSON command line (crax/cli.py) against agents/schemas
+    "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+# NVIDIA GPUs (CUDA 12 wheels)
+cuda12 = ["jax[cuda12]>=0.6.2,<0.7"]
+# paper/figures: plotting, panel composition (pypdf), two color maps (cmcrameri), the photographs of Fig. S17 (Pillow)
+figures = ["matplotlib>=3.7", "pypdf>=4", "cmcrameri>=1.7", "Pillow>=9.0"]
+# experiments/printed, analysis/morphology and reproduce/crack_paths.py (scikit-image). The optional image-embedding
+# and vision-language steps of analysis/morphology additionally need torch, open_clip_torch and transformers, which
+# are not installed by this extra.
+experiments = ["pandas>=1.5", "scikit-image>=0.21", "shapely>=2.0", "trimesh>=3.20", "Pillow>=9.0"]
+dev = ["pytest>=7", "jsonschema>=4.18"]
+
+[project.scripts]
+crax = "crax.cli:main"
+
+[project.urls]
+Repository = "https://github.com/lamm-mit/crax"
+
+[tool.setuptools]
+packages = ["crax"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: needs a CUDA GPU (excluded in continuous integration)",
+    "slow: longer CPU tests",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

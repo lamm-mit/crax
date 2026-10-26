@@ -1,0 +1,1024 @@
+{
+ "fleiss_kappa_bio": 0.695615866388309,
+ "fleiss_kappa_origin": 0.6111249068785695,
+ "bio_by_pop": {
+  "CRAX": {
+   "nacre": 3,
+   "cuttlebone": 3,
+   "closed-cell foam (cork)": 11,
+   "none": 3,
+   "wood": 1
+  },
+  "SIMP": {
+   "nacre": 3,
+   "honeycomb": 2,
+   "none": 1
+  },
+  "motif": {
+   "wood": 1,
+   "nacre": 3,
+   "glass sponge": 4,
+   "honeycomb": 7,
+   "closed-cell foam (cork)": 3,
+   "none": 3
+  },
+  "random": {
+   "nacre": 9,
+   "trabecular bone": 13,
+   "none": 14,
+   "closed-cell foam (cork)": 17,
+   "honeycomb": 3,
+   "wood": 2,
+   "diatom frustule": 2
+  }
+ },
+ "bio_by_family": {
+  "lloyd_voronoi": {
+   "closed-cell foam (cork)": 7,
+   "honeycomb": 3,
+   "trabecular bone": 2
+  },
+  "bimodal_foam": {
+   "closed-cell foam (cork)": 10,
+   "diatom frustule": 2
+  },
+  "labyrinth": {
+   "trabecular bone": 8,
+   "none": 1
+  },
+  "stretched_labyrinth": {
+   "none": 7,
+   "wood": 2
+  },
+  "jittered_running_bond": {
+   "nacre": 9
+  },
+  "strut_network": {
+   "trabecular bone": 3,
+   "none": 6
+  }
+ },
+ "origin_by_pop": {
+  "CRAX": {
+   "biological or natural": 8,
+   "random computer-generated pattern": 7,
+   "computer-optimized design": 6
+  },
+  "SIMP": {
+   "computer-optimized design": 3,
+   "classical engineered lattice": 3
+  },
+  "motif": {
+   "classical engineered lattice": 18,
+   "random computer-generated pattern": 3
+  },
+  "random": {
+   "biological or natural": 14,
+   "computer-optimized design": 5,
+   "random computer-generated pattern": 39,
+   "classical engineered lattice": 2
+  }
+ },
+ "origin_by_family": {
+  "lloyd_voronoi": {
+   "random computer-generated pattern": 9,
+   "biological or natural": 2,
+   "classical engineered lattice": 1
+  },
+  "bimodal_foam": {
+   "random computer-generated pattern": 10,
+   "biological or natural": 2
+  },
+  "labyrinth": {
+   "computer-optimized design": 3,
+   "biological or natural": 1,
+   "random computer-generated pattern": 5
+  },
+  "stretched_labyrinth": {
+   "random computer-generated pattern": 8,
+   "biological or natural": 1
+  },
+  "jittered_running_bond": {
+   "biological or natural": 8,
+   "classical engineered lattice": 1
+  },
+  "strut_network": {
+   "computer-optimized design": 2,
+   "random computer-generated pattern": 7
+  }
+ },
+ "share_computer_optimized": {
+  "CRAX": 0.2857142857142857,
+  "SIMP": 0.5,
+  "motif": 0.0,
+  "random": 0.08333333333333333
+ },
+ "share_random": {
+  "CRAX": 0.3333333333333333,
+  "SIMP": 0.0,
+  "motif": 0.14285714285714285,
+  "random": 0.65
+ },
+ "per_structure": {
+  "crax_womega": {
+   "name": "CRAX-WΩ",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "large bubbles, small interstitials",
+    "polydisperse round pore foam",
+    "Large bubbles, interstitial cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    2,
+    2
+   ]
+  },
+  "crax_wu": {
+   "name": "CRAX-WU",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "layered flattened cells",
+    "horizontally stretched Voronoi cells",
+    "Flattened layered cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "wood",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "biological or natural",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "crax_wu_lv": {
+   "name": "CRAX-WU-LV",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "irregular rough brick platelets",
+    "ragged lenticular platelet layers",
+    "Ragged staggered elongated voids"
+   ],
+   "bio": [
+    "nacre",
+    "nacre",
+    "nacre"
+   ],
+   "origin": [
+    "biological or natural",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    3,
+    2,
+    3
+   ]
+  },
+  "crax_womega_certification_steps": {
+   "name": "CRAX-WΩ re-optimized",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "thin-walled mixed cells",
+    "irregular rounded-cell foam",
+    "Polydisperse rounded cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "crax_wu_certification_steps": {
+   "name": "CRAX-WU re-optimized",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "thick septa with cell rows",
+    "layered bands with pillared cells",
+    "Layered lamellae with pillars"
+   ],
+   "bio": [
+    "cuttlebone",
+    "cuttlebone",
+    "cuttlebone"
+   ],
+   "origin": [
+    "biological or natural",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    3,
+    2,
+    3
+   ]
+  },
+  "crax_mwomega": {
+   "name": "CRAX-MWΩ",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "large rounded void, thick walls",
+    "smooth curved grid, bulbous nodes",
+    "Thick frame, rounded square voids"
+   ],
+   "bio": [
+    "none",
+    "none",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "computer-optimized design",
+    "computer-optimized design",
+    "computer-optimized design"
+   ],
+   "conf": [
+    3,
+    3,
+    3
+   ]
+  },
+  "crax_mpomega_0p6": {
+   "name": "CRAX-MPΩ_0.6",
+   "pop": "CRAX",
+   "family": "",
+   "names": [
+    "big rounded cells, diagonal strut",
+    "rounded cells with diagonal ligaments",
+    "Rounded cells, thick smooth struts"
+   ],
+   "bio": [
+    "none",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "computer-optimized design",
+    "computer-optimized design",
+    "computer-optimized design"
+   ],
+   "conf": [
+    3,
+    3,
+    3
+   ]
+  },
+  "simp_komega": {
+   "name": "SIMP-KΩ",
+   "pop": "SIMP",
+   "family": "",
+   "names": [
+    "diamond strut lattice",
+    "diagonal square diamond grid",
+    "Diagonal diamond grid"
+   ],
+   "bio": [
+    "honeycomb",
+    "none",
+    "honeycomb"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    4,
+    5,
+    5
+   ]
+  },
+  "simp_ku": {
+   "name": "SIMP-KU",
+   "pop": "SIMP",
+   "family": "",
+   "names": [
+    "horizontal laminate bars",
+    "parallel laminate bands",
+    "Horizontal laminate bars"
+   ],
+   "bio": [
+    "nacre",
+    "nacre",
+    "nacre"
+   ],
+   "origin": [
+    "computer-optimized design",
+    "computer-optimized design",
+    "computer-optimized design"
+   ],
+   "conf": [
+    3,
+    2,
+    3
+   ]
+  },
+  "running_bond": {
+   "name": "running bond",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "vertical staggered slots",
+    "vertical staggered rectangle lattice",
+    "Vertical staggered slots"
+   ],
+   "bio": [
+    "nacre",
+    "nacre",
+    "nacre"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    4,
+    4,
+    4
+   ]
+  },
+  "squashed_honeycomb": {
+   "name": "squashed honeycomb",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "regular hexagons, horizontal",
+    "flat-top hexagonal honeycomb",
+    "Thick-walled hexagonal honeycomb"
+   ],
+   "bio": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    3,
+    5,
+    5
+   ]
+  },
+  "regular_hexagon": {
+   "name": "regular hexagon",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "regular hexagonal honeycomb",
+    "regular hexagonal honeycomb",
+    "Regular hexagonal honeycomb"
+   ],
+   "bio": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    4,
+    5,
+    5
+   ]
+  },
+  "voronoi_foam": {
+   "name": "Voronoi foam",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "thick-walled rounded polygons",
+    "rounded polygonal thick-wall cells",
+    "Smoothed rounded Voronoi cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    2,
+    2
+   ]
+  },
+  "glass_sponge": {
+   "name": "glass sponge",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "checkerboard braced squares",
+    "checkerboard X-braced square grid",
+    "Checkerboard X-braced square grid"
+   ],
+   "bio": [
+    "glass sponge",
+    "none",
+    "glass sponge"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    4,
+    5,
+    5
+   ]
+  },
+  "hierarchical": {
+   "name": "hierarchical",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "square grid cells",
+    "orthogonal square grid",
+    "Regular square grid"
+   ],
+   "bio": [
+    "wood",
+    "none",
+    "honeycomb"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    4,
+    5,
+    5
+   ]
+  },
+  "triangulated": {
+   "name": "triangulated",
+   "pop": "motif",
+   "family": "",
+   "names": [
+    "X-braced square grid",
+    "fully X-braced square grid",
+    "Fully X-braced square grid"
+   ],
+   "bio": [
+    "glass sponge",
+    "none",
+    "glass sponge"
+   ],
+   "origin": [
+    "classical engineered lattice",
+    "classical engineered lattice",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    5,
+    5,
+    5
+   ]
+  },
+  "lloyd_voronoi_08": {
+   "name": "Voronoi foam (Lloyd iterations) #8",
+   "pop": "random",
+   "family": "lloyd_voronoi",
+   "names": [
+    "thin-walled irregular polygons",
+    "broken-wall irregular cell network",
+    "Ragged cells with dangling struts"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    3,
+    3,
+    3
+   ]
+  },
+  "lloyd_voronoi_36": {
+   "name": "Voronoi foam (Lloyd iterations) #36",
+   "pop": "random",
+   "family": "lloyd_voronoi",
+   "names": [
+    "straight-walled Voronoi cells",
+    "straight-walled Voronoi cells",
+    "Straight-edged Voronoi cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    3,
+    4,
+    3
+   ]
+  },
+  "lloyd_voronoi_12": {
+   "name": "Voronoi foam (Lloyd iterations) #12",
+   "pop": "random",
+   "family": "lloyd_voronoi",
+   "names": [
+    "uniform Voronoi polygons",
+    "rounded Voronoi cell foam",
+    "Irregular polygonal cell network"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    3,
+    3,
+    3
+   ]
+  },
+  "lloyd_voronoi_21": {
+   "name": "Voronoi foam (Lloyd iterations) #21",
+   "pop": "random",
+   "family": "lloyd_voronoi",
+   "names": [
+    "slightly irregular hexagons",
+    "jittered polygonal honeycomb",
+    "Cairo-like pentagonal tiling"
+   ],
+   "bio": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "origin": [
+    "biological or natural",
+    "random computer-generated pattern",
+    "classical engineered lattice"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "bimodal_foam_17": {
+   "name": "bimodal power-diagram foam #17",
+   "pop": "random",
+   "family": "bimodal_foam",
+   "names": [
+    "random round pores",
+    "large and small circular pores",
+    "Circles with filler cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "diatom frustule",
+    "diatom frustule"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    3,
+    2
+   ]
+  },
+  "bimodal_foam_39": {
+   "name": "bimodal power-diagram foam #39",
+   "pop": "random",
+   "family": "bimodal_foam",
+   "names": [
+    "mixed-size polygonal cells",
+    "thick-walled rounded foam",
+    "Mixed-size ragged cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    3,
+    2
+   ]
+  },
+  "bimodal_foam_26": {
+   "name": "bimodal power-diagram foam #26",
+   "pop": "random",
+   "family": "bimodal_foam",
+   "names": [
+    "rounded cells, cusped walls",
+    "polydisperse rounded pore foam",
+    "Mixed rounded polygonal cells"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    2,
+    2
+   ]
+  },
+  "bimodal_foam_14": {
+   "name": "bimodal power-diagram foam #14",
+   "pop": "random",
+   "family": "bimodal_foam",
+   "names": [
+    "mixed round pores",
+    "mixed-size round pores",
+    "Packed circular pores"
+   ],
+   "bio": [
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)",
+    "closed-cell foam (cork)"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    2,
+    2
+   ]
+  },
+  "labyrinth_32": {
+   "name": "isotropic labyrinth (GRF band) #32",
+   "pop": "random",
+   "family": "labyrinth",
+   "names": [
+    "blobby organic network",
+    "meandering smooth blob network",
+    "Blobby walls with enclosed holes"
+   ],
+   "bio": [
+    "trabecular bone",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    2,
+    3
+   ]
+  },
+  "labyrinth_27": {
+   "name": "isotropic labyrinth (GRF band) #27",
+   "pop": "random",
+   "family": "labyrinth",
+   "names": [
+    "smooth curved strut network",
+    "smooth arched strut network",
+    "Wavy S-shaped strut network"
+   ],
+   "bio": [
+    "trabecular bone",
+    "none",
+    "trabecular bone"
+   ],
+   "origin": [
+    "computer-optimized design",
+    "computer-optimized design",
+    "computer-optimized design"
+   ],
+   "conf": [
+    3,
+    3,
+    2
+   ]
+  },
+  "labyrinth_11": {
+   "name": "isotropic labyrinth (GRF band) #11",
+   "pop": "random",
+   "family": "labyrinth",
+   "names": [
+    "organic curved cell network",
+    "meandering smooth blob network",
+    "Curved irregular cell network"
+   ],
+   "bio": [
+    "trabecular bone",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "origin": [
+    "biological or natural",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "stretched_labyrinth_09": {
+   "name": "stretched labyrinth (anisotropic GRF band) #9",
+   "pop": "random",
+   "family": "stretched_labyrinth",
+   "names": [
+    "slanted broken fibers",
+    "slanted parallel streaky fibers",
+    "Slanted elongated fiber cells"
+   ],
+   "bio": [
+    "none",
+    "wood",
+    "wood"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "biological or natural"
+   ],
+   "conf": [
+    3,
+    3,
+    3
+   ]
+  },
+  "stretched_labyrinth_38": {
+   "name": "stretched labyrinth (anisotropic GRF band) #38",
+   "pop": "random",
+   "family": "stretched_labyrinth",
+   "names": [
+    "scattered noisy blobs",
+    "disconnected noise blobs",
+    "Isolated letter-like blobs"
+   ],
+   "bio": [
+    "none",
+    "none",
+    "none"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    5,
+    5,
+    4
+   ]
+  },
+  "stretched_labyrinth_32": {
+   "name": "stretched labyrinth (anisotropic GRF band) #32",
+   "pop": "random",
+   "family": "stretched_labyrinth",
+   "names": [
+    "diagonal blobby noise",
+    "diagonal streaky fragments",
+    "Disconnected diagonal blobs"
+   ],
+   "bio": [
+    "none",
+    "none",
+    "none"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    5,
+    4,
+    4
+   ]
+  },
+  "jittered_running_bond_15": {
+   "name": "jittered running bond #15",
+   "pop": "random",
+   "family": "jittered_running_bond",
+   "names": [
+    "staggered brick slots",
+    "staggered brick-and-mortar platelets",
+    "Staggered brick-and-mortar"
+   ],
+   "bio": [
+    "nacre",
+    "nacre",
+    "nacre"
+   ],
+   "origin": [
+    "biological or natural",
+    "biological or natural",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "jittered_running_bond_16": {
+   "name": "jittered running bond #16",
+   "pop": "random",
+   "family": "jittered_running_bond",
+   "names": [
+    "running-bond brick pattern",
+    "running-bond brick wall",
+    "Thick-mortar brick pattern"
+   ],
+   "bio": [
+    "nacre",
+    "nacre",
+    "nacre"
+   ],
+   "origin": [
+    "biological or natural",
+    "classical engineered lattice",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "jittered_running_bond_11": {
+   "name": "jittered running bond #11",
+   "pop": "random",
+   "family": "jittered_running_bond",
+   "names": [
+    "variable-length brick wall",
+    "variable-width brick wall",
+    "Thin-mortar brick pattern"
+   ],
+   "bio": [
+    "nacre",
+    "nacre",
+    "nacre"
+   ],
+   "origin": [
+    "biological or natural",
+    "biological or natural",
+    "biological or natural"
+   ],
+   "conf": [
+    2,
+    2,
+    3
+   ]
+  },
+  "strut_network_22": {
+   "name": "random strut network (Mikado) #22",
+   "pop": "random",
+   "family": "strut_network",
+   "names": [
+    "sparse angular strut web",
+    "sparse diagonal strut truss",
+    "Sparse struts with fragments"
+   ],
+   "bio": [
+    "trabecular bone",
+    "trabecular bone",
+    "none"
+   ],
+   "origin": [
+    "computer-optimized design",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    2,
+    3
+   ]
+  },
+  "strut_network_39": {
+   "name": "random strut network (Mikado) #39",
+   "pop": "random",
+   "family": "strut_network",
+   "names": [
+    "thick band, thin struts",
+    "angular slanted strut network",
+    "Angular blobs with specks"
+   ],
+   "bio": [
+    "none",
+    "trabecular bone",
+    "none"
+   ],
+   "origin": [
+    "computer-optimized design",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    2,
+    3,
+    3
+   ]
+  },
+  "strut_network_17": {
+   "name": "random strut network (Mikado) #17",
+   "pop": "random",
+   "family": "strut_network",
+   "names": [
+    "thin broken scribble lines",
+    "wiry sparse strut fragments",
+    "Scattered thin scribbles"
+   ],
+   "bio": [
+    "none",
+    "none",
+    "none"
+   ],
+   "origin": [
+    "random computer-generated pattern",
+    "random computer-generated pattern",
+    "random computer-generated pattern"
+   ],
+   "conf": [
+    4,
+    4,
+    4
+   ]
+  }
+ }
+}

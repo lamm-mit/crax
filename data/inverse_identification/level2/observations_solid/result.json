@@ -1,0 +1,24 @@
+{
+ "name": "OBS_L2S_48",
+ "status": "observed",
+ "obs_sha": "06e4139b39cb02b333038b951b4a45b16e8beb038dcd1da6877bfeeee0d4e673",
+ "noise_bank_sha": "49e82f766411a6fedfbed3097a98893d8ccbb34969f68bf3023d5a81fb998dd0",
+ "n_obs": 48,
+ "tau": 0.02,
+ "P_ref": 0.2601657216595943,
+ "feature_means": {
+  "log_peak": -1.3513827492057047,
+  "log_work": -7.208084772132438,
+  "log_uw50": -6.2432412812142,
+  "log_mean_damage": -2.77976576020664,
+  "log_upeak_soft": -6.657255591225884
+ },
+ "feature_sds": {
+  "log_peak": 0.10072922064154577,
+  "log_work": 0.20926785733134115,
+  "log_uw50": 0.12718956426813344,
+  "log_mean_damage": 0.11753847010295002,
+  "log_upeak_soft": 0.13384893652541913
+ },
+ "gpu": "NVIDIA A100-SXM4-80GB"
+}

@@ -1,0 +1,12 @@
+regime,versus,pairs,norm_ratio,worst_dir_norm_ratio,t_norm,wins_norm,K_ratio,worst_dir_K_ratio,t_raw,norm_ratio_numbermean,specific_ratio
+production,CRAX-WU,24,1.0924,1.3586,1.82,16,1.1898,1.4798,3.57,1.2843,1.1817
+production,CRAX-WU-LV,24,0.9797,1.1722,-0.52,10,1.3011,1.5567,6.7,1.3386,1.3429
+production,running bond,24,0.9984,1.1401,-0.05,13,1.075,1.2276,2.24,1.4546,1.1651
+production,squashed honeycomb,24,1.0894,1.1116,4.39,19,0.9735,0.9933,-1.38,1.5872,0.9633
+production,regular hexagon,24,0.9772,0.9954,-1.49,8,0.9068,0.9236,-6.34,1.4238,0.9073
+printed,CRAX-WU,24,1.1246,1.3887,1.95,18,1.2249,1.5126,3.36,1.3222,1.2166
+printed,CRAX-WU-LV,24,1.2033,1.3607,4.02,18,1.598,1.807,10.19,1.6441,1.6494
+printed,running bond,24,1.4215,1.5459,8.0,23,1.5306,1.6646,9.68,2.071,1.6589
+printed,squashed honeycomb,24,1.2637,1.3077,7.5,23,1.1292,1.1685,3.9,1.8411,1.1174
+printed,regular hexagon,24,1.2298,1.2099,9.17,23,1.1412,1.1227,5.85,1.7917,1.1418
+printed,CRAX-MWΩ,24,1.3562,1.522,6.43,23,0.9165,1.0285,-1.84,1.2798,0.9056

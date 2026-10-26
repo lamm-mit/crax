@@ -1,0 +1,77 @@
+{
+ "note": "Reconstructed structured form of answer.txt: each block's MOTIF, CLASS and BIO lines, assigned to a structure with unblinding_key_reconstructed.json; keyed by public id. The text is verbatim.",
+ "descriptions": {
+  "hierarchical": {
+   "sample": "sample_01",
+   "motif": "aligned square-cell grid",
+   "class": "square honeycomb — prismatic square cells, uniform straight walls",
+   "bio": "cork — Hooke's aligned rectangular cell rows"
+  },
+  "running_bond": {
+   "sample": "sample_02",
+   "motif": "staggered vertical slot voids",
+   "class": "staggered rectangular honeycomb — running-bond offset cells, continuous walls",
+   "bio": "nacre — running-bond stagger like aragonite tablets"
+  },
+  "crax_wu": {
+   "sample": "sample_03",
+   "motif": "irregular elongated curved-wall cells",
+   "class": "stochastic closed-cell foam — irregular closed cells, thin curved walls",
+   "bio": "trabecular bone — irregular curved struts, varied pore sizes"
+  },
+  "simp_komega": {
+   "sample": "sample_04",
+   "motif": "diagonal diamond strut mesh",
+   "class": "truss lattice — slender struts, square cells rotated 45°",
+   "bio": "glass-sponge skeleton — regular diagonal strut lattice, gridlike bracing"
+  },
+  "voronoi_foam": {
+   "sample": "sample_05",
+   "motif": "rounded Voronoi polygonal cells",
+   "class": "irregular (Voronoi) honeycomb — equiaxed convex cells, near-uniform walls",
+   "bio": "plant parenchyma — equiaxed rounded thin-walled cells"
+  },
+  "regular_hexagon": {
+   "sample": "sample_06",
+   "motif": "thick-walled hexagonal honeycomb",
+   "class": "regular honeycomb — periodic hexagons, relatively thick walls",
+   "bio": "wood — end-grain honeycomb of tracheid cells"
+  },
+  "crax_womega": {
+   "sample": "sample_07",
+   "motif": "bimodal pores, strutted interstices",
+   "class": "closed-cell foam — bimodal, hierarchical cell sizes",
+   "bio": "diatom frustule — hierarchical large-and-small pore arrays"
+  },
+  "squashed_honeycomb": {
+   "sample": "sample_08",
+   "motif": "thin-walled hexagonal honeycomb",
+   "class": "regular honeycomb — uniform hexagons, slender walls",
+   "bio": "bee honeycomb — literal thin-walled hexagonal comb geometry"
+  },
+  "glass_sponge": {
+   "sample": "sample_09",
+   "motif": "checkerboard X-braced grid",
+   "class": "truss lattice — square frames, alternating diagonal bracing",
+   "bio": "glass-sponge skeleton — Euplectella's alternate-cell checkerboard bracing"
+  },
+  "crax_wu_lv": {
+   "sample": "sample_10",
+   "motif": "wavy staggered horizontal lamellae",
+   "class": "anisotropic closed-cell foam — flattened, aligned, staggered cells",
+   "bio": "cuttlebone — wavy horizontal plates connected by pillars"
+  },
+  "triangulated": {
+   "sample": "sample_11",
+   "motif": "X-braced square frames",
+   "class": "truss lattice — fully triangulated, stretching-dominated frames",
+   "bio": "bird wing bone — Warren-truss bracing between cortical walls"
+  },
+  "simp_ku": {
+   "sample": "sample_12",
+   "motif": "alternating solid-void layers",
+   "class": "laminate — parallel continuous layers, rank-1 structure",
+   "bio": "wood (growth rings) — dense latewood alternating with porous earlywood"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+design,source_label,baseline,metric,n_pairs,baseline_mean,mean_paired_diff,relative_improvement,boot_ci_lo,boot_ci_hi,signflip_p_two_sided,pairs_improved_fraction
+warm_start_from_simp_ku_lv_window_1p2_percent,v5_warmslab,simp_ku_lv_unbinarized,work,48,0.00042246725961014956,-0.00013197493405922196,-0.31239091564399024,-0.00014765930934818955,-0.00011652493862937355,0.0,0.0
+crax_wu_lv_unbinarized,v6c_2pct,simp_ku_lv_unbinarized,work,48,0.00042246725961014956,-6.020591852362128e-05,-0.1425102588521983,-7.649350736201109e-05,-4.476318721330211e-05,0.0,0.08333333333333333
+crax_wu_lv_recipe_window_1p2_percent,web_v6b,simp_ku_lv_unbinarized,work,48,0.00042246725961014956,-9.954184580938435e-05,-0.23562026061200816,-0.0001138930893703645,-8.6151373417837e-05,0.0,0.0

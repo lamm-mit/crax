@@ -1,0 +1,109 @@
+rater,item,structure,pop,family,img,name,bio,origin,conf,cue
+1,jittered_running_bond_15,jittered running bond #15,random,jittered_running_bond,img_01,staggered brick slots,nacre,biological or natural,2,staggered tablets of varying length
+1,simp_ku,SIMP-KU,SIMP,,img_02,horizontal laminate bars,nacre,computer-optimized design,3,"plain laminate, slight thickness steps"
+1,strut_network_22,random strut network (Mikado) #22,random,strut_network,img_03,sparse angular strut web,trabecular bone,computer-optimized design,2,"thin straight struts, wedge nodes, stray blob"
+1,stretched_labyrinth_38,stretched labyrinth (anisotropic GRF band) #38,random,stretched_labyrinth,img_04,scattered noisy blobs,none,random computer-generated pattern,5,"disconnected noisy blobs, no load path"
+1,hierarchical,hierarchical,motif,,img_05,square grid cells,wood,classical engineered lattice,4,"perfect orthogonal grid, uniform walls"
+1,simp_komega,SIMP-KΩ,SIMP,,img_06,diamond strut lattice,honeycomb,classical engineered lattice,4,"uniform rhombic struts, symmetric nodes"
+1,strut_network_17,random strut network (Mikado) #17,random,strut_network,img_07,thin broken scribble lines,none,random computer-generated pattern,4,"disconnected thin squiggles, no structure"
+1,stretched_labyrinth_32,stretched labyrinth (anisotropic GRF band) #32,random,stretched_labyrinth,img_08,diagonal blobby noise,none,random computer-generated pattern,5,shapeless speckled blobs
+1,labyrinth_27,isotropic labyrinth (GRF band) #27,random,labyrinth,img_09,smooth curved strut network,trabecular bone,computer-optimized design,3,"constant-width curved members, rounded joints"
+1,crax_wu_lv,CRAX-WU-LV,CRAX,,img_10,irregular rough brick platelets,nacre,biological or natural,3,"rough-edged irregular platelets, micrograph-like"
+1,lloyd_voronoi_36,Voronoi foam (Lloyd iterations) #36,random,lloyd_voronoi,img_11,straight-walled Voronoi cells,closed-cell foam (cork),random computer-generated pattern,3,"random Voronoi, straight uniform walls"
+1,jittered_running_bond_16,jittered running bond #16,random,jittered_running_bond,img_12,running-bond brick pattern,nacre,biological or natural,2,staggered bricks with uneven lengths
+1,labyrinth_11,isotropic labyrinth (GRF band) #11,random,labyrinth,img_13,organic curved cell network,trabecular bone,biological or natural,2,"organic irregular cells, smooth walls"
+1,running_bond,running bond,motif,,img_14,vertical staggered slots,nacre,classical engineered lattice,4,identical staggered rectangles
+1,bimodal_foam_39,bimodal power-diagram foam #39,random,bimodal_foam,img_15,mixed-size polygonal cells,closed-cell foam (cork),random computer-generated pattern,2,"random polygon sizes, straight walls"
+1,crax_wu_certification_steps,CRAX-WU re-optimized,CRAX,,img_16,thick septa with cell rows,cuttlebone,biological or natural,3,dense septa alternating with cell layers
+1,lloyd_voronoi_08,Voronoi foam (Lloyd iterations) #8,random,lloyd_voronoi,img_17,thin-walled irregular polygons,closed-cell foam (cork),random computer-generated pattern,3,"random polygons, dangling struts"
+1,bimodal_foam_26,bimodal power-diagram foam #26,random,bimodal_foam,img_18,"rounded cells, cusped walls",closed-cell foam (cork),random computer-generated pattern,2,"random-size round cells, uniform walls"
+1,triangulated,triangulated,motif,,img_19,X-braced square grid,glass sponge,classical engineered lattice,5,textbook square grid with X bracing
+1,crax_womega,CRAX-WΩ,CRAX,,img_20,"large bubbles, small interstitials",closed-cell foam (cork),random computer-generated pattern,2,random circle packing look
+1,crax_wu,CRAX-WU,CRAX,,img_21,layered flattened cells,closed-cell foam (cork),biological or natural,2,"continuous layers, flattened irregular cells"
+1,lloyd_voronoi_21,Voronoi foam (Lloyd iterations) #21,random,lloyd_voronoi,img_22,slightly irregular hexagons,honeycomb,biological or natural,2,"near-hexagonal cells, natural irregularity"
+1,crax_mpomega_0p6,CRAX-MPΩ_0.6,CRAX,,img_23,"big rounded cells, diagonal strut",none,computer-optimized design,3,"few smooth thick members, rounded voids"
+1,stretched_labyrinth_09,stretched labyrinth (anisotropic GRF band) #9,random,stretched_labyrinth,img_24,slanted broken fibers,none,random computer-generated pattern,3,jagged slanted lines with gaps
+1,strut_network_39,random strut network (Mikado) #39,random,strut_network,img_25,"thick band, thin struts",none,computer-optimized design,2,"thick band, straight thin struts, specks"
+1,jittered_running_bond_11,jittered running bond #11,random,jittered_running_bond,img_26,variable-length brick wall,nacre,biological or natural,2,"staggered tablets, random lengths"
+1,bimodal_foam_17,bimodal power-diagram foam #17,random,bimodal_foam,img_27,random round pores,closed-cell foam (cork),random computer-generated pattern,2,random pore sizes and positions
+1,lloyd_voronoi_12,Voronoi foam (Lloyd iterations) #12,random,lloyd_voronoi,img_28,uniform Voronoi polygons,closed-cell foam (cork),random computer-generated pattern,3,"jittered Voronoi, uniform wall thickness"
+1,regular_hexagon,regular hexagon,motif,,img_29,regular hexagonal honeycomb,honeycomb,classical engineered lattice,4,perfect regular hexagons
+1,bimodal_foam_14,bimodal power-diagram foam #14,random,bimodal_foam,img_30,mixed round pores,closed-cell foam (cork),random computer-generated pattern,2,"random round pores, varied sizes"
+1,glass_sponge,glass sponge,motif,,img_31,checkerboard braced squares,glass sponge,classical engineered lattice,4,"regular grid, alternate X-braced cells"
+1,squashed_honeycomb,squashed honeycomb,motif,,img_32,"regular hexagons, horizontal",honeycomb,classical engineered lattice,3,"regular hexagons, slightly uneven walls"
+1,labyrinth_32,isotropic labyrinth (GRF band) #32,random,labyrinth,img_33,blobby organic network,trabecular bone,random computer-generated pattern,2,"blobby varying-width members, smooth noise"
+1,crax_mwomega,CRAX-MWΩ,CRAX,,img_34,"large rounded void, thick walls",none,computer-optimized design,3,"smooth large void, thick optimized walls"
+1,voronoi_foam,Voronoi foam,motif,,img_35,thick-walled rounded polygons,closed-cell foam (cork),random computer-generated pattern,2,"rounded random polygons, thick walls"
+1,crax_womega_certification_steps,CRAX-WΩ re-optimized,CRAX,,img_36,thin-walled mixed cells,closed-cell foam (cork),random computer-generated pattern,2,"random cell sizes, thin walls"
+2,crax_womega_certification_steps,CRAX-WΩ re-optimized,CRAX,,img_01,irregular rounded-cell foam,closed-cell foam (cork),random computer-generated pattern,3,"polydisperse Voronoi cells, uniform thin walls"
+2,lloyd_voronoi_36,Voronoi foam (Lloyd iterations) #36,random,lloyd_voronoi,img_02,straight-walled Voronoi cells,closed-cell foam (cork),random computer-generated pattern,4,straight-walled random Voronoi tessellation
+2,bimodal_foam_39,bimodal power-diagram foam #39,random,bimodal_foam,img_03,thick-walled rounded foam,closed-cell foam (cork),random computer-generated pattern,3,"random polydisperse cells, thick walls"
+2,stretched_labyrinth_32,stretched labyrinth (anisotropic GRF band) #32,random,stretched_labyrinth,img_04,diagonal streaky fragments,none,random computer-generated pattern,4,disconnected diagonal noise blobs
+2,voronoi_foam,Voronoi foam,motif,,img_05,rounded polygonal thick-wall cells,closed-cell foam (cork),random computer-generated pattern,2,irregular rounded Voronoi cells
+2,crax_mwomega,CRAX-MWΩ,CRAX,,img_06,"smooth curved grid, bulbous nodes",none,computer-optimized design,3,"smooth filleted struts, sliver voids"
+2,crax_mpomega_0p6,CRAX-MPΩ_0.6,CRAX,,img_07,rounded cells with diagonal ligaments,closed-cell foam (cork),computer-optimized design,3,"smooth fillets, varying strut thickness"
+2,strut_network_39,random strut network (Mikado) #39,random,strut_network,img_08,angular slanted strut network,trabecular bone,random computer-generated pattern,3,"irregular slanted struts, stray specks"
+2,stretched_labyrinth_38,stretched labyrinth (anisotropic GRF band) #38,random,stretched_labyrinth,img_09,disconnected noise blobs,none,random computer-generated pattern,5,"no connectivity, random blob shapes"
+2,regular_hexagon,regular hexagon,motif,,img_10,regular hexagonal honeycomb,honeycomb,classical engineered lattice,5,perfect regular hexagons
+2,strut_network_17,random strut network (Mikado) #17,random,strut_network,img_11,wiry sparse strut fragments,none,random computer-generated pattern,4,thin disconnected wiry fragments
+2,labyrinth_32,isotropic labyrinth (GRF band) #32,random,labyrinth,img_12,meandering smooth blob network,trabecular bone,random computer-generated pattern,2,"meandering smooth boundaries, tiny holes"
+2,squashed_honeycomb,squashed honeycomb,motif,,img_13,flat-top hexagonal honeycomb,honeycomb,classical engineered lattice,5,perfect regular hexagons
+2,jittered_running_bond_15,jittered running bond #15,random,jittered_running_bond,img_14,staggered brick-and-mortar platelets,nacre,biological or natural,3,staggered platelets of varied length
+2,jittered_running_bond_11,jittered running bond #11,random,jittered_running_bond,img_15,variable-width brick wall,nacre,biological or natural,2,"staggered platelets, irregular widths"
+2,crax_womega,CRAX-WΩ,CRAX,,img_16,polydisperse round pore foam,closed-cell foam (cork),random computer-generated pattern,2,gap-filling small pores between circles
+2,bimodal_foam_14,bimodal power-diagram foam #14,random,bimodal_foam,img_17,mixed-size round pores,closed-cell foam (cork),random computer-generated pattern,2,"random circle packing, thin walls"
+2,stretched_labyrinth_09,stretched labyrinth (anisotropic GRF band) #9,random,stretched_labyrinth,img_18,slanted parallel streaky fibers,wood,random computer-generated pattern,3,ragged aligned noise streaks
+2,labyrinth_27,isotropic labyrinth (GRF band) #27,random,labyrinth,img_19,smooth arched strut network,none,computer-optimized design,3,"smooth filleted arches, continuous load paths"
+2,simp_komega,SIMP-KΩ,SIMP,,img_20,diagonal square diamond grid,none,classical engineered lattice,5,perfect rotated square grid
+2,crax_wu,CRAX-WU,CRAX,,img_21,horizontally stretched Voronoi cells,wood,random computer-generated pattern,3,"anisotropic Voronoi, thin walls"
+2,lloyd_voronoi_08,Voronoi foam (Lloyd iterations) #8,random,lloyd_voronoi,img_22,broken-wall irregular cell network,trabecular bone,random computer-generated pattern,3,"dangling struts, irregular cells"
+2,glass_sponge,glass sponge,motif,,img_23,checkerboard X-braced square grid,none,classical engineered lattice,5,regular grid with alternating X-bracing
+2,bimodal_foam_26,bimodal power-diagram foam #26,random,bimodal_foam,img_24,polydisperse rounded pore foam,closed-cell foam (cork),random computer-generated pattern,2,random mixed-size rounded pores
+2,crax_wu_lv,CRAX-WU-LV,CRAX,,img_25,ragged lenticular platelet layers,nacre,random computer-generated pattern,2,ragged anisotropic noise lenses
+2,lloyd_voronoi_21,Voronoi foam (Lloyd iterations) #21,random,lloyd_voronoi,img_26,jittered polygonal honeycomb,honeycomb,random computer-generated pattern,3,uniform-size jittered Voronoi polygons
+2,lloyd_voronoi_12,Voronoi foam (Lloyd iterations) #12,random,lloyd_voronoi,img_27,rounded Voronoi cell foam,closed-cell foam (cork),random computer-generated pattern,3,"random Voronoi, uniform thin walls"
+2,bimodal_foam_17,bimodal power-diagram foam #17,random,bimodal_foam,img_28,large and small circular pores,diatom frustule,random computer-generated pattern,3,"circle packing, gap-filling small pores"
+2,crax_wu_certification_steps,CRAX-WU re-optimized,CRAX,,img_29,layered bands with pillared cells,cuttlebone,random computer-generated pattern,2,anisotropic Voronoi with thick bands
+2,triangulated,triangulated,motif,,img_30,fully X-braced square grid,none,classical engineered lattice,5,"regular grid, diagonal bracing everywhere"
+2,jittered_running_bond_16,jittered running bond #16,random,jittered_running_bond,img_31,running-bond brick wall,nacre,classical engineered lattice,3,"regular staggered bricks, uniform rows"
+2,simp_ku,SIMP-KU,SIMP,,img_32,parallel laminate bands,nacre,computer-optimized design,2,plain bands with stepped thickness
+2,running_bond,running bond,motif,,img_33,vertical staggered rectangle lattice,nacre,classical engineered lattice,4,uniform staggered rectangles
+2,hierarchical,hierarchical,motif,,img_34,orthogonal square grid,none,classical engineered lattice,5,perfect square grid
+2,labyrinth_11,isotropic labyrinth (GRF band) #11,random,labyrinth,img_35,meandering smooth blob network,trabecular bone,random computer-generated pattern,3,"thresholded-noise look, meandering walls"
+2,strut_network_22,random strut network (Mikado) #22,random,strut_network,img_36,sparse diagonal strut truss,trabecular bone,random computer-generated pattern,2,dangling struts and floating specks
+3,lloyd_voronoi_21,Voronoi foam (Lloyd iterations) #21,random,lloyd_voronoi,img_01,Cairo-like pentagonal tiling,honeycomb,classical engineered lattice,3,"regular pentagon pairs, crisp repeating tiling"
+3,strut_network_39,random strut network (Mikado) #39,random,strut_network,img_02,Angular blobs with specks,none,random computer-generated pattern,3,"floating specks, incoherent angular voids"
+3,simp_komega,SIMP-KΩ,SIMP,,img_03,Diagonal diamond grid,honeycomb,classical engineered lattice,5,perfect 45-degree square grid
+3,lloyd_voronoi_12,Voronoi foam (Lloyd iterations) #12,random,lloyd_voronoi,img_04,Irregular polygonal cell network,closed-cell foam (cork),random computer-generated pattern,3,uniform-wall convex Voronoi cells
+3,crax_mpomega_0p6,CRAX-MPΩ_0.6,CRAX,,img_05,"Rounded cells, thick smooth struts",closed-cell foam (cork),computer-optimized design,3,"smooth variable-width struts, filleted nodes"
+3,crax_wu_certification_steps,CRAX-WU re-optimized,CRAX,,img_06,Layered lamellae with pillars,cuttlebone,biological or natural,3,"thick horizontal lamellae, irregular pillars, specks"
+3,strut_network_17,random strut network (Mikado) #17,random,strut_network,img_07,Scattered thin scribbles,none,random computer-generated pattern,4,"disconnected fragments, no load path"
+3,glass_sponge,glass sponge,motif,,img_08,Checkerboard X-braced square grid,glass sponge,classical engineered lattice,5,"regular grid, alternating diagonal braces"
+3,crax_mwomega,CRAX-MWΩ,CRAX,,img_09,"Thick frame, rounded square voids",closed-cell foam (cork),computer-optimized design,3,"smooth thick members, small enclosed voids"
+3,stretched_labyrinth_09,stretched labyrinth (anisotropic GRF band) #9,random,stretched_labyrinth,img_10,Slanted elongated fiber cells,wood,biological or natural,3,"elongated aligned cells, ragged thin walls"
+3,regular_hexagon,regular hexagon,motif,,img_11,Regular hexagonal honeycomb,honeycomb,classical engineered lattice,5,perfect regular hexagons
+3,simp_ku,SIMP-KU,SIMP,,img_12,Horizontal laminate bars,nacre,computer-optimized design,3,stepped thickness along laminate bars
+3,bimodal_foam_39,bimodal power-diagram foam #39,random,bimodal_foam,img_13,Mixed-size ragged cells,closed-cell foam (cork),biological or natural,2,"variable cell sizes, ragged thin walls"
+3,crax_womega_certification_steps,CRAX-WΩ re-optimized,CRAX,,img_14,Polydisperse rounded cells,closed-cell foam (cork),biological or natural,3,"bubble-like cells, thickened junctions"
+3,jittered_running_bond_15,jittered running bond #15,random,jittered_running_bond,img_15,Staggered brick-and-mortar,nacre,biological or natural,3,"staggered tablets, irregular lengths, serrations"
+3,crax_wu,CRAX-WU,CRAX,,img_16,Flattened layered cells,closed-cell foam (cork),biological or natural,3,"flattened irregular cells, layered, specks"
+3,bimodal_foam_17,bimodal power-diagram foam #17,random,bimodal_foam,img_17,Circles with filler cells,diatom frustule,random computer-generated pattern,2,"perfect circles of mixed radii, filler cells"
+3,labyrinth_27,isotropic labyrinth (GRF band) #27,random,labyrinth,img_18,Wavy S-shaped strut network,trabecular bone,computer-optimized design,2,smooth wavy variable-width struts
+3,running_bond,running bond,motif,,img_19,Vertical staggered slots,nacre,classical engineered lattice,4,perfectly regular staggered rectangular slots
+3,labyrinth_32,isotropic labyrinth (GRF band) #32,random,labyrinth,img_20,Blobby walls with enclosed holes,trabecular bone,random computer-generated pattern,3,"smooth blobby walls, enclosed voids, islands"
+3,labyrinth_11,isotropic labyrinth (GRF band) #11,random,labyrinth,img_21,Curved irregular cell network,trabecular bone,random computer-generated pattern,3,random-field-like smooth curved walls
+3,jittered_running_bond_11,jittered running bond #11,random,jittered_running_bond,img_22,Thin-mortar brick pattern,nacre,biological or natural,3,"staggered tablets, irregular lengths, thin mortar"
+3,lloyd_voronoi_08,Voronoi foam (Lloyd iterations) #8,random,lloyd_voronoi,img_23,Ragged cells with dangling struts,trabecular bone,biological or natural,3,"dangling struts, ragged irregular cells"
+3,triangulated,triangulated,motif,,img_24,Fully X-braced square grid,glass sponge,classical engineered lattice,5,"regular grid, diagonals in every cell"
+3,crax_wu_lv,CRAX-WU-LV,CRAX,,img_25,Ragged staggered elongated voids,nacre,biological or natural,3,"ragged staggered elongated voids, speckles"
+3,squashed_honeycomb,squashed honeycomb,motif,,img_26,Thick-walled hexagonal honeycomb,honeycomb,classical engineered lattice,5,perfect regular hexagons
+3,bimodal_foam_26,bimodal power-diagram foam #26,random,bimodal_foam,img_27,Mixed rounded polygonal cells,closed-cell foam (cork),biological or natural,2,"polydisperse rounded cells, ragged walls"
+3,crax_womega,CRAX-WΩ,CRAX,,img_28,"Large bubbles, interstitial cells",closed-cell foam (cork),biological or natural,2,"bubble-like round cells, small interstitials"
+3,voronoi_foam,Voronoi foam,motif,,img_29,Smoothed rounded Voronoi cells,closed-cell foam (cork),random computer-generated pattern,2,"smoothed Voronoi cells, filleted junctions"
+3,strut_network_22,random strut network (Mikado) #22,random,strut_network,img_30,Sparse struts with fragments,none,random computer-generated pattern,3,"disconnected thin struts, stray fragments"
+3,lloyd_voronoi_36,Voronoi foam (Lloyd iterations) #36,random,lloyd_voronoi,img_31,Straight-edged Voronoi cells,closed-cell foam (cork),random computer-generated pattern,3,"straight-edged Voronoi cells, uniform walls"
+3,stretched_labyrinth_38,stretched labyrinth (anisotropic GRF band) #38,random,stretched_labyrinth,img_32,Isolated letter-like blobs,none,random computer-generated pattern,4,"isolated blobs, no connected network"
+3,stretched_labyrinth_32,stretched labyrinth (anisotropic GRF band) #32,random,stretched_labyrinth,img_33,Disconnected diagonal blobs,none,random computer-generated pattern,4,noise-like disconnected diagonal fragments
+3,hierarchical,hierarchical,motif,,img_34,Regular square grid,honeycomb,classical engineered lattice,5,perfect orthogonal square grid
+3,bimodal_foam_14,bimodal power-diagram foam #14,random,bimodal_foam,img_35,Packed circular pores,closed-cell foam (cork),random computer-generated pattern,2,"circular pores of random radii, packed"
+3,jittered_running_bond_16,jittered running bond #16,random,jittered_running_bond,img_36,Thick-mortar brick pattern,nacre,biological or natural,3,"staggered rounded tablets, irregular lengths"

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/simulate.input.schema.json",
+  "title": "crax simulate: input",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "description": "One design along one direction on one or more realizations, with stress-strain histories.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "design",
+    "model",
+    "realizations",
+    "protocol",
+    "loading"
+  ],
+  "properties": {
+    "command": {
+      "const": "simulate"
+    },
+    "design": {
+      "$ref": "common.schema.json#/$defs/design"
+    },
+    "model": {
+      "$ref": "common.schema.json#/$defs/model"
+    },
+    "disorder": {
+      "$ref": "common.schema.json#/$defs/disorder"
+    },
+    "realizations": {
+      "$ref": "common.schema.json#/$defs/realizations"
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/protocol"
+    },
+    "loading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "uniaxial_strain"
+            },
+            "direction_deg": {
+              "$ref": "common.schema.json#/$defs/direction_deg"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "direction_deg"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "direction": {
+              "$ref": "common.schema.json#/$defs/voigt_direction"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "direction"
+          ]
+        }
+      ]
+    },
+    "physical_scale": {
+      "$ref": "common.schema.json#/$defs/physical_scale"
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "type": "string",
+          "description": "Folder for tables and files; created if missing. Evaluations append one row per simulation (rows.jsonl) and skip completed rows when rerun with the same input."
+        },
+        "history": {
+          "type": "boolean",
+          "default": true
+        },
+        "fields": {
+          "enum": [
+            "none",
+            "final"
+          ],
+          "default": "none",
+          "description": "final: save the final damage fields to directory."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

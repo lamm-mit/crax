@@ -1,0 +1,470 @@
+{
+ "note": "recorded run label (as written at simulation time; kept in the source_label column of tidy tables and in the source_labels field of JSON files) -> public name used in the data files, design folder in designs/ (null for development designs and solids), state of the evaluated design and paper name. Public names are the design key, <key>_unbinarized for an unbinarized evaluation of a design whose folder holds the binarized design, <key>_control for a same-GPU control, or a descriptive name for development designs without a folder. Plain reference labels (e.g. hc_binsup) are native-grid evaluations (h = 0.01 L, l = 0.025 L); *_l025 labels are resolution-200 rows with l = 0.025 L.",
+ "printed_specimen_codes": {
+  "note": "design code engraved in the printed specimen IDs (e.g. wq150d1) and test names -> public name",
+  "wq": "crax_womega",
+  "wu": "crax_wu",
+  "m3w": "crax_mwomega",
+  "hc": "squashed_honeycomb",
+  "hex": "regular_hexagon",
+  "rb": "running_bond",
+  "solid": "solid_vertical",
+  "solidflat": "solid_flat"
+ },
+ "labels": {
+  "hc": {
+   "public_name": "squashed_honeycomb",
+   "design": "squashed_honeycomb",
+   "state": "binarized",
+   "paper_name": "squashed honeycomb"
+  },
+  "hc_binsup": {
+   "public_name": "squashed_honeycomb",
+   "design": "squashed_honeycomb",
+   "state": "binarized",
+   "paper_name": "squashed honeycomb"
+  },
+  "hc_binsup_l025": {
+   "public_name": "squashed_honeycomb",
+   "design": "squashed_honeycomb",
+   "state": "binarized",
+   "paper_name": "squashed honeycomb",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "hex": {
+   "public_name": "regular_hexagon",
+   "design": "regular_hexagon",
+   "state": "binarized",
+   "paper_name": "regular hexagon"
+  },
+  "hex_binsup": {
+   "public_name": "regular_hexagon",
+   "design": "regular_hexagon",
+   "state": "binarized",
+   "paper_name": "regular hexagon"
+  },
+  "hex_binsup_l025": {
+   "public_name": "regular_hexagon",
+   "design": "regular_hexagon",
+   "state": "binarized",
+   "paper_name": "regular hexagon",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "honeycomb_rot90": {
+   "public_name": "squashed_honeycomb_unbinarized",
+   "design": "squashed_honeycomb",
+   "state": "unbinarized",
+   "paper_name": "squashed honeycomb (unbinarized)"
+  },
+  "isostiff_binsup": {
+   "public_name": "simp_komega",
+   "design": "simp_komega",
+   "state": "binarized",
+   "paper_name": "SIMP-KΩ"
+  },
+  "isostiff_binsup_l025": {
+   "public_name": "simp_komega",
+   "design": "simp_komega",
+   "state": "binarized",
+   "paper_name": "SIMP-KΩ",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "isostiff_pw": {
+   "public_name": "simp_komega_unbinarized",
+   "design": "simp_komega",
+   "state": "unbinarized",
+   "paper_name": "SIMP-KΩ (unbinarized)"
+  },
+  "M3P": {
+   "public_name": "crax_mpomega",
+   "design": "crax_mpomega",
+   "state": "binarized",
+   "paper_name": "CRAX-MPΩ"
+  },
+  "m3p": {
+   "public_name": "crax_mpomega",
+   "design": "crax_mpomega",
+   "state": "binarized",
+   "paper_name": "CRAX-MPΩ",
+   "note": "short label of the S17 morphology study"
+  },
+  "m3p_bin_support": {
+   "public_name": "crax_mpomega",
+   "design": "crax_mpomega",
+   "state": "binarized",
+   "paper_name": "CRAX-MPΩ"
+  },
+  "M3W": {
+   "public_name": "crax_mwomega",
+   "design": "crax_mwomega",
+   "state": "binarized",
+   "paper_name": "CRAX-MWΩ"
+  },
+  "m3w": {
+   "public_name": "crax_mwomega",
+   "design": "crax_mwomega",
+   "state": "binarized",
+   "paper_name": "CRAX-MWΩ"
+  },
+  "m3w_bin_support": {
+   "public_name": "crax_mwomega",
+   "design": "crax_mwomega",
+   "state": "binarized",
+   "paper_name": "CRAX-MWΩ"
+  },
+  "M4P": {
+   "public_name": "crax_mpomega_0p6",
+   "design": "crax_mpomega_0p6",
+   "state": "binarized",
+   "paper_name": "CRAX-MPΩ_0.6"
+  },
+  "m4p": {
+   "public_name": "crax_mpomega_0p6",
+   "design": "crax_mpomega_0p6",
+   "state": "binarized",
+   "paper_name": "CRAX-MPΩ_0.6",
+   "note": "short label of the S17 morphology study"
+  },
+  "m4p_bin_support": {
+   "public_name": "crax_mpomega_0p6",
+   "design": "crax_mpomega_0p6",
+   "state": "binarized",
+   "paper_name": "CRAX-MPΩ_0.6"
+  },
+  "M4W": {
+   "public_name": "crax_mwomega_0p6",
+   "design": "crax_mwomega_0p6",
+   "state": "binarized",
+   "paper_name": "CRAX-MWΩ_0.6"
+  },
+  "m4w": {
+   "public_name": "crax_mwomega_0p6",
+   "design": "crax_mwomega_0p6",
+   "state": "binarized",
+   "paper_name": "CRAX-MWΩ_0.6",
+   "note": "short label of the S17 morphology study"
+  },
+  "m4w_bin_support": {
+   "public_name": "crax_mwomega_0p6",
+   "design": "crax_mwomega_0p6",
+   "state": "binarized",
+   "paper_name": "CRAX-MWΩ_0.6"
+  },
+  "mload2b_bin_support": {
+   "public_name": "crax_womega",
+   "design": "crax_womega",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ"
+  },
+  "mload2b_bin_support_ctl": {
+   "public_name": "crax_womega_control",
+   "design": "crax_womega",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ",
+   "note": "CRAX-WΩ re-run as a same-GPU control in the seed study"
+  },
+  "mload2b_randangle_nolv": {
+   "public_name": "crax_womega_unbinarized",
+   "design": "crax_womega",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WΩ (unbinarized)"
+  },
+  "naive_slab": {
+   "public_name": "simp_ku_lv_unbinarized",
+   "design": "simp_ku_lv",
+   "state": "unbinarized",
+   "paper_name": "SIMP-KU-LV (unbinarized)"
+  },
+  "naive_slab_nolv": {
+   "public_name": "simp_ku_unbinarized",
+   "design": "simp_ku",
+   "state": "unbinarized",
+   "paper_name": "SIMP-KU (unbinarized)"
+  },
+  "padj_bin_support": {
+   "public_name": "crax_womega_exact_adjoint",
+   "design": "crax_womega_exact_adjoint",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, re-optimized with the exact adjoint"
+  },
+  "rb": {
+   "public_name": "running_bond",
+   "design": "running_bond",
+   "state": "binarized",
+   "paper_name": "running bond"
+  },
+  "rb_binsup": {
+   "public_name": "running_bond",
+   "design": "running_bond",
+   "state": "binarized",
+   "paper_name": "running bond"
+  },
+  "rb_binsup_l025": {
+   "public_name": "running_bond",
+   "design": "running_bond",
+   "state": "binarized",
+   "paper_name": "running bond",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "running_bond_rot90": {
+   "public_name": "running_bond_unbinarized",
+   "design": "running_bond",
+   "state": "unbinarized",
+   "paper_name": "running bond (unbinarized)"
+  },
+  "slab_lv_binsup": {
+   "public_name": "simp_ku_lv",
+   "design": "simp_ku_lv",
+   "state": "binarized",
+   "paper_name": "SIMP-KU-LV"
+  },
+  "slab_lv_binsup_l025": {
+   "public_name": "simp_ku_lv",
+   "design": "simp_ku_lv",
+   "state": "binarized",
+   "paper_name": "SIMP-KU-LV",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "slab_nolv_binsup": {
+   "public_name": "simp_ku",
+   "design": "simp_ku",
+   "state": "binarized",
+   "paper_name": "SIMP-KU"
+  },
+  "slab_nolv_binsup_l025": {
+   "public_name": "simp_ku",
+   "design": "simp_ku",
+   "state": "binarized",
+   "paper_name": "SIMP-KU",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "solid": {
+   "public_name": "solid",
+   "design": null,
+   "state": null,
+   "paper_name": "solid (simulated cell or printed vertical solid)"
+  },
+  "solid_cell": {
+   "public_name": "solid",
+   "design": null,
+   "state": null,
+   "paper_name": "solid (simulated cell)"
+  },
+  "solidflat": {
+   "public_name": "solid_flat",
+   "design": null,
+   "state": null,
+   "paper_name": "solid printed flat"
+  },
+  "v3warm16_bin_support": {
+   "public_name": "warm_start_beta16",
+   "design": "warm_start_beta16",
+   "state": "binarized",
+   "paper_name": "printed-resin work recipe warm-started from CRAX-WΩ, beta0 = 16"
+  },
+  "v3warm4_bin_support": {
+   "public_name": "warm_start_beta4",
+   "design": "warm_start_beta4",
+   "state": "binarized",
+   "paper_name": "printed-resin work recipe warm-started from CRAX-WΩ, beta0 = 4"
+  },
+  "v3warm8_bin_support": {
+   "public_name": "warm_start_beta8",
+   "design": "warm_start_beta8",
+   "state": "binarized",
+   "paper_name": "printed-resin work recipe warm-started from CRAX-WΩ, beta0 = 8"
+  },
+  "v5_warmslab": {
+   "public_name": "warm_start_from_simp_ku_lv_window_1p2_percent",
+   "design": null,
+   "state": "unbinarized",
+   "paper_name": null,
+   "note": "work objective warm-started from the LV slab at a 1.2 % window (SI ablations, warm starts)"
+  },
+  "v6c_2pct": {
+   "public_name": "crax_wu_lv_unbinarized",
+   "design": "crax_wu_lv",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV (unbinarized)"
+  },
+  "v6c_bin_support": {
+   "public_name": "crax_wu_lv",
+   "design": "crax_wu_lv",
+   "state": "binarized",
+   "paper_name": "CRAX-WU-LV"
+  },
+  "v6c_original": {
+   "public_name": "crax_wu_lv_unbinarized",
+   "design": "crax_wu_lv",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV (unbinarized)"
+  },
+  "v6c_rep777": {
+   "public_name": "crax_wu_lv_seed777",
+   "design": "crax_wu_lv_seed777",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV recipe, seed 777 (continuation stalled)"
+  },
+  "v6c_rep777_sharp": {
+   "public_name": "crax_wu_lv_seed777_rerun",
+   "design": "crax_wu_lv_seed777_rerun",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV recipe, seed 777, re-run"
+  },
+  "v6c_rep888": {
+   "public_name": "crax_wu_lv_seed888",
+   "design": "crax_wu_lv_seed888",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV recipe, seed 888"
+  },
+  "v6c_rep888_sharp": {
+   "public_name": "crax_wu_lv_seed888_rerun",
+   "design": "crax_wu_lv_seed888_rerun",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV recipe, seed 888, re-run"
+  },
+  "v6c_rep999": {
+   "public_name": "crax_wu_lv_seed999",
+   "design": "crax_wu_lv_seed999",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV recipe, seed 999"
+  },
+  "v6cb1_batch1": {
+   "public_name": "crax_wu_lv_recipe_batch_1",
+   "design": null,
+   "state": "unbinarized",
+   "paper_name": null,
+   "note": "CRAX-WU-LV recipe with one realization per iteration (batch size 1)"
+  },
+  "v6f_seedless": {
+   "public_name": "crax_wu_lv_replicate",
+   "design": "crax_wu_lv_replicate",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU-LV recipe, replicate (same seed and configuration)"
+  },
+  "v7a_nolv3pct": {
+   "public_name": "crax_wu_recipe_window_3_percent",
+   "design": null,
+   "state": "unbinarized",
+   "paper_name": null,
+   "note": "CRAX-WU recipe (no local-volume constraint) at a 3 % window, batch 3 (the 3 % twin)"
+  },
+  "v7b_bin_support": {
+   "public_name": "crax_wu",
+   "design": "crax_wu",
+   "state": "binarized",
+   "paper_name": "CRAX-WU"
+  },
+  "v7b_nolv2pct": {
+   "public_name": "crax_wu_unbinarized",
+   "design": "crax_wu",
+   "state": "unbinarized",
+   "paper_name": "CRAX-WU (unbinarized)"
+  },
+  "v9_finetrain": {
+   "public_name": "crax_wu_lv_recipe_batch_1_steps_68",
+   "design": null,
+   "state": "unbinarized",
+   "paper_name": null,
+   "note": "batch-of-one CRAX-WU-LV recipe with 68 load steps"
+  },
+  "voronoi_binsup": {
+   "public_name": "voronoi_foam",
+   "design": "voronoi_foam",
+   "state": "binarized",
+   "paper_name": "Voronoi foam"
+  },
+  "voronoi_binsup_l025": {
+   "public_name": "voronoi_foam",
+   "design": "voronoi_foam",
+   "state": "binarized",
+   "paper_name": "Voronoi foam",
+   "note": "resolution-200 certification row with l = 0.025 L stated explicitly"
+  },
+  "web_v6b": {
+   "public_name": "crax_wu_lv_recipe_window_1p2_percent",
+   "design": null,
+   "state": "unbinarized",
+   "paper_name": null,
+   "note": "CRAX-WU-LV recipe optimized at a 1.2 % strain window (the 1.2 % twin of the SI ablation table)"
+  },
+  "WQ": {
+   "public_name": "crax_womega",
+   "design": "crax_womega",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ"
+  },
+  "wq": {
+   "public_name": "crax_womega",
+   "design": "crax_womega",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ"
+  },
+  "wq_seed2001_bin_support": {
+   "public_name": "crax_womega_seed2001",
+   "design": "crax_womega_seed2001",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, seed 2001"
+  },
+  "wq_seed2002_bin_support": {
+   "public_name": "crax_womega_seed2002",
+   "design": "crax_womega_seed2002",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, seed 2002"
+  },
+  "wq_seed2003_bin_support": {
+   "public_name": "crax_womega_seed2003",
+   "design": "crax_womega_seed2003",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, seed 2003"
+  },
+  "wq_uniform_bin_support": {
+   "public_name": "crax_womega_uniform_start",
+   "design": "crax_womega_uniform_start",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, uniform start"
+  },
+  "WQc": {
+   "public_name": "crax_womega_certification_steps",
+   "design": "crax_womega_certification_steps",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, re-optimized at the certification discretization"
+  },
+  "wqc_bin_support": {
+   "public_name": "crax_womega_certification_steps",
+   "design": "crax_womega_certification_steps",
+   "state": "binarized",
+   "paper_name": "CRAX-WΩ, re-optimized at the certification discretization"
+  },
+  "WU": {
+   "public_name": "crax_wu",
+   "design": "crax_wu",
+   "state": "binarized",
+   "paper_name": "CRAX-WU"
+  },
+  "wu": {
+   "public_name": "crax_wu",
+   "design": "crax_wu",
+   "state": "binarized",
+   "paper_name": "CRAX-WU"
+  },
+  "WUc": {
+   "public_name": "crax_wu_certification_steps",
+   "design": "crax_wu_certification_steps",
+   "state": "binarized",
+   "paper_name": "CRAX-WU, re-optimized at the certification discretization"
+  },
+  "wuc_bin_support": {
+   "public_name": "crax_wu_certification_steps",
+   "design": "crax_wu_certification_steps",
+   "state": "binarized",
+   "paper_name": "CRAX-WU, re-optimized at the certification discretization"
+  },
+  "WULV": {
+   "public_name": "crax_wu_lv",
+   "design": "crax_wu_lv",
+   "state": "binarized",
+   "paper_name": "CRAX-WU-LV"
+  }
+ }
+}

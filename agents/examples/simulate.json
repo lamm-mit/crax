@@ -1,0 +1,25 @@
+{
+  "command": "simulate",
+  "design": {
+    "name": "crax_womega"
+  },
+  "model": {
+    "phase_field_length": 0.025
+  },
+  "realizations": {
+    "set": "certification_rose",
+    "samples": [
+      0
+    ]
+  },
+  "protocol": {
+    "name": "certification"
+  },
+  "loading": {
+    "type": "uniaxial_strain",
+    "direction_deg": 30
+  },
+  "output": {
+    "history": true
+  }
+}

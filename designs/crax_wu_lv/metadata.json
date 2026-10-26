@@ -1,0 +1,60 @@
+{
+  "key": "crax_wu_lv",
+  "paper_name": "CRAX-WU-LV",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization"
+  },
+  "solid_fraction_binary": 0.3657,
+  "physical_density_mean": 0.3679,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.366,
+    "physical": 0.368
+  },
+  "specific_value_divisor": 0.366,
+  "specific_value_divisor_note": "value used by the paper statistics (SI Table S3, 3 digits)",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 129.746337890625
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX optimization as CRAX-WU plus the local-volume constraint (disk radius 6 elements, minimum 0.15), 1000 MMA iterations",
+  "config": "configs/optimization/crax_wu_lv.json",
+  "used_in": "Figs. 2, 3, 6; SI",
+  "notes": "eight small disconnected islands (3.0 % of the solid); load-bearing fraction 0.355",
+  "recorded_label": "v6c_bin_support",
+  "unbinarized_recorded_label": "v6c_2pct",
+  "unbinarized_evaluation_beta": 129.746337890625,
+  "checks": [
+    "solid fractions match SI Table S3 (0.366 binary, 0.368 physical)",
+    "design == (physical density of unbinarized_variables at beta 129.7) > 0.01",
+    "design == unbinarized_physical_density > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "691f29c1412643ef4c4b03049aaebe429a854a3abca918bb4fc2e68cfb4501f5",
+    "unbinarized_physical_density.npy": "fbcca4e87274602d73d35009bf3f89b5d1935f78f93feaf582fa38e020fadd81",
+    "unbinarized_variables.npy": "1e1999248302964f855a8899144a181e36bce6889f403bab98913443421faf0a"
+  }
+}

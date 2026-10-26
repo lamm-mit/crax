@@ -1,0 +1,37 @@
+{
+  "problem": "cantilever_bottom_corner",
+  "problem_paper_name": "Cantilever (bottom corner)",
+  "variant": "uniform_peak",
+  "variant_description": "uniform start, peak-load objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/cantilever_bottom_corner/uniform_peak.json",
+  "recorded_run": "suite_cantilever_bot_peak_unbiased_v035_64x32_20261009/peak_load",
+  "sha256": {
+    "design.npy": "9ae052bbdfbed912c07baa219f6a73c183e50a00117da7ac8d9d54ff0820da8b",
+    "physical_density.npy": "9c5a6c2bd97f9e633c49d3f70733a151d4449f8702886a70eb1a3074ef7210c6"
+  }
+}

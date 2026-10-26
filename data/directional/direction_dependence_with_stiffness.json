@@ -1,0 +1,3326 @@
+{
+ "protocol": "simulated periodic roses, l = 0.025 L, optimization brittleness: res 200, 136 x 6, optimization ersatz, 2 % uniaxial macro strain at 0..165 deg step 15 (label = phi), 16 realizations per angle (seeds 424242-424245 x samples 0-3), square cells paired across angles and designs, regular hexagon on its own rectangular-cell realizations (unpaired)",
+ "directions": {
+  "angles_deg": [
+   0.0,
+   15.0,
+   30.0,
+   45.0,
+   60.0,
+   75.0,
+   90.0,
+   105.0,
+   120.0,
+   135.0,
+   150.0,
+   165.0
+  ],
+  "weights": [
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333,
+   0.08333333333333333
+  ],
+  "note": "12 equally spaced directions cover the half rose [0, 180); a uniaxial strain direction is axial (period 180), so equal weights 1/12"
+ },
+ "index": "D = SD over directions of log(true direction mean); D2 = V_obs - interaction noise (paired)",
+ "bootstrap": {
+  "B": 20000,
+  "seed": 20261011,
+  "small_sample_factor": 1.087494240900536,
+  "interval": "D2_hat + f * quantiles(D2* - V_obs)",
+  "joint": "square-cell designs share one realization resample; hexagon resampled independently"
+ },
+ "quantities": {
+  "specific_work": {
+   "crax_womega": {
+    "label": "crax_womega",
+    "source_label": "mload2b_bin_support",
+    "name": "CRAX-WOmega",
+    "role": "test",
+    "paired": true,
+    "D": 0.09788147919381182,
+    "D2": 0.009580783969168618,
+    "D2_ci": [
+     0.004449375363231655,
+     0.017098773315677947
+    ],
+    "D_ci": [
+     0.06670363830580499,
+     0.13076227787736777
+    ],
+    "D_upper95_one_sided": 0.12492939642230724,
+    "V_obs": 0.01122375216154474,
+    "noise": 0.0016429681923761223,
+    "noise_floor_D": 0.04053354403917973,
+    "D_geometric_means": 0.102696553473081,
+    "D2_geometric_means": 0.010546582095249385,
+    "swing_max_over_min": 1.4012784777617324,
+    "worst_deg": 90,
+    "angle_means": [
+     0.0007714962649577788,
+     0.0007714023414457175,
+     0.0008496131692799459,
+     0.0009308819315652463,
+     0.0008564018909434746,
+     0.0007146938217926643,
+     0.0006643090194692404,
+     0.000696851262065823,
+     0.0008108459885236177,
+     0.000915484905783203,
+     0.0008607888068400073,
+     0.0007172381148194669
+    ]
+   },
+   "squashed_honeycomb": {
+    "label": "squashed_honeycomb",
+    "source_label": "hc_binsup_l025",
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "paired": true,
+    "D": 0.19112754729832634,
+    "D2": 0.03652973933627397,
+    "D2_ci": [
+     0.02165227529058049,
+     0.05620599083870764
+    ],
+    "D_ci": [
+     0.1471471212446254,
+     0.23707802689981128
+    ],
+    "D_upper95_one_sided": 0.2295571977786653,
+    "V_obs": 0.03841384119837042,
+    "noise": 0.0018841018620964468,
+    "noise_floor_D": 0.043406242201974206,
+    "D_geometric_means": 0.19872126007151833,
+    "D2_geometric_means": 0.03949013920441203,
+    "swing_max_over_min": 1.687252147140022,
+    "worst_deg": 105,
+    "angle_means": [
+     0.0008821946038867236,
+     0.0009050122229696343,
+     0.0009788596396024143,
+     0.0009505243807196081,
+     0.0007790061150568398,
+     0.0005959526263125937,
+     0.0005885044864370457,
+     0.000584733185758722,
+     0.0007889285450790946,
+     0.0009724570394750551,
+     0.000986592323175429,
+     0.0008563285396778475
+    ]
+   },
+   "regular_hexagon": {
+    "label": "regular_hexagon",
+    "source_label": "hex_binsup_l025",
+    "name": "regular hexagon",
+    "role": "reference",
+    "paired": false,
+    "D": 0.18783053002886066,
+    "D2": 0.035280308010922724,
+    "D2_ci": [
+     0.026186222752104558,
+     0.04663898586058257
+    ],
+    "D_ci": [
+     0.1618215769052587,
+     0.21596061182674625
+    ],
+    "D_upper95_one_sided": 0.2111021884413682,
+    "V_obs": 0.03624348450108269,
+    "noise": 0.0009631764901599655,
+    "noise_floor_D": 0.031035084826047526,
+    "D_geometric_means": 0.19402873142051316,
+    "D2_geometric_means": 0.03764714861665363,
+    "swing_max_over_min": 1.8348274183091835,
+    "worst_deg": 90,
+    "angle_means": [
+     0.0007391311637605169,
+     0.0006650558922443872,
+     0.0007856347345063426,
+     0.0009020596560249772,
+     0.0007857088884943644,
+     0.0005606451857358615,
+     0.0004916318815729473,
+     0.0005130417355628297,
+     0.0007353715598345154,
+     0.0008762746954932925,
+     0.0007905297822312988,
+     0.0006970866100139262
+    ]
+   },
+   "running_bond": {
+    "label": "running_bond",
+    "source_label": "rb_binsup_l025",
+    "name": "running bond",
+    "role": "reference",
+    "paired": true,
+    "D": 0.04917087368518926,
+    "D2": 0.002417774818964838,
+    "D2_ci": [
+     -0.0011161497598383388,
+     0.007894643366382393
+    ],
+    "D_ci": [
+     0.0,
+     0.08885180564503117
+    ],
+    "D_upper95_one_sided": 0.08218101718965938,
+    "V_obs": 0.003628947220491581,
+    "noise": 0.0012111724015267434,
+    "noise_floor_D": 0.03480190226879478,
+    "D_geometric_means": 0.05027808417948304,
+    "D2_geometric_means": 0.002527885748759183,
+    "swing_max_over_min": 1.2216738238409495,
+    "worst_deg": 120,
+    "angle_means": [
+     0.0007802792019107645,
+     0.0007889153777235641,
+     0.0007589439694501759,
+     0.0007049017789745134,
+     0.0006946910211536907,
+     0.000716348898172678,
+     0.0007171983790103406,
+     0.0006855546345544101,
+     0.0006457659666008147,
+     0.0006850239090259803,
+     0.0007573942256037112,
+     0.000774692796792833
+    ]
+   },
+   "simp_komega": {
+    "label": "simp_komega",
+    "source_label": "isostiff_binsup_l025",
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "paired": true,
+    "D": 0.20136264732627576,
+    "D2": 0.040546915738246106,
+    "D2_ci": [
+     0.032024621468510664,
+     0.05090625940306696
+    ],
+    "D_ci": [
+     0.1789542440639804,
+     0.22562415518527035
+    ],
+    "D_upper95_one_sided": 0.22141482241808633,
+    "V_obs": 0.04185112999119229,
+    "noise": 0.001304214252946185,
+    "noise_floor_D": 0.036113906641987444,
+    "D_geometric_means": 0.20491304841037236,
+    "D2_geometric_means": 0.041989357408831605,
+    "swing_max_over_min": 1.746041824641803,
+    "worst_deg": 165,
+    "angle_means": [
+     0.0005626218790201568,
+     0.0005492424286987984,
+     0.0007950897296525917,
+     0.0009345703457439986,
+     0.0008057263379188278,
+     0.0005713044140086854,
+     0.000674516666459468,
+     0.000576725481152377,
+     0.0008132892438185365,
+     0.0009509753932943762,
+     0.0007962231796260725,
+     0.0005446463995726258
+    ]
+   },
+   "voronoi_foam": {
+    "label": "voronoi_foam",
+    "source_label": "voronoi_binsup_l025",
+    "name": "Voronoi",
+    "role": "context",
+    "paired": true,
+    "D": 0.1881071163215978,
+    "D2": 0.03538428721082713,
+    "D2_ci": [
+     0.017935343908567956,
+     0.07071316202808212
+    ],
+    "D_ci": [
+     0.13392290285297714,
+     0.26591946530497185
+    ],
+    "D_upper95_one_sided": 0.25227089589305024,
+    "V_obs": 0.03980284884683557,
+    "noise": 0.004418561636008439,
+    "noise_floor_D": 0.06647226215504057,
+    "D_geometric_means": 0.21708491319263165,
+    "D2_geometric_means": 0.047125859535852424,
+    "swing_max_over_min": 1.8881954601882704,
+    "worst_deg": 0,
+    "angle_means": [
+     0.0004204599411946103,
+     0.00045948708522766327,
+     0.0006294678497725378,
+     0.0007939105521546903,
+     0.0007707234076922936,
+     0.0005931591366861896,
+     0.0004939715687510644,
+     0.00046279158089113104,
+     0.0005527321596853308,
+     0.0006274064483547532,
+     0.0006399432958983071,
+     0.00046659809953624164
+    ]
+   },
+   "crax_wu": {
+    "label": "crax_wu",
+    "source_label": "v7b_bin_support",
+    "name": "CRAX-WU",
+    "role": "context",
+    "paired": true,
+    "D": 0.37770394072072966,
+    "D2": 0.14266026683596847,
+    "D2_ci": [
+     0.12154448456515375,
+     0.16717919093783504
+    ],
+    "D_ci": [
+     0.348632305682009,
+     0.4088755201009655
+    ],
+    "D_upper95_one_sided": 0.4035544165573223,
+    "V_obs": 0.14351141647742535,
+    "noise": 0.0008511496414568787,
+    "noise_floor_D": 0.029174469000427045,
+    "D_geometric_means": 0.3792489167563157,
+    "D2_geometric_means": 0.1438297408608389,
+    "swing_max_over_min": 3.0674342831958805,
+    "worst_deg": 90,
+    "angle_means": [
+     0.0008720904923504785,
+     0.0008118523148785131,
+     0.0008312313764843305,
+     0.0009187155509187942,
+     0.0007266224777185493,
+     0.0003623154419031899,
+     0.00029950618859277015,
+     0.00039627584550755305,
+     0.0007152002520557617,
+     0.0008665623341647588,
+     0.0008316339430162856,
+     0.0008287187093576568
+    ]
+   }
+  },
+  "specific_peak_stress": {
+   "crax_womega": {
+    "label": "crax_womega",
+    "source_label": "mload2b_bin_support",
+    "name": "CRAX-WOmega",
+    "role": "test",
+    "paired": true,
+    "D": 0.02203313897624226,
+    "D2": 0.00048545921314640584,
+    "D2_ci": [
+     -0.0003125390562380458,
+     0.0016708291166642668
+    ],
+    "D_ci": [
+     0.0,
+     0.040875776649065235
+    ],
+    "D_upper95_one_sided": 0.037827895530828444,
+    "V_obs": 0.0006731876119745201,
+    "noise": 0.00018772839882811424,
+    "noise_floor_D": 0.01370140134541406,
+    "D_geometric_means": 0.02131652328620731,
+    "D2_geometric_means": 0.0004543941650114184,
+    "swing_max_over_min": 1.0761744644172466,
+    "worst_deg": 120,
+    "angle_means": [
+     0.040568356863861614,
+     0.04032943585447008,
+     0.04030905312678744,
+     0.040382207567202504,
+     0.039463626590154004,
+     0.03889593523513079,
+     0.03859229120419304,
+     0.03790600685740983,
+     0.03769682166341827,
+     0.03798098341532925,
+     0.03880908438525396,
+     0.039922973347007715
+    ]
+   },
+   "squashed_honeycomb": {
+    "label": "squashed_honeycomb",
+    "source_label": "hc_binsup_l025",
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "paired": true,
+    "D": 0.02369477740721091,
+    "D2": 0.0005614424763772727,
+    "D2_ci": [
+     -9.248992095760636e-05,
+     0.0016094417294382794
+    ],
+    "D_ci": [
+     0.0,
+     0.04011784801604243
+    ],
+    "D_upper95_one_sided": 0.03741142702530951,
+    "V_obs": 0.0007250887474609424,
+    "noise": 0.00016364627108366966,
+    "noise_floor_D": 0.012792430225866767,
+    "D_geometric_means": 0.023119221075645565,
+    "D2_geometric_means": 0.0005344983831445741,
+    "swing_max_over_min": 1.1066549720935073,
+    "worst_deg": 90,
+    "angle_means": [
+     0.044018829595159334,
+     0.04296752482193786,
+     0.041166687947536806,
+     0.041139720781854155,
+     0.04149599259229263,
+     0.0405976370524983,
+     0.03977647117229953,
+     0.040679739778928053,
+     0.041883528118694016,
+     0.041819177689706194,
+     0.04156014268153911,
+     0.042980385065829435
+    ]
+   },
+   "regular_hexagon": {
+    "label": "regular_hexagon",
+    "source_label": "hex_binsup_l025",
+    "name": "regular hexagon",
+    "role": "reference",
+    "paired": false,
+    "D": 0.020004898740744393,
+    "D2": 0.0004001959736274366,
+    "D2_ci": [
+     2.214031068073773e-05,
+     0.001287852960284973
+    ],
+    "D_ci": [
+     0.004705349156092216,
+     0.0358866682806439
+    ],
+    "D_upper95_one_sided": 0.03296754524440236,
+    "V_obs": 0.0005097636776266182,
+    "noise": 0.00010956770399918164,
+    "noise_floor_D": 0.010467459290543319,
+    "D_geometric_means": 0.020896559325724963,
+    "D2_geometric_means": 0.0004366661916535429,
+    "swing_max_over_min": 1.0792622826846703,
+    "worst_deg": 60,
+    "angle_means": [
+     0.04082479612921528,
+     0.04086773505455482,
+     0.04084743966645641,
+     0.039835313166174086,
+     0.039507700619215186,
+     0.04122092611516331,
+     0.042639171153916744,
+     0.04203430370712242,
+     0.04091864015185126,
+     0.041625272030207404,
+     0.04252175212699914,
+     0.041884597549696784
+    ]
+   },
+   "running_bond": {
+    "label": "running_bond",
+    "source_label": "rb_binsup_l025",
+    "name": "running bond",
+    "role": "reference",
+    "paired": true,
+    "D": 0.43255073504049674,
+    "D2": 0.187100138384074,
+    "D2_ci": [
+     0.17764652131831088,
+     0.19594575882390977
+    ],
+    "D_ci": [
+     0.42148134160163114,
+     0.4426576090206852
+    ],
+    "D_upper95_one_sided": 0.4411161578206116,
+    "V_obs": 0.18719453465061264,
+    "noise": 9.439626653866143e-05,
+    "noise_floor_D": 0.009715774109079596,
+    "D_geometric_means": 0.43163163385652153,
+    "D2_geometric_means": 0.18630586734565024,
+    "swing_max_over_min": 3.266044873879231,
+    "worst_deg": 150,
+    "angle_means": [
+     0.029251339710243247,
+     0.023934155765014238,
+     0.021076531516505053,
+     0.03508518304493222,
+     0.051225044261815865,
+     0.06325718817751913,
+     0.06767828159698577,
+     0.06308654766753227,
+     0.050884877964772646,
+     0.03471486148642194,
+     0.020721785587900138,
+     0.023721018673812114
+    ]
+   },
+   "simp_komega": {
+    "label": "simp_komega",
+    "source_label": "isostiff_binsup_l025",
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "paired": true,
+    "D": 0.05453624090767546,
+    "D2": 0.002974201572340015,
+    "D2_ci": [
+     0.0014985119188341608,
+     0.0066028754867212165
+    ],
+    "D_ci": [
+     0.038710617649866566,
+     0.08125807951657002
+    ],
+    "D_upper95_one_sided": 0.07526296488944419,
+    "V_obs": 0.0034001227458609106,
+    "noise": 0.0004259211735208955,
+    "noise_floor_D": 0.020637857774509823,
+    "D_geometric_means": 0.054345762374504024,
+    "D2_geometric_means": 0.002953461888066057,
+    "swing_max_over_min": 1.2181395970313158,
+    "worst_deg": 105,
+    "angle_means": [
+     0.04330369746229694,
+     0.04025315392821929,
+     0.04362213645184588,
+     0.04615728520965344,
+     0.04363131708098764,
+     0.04031926203770317,
+     0.0437786130479309,
+     0.03789162204573408,
+     0.04079920625243084,
+     0.043196763985902484,
+     0.04096273843859835,
+     0.03791740260490807
+    ]
+   },
+   "voronoi_foam": {
+    "label": "voronoi_foam",
+    "source_label": "voronoi_binsup_l025",
+    "name": "Voronoi",
+    "role": "context",
+    "paired": true,
+    "D": 0.10042852982165008,
+    "D2": 0.01008588960213806,
+    "D2_ci": [
+     0.004565637082657391,
+     0.018925177876001387
+    ],
+    "D_ci": [
+     0.06756949816786707,
+     0.13756881142178043
+    ],
+    "D_upper95_one_sided": 0.13092363806089005,
+    "V_obs": 0.010609221806291428,
+    "noise": 0.0005233322041533678,
+    "noise_floor_D": 0.022876455235752057,
+    "D_geometric_means": 0.1018728748636417,
+    "D2_geometric_means": 0.0103780826329832,
+    "swing_max_over_min": 1.3823321794199173,
+    "worst_deg": 135,
+    "angle_means": [
+     0.0313222866842219,
+     0.03230221090458698,
+     0.031417408541396824,
+     0.029901711660309437,
+     0.027981321201859727,
+     0.026528668902933768,
+     0.02590034494220932,
+     0.025839186621488208,
+     0.02489180777115705,
+     0.023367907790544457,
+     0.024483911224471168,
+     0.028258406158428735
+    ]
+   },
+   "crax_wu": {
+    "label": "crax_wu",
+    "source_label": "v7b_bin_support",
+    "name": "CRAX-WU",
+    "role": "context",
+    "paired": true,
+    "D": 0.4199353642300466,
+    "D2": 0.1763457101310219,
+    "D2_ci": [
+     0.15996436994004817,
+     0.19390446574853643
+    ],
+    "D_ci": [
+     0.39995545994528964,
+     0.44034584788383824
+    ],
+    "D_upper95_one_sided": 0.4372506655289009,
+    "V_obs": 0.17669067873478062,
+    "noise": 0.0003449686037587047,
+    "noise_floor_D": 0.018573330443372418,
+    "D_geometric_means": 0.4201374913797392,
+    "D2_geometric_means": 0.17651551166286045,
+    "swing_max_over_min": 3.1981319206067003,
+    "worst_deg": 90,
+    "angle_means": [
+     0.056472614467362126,
+     0.05328850176785058,
+     0.04528339650326822,
+     0.03445874814890417,
+     0.02450203826505095,
+     0.019060922611459606,
+     0.01765800031683778,
+     0.019265881278645897,
+     0.025029292135159302,
+     0.03476580190147434,
+     0.04593792521654358,
+     0.05391529867625877
+    ]
+   }
+  }
+ },
+ "comparisons": {
+  "specific_work": {
+   "squashed_honeycomb": {
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "paired": true,
+    "D_design": 0.09788147919381182,
+    "D_ref": 0.19112754729832634,
+    "diff_D2_ref_minus_crax_womega": 0.026948955367105357,
+    "diff_D2_ci": [
+     0.010612867652204303,
+     0.04702185754173078
+    ],
+    "p_one_sided": 0.00034998250087495624,
+    "ratio_D_crax_womega_over_D_ref": 0.5121264860948118,
+    "ratio_ci": [
+     0.337,
+     0.75
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.705,
+    "p_holm_over_squashed_honeycomb_regular_hexagon_running_bond": 0.0006999650017499125
+   },
+   "regular_hexagon": {
+    "name": "regular hexagon",
+    "role": "reference",
+    "paired": false,
+    "D_design": 0.09788147919381182,
+    "D_ref": 0.18783053002886066,
+    "diff_D2_ref_minus_crax_womega": 0.02569952404175411,
+    "diff_D2_ci": [
+     0.014027515335235689,
+     0.038220269052758486
+    ],
+    "p_one_sided": 9.99950002499875e-05,
+    "ratio_D_crax_womega_over_D_ref": 0.5211159185824161,
+    "ratio_ci": [
+     0.346,
+     0.723
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.685,
+    "p_holm_over_squashed_honeycomb_regular_hexagon_running_bond": 0.0002999850007499625
+   },
+   "running_bond": {
+    "name": "running bond",
+    "role": "reference",
+    "paired": true,
+    "D_design": 0.09788147919381182,
+    "D_ref": 0.04917087368518926,
+    "diff_D2_ref_minus_crax_womega": -0.00716300915020378,
+    "diff_D2_ci": [
+     -0.015070619405518465,
+     -0.00013976543886326433
+    ],
+    "p_one_sided": 0.9768011599420029,
+    "ratio_D_crax_womega_over_D_ref": 1.9906394143103188,
+    "ratio_ci": [
+     1.012,
+     "unbounded"
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": "unbounded",
+    "ratio_ci_note": "accepted ratios reach the search limit 4: the reference's own D is not bounded away from 0, so the ratio has no finite upper limit",
+    "p_holm_over_squashed_honeycomb_regular_hexagon_running_bond": 0.9768011599420029
+   },
+   "simp_komega": {
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "paired": true,
+    "D_design": 0.09788147919381182,
+    "D_ref": 0.20136264732627576,
+    "diff_D2_ref_minus_crax_womega": 0.03096613176907749,
+    "diff_D2_ci": [
+     0.019488161311856357,
+     0.043547158149269335
+    ],
+    "p_one_sided": 4.999750012499375e-05,
+    "ratio_D_crax_womega_over_D_ref": 0.4860955122188607,
+    "ratio_ci": [
+     0.322,
+     0.67
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.638
+   },
+   "voronoi_foam": {
+    "name": "Voronoi",
+    "role": "context",
+    "paired": true,
+    "D_design": 0.09788147919381182,
+    "D_ref": 0.1881071163215978,
+    "diff_D2_ref_minus_crax_womega": 0.02580350324165851,
+    "diff_D2_ci": [
+     0.00729239922992268,
+     0.06341679355629667
+    ],
+    "p_one_sided": 0.00024998750062496874,
+    "ratio_D_crax_womega_over_D_ref": 0.5203496874965033,
+    "ratio_ci": [
+     0.29,
+     0.804
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.762
+   },
+   "crax_wu": {
+    "name": "CRAX-WU",
+    "role": "context",
+    "paired": true,
+    "D_design": 0.09788147919381182,
+    "D_ref": 0.37770394072072966,
+    "diff_D2_ref_minus_crax_womega": 0.13307948286679985,
+    "diff_D2_ci": [
+     0.10982926021970038,
+     0.15831691829887223
+    ],
+    "p_one_sided": 4.999750012499375e-05,
+    "ratio_D_crax_womega_over_D_ref": 0.25914868403818,
+    "ratio_ci": [
+     0.176,
+     0.355
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.337
+   }
+  },
+  "specific_peak_stress": {
+   "squashed_honeycomb": {
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "paired": true,
+    "D_design": 0.02203313897624226,
+    "D_ref": 0.02369477740721091,
+    "diff_D2_ref_minus_crax_womega": 7.598326323086685e-05,
+    "diff_D2_ci": [
+     -0.0015228614429824393,
+     0.0015924154655492973
+    ],
+    "p_one_sided": 0.44777761111944403,
+    "ratio_D_crax_womega_over_D_ref": 0.9298732204817856,
+    "ratio_ci": [
+     0.0,
+     "unbounded"
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": "unbounded",
+    "ratio_ci_note": "accepted ratios reach the search limit 4: the reference's own D is not bounded away from 0, so the ratio has no finite upper limit",
+    "p_holm_over_squashed_honeycomb_regular_hexagon_running_bond": 0.8955552222388881
+   },
+   "regular_hexagon": {
+    "name": "regular hexagon",
+    "role": "reference",
+    "paired": false,
+    "D_design": 0.02203313897624226,
+    "D_ref": 0.020004898740744393,
+    "diff_D2_ref_minus_crax_womega": -8.526323951896925e-05,
+    "diff_D2_ci": [
+     -0.0013725906072127602,
+     0.001114660999729651
+    ],
+    "p_one_sided": 0.5267236638168091,
+    "ratio_D_crax_womega_over_D_ref": 1.1013871782998286,
+    "ratio_ci": [
+     0.0,
+     "unbounded"
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 3.706,
+    "ratio_ci_note": "accepted ratios reach the search limit 4: the reference's own D is not bounded away from 0, so the ratio has no finite upper limit",
+    "p_holm_over_squashed_honeycomb_regular_hexagon_running_bond": 0.8955552222388881
+   },
+   "running_bond": {
+    "name": "running bond",
+    "role": "reference",
+    "paired": true,
+    "D_design": 0.02203313897624226,
+    "D_ref": 0.43255073504049674,
+    "diff_D2_ref_minus_crax_womega": 0.18661467917092758,
+    "diff_D2_ci": [
+     0.17746210091009862,
+     0.19527497286987403
+    ],
+    "p_one_sided": 4.999750012499375e-05,
+    "ratio_D_crax_womega_over_D_ref": 0.050937698612810015,
+    "ratio_ci": [
+     0.0,
+     0.094
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.087,
+    "p_holm_over_squashed_honeycomb_regular_hexagon_running_bond": 0.00014999250037498125
+   },
+   "simp_komega": {
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "paired": true,
+    "D_design": 0.02203313897624226,
+    "D_ref": 0.05453624090767546,
+    "diff_D2_ref_minus_crax_womega": 0.0024887423591936093,
+    "diff_D2_ci": [
+     0.0004472496381921604,
+     0.0064638389665004955
+    ],
+    "p_one_sided": 0.0055997200139993,
+    "ratio_D_crax_womega_over_D_ref": 0.40400912511630965,
+    "ratio_ci": [
+     0.0,
+     0.877
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.806
+   },
+   "voronoi_foam": {
+    "name": "Voronoi",
+    "role": "context",
+    "paired": true,
+    "D_design": 0.02203313897624226,
+    "D_ref": 0.10042852982165008,
+    "diff_D2_ref_minus_crax_womega": 0.009600430388991655,
+    "diff_D2_ci": [
+     0.003891147846352144,
+     0.018466278623445805
+    ],
+    "p_one_sided": 4.999750012499375e-05,
+    "ratio_D_crax_womega_over_D_ref": 0.21939123290334597,
+    "ratio_ci": [
+     0.0,
+     0.483
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.434
+   },
+   "crax_wu": {
+    "name": "CRAX-WU",
+    "role": "context",
+    "paired": true,
+    "D_design": 0.02203313897624226,
+    "D_ref": 0.4199353642300466,
+    "diff_D2_ref_minus_crax_womega": 0.1758602509178755,
+    "diff_D2_ci": [
+     0.15935863099030012,
+     0.19333080438311911
+    ],
+    "p_one_sided": 4.999750012499375e-05,
+    "ratio_D_crax_womega_over_D_ref": 0.052467929241063374,
+    "ratio_ci": [
+     0.0,
+     0.097
+    ],
+    "ratio_ci_connected": true,
+    "ratio_upper95_one_sided": 0.09
+   }
+  },
+  "specific_stiffness_K_uniaxial_strain": {
+   "squashed_honeycomb": {
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "D_design": 0.03013572411920018,
+    "D_ref": 0.03428073177641676,
+    "ratio_D_crax_womega_over_D_ref": 0.8790863717772759,
+    "diff_D2_ref_minus_crax_womega": 0.0002670067029380863,
+    "ratio_range_over_refinement_x1_x3": [
+     0.7934502605485841,
+     0.9030565553862382
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "regular_hexagon": {
+    "name": "regular hexagon",
+    "role": "reference",
+    "D_design": 0.03013572411920018,
+    "D_ref": 0.0032479722776291835,
+    "ratio_D_crax_womega_over_D_ref": 9.2783193769121,
+    "diff_D2_ref_minus_crax_womega": -0.0008976125442722958,
+    "ratio_range_over_refinement_x1_x3": [
+     8.242107308560609,
+     23.031402646343693
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "running_bond": {
+    "name": "running bond",
+    "role": "reference",
+    "D_design": 0.03013572411920018,
+    "D_ref": 0.9220627781578372,
+    "ratio_D_crax_womega_over_D_ref": 0.03268294180512034,
+    "diff_D2_ref_minus_crax_womega": 0.8492916049959603,
+    "ratio_range_over_refinement_x1_x3": [
+     0.03104953546036205,
+     0.03310479652866118
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "simp_komega": {
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "D_design": 0.03013572411920018,
+    "D_ref": 0.18934790471212146,
+    "ratio_D_crax_womega_over_D_ref": 0.15915530813513665,
+    "diff_D2_ref_minus_crax_womega": 0.03494446715068208,
+    "ratio_range_over_refinement_x1_x3": [
+     0.14994237708050187,
+     0.1615748147029213
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "voronoi_foam": {
+    "name": "Voronoi",
+    "role": "context",
+    "D_design": 0.03013572411920018,
+    "D_ref": 0.12243165646060704,
+    "ratio_D_crax_womega_over_D_ref": 0.24614323607470337,
+    "diff_D2_ref_minus_crax_womega": 0.014081348635499558,
+    "ratio_range_over_refinement_x1_x3": [
+     0.22948409649372706,
+     0.25064066895310216
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "crax_wu": {
+    "name": "CRAX-WU",
+    "role": "context",
+    "D_design": 0.03013572411920018,
+    "D_ref": 0.5927875322727141,
+    "ratio_D_crax_womega_over_D_ref": 0.05083731097322764,
+    "diff_D2_ref_minus_crax_womega": 0.3504888965497855,
+    "ratio_range_over_refinement_x1_x3": [
+     0.048746248598307465,
+     0.05134132780415511
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   }
+  },
+  "specific_stiffness_E_young_uniaxial_stress": {
+   "squashed_honeycomb": {
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "D_design": 0.07542460304659583,
+    "D_ref": 0.1505172758612732,
+    "ratio_D_crax_womega_over_D_ref": 0.5011026316747335,
+    "diff_D2_ref_minus_crax_womega": 0.016966579587962063,
+    "ratio_range_over_refinement_x1_x3": [
+     0.45054907862806903,
+     0.5154232345033345
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "regular_hexagon": {
+    "name": "regular hexagon",
+    "role": "reference",
+    "D_design": 0.07542460304659583,
+    "D_ref": 0.003534943982149931,
+    "ratio_D_crax_womega_over_D_ref": 21.33685948842761,
+    "diff_D2_ref_minus_crax_womega": -0.005676374915779615,
+    "ratio_range_over_refinement_x1_x3": [
+     18.914394156692534,
+     45.15897586231882
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "running_bond": {
+    "name": "running bond",
+    "role": "reference",
+    "D_design": 0.07542460304659583,
+    "D_ref": 0.7864024524297517,
+    "ratio_D_crax_womega_over_D_ref": 0.09591094586945405,
+    "diff_D2_ref_minus_crax_womega": 0.6127399464427913,
+    "ratio_range_over_refinement_x1_x3": [
+     0.08669582405466356,
+     0.09843723534876517
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "simp_komega": {
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "D_design": 0.07542460304659583,
+    "D_ref": 0.7535337309857975,
+    "ratio_D_crax_womega_over_D_ref": 0.10009452788254469,
+    "diff_D2_ref_minus_crax_womega": 0.5621242129886396,
+    "ratio_range_over_refinement_x1_x3": [
+     0.0905632930213439,
+     0.10268368340291911
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "voronoi_foam": {
+    "name": "Voronoi",
+    "role": "context",
+    "D_design": 0.07542460304659583,
+    "D_ref": 0.29514977065487746,
+    "ratio_D_crax_womega_over_D_ref": 0.2555468800780158,
+    "diff_D2_ref_minus_crax_womega": 0.08142451637289022,
+    "ratio_range_over_refinement_x1_x3": [
+     0.23264732695093404,
+     0.2617178216644883
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   },
+   "crax_wu": {
+    "name": "CRAX-WU",
+    "role": "context",
+    "D_design": 0.07542460304659583,
+    "D_ref": 0.6339682509004012,
+    "ratio_D_crax_womega_over_D_ref": 0.11897220868627587,
+    "diff_D2_ref_minus_crax_womega": 0.3962268724049775,
+    "ratio_range_over_refinement_x1_x3": [
+     0.1086982887998341,
+     0.12168258348030005
+    ],
+    "p_one_sided": null,
+    "note": "deterministic (elastic C does not depend on the realization)"
+   }
+  }
+ },
+ "notes": [
+  "D is invariant to dividing by a per-design constant, so specific (per binary volume) and absolute work / strength / stiffness have the same D.",
+  "Printed data: running bond was printed in one direction only, so it has no printed direction dependence; it enters the direction comparison only through these simulations.",
+  "CRAX-WOmega is compared only on these full-rose (12-direction) metrics.",
+  "Stiffness rows are deterministic: no sampling interval or p; the x1..x3 refinement range is the discretization sensitivity, the regular hexagon's D is the pixelation floor.",
+  "No force-strain histories are stored with the rose rows (partial CSVs: work, peak_load, final_max_damage, damage_onset_displacement), hence the direct elastic computation."
+ ],
+ "stiffness": {
+  "designs": {
+   "crax_womega": {
+    "label": "crax_womega",
+    "source_label": "mload2b_bin_support",
+    "name": "CRAX-WOmega",
+    "role": "test",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.35709976758303086,
+    "binary_volume_used_for_specific": 0.3543,
+    "specific_K_uniaxial_strain_12": [
+     88.57154908640088,
+     88.70376482748856,
+     88.07523420363789,
+     88.43605923405681,
+     90.27310370636944,
+     92.0959918547644,
+     91.83459452585817,
+     88.97540635970098,
+     85.28268569941835,
+     83.32758180993572,
+     84.21750976269266,
+     86.7158728984309
+    ],
+    "specific_E_young_12": [
+     60.44263462791796,
+     57.68443537296144,
+     53.15586215084113,
+     51.90609095265794,
+     55.30937731107824,
+     60.994833739923514,
+     62.5966433901366,
+     57.38214181992946,
+     51.17681867331759,
+     48.937333701061334,
+     51.60776573613521,
+     57.23364482594773
+    ],
+    "D_K": 0.03013572411920018,
+    "D_K_dense": 0.0301357240217722,
+    "D_E": 0.07542460304659583,
+    "D_E_dense": 0.0754245140880103,
+    "D_K_by_refinement": {
+     "x1": 0.028283838255397292,
+     "x2": 0.03013572411920018,
+     "x3": 0.03062643984768538
+    },
+    "D_E_by_refinement": {
+     "x1": 0.06758537729315761,
+     "x2": 0.07542460304659583,
+     "x3": 0.07759440306040546
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        32.36998243123052,
+        18.4751342264271,
+        0.3371159531646496
+       ],
+       [
+        18.4751342264271,
+        33.477217318563085,
+        0.5652095764558918
+       ],
+       [
+        0.3371159531646496,
+        0.5652095764558918,
+        5.792967138787472
+       ]
+      ],
+      "binary_volume": 0.35709976758303086,
+      "mesh": "100x100",
+      "K_uniaxial_strain_12": [
+       32.36998243123052,
+       32.4387320120463,
+       32.256011284007045,
+       32.39465971906996,
+       33.00716359988478,
+       33.595160424644156,
+       33.477217318563085,
+       32.495300022812174,
+       31.24675506540404,
+       30.590008659828882,
+       30.890672493949225,
+       31.73394135463721
+      ],
+      "D_K12": 0.028283838255397292,
+      "D_K_dense": 0.028283838198956936,
+      "E_young_12": [
+       22.17396598162612,
+       21.292637779001232,
+       19.82231485234401,
+       19.429361455700665,
+       20.579069301343946,
+       22.431509584937988,
+       22.908547625266067,
+       21.179310627628023,
+       19.109657360956284,
+       18.35676854939806,
+       19.260203103225173,
+       21.125494205957022
+      ],
+      "D_E12": 0.06758537729315761,
+      "D_E_dense": 0.06758533202670479,
+      "K_minmax_dense": [
+       30.575867433298036,
+       33.659452527024584
+      ],
+      "E_minmax_dense": [
+       18.353701144291946,
+       23.023503507403657
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 100
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        31.38089984131183,
+        18.007309854975414,
+        0.3366342081632635
+       ],
+       [
+        18.007309854975414,
+        32.53699684051155,
+        0.5683325675197907
+       ],
+       [
+        0.3366342081632635,
+        0.5683325675197907,
+        5.444799912999728
+       ]
+      ],
+      "binary_volume": 0.35709976758303086,
+      "mesh": "200x200",
+      "K_uniaxial_strain_12": [
+       31.38089984131183,
+       31.427743878379196,
+       31.205055478348907,
+       31.33289578662633,
+       31.983760643166693,
+       32.62960991414303,
+       32.53699684051155,
+       31.523986473242058,
+       30.215655543303924,
+       29.522962235260227,
+       29.83826370892201,
+       30.72343376791407
+      ],
+      "D_K12": 0.03013572411920018,
+      "D_K_dense": 0.0301357240217722,
+      "E_young_12": [
+       21.414825448671333,
+       20.437595452640238,
+       18.833121960043012,
+       18.39032802452671,
+       19.59611238131502,
+       21.6104695940549,
+       22.177990753125396,
+       20.330492846801008,
+       18.13194685595642,
+       17.33849733028603,
+       18.284631400312705,
+       20.27788036183328
+      ],
+      "D_E12": 0.07542460304659583,
+      "D_E_dense": 0.0754245140880103,
+      "K_minmax_dense": [
+       29.507772471569165,
+       32.71037925278587
+      ],
+      "E_minmax_dense": [
+       17.33555150661165,
+       22.290216093847516
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 31.380899841229176,
+        "vCv": 31.38089984131183,
+        "rel_diff": 2.6338914484690073e-12
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 31.523986473004843,
+        "vCv": 31.52398647324206,
+        "rel_diff": 7.525007830102388e-12
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 200
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        31.091846766891752,
+        17.871439894720538,
+        0.3355706004312755
+       ],
+       [
+        17.871439894720538,
+        32.260643393022306,
+        0.5682038051688476
+       ],
+       [
+        0.3355706004312755,
+        0.5682038051688476,
+        5.347673957326499
+       ]
+      ],
+      "binary_volume": 0.35709976758303086,
+      "mesh": "300x300",
+      "K_uniaxial_strain_12": [
+       31.091846766891752,
+       31.13261320635759,
+       30.899957908962207,
+       31.025290850265407,
+       31.685822487094004,
+       32.34628704151072,
+       32.260643393022306,
+       31.241046370844078,
+       29.918973032947708,
+       29.217742039065158,
+       29.53604098494897,
+       30.430305065824
+      ],
+      "D_K12": 0.03062643984768538,
+      "D_K_dense": 0.030626439736217356,
+      "E_young_12": [
+       21.191517888845688,
+       20.18904237887211,
+       18.551566689755425,
+       18.096983410044658,
+       19.3157937173071,
+       21.370595817154577,
+       21.961868887928166,
+       20.084659946909486,
+       17.855580894371663,
+       17.053319567148236,
+       18.009118172655963,
+       20.03300414414053
+      ],
+      "D_E12": 0.07759440306040546,
+      "D_E_dense": 0.07759429765397961,
+      "K_minmax_dense": [
+       29.20225401144261,
+       32.43152765953773
+      ],
+      "E_minmax_dense": [
+       17.050390864440224,
+       22.073398599828696
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 300
+      }
+     }
+    }
+   },
+   "squashed_honeycomb": {
+    "label": "squashed_honeycomb",
+    "source_label": "hc_binsup_l025",
+    "name": "squashed honeycomb",
+    "role": "reference",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.3506,
+    "binary_volume_used_for_specific": 0.3506,
+    "specific_K_uniaxial_strain_12": [
+     93.53060968933201,
+     91.38196109236777,
+     86.86761246077093,
+     83.99162272931225,
+     84.924491121678,
+     88.02169353860937,
+     89.6588942291121,
+     87.99752649261653,
+     84.87731523932769,
+     83.9287614193606,
+     86.8059093604547,
+     91.34326682840893
+    ],
+    "specific_E_young_12": [
+     61.592836844929906,
+     54.146119227025224,
+     43.5111891549972,
+     39.439685589869086,
+     42.84290122220129,
+     52.40085335185711,
+     59.0432051830699,
+     52.39694289010026,
+     42.8276994016296,
+     39.41055118187596,
+     43.46545833051658,
+     54.09538895288412
+    ],
+    "D_K": 0.03428073177641676,
+    "D_K_dense": 0.03428072966011258,
+    "D_E": 0.1505172758612732,
+    "D_E_dense": 0.15051003251126036,
+    "D_K_by_refinement": {
+     "x1": 0.035646643100025084,
+     "x2": 0.03428073177641676,
+     "x3": 0.03391419913295067
+    },
+    "D_E_by_refinement": {
+     "x1": 0.15000669294221272,
+     "x2": 0.1505172758612732,
+     "x3": 0.15054502371274742
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        33.472371370623506,
+        18.938287887745176,
+        0.006987345689360189
+       ],
+       [
+        18.938287887745176,
+        31.876603636342562,
+        0.003999704742445378
+       ],
+       [
+        0.006987345689360189,
+        0.003999704742445378,
+        4.118748853979388
+       ]
+      ],
+      "binary_volume": 0.3506,
+      "mesh": "100x100",
+      "K_uniaxial_strain_12": [
+       33.472371370623506,
+       32.684924674918676,
+       31.02222497290143,
+       29.9361236000253,
+       30.221753732803535,
+       31.30036190553443,
+       31.876603636342562,
+       31.29196222806005,
+       30.20531097618774,
+       29.914149499161685,
+       31.000607470370813,
+       32.671350251529454
+      ],
+      "D_K12": 0.035646643100025084,
+      "D_K_dense": 0.035646641016939394,
+      "E_young_12": [
+       22.22089311511183,
+       19.532631879636064,
+       15.69071695553151,
+       14.210834894763748,
+       15.413078355473713,
+       18.807953185900168,
+       21.161535254562438,
+       18.806583944141174,
+       15.407733439392818,
+       14.200560422280354,
+       15.674563690335697,
+       19.51470047870578
+      ],
+      "D_E12": 0.15000669294221272,
+      "D_E_dense": 0.149999596966216,
+      "K_minmax_dense": [
+       29.856804797902292,
+       33.47238617080108
+      ],
+      "E_minmax_dense": [
+       14.1980413526271,
+       22.220899189183825
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 100
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        32.791831757079805,
+        18.761208655387044,
+        0.006980086315780486
+       ],
+       [
+        18.761208655387044,
+        31.4344083167267,
+        0.004039501318740245
+       ],
+       [
+        0.006980086315780486,
+        0.004039501318740245,
+        3.9992789951172063
+       ]
+      ],
+      "binary_volume": 0.3506,
+      "mesh": "200x200",
+      "K_uniaxial_strain_12": [
+       32.791831757079805,
+       32.038515558984145,
+       30.45578492874629,
+       29.44746292889688,
+       29.77452658726031,
+       30.86040575463645,
+       31.4344083167267,
+       30.851932788311355,
+       29.75798672290829,
+       29.42542375362783,
+       30.434151821775423,
+       32.024949350040174
+      ],
+      "D_K12": 0.03428073177641676,
+      "D_K_dense": 0.03428072966011258,
+      "E_young_12": [
+       21.594448597832425,
+       18.983629400995046,
+       15.255022917742018,
+       13.827553767808103,
+       15.020721168503774,
+       18.371739185161104,
+       20.70054773718431,
+       18.370368177269153,
+       15.01539141021134,
+       13.817339244365712,
+       15.238989690679114,
+       18.965843366881174
+      ],
+      "D_E12": 0.1505172758612732,
+      "D_E_dense": 0.15051003251126036,
+      "K_minmax_dense": [
+       29.382857518924407,
+       32.79184693480528
+      ],
+      "E_minmax_dense": [
+       13.815533449756323,
+       21.59445538135867
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 32.791831757763205,
+        "vCv": 32.791831757079805,
+        "rel_diff": 2.0840555913943942e-11
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 30.851932788295695,
+        "vCv": 30.851932788311352,
+        "rel_diff": 5.074822796322696e-13
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 200
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        32.59209961714089,
+        18.706902579729928,
+        0.006983241289003327
+       ],
+       [
+        18.706902579729928,
+        31.29600353165521,
+        0.0040542838875879846
+       ],
+       [
+        0.006983241289003327,
+        0.0040542838875879846,
+        3.965441408703318
+       ]
+      ],
+      "binary_volume": 0.3506,
+      "mesh": "300x300",
+      "K_uniaxial_strain_12": [
+       32.59209961714089,
+       31.848781408474856,
+       30.28905283225237,
+       29.3019560109439,
+       29.6384682379933,
+       30.723792721182466,
+       31.29600353165521,
+       30.71529174752211,
+       29.62188723511384,
+       29.279880960590713,
+       30.267398726340463,
+       31.835207331782033
+      ],
+      "D_K12": 0.03391419913295067,
+      "D_K_dense": 0.03391419702349422,
+      "E_young_12": [
+       21.41021283507027,
+       18.82412528787432,
+       15.130501880618457,
+       13.718316221408923,
+       14.907167709515809,
+       18.241023354700875,
+       20.558793954616014,
+       18.2396507818648,
+       14.901838287864678,
+       13.708110019161435,
+       15.114490574997731,
+       18.806372285931694
+      ],
+      "D_E12": 0.15054502371274742,
+      "D_E_dense": 0.15053776784137116,
+      "K_minmax_dense": [
+       29.240745028374366,
+       32.592114924300596
+      ],
+      "E_minmax_dense": [
+       13.706466604918486,
+       21.41021987283149
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 300
+      }
+     }
+    }
+   },
+   "regular_hexagon": {
+    "label": "regular_hexagon",
+    "source_label": "hex_binsup_l025",
+    "name": "regular hexagon",
+    "role": "reference",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.3544508670520231,
+    "binary_volume_used_for_specific": 0.3545,
+    "specific_K_uniaxial_strain_12": [
+     88.22051381992105,
+     88.1838723681014,
+     88.07116808085438,
+     87.88740402250457,
+     87.66922164487116,
+     87.48768071905688,
+     87.41662094795367,
+     87.48768071905657,
+     87.66922164487094,
+     87.8874040225049,
+     88.0711680808551,
+     88.183872368102
+    ],
+    "specific_E_young_12": [
+     48.42865065720023,
+     48.447508142024816,
+     48.463386612982234,
+     48.40072231703782,
+     48.24141084956778,
+     48.064569732542466,
+     47.98735366881735,
+     48.06456973254127,
+     48.241410849566634,
+     48.400722317037975,
+     48.463386612983655,
+     48.44750814202619
+    ],
+    "D_K": 0.0032479722776291835,
+    "D_K_dense": 0.003247972277629215,
+    "D_E": 0.003534943982149931,
+    "D_E_dense": 0.0035349439821496962,
+    "D_K_by_refinement": {
+     "x1": 0.0012280553941810158,
+     "x2": 0.0032479722776291835,
+     "x3": 0.0037158506557995715
+    },
+    "D_E_by_refinement": {
+     "x1": 0.0014966100537623496,
+     "x2": 0.003534943982149931,
+     "x3": 0.004102399601995712
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        31.815085088463626,
+        21.146288407638394,
+        -2.0437936520861504e-14
+       ],
+       [
+        21.146288407638394,
+        31.705885153738436,
+        1.5996216293844784e-14
+       ],
+       [
+        -2.0437936520861504e-14,
+        1.5996216293844784e-14,
+        5.322821596659131
+       ]
+      ],
+      "binary_volume": 0.3544508670520231,
+      "mesh": "100x173",
+      "K_uniaxial_strain_12": [
+       31.815085088463626,
+       31.811700889864774,
+       31.799577534728165,
+       31.77620836102884,
+       31.74497756736561,
+       31.71713097230119,
+       31.705885153738436,
+       31.71713097230117,
+       31.744977567365574,
+       31.776208361028853,
+       31.799577534728208,
+       31.811700889864817
+      ],
+      "D_K12": 0.0012280553941810158,
+      "D_K_dense": 0.0012280553941809579,
+      "E_young_12": [
+       17.71153581832768,
+       17.718384550310052,
+       17.72910008783987,
+       17.724774656665435,
+       17.698591530110736,
+       17.66567234322423,
+       17.650743947117327,
+       17.66567234322414,
+       17.698591530110658,
+       17.724774656665442,
+       17.729100087839964,
+       17.718384550310137
+      ],
+      "D_E12": 0.0014966100537623496,
+      "D_E_dense": 0.0014966100537622898,
+      "K_minmax_dense": [
+       31.705885153738436,
+       31.815085088463626
+      ],
+      "E_minmax_dense": [
+       17.650743947117327,
+       17.730102624983804
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 173
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        31.274172149162013,
+        20.907898555994915,
+        -1.2077150480108654e-13
+       ],
+       [
+        20.907898555994915,
+        30.989192126049577,
+        6.737207231566601e-14
+       ],
+       [
+        -1.2077150480108654e-13,
+        6.737207231566601e-14,
+        5.1362943791775715
+       ]
+      ],
+      "binary_volume": 0.3544508670520231,
+      "mesh": "200x346",
+      "K_uniaxial_strain_12": [
+       31.274172149162013,
+       31.261182754491948,
+       31.221229084662877,
+       31.15608472597787,
+       31.078739073106824,
+       31.014382814905662,
+       30.989192126049577,
+       31.014382814905552,
+       31.078739073106746,
+       31.156084725977983,
+       31.221229084663133,
+       31.261182754492157
+      ],
+      "D_K12": 0.0032479722776291835,
+      "D_K_dense": 0.003247972277629215,
+      "E_young_12": [
+       17.16795665797748,
+       17.174641636347797,
+       17.1802705543022,
+       17.158056061389907,
+       17.101580146171777,
+       17.038889970186304,
+       17.01151687559575,
+       17.03888997018588,
+       17.101580146171372,
+       17.15805606138996,
+       17.180270554302705,
+       17.174641636348284
+      ],
+      "D_E12": 0.003534943982149931,
+      "D_E_dense": 0.0035349439821496962,
+      "K_minmax_dense": [
+       30.989192126049577,
+       31.274172149162013
+      ],
+      "E_minmax_dense": [
+       17.01151687559575,
+       17.180626452893968
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 31.274172149511898,
+        "vCv": 31.274172149162013,
+        "rel_diff": 1.118768075695854e-11
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 31.014382814867016,
+        "vCv": 31.014382814905563,
+        "rel_diff": 1.2428731419559221e-12
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 346
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        31.107617385485746,
+        20.837396379524282,
+        -1.4997022153115936e-12
+       ],
+       [
+        20.837396379524282,
+        30.78372883891091,
+        8.870181389090809e-13
+       ],
+       [
+        -1.4997022153115936e-12,
+        8.870181389090809e-13,
+        5.084164527483296
+       ]
+      ],
+      "binary_volume": 0.3544508670520231,
+      "mesh": "300x519",
+      "K_uniaxial_strain_12": [
+       31.107617385485746,
+       31.09342750714787,
+       31.049164869700185,
+       30.975699273343988,
+       30.887220596414828,
+       30.812931797821314,
+       30.78372883891091,
+       30.812931797819868,
+       30.887220596413812,
+       30.97569927334521,
+       31.04916486970331,
+       31.09342750715055
+      ],
+      "D_K12": 0.0037158506557995715,
+      "D_K_dense": 0.0037158506557996435,
+      "E_young_12": [
+       17.002858012456755,
+       17.01217194116334,
+       17.022033468783103,
+       16.998581859225602,
+       16.932854170603928,
+       16.858476439740503,
+       16.825826422379322,
+       16.8584764397351,
+       16.932854170598713,
+       16.99858185922623,
+       17.022033468789473,
+       17.01217194116948
+      ],
+      "D_E12": 0.004102399601995712,
+      "D_E_dense": 0.004102399601995025,
+      "K_minmax_dense": [
+       30.78372883891091,
+       31.107617385485746
+      ],
+      "E_minmax_dense": [
+       16.825826422379322,
+       17.0220872795672
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 519
+      }
+     }
+    }
+   },
+   "running_bond": {
+    "label": "running_bond",
+    "source_label": "rb_binsup_l025",
+    "name": "running bond",
+    "role": "reference",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.384,
+    "binary_volume_used_for_specific": 0.384,
+    "specific_K_uniaxial_strain_12": [
+     14.64657694647271,
+     16.014082939961817,
+     26.628269814940413,
+     57.401256812167304,
+     106.96553793815326,
+     155.16231307065004,
+     175.3211131928983,
+     155.16231307065016,
+     106.9655379381535,
+     57.40125681216764,
+     26.628269814940744,
+     16.01408293996204
+    ],
+    "specific_E_young_12": [
+     14.431118733325967,
+     14.453660865319772,
+     15.184581207765389,
+     18.47545983133652,
+     29.32257359665766,
+     70.47684059797425,
+     172.74205503388345,
+     70.47684059797456,
+     29.32257359665811,
+     18.47545983133691,
+     15.184581207765733,
+     14.453660865319994
+    ],
+    "D_K": 0.9220627781578372,
+    "D_K_dense": 0.9220713501611905,
+    "D_E": 0.7864024524297517,
+    "D_E_dense": 0.7817078893840571,
+    "D_K_by_refinement": {
+     "x1": 0.9109262936157142,
+     "x2": 0.9220627781578372,
+     "x3": 0.9251360243573733
+    },
+    "D_E_by_refinement": {
+     "x1": 0.7795690049678009,
+     "x2": 0.7864024524297517,
+     "x3": 0.7882627217788765
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        5.7974512832417435,
+        2.52727993583574,
+        -4.042339379894955e-15
+       ],
+       [
+        2.52727993583574,
+        67.56155674039827,
+        -3.432150397220113e-15
+       ],
+       [
+        -4.042339379894955e-15,
+        -3.432150397220113e-15,
+        2.7433300679002954
+       ]
+      ],
+      "binary_volume": 0.384,
+      "mesh": "100x100",
+      "K_uniaxial_strain_12": [
+       5.7974512832417435,
+       6.351666335337728,
+       10.488891169961992,
+       22.346722041728157,
+       41.37094389854025,
+       59.84095070325638,
+       67.56155674039827,
+       59.84095070325638,
+       41.370943898540276,
+       22.34672204172818,
+       10.488891169962,
+       6.351666335337737
+      ],
+      "D_K12": 0.9109262936157142,
+      "D_K_dense": 0.9109338987988918,
+      "E_young_12": [
+       5.702913143769615,
+       5.724961899195663,
+       6.043681021342458,
+       7.382831339383669,
+       11.721828103822222,
+       27.89572365793542,
+       66.45984090665928,
+       27.895723657935417,
+       11.72182810382225,
+       7.382831339383684,
+       6.04368102134247,
+       5.72496189919567
+      ],
+      "D_E12": 0.7795690049678009,
+      "D_E_dense": 0.7753809845656836,
+      "K_minmax_dense": [
+       5.7974512832417435,
+       67.56155674039827
+      ],
+      "E_minmax_dense": [
+       5.7028881252492045,
+       66.45984090665928
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 100
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        5.6242855474455205,
+        2.3600970444944025,
+        -4.388156504830931e-14
+       ],
+       [
+        2.3600970444944025,
+        67.32330746607295,
+        -1.6371452804531117e-14
+       ],
+       [
+        -4.388156504830931e-14,
+        -1.6371452804531117e-14,
+        2.6251358402454916
+       ]
+      ],
+      "binary_volume": 0.384,
+      "mesh": "200x200",
+      "K_uniaxial_strain_12": [
+       5.6242855474455205,
+       6.149407848945337,
+       10.225255608937118,
+       22.042082615872246,
+       41.07476656825085,
+       59.58232821912962,
+       67.32330746607295,
+       59.58232821912966,
+       41.07476656825094,
+       22.042082615872374,
+       10.225255608937246,
+       6.149407848945423
+      ],
+      "D_K12": 0.9220627781578372,
+      "D_K_dense": 0.9220713501611905,
+      "E_young_12": [
+       5.541549593597171,
+       5.550205772282792,
+       5.830879183781909,
+       7.094576575233224,
+       11.25986826111654,
+       27.06310678962211,
+       66.33294913301124,
+       27.06310678962223,
+       11.259868261116715,
+       7.094576575233374,
+       5.8308791837820415,
+       5.550205772282878
+      ],
+      "D_E12": 0.7864024524297517,
+      "D_E_dense": 0.7817078893840571,
+      "K_minmax_dense": [
+       5.6242855474455205,
+       67.32330746607295
+      ],
+      "E_minmax_dense": [
+       5.539136306995895,
+       66.33294913301124
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 5.624285547379694,
+        "vCv": 5.6242855474455205,
+        "rel_diff": 1.1703967524826799e-11
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 59.58232821917428,
+        "vCv": 59.58232821912966,
+        "rel_diff": 7.489147393103684e-13
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 200
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        5.577477647728528,
+        2.31101482078075,
+        -9.112992478688131e-13
+       ],
+       [
+        2.31101482078075,
+        67.25273813730125,
+        -2.856718767790811e-13
+       ],
+       [
+        -9.112992478688131e-13,
+        -2.856718767790811e-13,
+        2.593107497748686
+       ]
+      ],
+      "binary_volume": 0.384,
+      "mesh": "300x300",
+      "K_uniaxial_strain_12": [
+       5.577477647728528,
+       6.094201948488098,
+       10.152088491531613,
+       21.956168854395305,
+       40.9897187363185,
+       59.50654431748129,
+       67.25273813730125,
+       59.50654431748195,
+       40.98971873632006,
+       21.956168854397706,
+       10.152088491534228,
+       6.094201948489839
+      ],
+      "D_K12": 0.9251360243573733,
+      "D_K_dense": 0.9251449238770701,
+      "E_young_12": [
+       5.498063936855303,
+       5.502984981655812,
+       5.773178852455193,
+       7.016265285550713,
+       11.133908367778082,
+       26.832584315122137,
+       66.29517455046314,
+       26.832584315124805,
+       11.133908367781403,
+       7.0162652855538,
+       5.773178852457924,
+       5.5029849816575975
+      ],
+      "D_E12": 0.7882627217788765,
+      "D_E_dense": 0.7834189284837372,
+      "K_minmax_dense": [
+       5.577477647728528,
+       67.25273813730125
+      ],
+      "E_minmax_dense": [
+       5.4942977748400255,
+       66.29517455046314
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 300
+      }
+     }
+    }
+   },
+   "simp_komega": {
+    "label": "simp_komega",
+    "source_label": "isostiff_binsup_l025",
+    "name": "SIMP-KOmega",
+    "role": "context",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.3508,
+    "binary_volume_used_for_specific": 0.3508,
+    "specific_K_uniaxial_strain_12": [
+     77.53594848687548,
+     91.33209438424126,
+     118.92438617897253,
+     132.72053207633735,
+     118.9243861789699,
+     91.33209438423665,
+     77.53594848687018,
+     91.3320943842367,
+     118.92438617896984,
+     132.72053207633735,
+     118.92438617897253,
+     91.33209438424127
+    ],
+    "specific_E_young_12": [
+     14.389437002444824,
+     18.508612140563375,
+     43.29779765006132,
+     131.07288228507275,
+     43.29779765005695,
+     18.508612140561972,
+     14.389437002443842,
+     18.508612140561972,
+     43.29779765005686,
+     131.07288228507275,
+     43.29779765006134,
+     18.508612140563393
+    ],
+    "D_K": 0.18934790471212146,
+    "D_K_dense": 0.18932491947124322,
+    "D_E": 0.7535337309857975,
+    "D_E_dense": 0.7351911727110284,
+    "D_K_by_refinement": {
+     "x1": 0.1886313849767242,
+     "x2": 0.18934790471212146,
+     "x3": 0.18954958979217476
+    },
+    "D_E_by_refinement": {
+     "x1": 0.7462778244738641,
+     "x2": 0.7535337309857975,
+     "x3": 0.7556643907672638
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        27.772691286128925,
+        25.00650372858732,
+        1.0025072861458058e-15
+       ],
+       [
+        25.00650372858732,
+        27.772691286128474,
+        1.7480009940151512e-15
+       ],
+       [
+        1.0025072861458058e-15,
+        1.7480009940151512e-15,
+        21.052450987780222
+       ]
+      ],
+      "binary_volume": 0.3508,
+      "mesh": "100x100",
+      "K_uniaxial_strain_12": [
+       27.772691286128925,
+       32.690030588381276,
+       42.52470919288596,
+       47.44204849513824,
+       42.52470919288574,
+       32.690030588380885,
+       27.772691286128474,
+       32.6900305883809,
+       42.52470919288572,
+       47.44204849513824,
+       42.52470919288596,
+       32.69003058838128
+      ],
+      "D_K12": 0.1886313849767242,
+      "D_K_dense": 0.18860882998108996,
+      "E_young_12": [
+       5.256860094782323,
+       6.756398387678772,
+       15.731110147286692,
+       46.84162895435134,
+       15.731110147286332,
+       6.756398387678647,
+       5.256860094782237,
+       6.756398387678648,
+       15.731110147286305,
+       46.841628954351336,
+       15.731110147286692,
+       6.756398387678778
+      ],
+      "D_E12": 0.7462778244738641,
+      "D_E_dense": 0.7286983474386941,
+      "K_minmax_dense": [
+       27.772691286128474,
+       47.44204849513824
+      ],
+      "E_minmax_dense": [
+       5.256860094782237,
+       46.84162895435134
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 100
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        27.199610729195918,
+        24.54628758843402,
+        -2.2234261667578154e-15
+       ],
+       [
+        24.54628758843402,
+        27.19961072919406,
+        2.4493423374631685e-16
+       ],
+       [
+        -2.2234261667578154e-15,
+        2.4493423374631685e-16,
+        20.685413493564635
+       ]
+      ],
+      "binary_volume": 0.3508,
+      "mesh": "200x200",
+      "K_uniaxial_strain_12": [
+       27.199610729195918,
+       32.03929870999183,
+       41.718674671583564,
+       46.55836265237914,
+       41.71867467158264,
+       32.03929870999022,
+       27.19961072919406,
+       32.039298709990234,
+       41.71867467158262,
+       46.558362652379145,
+       41.718674671583564,
+       32.03929870999184
+      ],
+      "D_K12": 0.18934790471212146,
+      "D_K_dense": 0.18932491947124322,
+      "E_young_12": [
+       5.047814500457644,
+       6.492821138909632,
+       15.18886741564151,
+       45.98036710560352,
+       15.188867415639978,
+       6.4928211389091395,
+       5.047814500457299,
+       6.4928211389091395,
+       15.188867415639946,
+       45.98036710560352,
+       15.18886741564152,
+       6.492821138909638
+      ],
+      "D_E12": 0.7535337309857975,
+      "D_E_dense": 0.7351911727110284,
+      "K_minmax_dense": [
+       27.19961072919406,
+       46.558362652379145
+      ],
+      "E_minmax_dense": [
+       5.047814500457299,
+       45.98036710560352
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 27.199610728812566,
+        "vCv": 27.199610729195918,
+        "rel_diff": 1.4094025852575943e-11
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 32.03929871001662,
+        "vCv": 32.039298709990234,
+        "rel_diff": 8.23440363585304e-13
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 200
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        27.045173808692613,
+        24.423059245388075,
+        -6.41997653021559e-14
+       ],
+       [
+        24.423059245388075,
+        27.045173808689263,
+        -6.725873589100982e-14
+       ],
+       [
+        -6.41997653021559e-14,
+        -6.725873589100982e-14,
+        20.586591268945405
+       ]
+      ],
+      "binary_volume": 0.3508,
+      "mesh": "300x300",
+      "K_uniaxial_strain_12": [
+       27.045173808692613,
+       31.86405730551582,
+       41.50182429916214,
+       46.32070779598479,
+       41.501824299160475,
+       31.86405730551291,
+       27.045173808689263,
+       31.864057305513064,
+       41.501824299160674,
+       46.320707795985044,
+       41.501824299162365,
+       31.864057305515956
+      ],
+      "D_K12": 0.18954958979217476,
+      "D_K_dense": 0.18952648227313554,
+      "E_young_12": [
+       4.990006882307665,
+       6.419926087300568,
+       15.038939772034803,
+       45.748673871127245,
+       15.038939772032007,
+       6.419926087299681,
+       4.990006882307046,
+       6.419926087299685,
+       15.038939772032013,
+       45.7486738711275,
+       15.038939772034823,
+       6.419926087300574
+      ],
+      "D_E12": 0.7556643907672638,
+      "D_E_dense": 0.7370934657861445,
+      "K_minmax_dense": [
+       27.045173808689263,
+       46.320707795985044
+      ],
+      "E_minmax_dense": [
+       4.990006882307046,
+       45.7486738711275
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 300
+      }
+     }
+    }
+   },
+   "voronoi_foam": {
+    "label": "voronoi_foam",
+    "source_label": "voronoi_binsup_l025",
+    "name": "Voronoi",
+    "role": "context",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.3509000000006898,
+    "binary_volume_used_for_specific": 0.3509,
+    "specific_K_uniaxial_strain_12": [
+     87.55489708685614,
+     90.13923577797729,
+     83.29729175494266,
+     72.41247343772424,
+     65.10682102372887,
+     64.49322505267683,
+     67.18598302514962,
+     67.75811069746202,
+     64.90096004664258,
+     62.93021732657344,
+     67.07940337713528,
+     77.39209402204136
+    ],
+    "specific_E_young_12": [
+     57.858855599171974,
+     68.4068061386022,
+     44.86468276552467,
+     30.439497368934948,
+     27.49097128686155,
+     33.10910102873821,
+     46.77884167168367,
+     51.64355630662552,
+     37.85841745878386,
+     28.3674915977986,
+     27.467403781448272,
+     35.89675728673161
+    ],
+    "D_K": 0.12243165646060704,
+    "D_K_dense": 0.1224316584134063,
+    "D_E": 0.29514977065487746,
+    "D_E_dense": 0.2951744512506181,
+    "D_K_by_refinement": {
+     "x1": 0.12324966604459421,
+     "x2": 0.12243165646060704,
+     "x3": 0.12219261932075336
+    },
+    "D_E_by_refinement": {
+     "x1": 0.2905057117093443,
+     "x2": 0.29514977065487746,
+     "x3": 0.29648115885619114
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        31.464084818289997,
+        13.819444087452577,
+        2.5186557296121688
+       ],
+       [
+        13.819444087452577,
+        24.074624045357414,
+        -0.8091915918314083
+       ],
+       [
+        2.5186557296121688,
+        -0.8091915918314083,
+        3.504925635794572
+       ]
+      ],
+      "binary_volume": 0.3509000000006898,
+      "mesh": "100x100",
+      "K_uniaxial_strain_12": [
+       31.464084818289997,
+       32.397309651573515,
+       29.935637003083276,
+       26.008789033213475,
+       23.35890629633085,
+       23.11584858165917,
+       24.074624045357414,
+       24.288384764164547,
+       23.280027876263777,
+       22.589860757651948,
+       24.092757942443942,
+       27.805845193506606
+      ],
+      "D_K12": 0.12324966604459421,
+      "D_K_dense": 0.12324966797807424,
+      "E_young_12": [
+       20.972462085721578,
+       24.744334403476564,
+       16.366905867598025,
+       11.14659538870147,
+       10.057695784547109,
+       12.054917013360814,
+       16.894288632650028,
+       18.632197328450395,
+       13.783389464339843,
+       10.385075831652998,
+       10.0635497069609,
+       13.110456716507185
+      ],
+      "D_E12": 0.2905057117093443,
+      "D_E_dense": 0.2905250333055646,
+      "K_minmax_dense": [
+       22.581948670321005,
+       32.50557368497278
+      ],
+      "E_minmax_dense": [
+       9.839593589809434,
+       25.408879538382447
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 100
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        30.72301338777782,
+        13.627546382152453,
+        2.453786921862884
+       ],
+       [
+        13.627546382152453,
+        23.575561443525004,
+        -0.7901250871614807
+       ],
+       [
+        2.453786921862884,
+        -0.7901250871614807,
+        3.3574581956940954
+       ]
+      ],
+      "binary_volume": 0.3509000000006898,
+      "mesh": "200x200",
+      "K_uniaxial_strain_12": [
+       30.72301338777782,
+       31.62985783449223,
+       29.22901967680938,
+       25.40953692929744,
+       22.84598349722646,
+       22.6306726709843,
+       23.575561443525004,
+       23.77632104373942,
+       22.77374688036688,
+       22.08221325989462,
+       23.53816264503677,
+       27.156885792334315
+      ],
+      "D_K12": 0.12243165646060704,
+      "D_K_dense": 0.1224316584134063,
+      "E_young_12": [
+       20.302672429749446,
+       24.003948274035515,
+       15.743017182422607,
+       10.681219626759273,
+       9.646581824559718,
+       11.617983550984237,
+       16.4146955425938,
+       18.121723907994895,
+       13.284518686287257,
+       9.95415280166753,
+       9.638311986910198,
+       12.59617213191412
+      ],
+      "D_E12": 0.29514977065487746,
+      "D_E_dense": 0.2951744512506181,
+      "K_minmax_dense": [
+       22.0756940139604,
+       31.736229836664368
+      ],
+      "E_minmax_dense": [
+       9.422354528216541,
+       24.676173165128887
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 30.723013387852653,
+        "vCv": 30.72301338777782,
+        "rel_diff": 2.4357754229936392e-12
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 23.776321044105522,
+        "vCv": 23.77632104373942,
+        "rel_diff": 1.5397823372809485e-11
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 200
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        30.502685277134194,
+        13.570167850952693,
+        2.4346319016264952
+       ],
+       [
+        13.570167850952693,
+        23.425600027423872,
+        -0.7843066264291731
+       ],
+       [
+        2.4346319016264952,
+        -0.7843066264291731,
+        3.315031719991306
+       ]
+      ],
+      "binary_volume": 0.3509000000006898,
+      "mesh": "300x300",
+      "K_uniaxial_strain_12": [
+       30.502685277134194,
+       31.402125444466726,
+       29.020012086289498,
+       25.232512246804497,
+       22.69378692291763,
+       22.485507294952747,
+       23.425600027423872,
+       23.62286455827212,
+       22.623022235777473,
+       21.931861696409843,
+       23.373882322115946,
+       26.96411763075269
+      ],
+      "D_K12": 0.12219261932075336,
+      "D_K_dense": 0.12219262131191506,
+      "E_young_12": [
+       20.103878488728313,
+       23.785334754702834,
+       15.562353560251953,
+       10.546902889991934,
+       9.527274909186838,
+       11.489525484541732,
+       16.270967392540783,
+       17.96973162955288,
+       13.139373398758375,
+       9.829741552650791,
+       9.515310064480007,
+       12.446033094766719
+      ],
+      "D_E12": 0.29648115885619114,
+      "D_E_dense": 0.2965072856559329,
+      "K_minmax_dense": [
+       21.925701873766798,
+       31.507784949384476
+      ],
+      "E_minmax_dense": [
+       9.301857048829437,
+       24.458621567636975
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 300
+      }
+     }
+    }
+   },
+   "crax_wu": {
+    "label": "crax_wu",
+    "source_label": "v7b_bin_support",
+    "name": "CRAX-WU",
+    "role": "context",
+    "protocol": "x2 block replication (the rose's res-200 discretization)",
+    "binary_volume_raster": 0.3538993059692024,
+    "binary_volume_used_for_specific": 0.352,
+    "specific_K_uniaxial_strain_12": [
+     147.08768815336234,
+     135.01397893063773,
+     105.18422227082499,
+     69.76387767752009,
+     41.74785034928035,
+     27.974464356802883,
+     27.961687057631938,
+     38.20888964961263,
+     56.63889030057855,
+     82.48598551578067,
+     112.32851947476442,
+     137.50166147608854
+    ],
+    "specific_E_young_12": [
+     93.97546719348234,
+     90.59916191155273,
+     47.78866998949195,
+     25.332775417154302,
+     17.198476299742175,
+     15.0276984689946,
+     16.501129287346387,
+     21.987115429577408,
+     32.6556130099002,
+     45.8149240821715,
+     55.92530648201977,
+     69.19154893669386
+    ],
+    "D_K": 0.5927875322727141,
+    "D_K_dense": 0.5927869976697829,
+    "D_E": 0.6339682509004012,
+    "D_E_dense": 0.6339845914467793,
+    "D_K_by_refinement": {
+     "x1": 0.5802259469948082,
+     "x2": 0.5927875322727141,
+     "x3": 0.5965260572245416
+    },
+    "D_E_by_refinement": {
+     "x1": 0.6217703888385477,
+     "x2": 0.6339682509004012,
+     "x3": 0.6376787938018074
+    },
+    "per_refinement": {
+     "x1": {
+      "C_voigt_per_unit_area": [
+       [
+        53.07161106438941,
+        13.567678790866008,
+        -0.37097433112112704
+       ],
+       [
+        13.567678790866008,
+        10.47154699897155,
+        -2.033030177301002
+       ],
+       [
+        -0.37097433112112704,
+        -2.033030177301002,
+        5.172896313360892
+       ]
+      ],
+      "binary_volume": 0.3538993059692024,
+      "mesh": "100x100",
+      "K_uniaxial_strain_12": [
+       53.07161106438941,
+       48.75337346010616,
+       38.11256701029441,
+       25.438520716212015,
+       15.373152392285267,
+       10.421253191309495,
+       10.47154699897155,
+       14.264640285031842,
+       20.97639292779724,
+       30.246529733056256,
+       40.83704237520598,
+       49.717995383228086
+      ],
+      "D_K12": 0.5802259469948082,
+      "D_K_dense": 0.5802253179480109,
+      "E_young_12": [
+       34.42042863676991,
+       33.29453031620328,
+       17.973167753710605,
+       9.627300830392612,
+       6.55323434838149,
+       5.7248700031652175,
+       6.276420446961127,
+       8.342199459009306,
+       12.35061315098304,
+       17.26962401115309,
+       20.98566274202108,
+       25.724914023853565
+      ],
+      "D_E12": 0.6217703888385477,
+      "D_E_dense": 0.6217772268896476,
+      "K_minmax_dense": [
+       9.895008659507393,
+       53.08105662027635
+      ],
+      "E_minmax_dense": [
+       5.721044375798534,
+       36.844508712452544
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 100,
+       "nely": 100
+      }
+     },
+     "x2": {
+      "C_voigt_per_unit_area": [
+       [
+        51.77486622998354,
+        13.157784489711034,
+        -0.33237070391358303
+       ],
+       [
+        13.157784489711034,
+        9.842513844286442,
+        -1.9067202756202857
+       ],
+       [
+        -0.33237070391358303,
+        -1.9067202756202857,
+        4.812738658597915
+       ]
+      ],
+      "binary_volume": 0.3538993059692024,
+      "mesh": "200x200",
+      "K_uniaxial_strain_12": [
+       51.77486622998354,
+       47.524920583584475,
+       37.024846239330394,
+       24.556884942487066,
+       14.695243322946682,
+       9.847011453594614,
+       9.842513844286442,
+       13.449529156663644,
+       19.93688938580365,
+       29.035066901554792,
+       39.539638855117076,
+       48.40058483958317
+      ],
+      "D_K12": 0.5927875322727141,
+      "D_K_dense": 0.5927869976697829,
+      "E_young_12": [
+       33.079364452105786,
+       31.89090499286656,
+       16.821611836301166,
+       8.917136946838314,
+       6.053863657509245,
+       5.289749861086099,
+       5.808397509145928,
+       7.739464631211247,
+       11.49477577948487,
+       16.12685327692437,
+       19.685707881670957,
+       24.35542522571624
+      ],
+      "D_E12": 0.6339682509004012,
+      "D_E_dense": 0.6339845914467793,
+      "K_minmax_dense": [
+       9.314647579328383,
+       51.78249473061335
+      ],
+      "E_minmax_dense": [
+       5.28662694436745,
+       35.524198220366756
+      ],
+      "driver_check": [
+       {
+        "deg": 0,
+        "driver_reaction_over_amp_per_area": 51.77486622973989,
+        "vCv": 51.77486622998354,
+        "rel_diff": 4.705856757019299e-12
+       },
+       {
+        "deg": 105,
+        "driver_reaction_over_amp_per_area": 13.449529156678953,
+        "vCv": 13.449529156663644,
+        "rel_diff": 1.1382289345323741e-12
+       }
+      ],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 200,
+       "nely": 200
+      }
+     },
+     "x3": {
+      "C_voigt_per_unit_area": [
+       [
+        51.38446881120382,
+        13.03826918798012,
+        -0.32164257598657997
+       ],
+       [
+        13.03826918798012,
+        9.660210347552798,
+        -1.8703210710761122
+       ],
+       [
+        -0.32164257598657997,
+        -1.8703210710761122,
+        4.711355730569176
+       ]
+      ],
+      "binary_volume": 0.3538993059692024,
+      "mesh": "300x300",
+      "K_uniaxial_strain_12": [
+       51.38446881120382,
+       47.15641924088042,
+       36.70269585343645,
+       24.299696467185704,
+       14.499371702568745,
+       9.68095653824856,
+       9.660210347552798,
+       13.214115104353446,
+       19.63715902666748,
+       28.683623761311075,
+       39.158093339450815,
+       48.007187968900894
+      ],
+      "D_K12": 0.5965260572245416,
+      "D_K_dense": 0.5965255683277646,
+      "E_young_12": [
+       32.671296210850834,
+       31.477556353713446,
+       16.49370263049759,
+       8.715321424784298,
+       5.911002005450613,
+       5.16426036283233,
+       5.672497583507126,
+       7.5640683997577565,
+       11.24770884992957,
+       15.801852571514567,
+       19.315248171542603,
+       23.954098556945105
+      ],
+      "D_E12": 0.6376787938018074,
+      "D_E_dense": 0.6376979568370105,
+      "K_minmax_dense": [
+       9.1463950581354,
+       51.391627910374154
+      ],
+      "E_minmax_dense": [
+       5.161264959761003,
+       35.12405034165804
+      ],
+      "driver_check": [],
+      "element": {
+       "E0": 210.0,
+       "nu": 0.3,
+       "Emin": 2.1e-07,
+       "penal": 3.0,
+       "nelx": 300,
+       "nely": 300
+      }
+     }
+    }
+   }
+  },
+  "controls": {
+   "mirror_squashed_honeycomb_transposed_raster": {
+    "max_rel_diff_K_T_phi_vs_K_90_minus_phi": 3.8984260104162327e-13
+   },
+   "homogeneous_solid": {
+    "C": [
+     [
+      282.6923079750009,
+      121.15384627500039,
+      -4.0518713219374154e-15
+     ],
+     [
+      121.15384627500039,
+      282.6923079750006,
+      7.50239508352956e-15
+     ],
+     [
+      -4.0518713219374154e-15,
+      7.50239508352956e-15,
+      80.76923085000008
+     ]
+    ],
+    "C_exact": [
+     [
+      282.6923076923077,
+      121.15384615384615,
+      0
+     ],
+     [
+      121.15384615384615,
+      282.6923076923077,
+      0
+     ],
+     [
+      0,
+      0,
+      80.76923076923076
+     ]
+    ],
+    "max_rel_err": 1.0000032835662188e-09,
+    "D_K_dense": 5.82605627568309e-16,
+    "D_E_dense": 1.4540860889306176e-15,
+    "driver_check": [
+     {
+      "deg": 0,
+      "driver_reaction_over_amp_per_area": 282.6923079750004,
+      "vCv": 282.6923079750009,
+      "rel_diff": 1.8097088435547853e-15
+     },
+     {
+      "deg": 105,
+      "driver_reaction_over_amp_per_area": 282.6923079750005,
+      "vCv": 282.69230797500063,
+      "rel_diff": 4.021575207899527e-16
+     }
+    ]
+   },
+   "regular_hexagon_positive_control": {
+    "expectation": "six-fold symmetry => in-plane elastic isotropy, D_K = D_E = 0 for the ideal lattice",
+    "D_K_by_refinement": {
+     "x1": 0.0012280553941810158,
+     "x2": 0.0032479722776291835,
+     "x3": 0.0037158506557995715
+    },
+    "D_E_by_refinement": {
+     "x1": 0.0014966100537623496,
+     "x2": 0.003534943982149931,
+     "x3": 0.004102399601995712
+    },
+    "C_x2": [
+     [
+      31.274172149162013,
+      20.907898555994915,
+      -1.2077150480108654e-13
+     ],
+     [
+      20.907898555994915,
+      30.989192126049577,
+      6.737207231566601e-14
+     ],
+     [
+      -1.2077150480108654e-13,
+      6.737207231566601e-14,
+      5.1362943791775715
+     ]
+    ],
+    "isotropy_residual_x2": {
+     "C11_minus_C22_over_C11": 0.009112312286100642,
+     "C66_minus_half_(C11_minus_C12)_over_C66": -0.00911988565061133,
+     "C16_over_C11": -3.861701093959176e-15,
+     "C26_over_C11": 2.1542399905690626e-15
+    }
+   }
+  }
+ },
+ "calibration": {
+  "generator": "log X[:, j] = log mu + S^1/2 z_j, S = observed log-scale covariance across angles, true arithmetic direction means exp(D_true * observed profile shape)",
+  "trials": 300,
+  "B": 2000,
+  "single_design": [
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "work",
+    "D_true": 0.02,
+    "f=1": {
+     "two_sided_95": 0.99,
+     "upper95": 1.0,
+     "lower95": 0.9833333333333333
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.9966666666666667,
+     "upper95": 1.0,
+     "lower95": 0.99
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.9933333333333333,
+     "upper95": 0.98,
+     "lower95": 0.9966666666666667
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "work",
+    "D_true": 0.05,
+    "f=1": {
+     "two_sided_95": 0.98,
+     "upper95": 0.9966666666666667,
+     "lower95": 0.97
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.9933333333333333,
+     "upper95": 0.9966666666666667,
+     "lower95": 0.98
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.92,
+     "upper95": 0.9,
+     "lower95": 0.9966666666666667
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "work",
+    "D_true": 0.1,
+    "f=1": {
+     "two_sided_95": 0.96,
+     "upper95": 0.9333333333333333,
+     "lower95": 0.96
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.97,
+     "upper95": 0.9366666666666666,
+     "lower95": 0.9733333333333334
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.8833333333333333,
+     "upper95": 0.8533333333333334,
+     "lower95": 0.9833333333333333
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "work",
+    "D_true": 0.2,
+    "f=1": {
+     "two_sided_95": 0.9,
+     "upper95": 0.9333333333333333,
+     "lower95": 0.9233333333333333
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.93,
+     "upper95": 0.94,
+     "lower95": 0.94
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.8833333333333333,
+     "upper95": 0.8933333333333333,
+     "lower95": 0.9633333333333334
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "peak",
+    "D_true": 0.02,
+    "f=1": {
+     "two_sided_95": 0.9666666666666667,
+     "upper95": 0.95,
+     "lower95": 0.97
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.98,
+     "upper95": 0.96,
+     "lower95": 0.9833333333333333
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.8333333333333334,
+     "upper95": 0.82,
+     "lower95": 0.9966666666666667
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "peak",
+    "D_true": 0.05,
+    "f=1": {
+     "two_sided_95": 0.9166666666666666,
+     "upper95": 0.9233333333333333,
+     "lower95": 0.95
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.9566666666666667,
+     "upper95": 0.93,
+     "lower95": 0.9566666666666667
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.87,
+     "upper95": 0.86,
+     "lower95": 0.97
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "peak",
+    "D_true": 0.1,
+    "f=1": {
+     "two_sided_95": 0.9066666666666666,
+     "upper95": 0.92,
+     "lower95": 0.9433333333333334
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.9366666666666666,
+     "upper95": 0.9266666666666666,
+     "lower95": 0.96
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.8966666666666666,
+     "upper95": 0.89,
+     "lower95": 0.9566666666666667
+    }
+   },
+   {
+    "design": "CRAX-WOmega covariance",
+    "quantity": "peak",
+    "D_true": 0.2,
+    "f=1": {
+     "two_sided_95": 0.9,
+     "upper95": 0.9066666666666666,
+     "lower95": 0.9433333333333334
+    },
+    "f=t/z=1.087": {
+     "two_sided_95": 0.9233333333333333,
+     "upper95": 0.93,
+     "lower95": 0.95
+    },
+    "basic(reflected), f=1": {
+     "two_sided_95": 0.9,
+     "upper95": 0.8933333333333333,
+     "lower95": 0.95
+    }
+   }
+  ],
+  "paired_size_alpha_0.05": [
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "work",
+    "D_crax_womega_true": 0.05,
+    "D_ref_true": 0.05,
+    "meaning": "size (H0 true)",
+    "f=1": 0.05,
+    "f=t/z=1.087": 0.04
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "work",
+    "D_crax_womega_true": 0.1,
+    "D_ref_true": 0.1,
+    "meaning": "size (H0 true)",
+    "f=1": 0.07333333333333333,
+    "f=t/z=1.087": 0.06
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "work",
+    "D_crax_womega_true": 0.2,
+    "D_ref_true": 0.2,
+    "meaning": "size (H0 true)",
+    "f=1": 0.08,
+    "f=t/z=1.087": 0.05333333333333334
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "work",
+    "D_crax_womega_true": 0.1,
+    "D_ref_true": 0.19,
+    "meaning": "power",
+    "f=1": 0.91,
+    "f=t/z=1.087": 0.89
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "peak",
+    "D_crax_womega_true": 0.05,
+    "D_ref_true": 0.05,
+    "meaning": "size (H0 true)",
+    "f=1": 0.03333333333333333,
+    "f=t/z=1.087": 0.02
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "peak",
+    "D_crax_womega_true": 0.1,
+    "D_ref_true": 0.1,
+    "meaning": "size (H0 true)",
+    "f=1": 0.06,
+    "f=t/z=1.087": 0.04
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "peak",
+    "D_crax_womega_true": 0.2,
+    "D_ref_true": 0.2,
+    "meaning": "size (H0 true)",
+    "f=1": 0.05,
+    "f=t/z=1.087": 0.04
+   },
+   {
+    "pair": "CRAX-WOmega vs squashed honeycomb covariance (paired)",
+    "quantity": "peak",
+    "D_crax_womega_true": 0.1,
+    "D_ref_true": 0.19,
+    "meaning": "power",
+    "f=1": 1.0,
+    "f=t/z=1.087": 1.0
+   }
+  ]
+ },
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ],
+  "crax_wu": [
+   "WU",
+   "v7b_bin_support"
+  ],
+  "regular_hexagon": [
+   "hex",
+   "hex_binsup_l025"
+  ],
+  "running_bond": [
+   "rb",
+   "rb_binsup_l025"
+  ],
+  "simp_komega": [
+   "isostiff_binsup_l025"
+  ],
+  "squashed_honeycomb": [
+   "hc",
+   "hc_binsup_l025"
+  ],
+  "voronoi_foam": [
+   "voronoi_binsup_l025"
+  ]
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "key": "voronoi_foam",
+  "paper_name": "Voronoi foam",
+  "kind": "canonical",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)"
+  },
+  "solid_fraction_binary": 0.3509,
+  "physical_density_mean": 0.3509,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.351,
+    "physical": 0.351
+  },
+  "specific_value_divisor": 0.3509,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "Voronoi walls of five uniformly random seeds on the torus (generator seed 3), smoothed and thresholded as running bond; support rule at beta 64",
+  "config": null,
+  "used_in": "Figs. 2, 3, 6; SI",
+  "notes": null,
+  "recorded_label": "voronoi_binsup",
+  "unbinarized_recorded_label": "voronoi",
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "solid fractions match SI Table S3 (0.351 binary, 0.351 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "8a46250599182deb4661dccc8b68af4b8b30a6f9ad3ab92353af018f31113f61",
+    "unbinarized_variables.npy": "7179b7117ab34e6d9c5d4c415331c58e43d808d664b4d9b819534488bbc2d51b"
+  }
+}

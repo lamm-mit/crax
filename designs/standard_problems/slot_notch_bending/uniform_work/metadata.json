@@ -1,0 +1,37 @@
+{
+  "problem": "slot_notch_bending",
+  "problem_paper_name": "Slot-notch bending",
+  "variant": "uniform_work",
+  "variant_description": "uniform start, work objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/slot_notch_bending/uniform_work.json",
+  "recorded_run": "suite_tpb_canon_unbiased_v035_64x32_20260913/work",
+  "sha256": {
+    "design.npy": "0c57002e6351ecd6e9fa64177c43a2a480f28841b84f47cf24cef111e3ad6aa7",
+    "physical_density.npy": "0a5de2de8f7e1b3171f7ab5c123f9cc4143de840c0a01949bc5788f776ea7fde"
+  }
+}

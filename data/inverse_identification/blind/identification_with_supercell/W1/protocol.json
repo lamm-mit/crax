@@ -1,0 +1,399 @@
+{
+ "name": "BLG_INV6_SSW-W1",
+ "mode": "invert",
+ "level": "L2",
+ "protocol_class": "GW46",
+ "cfg_sha": "99b16c8fbef95133d92f0a654239572e2020b24dec5fae55dc1c319664b68efb",
+ "protocol_sha": "f115f74c308204f861da287f1c3f81c2e81089427d3edc8be90e6926e930b2e3",
+ "protocol": {
+  "macro_strain": "uniaxial_x",
+  "steps": 46,
+  "stagger_iters": 2,
+  "max_strain": 0.06,
+  "res": 100,
+  "l_frac": 0.025,
+  "damage_solve_mode": "projected_adjoint"
+ },
+ "physics_source": "configs/optimization/crax_wu_lv.json",
+ "design": {
+  "label": "crax_womega",
+  "source_label": "mload2b_bin_support",
+  "path": "designs/crax_womega/design.npy",
+  "npy_md5": "b574e3790178efe86acdd13e1b61a668",
+  "beta": 1024.0,
+  "mean_rho": 0.35709976758303086,
+  "rho_md5": "b50c56e73b8c42d926a5598a1642d4dd",
+  "filter_rmin_cfg": null,
+  "filter_rmin_used": 2.5
+ },
+ "kl_model": {
+  "model": "full",
+  "correlation_length": 0.15,
+  "energy": 0.99,
+  "max_modes": 256,
+  "strength_cov": 0.25,
+  "toughness_cov": 0.25,
+  "cross_correlation": 0.75
+ },
+ "jax": "0.6.2",
+ "jaxlib": "0.6.2",
+ "devices": [
+  {
+   "id": 0,
+   "platform": "gpu",
+   "kind": "NVIDIA H100 80GB HBM3"
+  }
+ ],
+ "XLA_FLAGS": "",
+ "xla_flags_from_config": "",
+ "material_env_at_start": {},
+ "crax_data_root_env": null,
+ "hostname": "redacted",
+ "slurm_job_id": "25365226",
+ "data_root": "crax-fem-runs",
+ "updated": "2026-10-10T17:07:08-04:00",
+ "problem": {
+  "class": "PeriodicCellTopOpt",
+  "nelx": 100,
+  "nely": 100,
+  "h": 0.01,
+  "l": 0.025,
+  "E0": 210.0,
+  "Gc0": 0.0008,
+  "strength0": 0.32,
+  "nu": 0.3,
+  "Emin": 2.1e-07,
+  "Gcmin": 4e-05,
+  "strength_min": 0.0064,
+  "kres": 1e-09,
+  "penal_E": 3.0,
+  "penal_Gc": 3.0,
+  "penal_strength": 3.0,
+  "damage_solve_mode": "projected_adjoint",
+  "damage_gradient_mode": "hard",
+  "soft_history": false,
+  "soft_drive": false,
+  "soft_irreversibility": false,
+  "soft_clip": false,
+  "linear_solve_ad_mode": "implicit",
+  "remat_load_steps": false,
+  "steps": 46,
+  "stagger_iters": 2,
+  "max_uy": 0.06,
+  "rmin": 2.5,
+  "pfczm_softening": "linear",
+  "pfczm_damage_newton_iters": 4,
+  "damage_ste_tau": 0.001,
+  "u_preconditioner": "jacobi",
+  "d_preconditioner": "jacobi",
+  "macro_strain_spec": "uniaxial_x",
+  "macro_strain_voigt": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "l_ch": 1.640625
+ },
+ "variant": "blind_l2_multiset_v1",
+ "tiles": 1,
+ "field_grid": 100,
+ "noise_bank_sha": "fb39a7a88ce3d454368f23fe1f92d8e444af541659130485e35baf4e632f7453",
+ "obs_sha": "6070ec79e30c8c10b22c7b295d1acf27d2d8330d63caf16a08fbff70d142dc8f",
+ "model_pool": {
+  "ids": [
+   [
+    545252,
+    0
+   ],
+   [
+    545252,
+    1
+   ],
+   [
+    545252,
+    2
+   ],
+   [
+    545252,
+    3
+   ],
+   [
+    545252,
+    4
+   ],
+   [
+    545252,
+    5
+   ],
+   [
+    545252,
+    6
+   ],
+   [
+    545252,
+    7
+   ],
+   [
+    545252,
+    8
+   ],
+   [
+    545252,
+    9
+   ],
+   [
+    545252,
+    10
+   ],
+   [
+    545252,
+    11
+   ],
+   [
+    545252,
+    12
+   ],
+   [
+    545252,
+    13
+   ],
+   [
+    545252,
+    14
+   ],
+   [
+    545252,
+    15
+   ],
+   [
+    545253,
+    0
+   ],
+   [
+    545253,
+    1
+   ],
+   [
+    545253,
+    2
+   ],
+   [
+    545253,
+    3
+   ],
+   [
+    545253,
+    4
+   ],
+   [
+    545253,
+    5
+   ],
+   [
+    545253,
+    6
+   ],
+   [
+    545253,
+    7
+   ],
+   [
+    545253,
+    8
+   ],
+   [
+    545253,
+    9
+   ],
+   [
+    545253,
+    10
+   ],
+   [
+    545253,
+    11
+   ],
+   [
+    545253,
+    12
+   ],
+   [
+    545253,
+    13
+   ],
+   [
+    545253,
+    14
+   ],
+   [
+    545253,
+    15
+   ]
+  ],
+  "validation_ids": [
+   [
+    646262,
+    0
+   ],
+   [
+    646262,
+    1
+   ],
+   [
+    646262,
+    2
+   ],
+   [
+    646262,
+    3
+   ],
+   [
+    646262,
+    4
+   ],
+   [
+    646262,
+    5
+   ],
+   [
+    646262,
+    6
+   ],
+   [
+    646262,
+    7
+   ],
+   [
+    646262,
+    8
+   ],
+   [
+    646262,
+    9
+   ],
+   [
+    646262,
+    10
+   ],
+   [
+    646262,
+    11
+   ],
+   [
+    646262,
+    12
+   ],
+   [
+    646262,
+    13
+   ],
+   [
+    646262,
+    14
+   ],
+   [
+    646262,
+    15
+   ],
+   [
+    646263,
+    0
+   ],
+   [
+    646263,
+    1
+   ],
+   [
+    646263,
+    2
+   ],
+   [
+    646263,
+    3
+   ],
+   [
+    646263,
+    4
+   ],
+   [
+    646263,
+    5
+   ],
+   [
+    646263,
+    6
+   ],
+   [
+    646263,
+    7
+   ],
+   [
+    646263,
+    8
+   ],
+   [
+    646263,
+    9
+   ],
+   [
+    646263,
+    10
+   ],
+   [
+    646263,
+    11
+   ],
+   [
+    646263,
+    12
+   ],
+   [
+    646263,
+    13
+   ],
+   [
+    646263,
+    14
+   ],
+   [
+    646263,
+    15
+   ]
+  ]
+ },
+ "standardisation": {
+  "mu": [
+   -3.124698800046063,
+   -7.6979693512497605,
+   -4.978786527370114,
+   -3.589096142229911,
+   -6.185546024073536
+  ],
+  "sd": [
+   0.10214951123611693,
+   0.3479990914416233,
+   0.34619134874835267,
+   0.30917955979583517,
+   0.1326188795067943
+  ],
+  "features": [
+   "log_peak",
+   "log_work",
+   "log_uw50",
+   "log_mean_damage",
+   "log_upeak_soft"
+  ]
+ },
+ "tau": 0.01,
+ "P_ref": 0.04417375279260624,
+ "weight": 1.0,
+ "gpu_model": "NVIDIA H100 80GB HBM3",
+ "blind_code_md5": {
+  "inverse_blind/blind_id.py": "4e1f10729436cd69c2b3deadb9faec35"
+ },
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ]
+ }
+}

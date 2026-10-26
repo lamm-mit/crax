@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/certify.input.schema.json",
+  "title": "crax certify: input",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "description": "A design against reference designs under the certification protocol on held-out realizations, with paired statistics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "design",
+    "references",
+    "mode"
+  ],
+  "properties": {
+    "command": {
+      "const": "certify"
+    },
+    "design": {
+      "$ref": "common.schema.json#/$defs/design"
+    },
+    "references": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/design"
+          },
+          "minItems": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "preset": {
+              "enum": [
+                "paper_uniaxial",
+                "paper_rose"
+              ],
+              "description": "paper_uniaxial and paper_rose: the canonical and SIMP references of the paper's certification tables in table order (running_bond, squashed_honeycomb, voronoi_foam, simp_ku_lv, simp_ku, simp_komega, regular_hexagon), the Holm family of SI Tables S5, S6 and S15."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "preset"
+          ]
+        }
+      ]
+    },
+    "mode": {
+      "enum": [
+        "uniaxial",
+        "rose"
+      ],
+      "description": "uniaxial: strain along direction_deg on certification_uniaxial (48). rose: the 12 directions on certification_rose (16 each). Judge each design on the loading it was designed for."
+    },
+    "direction_deg": {
+      "$ref": "common.schema.json#/$defs/direction_deg"
+    },
+    "model": {
+      "$ref": "common.schema.json#/$defs/model"
+    },
+    "disorder": {
+      "$ref": "common.schema.json#/$defs/disorder"
+    },
+    "realizations": {
+      "description": "Optional subset of the mode's held-out set (exploratory).",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/realizations"
+        }
+      ]
+    },
+    "statistics": {
+      "$ref": "common.schema.json#/$defs/statistics"
+    },
+    "allow_custom_protocol": {
+      "type": "boolean",
+      "default": false
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/protocol"
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "type": "string",
+          "description": "Folder for tables and files; created if missing. Evaluations append one row per simulation (rows.jsonl) and skip completed rows when rerun with the same input."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "protocol"
+        ]
+      },
+      "then": {
+        "required": [
+          "allow_custom_protocol"
+        ],
+        "properties": {
+          "allow_custom_protocol": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

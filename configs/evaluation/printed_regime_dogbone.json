@@ -1,0 +1,59 @@
+{
+  "protocol": "printed_regime_dogbone",
+  "paper": "SI printed-test predictions figure (simulated rows)",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.37,
+    "G0": 0.00300099,
+    "f0": 2.475,
+    "characteristic_length_over_L": 0.1029,
+    "note": "resin-regime constants (l_ch = (1 - nu^2)(K_Ic / f_t)^2 ~ 0.45 mm = 0.103 of a 4.333 mm cell)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "residual_stiffness": 1e-09,
+    "hazard_note": "the length is a fixed physical property of every evaluation; never derive it from the mesh (a design read without its run settings would otherwise fall back to l = 2.5 h = 0.0125 L at resolution 200)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "design_processing": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "native_resolution": 100,
+    "note": "filter and project the design variables on the native grid, then replicate blocks"
+  },
+  "specimen": {
+    "type": "grip tension (dogbone gauge section)",
+    "tiling": [
+      4,
+      38
+    ],
+    "width": 4.38,
+    "height": 38.0,
+    "element_size": 0.01,
+    "flaw": "none (crack nucleates from disorder)"
+  },
+  "loading": {
+    "max_displacement": 2.0,
+    "steps": 160,
+    "sweeps": 6
+  },
+  "realizations": {
+    "seeds": [
+      424242,
+      424243
+    ],
+    "samples_per_seed": 2,
+    "count": 4
+  }
+}

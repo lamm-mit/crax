@@ -1,0 +1,398 @@
+[
+  {
+    "problem": "cantilever_bottom_corner",
+    "variant": "uniform_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_bottom_corner/uniform_peak",
+    "recorded_run": "suite_cantilever_bot_peak_unbiased_v035_64x32_20261009/peak_load"
+  },
+  {
+    "problem": "cantilever_bottom_corner",
+    "variant": "warm_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_bottom_corner/warm_peak",
+    "recorded_run": "suite_cantilever_bot_peak_v035_64x32_20261009/peak_load"
+  },
+  {
+    "problem": "precracked_cantilever",
+    "variant": "uniform_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/precracked_cantilever/uniform_peak",
+    "recorded_run": "suite_cantilever_precracked_peak_unbiased_v035_64x32_20261009/peak_load"
+  },
+  {
+    "problem": "precracked_cantilever",
+    "variant": "warm_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/precracked_cantilever/warm_peak",
+    "recorded_run": "suite_cantilever_precracked_peak_v035_64x32_20261009/peak_load"
+  },
+  {
+    "problem": "precracked_cantilever",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/precracked_cantilever/uniform_work",
+    "recorded_run": "suite_cantilever_precracked_unbiased_v035_64x32_20260915/work"
+  },
+  {
+    "problem": "precracked_cantilever",
+    "variant": "stiffness_twin",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/precracked_cantilever/stiffness_twin",
+    "recorded_run": "suite_cantilever_precracked_v035_64x32_20260915/stiffness"
+  },
+  {
+    "problem": "precracked_cantilever",
+    "variant": "warm_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/precracked_cantilever/warm_work",
+    "recorded_run": "suite_cantilever_precracked_v035_64x32_20260915/work"
+  },
+  {
+    "problem": "cantilever_top_corner",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_top_corner/uniform_work",
+    "recorded_run": "suite_cantilever_unbiased_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "cantilever_bottom_corner",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_bottom_corner/uniform_work",
+    "recorded_run": "suite_cantilever_unbiased_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "cantilever_mid_height",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_mid_height/uniform_work",
+    "recorded_run": "suite_cantilever_unbiased_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "cantilever_bottom_corner",
+    "variant": "stiffness_twin",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_bottom_corner/stiffness_twin",
+    "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/stiffness"
+  },
+  {
+    "problem": "cantilever_mid_height",
+    "variant": "stiffness_twin",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_mid_height/stiffness_twin",
+    "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/stiffness"
+  },
+  {
+    "problem": "cantilever_bottom_corner",
+    "variant": "warm_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/cantilever_bottom_corner/warm_work",
+    "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "cantilever_mid_height",
+    "variant": "warm_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/cantilever_mid_height/warm_work",
+    "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "l_bracket",
+    "variant": "uniform_peak",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/l_bracket/uniform_peak",
+    "recorded_run": "suite_lbracket_winkler_peak_unbiased_v035_48x48_20261009/peak_load"
+  },
+  {
+    "problem": "l_bracket",
+    "variant": "warm_peak",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/l_bracket/warm_peak",
+    "recorded_run": "suite_lbracket_winkler_peak_v035_48x48_20261009/peak_load"
+  },
+  {
+    "problem": "l_bracket",
+    "variant": "uniform_work",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/l_bracket/uniform_work",
+    "recorded_run": "suite_lbracket_winkler_unbiased_v035_48x48_20260913/work"
+  },
+  {
+    "problem": "l_bracket",
+    "variant": "stiffness_twin",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/l_bracket/stiffness_twin",
+    "recorded_run": "suite_lbracket_winkler_v035_48x48_20260913/stiffness"
+  },
+  {
+    "problem": "l_bracket",
+    "variant": "warm_work",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/l_bracket/warm_work",
+    "recorded_run": "suite_lbracket_winkler_v035_48x48_20260913/work"
+  },
+  {
+    "problem": "sent_mixed_mode",
+    "variant": "uniform_peak",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/sent_mixed_mode/uniform_peak",
+    "recorded_run": "suite_shear_mixed_canon_unbiased_v035_48x48_20260913/peak_load"
+  },
+  {
+    "problem": "sent_shear",
+    "variant": "uniform_peak",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/sent_shear/uniform_peak",
+    "recorded_run": "suite_shear_mixed_canon_unbiased_v035_48x48_20260913/peak_load"
+  },
+  {
+    "problem": "sent_mixed_mode",
+    "variant": "uniform_work",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_mixed_mode/uniform_work",
+    "recorded_run": "suite_shear_mixed_canon_unbiased_v035_48x48_20260913/work"
+  },
+  {
+    "problem": "sent_shear",
+    "variant": "uniform_work",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_shear/uniform_work",
+    "recorded_run": "suite_shear_mixed_canon_unbiased_v035_48x48_20260913/work"
+  },
+  {
+    "problem": "sent_mixed_mode",
+    "variant": "warm_peak",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_mixed_mode/warm_peak",
+    "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/peak_load"
+  },
+  {
+    "problem": "sent_shear",
+    "variant": "warm_peak",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_shear/warm_peak",
+    "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/peak_load"
+  },
+  {
+    "problem": "sent_mixed_mode",
+    "variant": "stiffness_twin",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_mixed_mode/stiffness_twin",
+    "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/stiffness"
+  },
+  {
+    "problem": "sent_shear",
+    "variant": "stiffness_twin",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_shear/stiffness_twin",
+    "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/stiffness"
+  },
+  {
+    "problem": "sent_mixed_mode",
+    "variant": "warm_work",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_mixed_mode/warm_work",
+    "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/work"
+  },
+  {
+    "problem": "sent_shear",
+    "variant": "warm_work",
+    "nelx": 48,
+    "nely": 48,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/sent_shear/warm_work",
+    "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/work"
+  },
+  {
+    "problem": "slot_notch_bending",
+    "variant": "warm_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/slot_notch_bending/warm_peak",
+    "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/peak_load"
+  },
+  {
+    "problem": "unnotched_bending",
+    "variant": "warm_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/unnotched_bending/warm_peak",
+    "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/peak_load"
+  },
+  {
+    "problem": "slot_notch_bending",
+    "variant": "stiffness_twin",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/slot_notch_bending/stiffness_twin",
+    "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/stiffness"
+  },
+  {
+    "problem": "unnotched_bending",
+    "variant": "stiffness_twin",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/unnotched_bending/stiffness_twin",
+    "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/stiffness"
+  },
+  {
+    "problem": "slot_notch_bending",
+    "variant": "warm_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/slot_notch_bending/warm_work",
+    "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/work"
+  },
+  {
+    "problem": "unnotched_bending",
+    "variant": "warm_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/unnotched_bending/warm_work",
+    "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/work"
+  },
+  {
+    "problem": "slot_notch_bending",
+    "variant": "uniform_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/slot_notch_bending/uniform_peak",
+    "recorded_run": "suite_tpb_canon_unbiased_v035_64x32_20260913/peak_load"
+  },
+  {
+    "problem": "unnotched_bending",
+    "variant": "uniform_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/unnotched_bending/uniform_peak",
+    "recorded_run": "suite_tpb_canon_unbiased_v035_64x32_20260913/peak_load"
+  },
+  {
+    "problem": "slot_notch_bending",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/slot_notch_bending/uniform_work",
+    "recorded_run": "suite_tpb_canon_unbiased_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "unnotched_bending",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/unnotched_bending/uniform_work",
+    "recorded_run": "suite_tpb_canon_unbiased_v035_64x32_20260913/work"
+  },
+  {
+    "problem": "vnotch_bending",
+    "variant": "warm_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": true,
+    "path": "designs/standard_problems/vnotch_bending/warm_peak",
+    "recorded_run": "suite_tpb_vnotch_twins_v035_64x32_20260915/peak_load"
+  },
+  {
+    "problem": "vnotch_bending",
+    "variant": "stiffness_twin",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/vnotch_bending/stiffness_twin",
+    "recorded_run": "suite_tpb_vnotch_twins_v035_64x32_20260915/stiffness"
+  },
+  {
+    "problem": "vnotch_bending",
+    "variant": "warm_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/vnotch_bending/warm_work",
+    "recorded_run": "suite_tpb_vnotch_twins_v035_64x32_20260915/work"
+  },
+  {
+    "problem": "vnotch_bending",
+    "variant": "uniform_peak",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/vnotch_bending/uniform_peak",
+    "recorded_run": "suite_tpb_vnotch_unbiased_v035_64x32_20260915/peak_load"
+  },
+  {
+    "problem": "vnotch_bending",
+    "variant": "uniform_work",
+    "nelx": 64,
+    "nely": 32,
+    "shown_in_fig2b": false,
+    "path": "designs/standard_problems/vnotch_bending/uniform_work",
+    "recorded_run": "suite_tpb_vnotch_unbiased_v035_64x32_20260915/work"
+  }
+]

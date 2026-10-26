@@ -1,0 +1,54 @@
+{
+ "note": "Session metadata of the three raters, read from the Claude Code session transcripts (session and agent identifiers and local paths removed). Each rater was a fresh general-purpose subagent with no project context.",
+ "rater1": {
+  "task_description": "Blind rater 1 of 3",
+  "agent_type": "general-purpose",
+  "model_parameter": "fable",
+  "model_ids_recorded": [
+   "claude-fable-5-1"
+  ],
+  "launched_utc": "2026-10-03T20:47:07.386Z",
+  "first_message_utc": "2026-10-03T20:47:16.345Z",
+  "last_message_utc": "2026-10-03T20:53:27.775Z",
+  "image_reads": 36,
+  "folders_read": [
+   "[folder] (its own 36 images, nothing else)"
+  ],
+  "other_tool_calls": 0,
+  "answer_identical_to_archived_answer": true
+ },
+ "rater2": {
+  "task_description": "Blind rater 2 of 3",
+  "agent_type": "general-purpose",
+  "model_parameter": "fable",
+  "model_ids_recorded": [
+   "claude-fable-5-1"
+  ],
+  "launched_utc": "2026-10-03T20:47:12.199Z",
+  "first_message_utc": "2026-10-03T20:47:16.355Z",
+  "last_message_utc": "2026-10-03T20:51:22.308Z",
+  "image_reads": 36,
+  "folders_read": [
+   "[folder] (its own 36 images, nothing else)"
+  ],
+  "other_tool_calls": 0,
+  "answer_identical_to_archived_answer": true
+ },
+ "rater3": {
+  "task_description": "Blind rater 3 of 3",
+  "agent_type": "general-purpose",
+  "model_parameter": "fable",
+  "model_ids_recorded": [
+   "claude-fable-5-1"
+  ],
+  "launched_utc": "2026-10-03T20:47:15.999Z",
+  "first_message_utc": "2026-10-03T20:47:16.364Z",
+  "last_message_utc": "2026-10-03T20:52:18.194Z",
+  "image_reads": 36,
+  "folders_read": [
+   "[folder] (its own 36 images, nothing else)"
+  ],
+  "other_tool_calls": 0,
+  "answer_identical_to_archived_answer": true
+ }
+}

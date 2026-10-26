@@ -1,0 +1,86 @@
+[
+ {
+  "project": "tray_10_dogbone.3mf",
+  "slicer": "Elegoo SatelLite",
+  "slicer_version": "4.2.2.29",
+  "printer": "ELEGOO Saturn 4 Ultra",
+  "resolution_px": [
+   11520,
+   5120
+  ],
+  "pixel_um": [
+   19,
+   23.984
+  ],
+  "mirror_y": true,
+  "objects": [
+   "tray_dogbone_vertical_10"
+  ],
+  "profile": "Normal",
+  "resin_profile": "Normal",
+  "layer_thickness_mm": 0.05,
+  "normal_exposure_s": 3.33,
+  "bottom_exposure_s": 25,
+  "first_layer_exposure_s": 35,
+  "bottom_layers": 104,
+  "transition_layers": 6,
+  "rest_after_exposure_s": 0.5,
+  "bottom_wait_before_lift_s": 2,
+  "bottom_wait_after_lift_s": 1,
+  "bottom_wait_after_retract_s": 3,
+  "light_off_delay_s": 0,
+  "bottom_light_off_delay_s": 1,
+  "light_pwm": 255,
+  "bottom_light_pwm": 255,
+  "anti_aliasing": false,
+  "anti_aliasing_level": 0,
+  "grey_level": 0,
+  "image_blur": false,
+  "image_blur_px": 0,
+  "size_compensation": 0,
+  "inner_compensation": 0,
+  "slicer_resin_density_g_cm3": 1.15
+ },
+ {
+  "project": "solid_dogbones_flat.3mf",
+  "slicer": "Elegoo SatelLite",
+  "slicer_version": "4.2.2.29",
+  "printer": "ELEGOO Saturn 4 Ultra",
+  "resolution_px": [
+   11520,
+   5120
+  ],
+  "pixel_um": [
+   19,
+   23.984
+  ],
+  "mirror_y": true,
+  "objects": [
+   "tray_solid_flat_01"
+  ],
+  "profile": "Normal",
+  "resin_profile": "Normal",
+  "layer_thickness_mm": 0.05,
+  "normal_exposure_s": 3.33,
+  "bottom_exposure_s": 25,
+  "first_layer_exposure_s": 35,
+  "bottom_layers": 100,
+  "transition_layers": 6,
+  "rest_after_exposure_s": 0.5,
+  "bottom_wait_before_lift_s": 2,
+  "bottom_wait_after_lift_s": 1,
+  "bottom_wait_after_retract_s": 3,
+  "light_off_delay_s": 0,
+  "bottom_light_off_delay_s": 1,
+  "light_pwm": 255,
+  "bottom_light_pwm": 255,
+  "anti_aliasing": false,
+  "anti_aliasing_level": 0,
+  "grey_level": 0,
+  "image_blur": false,
+  "image_blur_px": 0,
+  "size_compensation": 0,
+  "inner_compensation": 0,
+  "slicer_resin_density_g_cm3": 1.15
+ }
+]

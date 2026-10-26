@@ -1,0 +1,60 @@
+{
+  "key": "simp_komega",
+  "paper_name": "SIMP-KΩ",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization"
+  },
+  "solid_fraction_binary": 0.3508,
+  "physical_density_mean": 0.3508,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.351,
+    "physical": 0.351
+  },
+  "specific_value_divisor": 0.3508,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "stiffness-optimal SIMP baseline: maximizes the worst of four load cases (uniaxial x, uniaxial y, shear, biaxial); 2000 iterations at beta 17.09, then projected at beta 64",
+  "config": "configs/optimization/simp_komega.json",
+  "used_in": "Figs. 2, 3, 5, 6; SI",
+  "notes": null,
+  "recorded_label": "isostiff_binsup",
+  "unbinarized_recorded_label": "isostiff_pw",
+  "unbinarized_evaluation_beta": 17.0859375,
+  "checks": [
+    "solid fractions match SI Table S3 (0.351 binary, 0.351 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "design == unbinarized_physical_density > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "74e8aa9e21753ad939bc4cba1b57422f2c866ba4458ac4e2db422f8ed104d4d5",
+    "unbinarized_physical_density.npy": "eaf64fbec99ac3a4da7d1547ff98e59a5f0286627005075d142f8d4f1b247bd5",
+    "unbinarized_variables.npy": "3ba9637b6a87e4f72cbd2a89880430fbcdab188321d3b5e86beeb7a776666ca1"
+  }
+}

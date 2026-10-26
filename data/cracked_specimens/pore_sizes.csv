@@ -1,0 +1,8 @@
+design,source_label,raster,shape,rho,n_pores_per_cell,pore_d_mean_px,pore_d_mean_cells,pore_d_areaw_cells,void_percolating_frac
+running_bond,rb,running_bond.npy,100x100,0.384,8.0,31.311,0.31311,0.31311,0.0
+regular_hexagon,hex,regular_hexagon.npy,173x100,0.3545,4.62,42.16,0.4216,0.4216,0.0
+squashed_honeycomb,hc,squashed_honeycomb.npy,100x100,0.3506,4.0,45.465,0.45465,0.45465,0.0
+crax_womega,WQ,crax_womega.npy,100x100,0.3543,18.0,17.103,0.17103,0.36303,0.0
+crax_wu,WU,crax_wu.npy,100x100,0.3519,16.0,19.927,0.19927,0.30601,0.0
+crax_wu_lv,WULV,crax_wu_lv.npy,100x100,0.3657,23.0,18.104,0.18104,0.20586,0.0
+crax_mwomega,M3W,crax_mwomega.npy,100x100,0.3501,4.0,33.352,0.33352,0.79498,0.0

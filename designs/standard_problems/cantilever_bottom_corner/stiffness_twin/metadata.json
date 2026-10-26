@@ -1,0 +1,37 @@
+{
+  "problem": "cantilever_bottom_corner",
+  "problem_paper_name": "Cantilever (bottom corner)",
+  "variant": "stiffness_twin",
+  "variant_description": "stiffness twin (maximizes pre-damage stiffness)",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/cantilever_bottom_corner/stiffness_twin.json",
+  "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/stiffness",
+  "sha256": {
+    "design.npy": "887d50d0287ab51ea70d3cc67b02f6fd531e4792709e1b0bfd4f5038d52a5096",
+    "physical_density.npy": "1aa1b498d5b52628001fbfb75382b2e6d2fb297a680cf447310057406e0c5e2b"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "key": "warm_start_beta8",
+  "paper_name": "printed-resin work recipe warm-started from CRAX-WΩ, beta0 = 8",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization",
+    "unbinarized_variables.npy": "raw design variables at the end of the optimization (float64, shape (ny, nx)); periodic hat filter (r_min 2.5) + projection (eta 0.5) at binarization.final_beta reproduces unbinarized_physical_density.npy to 2e-6"
+  },
+  "solid_fraction_binary": 0.3507,
+  "physical_density_mean": 0.3527,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.3507,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "half_density",
+    "threshold": 0.5,
+    "description": "solid where the physical density at the final beta exceeds 0.5",
+    "final_beta": 64.0,
+    "final_beta_note": "the last iterate (600) ran at beta 27 (held by the slope cap); the run then applied a final projection at beta 64, which gives unbinarized_physical_density.npy"
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX-MWΩ recipe warm-started from the CRAX-WΩ design variables at initial projection sharpness 8, 600 MMA iterations; binarized at physical density 0.5",
+  "config": "configs/optimization/warm_start_beta8.json",
+  "used_in": "SI S17 morphology study",
+  "notes": "raw design variables (unbinarized_variables.npy) and the final physical density are shipped; histories in the Zenodo bundle (optimization_histories)",
+  "recorded_label": "v3warm8_bin_support",
+  "unbinarized_recorded_label": null,
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "design == unbinarized_physical_density > 0.5",
+    "evaluated binary structure identical to the image of the S17 morphology study",
+    "filter + projection of unbinarized_variables.npy at binarization.final_beta = unbinarized_physical_density.npy (max |diff| < 2e-6)"
+  ],
+  "sha256": {
+    "design.npy": "6fb0baed1e82276119585304b3f16697de71af08a54dc50e5b0be16deb157b3c",
+    "unbinarized_physical_density.npy": "467676ab59d1b73b8433e88100fe475068e609e4c83b66d811a22739b5b98832",
+    "unbinarized_variables.npy": "173f8b8c6e3b92dff08e915fea8f8944087ffdfc693d37aaf58dd47afde9b7c6"
+  }
+}

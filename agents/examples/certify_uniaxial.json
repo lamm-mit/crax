@@ -1,0 +1,14 @@
+{
+  "command": "certify",
+  "design": {
+    "name": "crax_wu"
+  },
+  "references": {
+    "preset": "paper_uniaxial"
+  },
+  "mode": "uniaxial",
+  "direction_deg": 0,
+  "output": {
+    "directory": "runs/certify_crax_wu"
+  }
+}

@@ -1,0 +1,264 @@
+{
+ "designs": {
+  "CRAX-W\u03a9": {
+   "printed": {
+    "E": [
+     0.060558,
+     0.0,
+     0.104
+    ],
+    "peak": [
+     0.027784,
+     0.0,
+     0.07225
+    ],
+    "work": [
+     0.0,
+     0.0,
+     0.0995
+    ]
+   },
+   "simulated": {
+    "E": 0.0754246,
+    "peak": 0.0213165,
+    "work": 0.1026966
+   }
+  },
+  "squashed honeycomb": {
+   "printed": {
+    "E": [
+     0.08488,
+     0.01175,
+     0.152
+    ],
+    "peak": [
+     0.203528,
+     0.13275,
+     0.2745
+    ],
+    "work": [
+     0.402593,
+     0.23275,
+     0.57675
+    ]
+   },
+   "simulated": {
+    "E": 0.1505173,
+    "peak": 0.0231192,
+    "work": 0.1987213
+   }
+  },
+  "regular hexagon": {
+   "printed": {
+    "E": [
+     0.0,
+     0.0,
+     0.05875
+    ],
+    "peak": [
+     0.127949,
+     0.069,
+     0.18775
+    ],
+    "work": [
+     0.295901,
+     0.15275,
+     0.448
+    ]
+   },
+   "simulated": {
+    "E": 0.0035349,
+    "peak": 0.0208966,
+    "work": 0.1940287
+   }
+  }
+ },
+ "ranking_low_to_high": {
+  "stiffness (sim: homogenized Young's modulus; printed: gauge modulus)": {
+   "simulated": [
+    [
+     "regular hexagon",
+     0.0035,
+     [
+      0.0015,
+      0.0041
+     ]
+    ],
+    [
+     "CRAX-W\u03a9",
+     0.0754,
+     [
+      0.0676,
+      0.0776
+     ]
+    ],
+    [
+     "squashed honeycomb",
+     0.1505,
+     [
+      0.15,
+      0.1505
+     ]
+    ]
+   ],
+   "printed": [
+    [
+     "regular hexagon",
+     0.0,
+     [
+      0.0,
+      0.0587
+     ]
+    ],
+    [
+     "CRAX-W\u03a9",
+     0.0606,
+     [
+      0.0,
+      0.104
+     ]
+    ],
+    [
+     "squashed honeycomb",
+     0.0849,
+     [
+      0.0118,
+      0.152
+     ]
+    ]
+   ]
+  },
+  "strength (specific peak stress)": {
+   "simulated": [
+    [
+     "regular hexagon",
+     0.0209,
+     [
+      0.0036,
+      0.0377
+     ]
+    ],
+    [
+     "CRAX-W\u03a9",
+     0.0213,
+     [
+      0.0,
+      0.0417
+     ]
+    ],
+    [
+     "squashed honeycomb",
+     0.0231,
+     [
+      0.0,
+      0.0406
+     ]
+    ]
+   ],
+   "printed": [
+    [
+     "CRAX-W\u03a9",
+     0.0278,
+     [
+      0.0,
+      0.0722
+     ]
+    ],
+    [
+     "regular hexagon",
+     0.1279,
+     [
+      0.069,
+      0.1878
+     ]
+    ],
+    [
+     "squashed honeycomb",
+     0.2035,
+     [
+      0.1328,
+      0.2745
+     ]
+    ]
+   ]
+  },
+  "specific work": {
+   "simulated": [
+    [
+     "CRAX-W\u03a9",
+     0.1027,
+     [
+      0.0683,
+      0.1366
+     ]
+    ],
+    [
+     "regular hexagon",
+     0.194,
+     [
+      0.1663,
+      0.223
+     ]
+    ],
+    [
+     "squashed honeycomb",
+     0.1987,
+     [
+      0.1522,
+      0.2463
+     ]
+    ]
+   ],
+   "printed": [
+    [
+     "CRAX-W\u03a9",
+     0.0,
+     [
+      0.0,
+      0.0995
+     ]
+    ],
+    [
+     "regular hexagon",
+     0.2959,
+     [
+      0.1527,
+      0.448
+     ]
+    ],
+    [
+     "squashed honeycomb",
+     0.4026,
+     [
+      0.2328,
+      0.5767
+     ]
+    ]
+   ]
+  }
+ },
+ "view": {
+  "elev": 24,
+  "azim": -48
+ },
+ "limits": {
+  "x": [
+   0,
+   1.0
+  ],
+  "y": [
+   0,
+   0.65
+  ],
+  "z": [
+   0,
+   0.6
+  ]
+ },
+ "size_cm": [
+  8.5,
+  7.0
+ ],
+ "printed_source": "experiments/printed/results/direction_dependence.json analyses spec_k/primary_roses_day_adjusted, spec_sigma/primary_day_adjusted, spec_W/primary_day_adjusted (D, ci95)",
+ "simulated_source": "data/directional/direction_dependence.json"
+}

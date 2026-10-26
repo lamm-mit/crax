@@ -1,0 +1,489 @@
+{
+ "note": "Stored result of the original joint-space run (26 August 2026; the run's own output files were lost, this copy was extracted from the figure data it produced). Structure names translated to public ids; otherwise unchanged. nearest_phrase = phrase nearest each image by gap-corrected cosine similarity in the full 512 dimensions (the SI readout); xyz = 3D metric-MDS layout of the same vectors (sklearn MDS, random_state 0, n_init 4; stress 72), not used by any paper figure.",
+ "method": "open_clip ViT-B-32, laion2b_s34b_b79k; 12 renders (image tower) + 24 description phrases + 13 anchor words (text tower); per-modality centering and renormalization",
+ "own_nearest": 7,
+ "own_nearest_3d_layout": 3,
+ "mds_stress": 72.0,
+ "images": [
+  {
+   "id": "regular_hexagon",
+   "nearest_phrase": "thick-walled hexagonal honeycomb",
+   "xyz": [
+    0.7312,
+    -0.3316,
+    -0.446
+   ]
+  },
+  {
+   "id": "squashed_honeycomb",
+   "nearest_phrase": "bee honeycomb",
+   "xyz": [
+    0.4992,
+    -0.249,
+    -0.7679
+   ]
+  },
+  {
+   "id": "running_bond",
+   "nearest_phrase": "staggered vertical slot voids",
+   "xyz": [
+    0.4177,
+    0.1736,
+    0.8301
+   ]
+  },
+  {
+   "id": "voronoi_foam",
+   "nearest_phrase": "rounded Voronoi polygonal cells",
+   "xyz": [
+    -0.4341,
+    -0.4749,
+    -0.6878
+   ]
+  },
+  {
+   "id": "glass_sponge",
+   "nearest_phrase": "truss lattice",
+   "xyz": [
+    0.098,
+    0.1766,
+    1.0
+   ]
+  },
+  {
+   "id": "triangulated",
+   "nearest_phrase": "X-braced square frames",
+   "xyz": [
+    -0.1383,
+    0.3327,
+    0.9563
+   ]
+  },
+  {
+   "id": "hierarchical",
+   "nearest_phrase": "aligned square-cell grid",
+   "xyz": [
+    0.1713,
+    0.5234,
+    0.8245
+   ]
+  },
+  {
+   "id": "simp_ku",
+   "nearest_phrase": "plant parenchyma",
+   "xyz": [
+    0.0583,
+    0.2741,
+    -0.9001
+   ]
+  },
+  {
+   "id": "simp_komega",
+   "nearest_phrase": "diagonal diamond strut mesh",
+   "xyz": [
+    -0.4481,
+    0.3665,
+    0.6885
+   ]
+  },
+  {
+   "id": "crax_wu_lv",
+   "nearest_phrase": "glass-sponge skeleton",
+   "xyz": [
+    -0.3112,
+    0.0529,
+    -0.9301
+   ]
+  },
+  {
+   "id": "crax_wu",
+   "nearest_phrase": "rounded Voronoi polygonal cells",
+   "xyz": [
+    -0.5486,
+    -0.2972,
+    -0.701
+   ]
+  },
+  {
+   "id": "crax_womega",
+   "nearest_phrase": "rounded Voronoi polygonal cells",
+   "xyz": [
+    -0.2933,
+    -0.3503,
+    -0.8482
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "phrase": "thick-walled hexagonal honeycomb",
+   "owner": "regular_hexagon",
+   "kind": "own",
+   "xyz": [
+    0.3527,
+    -0.8396,
+    -0.3374
+   ]
+  },
+  {
+   "phrase": "wood",
+   "owner": "regular_hexagon",
+   "kind": "own",
+   "xyz": [
+    0.7434,
+    0.5427,
+    -0.2051
+   ]
+  },
+  {
+   "phrase": "thin-walled hexagonal honeycomb",
+   "owner": "squashed_honeycomb",
+   "kind": "own",
+   "xyz": [
+    0.2752,
+    -0.8535,
+    -0.3494
+   ]
+  },
+  {
+   "phrase": "bee honeycomb",
+   "owner": "squashed_honeycomb",
+   "kind": "own",
+   "xyz": [
+    0.2563,
+    -0.5239,
+    -0.7294
+   ]
+  },
+  {
+   "phrase": "staggered vertical slot voids",
+   "owner": "running_bond",
+   "kind": "own",
+   "xyz": [
+    0.4549,
+    -0.5265,
+    0.6274
+   ]
+  },
+  {
+   "phrase": "nacre",
+   "owner": "running_bond",
+   "kind": "own",
+   "xyz": [
+    0.4379,
+    0.8519,
+    0.0728
+   ]
+  },
+  {
+   "phrase": "rounded Voronoi polygonal cells",
+   "owner": "voronoi_foam",
+   "kind": "own",
+   "xyz": [
+    -0.2922,
+    -0.8658,
+    -0.1559
+   ]
+  },
+  {
+   "phrase": "plant parenchyma",
+   "owner": "voronoi_foam",
+   "kind": "own",
+   "xyz": [
+    -0.0836,
+    0.9163,
+    -0.1652
+   ]
+  },
+  {
+   "phrase": "checkerboard X-braced grid",
+   "owner": "glass_sponge",
+   "kind": "own",
+   "xyz": [
+    -0.0495,
+    -0.4362,
+    0.844
+   ]
+  },
+  {
+   "phrase": "glass-sponge skeleton",
+   "owner": "glass_sponge",
+   "kind": "own",
+   "xyz": [
+    -0.9811,
+    0.0523,
+    -0.1731
+   ]
+  },
+  {
+   "phrase": "X-braced square frames",
+   "owner": "triangulated",
+   "kind": "own",
+   "xyz": [
+    -0.5523,
+    -0.031,
+    0.7408
+   ]
+  },
+  {
+   "phrase": "bird wing bone",
+   "owner": "triangulated",
+   "kind": "own",
+   "xyz": [
+    -0.6745,
+    0.2909,
+    -0.5335
+   ]
+  },
+  {
+   "phrase": "aligned square-cell grid",
+   "owner": "hierarchical",
+   "kind": "own",
+   "xyz": [
+    0.0786,
+    -0.6503,
+    0.7039
+   ]
+  },
+  {
+   "phrase": "cork",
+   "owner": "hierarchical",
+   "kind": "own",
+   "xyz": [
+    0.721,
+    0.4009,
+    -0.4566
+   ]
+  },
+  {
+   "phrase": "alternating solid-void layers",
+   "owner": "simp_ku",
+   "kind": "own",
+   "xyz": [
+    0.6015,
+    -0.202,
+    0.6755
+   ]
+  },
+  {
+   "phrase": "wood (growth rings)",
+   "owner": "simp_ku",
+   "kind": "own",
+   "xyz": [
+    0.3813,
+    0.4438,
+    -0.6328
+   ]
+  },
+  {
+   "phrase": "diagonal diamond strut mesh",
+   "owner": "simp_komega",
+   "kind": "own",
+   "xyz": [
+    -0.3986,
+    -0.5387,
+    0.6611
+   ]
+  },
+  {
+   "phrase": "glass-sponge skeleton",
+   "owner": "simp_komega",
+   "kind": "own",
+   "xyz": [
+    -0.9811,
+    0.0523,
+    -0.1731
+   ]
+  },
+  {
+   "phrase": "wavy staggered horizontal lamellae",
+   "owner": "crax_wu_lv",
+   "kind": "own",
+   "xyz": [
+    0.2607,
+    -0.7863,
+    0.2764
+   ]
+  },
+  {
+   "phrase": "cuttlebone",
+   "owner": "crax_wu_lv",
+   "kind": "own",
+   "xyz": [
+    -0.3339,
+    0.5742,
+    -0.6788
+   ]
+  },
+  {
+   "phrase": "irregular elongated curved-wall cells",
+   "owner": "crax_wu",
+   "kind": "own",
+   "xyz": [
+    -0.1122,
+    -0.887,
+    0.1941
+   ]
+  },
+  {
+   "phrase": "trabecular bone",
+   "owner": "crax_wu",
+   "kind": "own",
+   "xyz": [
+    -0.7671,
+    -0.4898,
+    0.067
+   ]
+  },
+  {
+   "phrase": "bimodal pores, strutted interstices",
+   "owner": "crax_womega",
+   "kind": "own",
+   "xyz": [
+    -0.1145,
+    0.7478,
+    0.4208
+   ]
+  },
+  {
+   "phrase": "diatom frustule",
+   "owner": "crax_womega",
+   "kind": "own",
+   "xyz": [
+    -0.6994,
+    0.6721,
+    0.052
+   ]
+  },
+  {
+   "phrase": "regular honeycomb",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    0.4226,
+    -0.6096,
+    -0.5764
+   ]
+  },
+  {
+   "phrase": "closed-cell foam",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    0.8389,
+    -0.3677,
+    0.1396
+   ]
+  },
+  {
+   "phrase": "open-cell foam",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    0.8415,
+    -0.3674,
+    0.0354
+   ]
+  },
+  {
+   "phrase": "laminate",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    0.7952,
+    0.4992,
+    -0.022
+   ]
+  },
+  {
+   "phrase": "brick-and-mortar composite",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    0.6596,
+    0.4073,
+    0.4202
+   ]
+  },
+  {
+   "phrase": "truss lattice",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    -0.3357,
+    -0.1429,
+    0.8525
+   ]
+  },
+  {
+   "phrase": "stochastic foam",
+   "owner": null,
+   "kind": "class",
+   "xyz": [
+    0.8799,
+    -0.1067,
+    0.212
+   ]
+  },
+  {
+   "phrase": "nacre",
+   "owner": null,
+   "kind": "bio",
+   "xyz": [
+    0.4379,
+    0.8519,
+    0.0728
+   ]
+  },
+  {
+   "phrase": "trabecular bone",
+   "owner": null,
+   "kind": "bio",
+   "xyz": [
+    -0.7671,
+    -0.4898,
+    0.067
+   ]
+  },
+  {
+   "phrase": "cuttlebone",
+   "owner": null,
+   "kind": "bio",
+   "xyz": [
+    -0.3339,
+    0.5742,
+    -0.6788
+   ]
+  },
+  {
+   "phrase": "diatom frustule",
+   "owner": null,
+   "kind": "bio",
+   "xyz": [
+    -0.6994,
+    0.6721,
+    0.052
+   ]
+  },
+  {
+   "phrase": "glass-sponge skeleton",
+   "owner": null,
+   "kind": "bio",
+   "xyz": [
+    -0.9811,
+    0.0523,
+    -0.1731
+   ]
+  },
+  {
+   "phrase": "plant parenchyma",
+   "owner": null,
+   "kind": "bio",
+   "xyz": [
+    -0.0836,
+    0.9163,
+    -0.1652
+   ]
+  }
+ ]
+}

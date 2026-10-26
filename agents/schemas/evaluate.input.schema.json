@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/evaluate.input.schema.json",
+  "title": "crax evaluate: input",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "description": "One design over a set of directions: direction means, swing, worst direction and D.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "design",
+    "model",
+    "realizations",
+    "protocol"
+  ],
+  "properties": {
+    "command": {
+      "const": "evaluate"
+    },
+    "design": {
+      "$ref": "common.schema.json#/$defs/design"
+    },
+    "model": {
+      "$ref": "common.schema.json#/$defs/model"
+    },
+    "disorder": {
+      "$ref": "common.schema.json#/$defs/disorder"
+    },
+    "realizations": {
+      "$ref": "common.schema.json#/$defs/realizations"
+    },
+    "protocol": {
+      "$ref": "common.schema.json#/$defs/protocol"
+    },
+    "directions_deg": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/direction_deg"
+      },
+      "minItems": 1,
+      "default": [
+        0,
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165
+      ],
+      "description": "Default: the paper's 12-direction rose (equal weights; D assumes a set that covers the rose evenly)."
+    },
+    "statistics": {
+      "$ref": "common.schema.json#/$defs/statistics"
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "type": "string",
+          "description": "Folder for tables and files; created if missing. Evaluations append one row per simulation (rows.jsonl) and skip completed rows when rerun with the same input."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

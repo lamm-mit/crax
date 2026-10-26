@@ -1,0 +1,6 @@
+{
+  "protocol": "unbinarized_certification",
+  "paper": "SI Table \"Certification of the unbinarized designs\"; SI Table \"Optimization seeds of the CRAX-WU-LV recipe\"",
+  "note": "as the certification protocol, but each design is projected at the beta given in designs/<key>/metadata.json (unbinarized_evaluation_beta, or binarization.final_beta for the seed runs) instead of 1024; the seed table uses resolution 100, 136 x 6, 48 paired realizations",
+  "base": "certification"
+}

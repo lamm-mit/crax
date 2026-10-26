@@ -1,0 +1,37 @@
+{
+  "problem": "l_bracket",
+  "problem_paper_name": "L-bracket",
+  "variant": "warm_peak",
+  "variant_description": "warm start, peak-load objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "square",
+    "nelx": 48,
+    "nely": 48,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.05208333333333333,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/l_bracket/warm_peak.json",
+  "recorded_run": "suite_lbracket_winkler_peak_v035_48x48_20261009/peak_load",
+  "sha256": {
+    "design.npy": "404710abd1426345e51a05e4e74c740d8a1c5450ccea3656648e9ac4e0e6e294",
+    "physical_density.npy": "2523ed10eb822c2e8ce361476b4b79cf9dfa968699491b7de4e738a4e82a1cdd"
+  }
+}

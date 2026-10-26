@@ -1,0 +1,56 @@
+{
+  "key": "crax_womega_exact_adjoint",
+  "paper_name": "CRAX-WΩ, re-optimized with the exact adjoint",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization",
+    "unbinarized_variables.npy": "raw design variables at the end of the optimization (float64, shape (ny, nx)); periodic hat filter (r_min 2.5) + projection (eta 0.5) at binarization.final_beta reproduces unbinarized_physical_density.npy to 2e-6"
+  },
+  "solid_fraction_binary": 0.3553,
+  "physical_density_mean": 0.3583,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.3553,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 194.6195068359375
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX-WΩ recipe and random seed with the exact adjoint of the projected damage update (projected_adjoint damage solve, hard gradient), 1000 MMA iterations; binarized by the support rule from its final physical density",
+  "config": "configs/optimization/crax_womega_exact_adjoint.json",
+  "used_in": "SI re-optimization section, Tables S-dirprofile, S-rosecert",
+  "notes": "raw design variables (unbinarized_variables.npy) shipped; histories in the Zenodo bundle (optimization_histories)",
+  "recorded_label": "padj_bin_support",
+  "unbinarized_recorded_label": null,
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "binary solid fraction 0.3553 matches the certified value 0.3553",
+    "design == unbinarized_physical_density > 0.01",
+    "filter + projection of unbinarized_variables.npy at binarization.final_beta = unbinarized_physical_density.npy (max |diff| < 2e-6)"
+  ],
+  "sha256": {
+    "design.npy": "4ccbc2e8e174fd6e44806520062ecb8ab158a8266974eb58f175c459f1c5d481",
+    "unbinarized_physical_density.npy": "322678f50b179fb93cb946f02cd82d4cc9c43deeb839d8650ad84598d8adbeff",
+    "unbinarized_variables.npy": "e16d1e1e4514d0cac3339248af6d7796c0e125c552a239e90e03e03d5f786c11"
+  }
+}

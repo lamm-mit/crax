@@ -1,0 +1,175 @@
+{
+ "spec_W": {
+  "all_tests": {
+   "crax_womega": {
+    "D": 0.0,
+    "ci95": [
+     0.0,
+     0.181843
+    ],
+    "directions": 12,
+    "n": 35
+   },
+   "squashed_honeycomb": {
+    "D": 0.402593,
+    "ci95": [
+     0.265539,
+     0.568625
+    ],
+    "directions": 4,
+    "n": 11
+   },
+   "regular_hexagon": {
+    "D": 0.295901,
+    "ci95": [
+     0.170481,
+     0.439704
+    ],
+    "directions": 3,
+    "n": 9
+   },
+   "n_tests": 70,
+   "s": 0.222208,
+   "dof": 44
+  },
+  "tracked_only": {
+   "crax_womega": {
+    "D": 0.0,
+    "ci95": [
+     0.0,
+     0.268938
+    ],
+    "directions": 12,
+    "n": 24
+   },
+   "squashed_honeycomb": {
+    "D": 0.389148,
+    "ci95": [
+     0.234201,
+     0.560693
+    ],
+    "directions": 4,
+    "n": 10
+   },
+   "regular_hexagon": {
+    "D": 0.269654,
+    "ci95": [
+     0.083704,
+     0.477496
+    ],
+    "directions": 3,
+    "n": 5
+   },
+   "n_tests": 50,
+   "s": 0.225438,
+   "dof": 24
+  }
+ },
+ "k_20_60": {
+  "all_tests": {
+   "crax_womega": {
+    "D": 0.068504,
+    "ci95": [
+     0.047247,
+     0.118353
+    ],
+    "directions": 12,
+    "n": 35
+   },
+   "squashed_honeycomb": {
+    "D": 0.089249,
+    "ci95": [
+     0.029059,
+     0.158164
+    ],
+    "directions": 4,
+    "n": 11
+   },
+   "regular_hexagon": {
+    "D": 0.0,
+    "ci95": [
+     0.0,
+     0.073563
+    ],
+    "directions": 3,
+    "n": 9
+   },
+   "n_tests": 70,
+   "s": 0.092391,
+   "dof": 44
+  },
+  "tracked_only": {
+   "crax_womega": {
+    "D": 0.027803,
+    "ci95": [
+     0.0,
+     0.107228
+    ],
+    "directions": 12,
+    "n": 24
+   },
+   "squashed_honeycomb": {
+    "D": 0.109169,
+    "ci95": [
+     0.057034,
+     0.172133
+    ],
+    "directions": 4,
+    "n": 10
+   },
+   "regular_hexagon": {
+    "D": 0.0,
+    "ci95": [
+     0.0,
+     0.098969
+    ],
+    "directions": 3,
+    "n": 5
+   },
+   "n_tests": 50,
+   "s": 0.083392,
+   "dof": 24
+  }
+ },
+ "spec_W_ratios_tracked_only": {
+  "n_tests": 50,
+  "dof": 24,
+  "model_s": 0.225438,
+  "squashed_honeycomb": {
+   "rose_mean_ratio": 0.898117,
+   "rose_ci95": [
+    0.743727,
+    1.084557
+   ],
+   "weakest": {
+    "crax_womega_raster_angle": 150,
+    "n_crax_womega": 1,
+    "reference_raster_angle": 60,
+    "n_reference": 3,
+    "ratio": 1.370256,
+    "ci95": [
+     0.800705,
+     2.344934
+    ]
+   }
+  },
+  "regular_hexagon": {
+   "rose_mean_ratio": 0.889429,
+   "rose_ci95": [
+    0.672485,
+    1.176358
+   ],
+   "weakest": {
+    "crax_womega_raster_angle": 150,
+    "n_crax_womega": 1,
+    "reference_raster_angle": 30,
+    "n_reference": 2,
+    "ratio": 1.22839,
+    "ci95": [
+     0.69479,
+     2.171795
+    ]
+   }
+  }
+ }
+}

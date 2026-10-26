@@ -1,0 +1,37 @@
+{
+  "problem": "sent_shear",
+  "problem_paper_name": "SENT shear",
+  "variant": "stiffness_twin",
+  "variant_description": "stiffness twin (maximizes pre-damage stiffness)",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "square",
+    "nelx": 48,
+    "nely": 48,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.05208333333333333,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/sent_shear/stiffness_twin.json",
+  "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/stiffness",
+  "sha256": {
+    "design.npy": "52557f616b940124662e57a212096fa117699dab8d4746592be2ca679b5f29fb",
+    "physical_density.npy": "f46fcc111d213d6b03a089f6cd797a178fe69da585191465232b26b5c767762e"
+  }
+}

@@ -1,0 +1,265 @@
+id,name,group,sub,family,params,phi,shape
+crax_womega,CRAX-WΩ,design,CRAX,,,0.3543,100x100
+crax_wu,CRAX-WU,design,CRAX,,,0.3519,100x100
+crax_wu_lv,CRAX-WU-LV,design,CRAX,,,0.3657,100x100
+crax_womega_certification_steps,CRAX-WΩ re-optimized,design,CRAX,,,0.3503,100x100
+crax_wu_certification_steps,CRAX-WU re-optimized,design,CRAX,,,0.3508,100x100
+crax_mwomega,CRAX-MWΩ,design,CRAX,,,0.3501,100x100
+crax_mpomega,CRAX-MPΩ,design,CRAX,,,0.3502,100x100
+crax_mwomega_0p6,CRAX-MWΩ_0.6,design,CRAX,,,0.3501,100x100
+crax_mpomega_0p6,CRAX-MPΩ_0.6,design,CRAX,,,0.3501,100x100
+warm_start_beta16,warm start β₀ = 16,design,CRAX,,,0.3504,100x100
+warm_start_beta8,warm start β₀ = 8,design,CRAX,,,0.3507,100x100
+warm_start_beta4,warm start β₀ = 4,design,CRAX,,,0.3449,100x100
+simp_komega,SIMP-KΩ,design,SIMP,,,0.3508,100x100
+simp_ku,SIMP-KU,design,SIMP,,,0.3504,100x100
+crax_womega_threshold05,CRAX-WΩ threshold 0.5,twin,binarization,,,0.3501,100x100
+crax_wu_threshold05,CRAX-WU threshold 0.5,twin,binarization,,,0.3502,100x100
+crax_wu_lv_threshold05,CRAX-WU-LV threshold 0.5,twin,binarization,,,0.3503,100x100
+running_bond,running bond,motif,bio-inspired,,,0.384,100x100
+squashed_honeycomb,squashed honeycomb,motif,bio-inspired,,,0.3506,100x100
+regular_hexagon,regular hexagon,motif,bio-inspired,,,0.3545,173x100
+voronoi_foam,Voronoi foam,motif,bio-inspired,,,0.3509,100x100
+glass_sponge,glass sponge,motif,bio-inspired,,,0.35,100x100
+hierarchical,hierarchical,motif,bio-inspired,,,0.3501,100x100
+triangulated,triangulated,motif,engineering,,,0.3501,100x100
+lloyd_voronoi_00,Voronoi foam (Lloyd iterations) #0,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 12, ""lloyd"": 8, ""fillet_sigma"": 1.74}",0.35,100x100
+lloyd_voronoi_01,Voronoi foam (Lloyd iterations) #1,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 23, ""lloyd"": 1, ""fillet_sigma"": 1.35}",0.35,100x100
+lloyd_voronoi_02,Voronoi foam (Lloyd iterations) #2,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 18, ""lloyd"": 8, ""fillet_sigma"": 1.65}",0.35,100x100
+lloyd_voronoi_03,Voronoi foam (Lloyd iterations) #3,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 18, ""lloyd"": 2, ""fillet_sigma"": 1.8}",0.35,100x100
+lloyd_voronoi_04,Voronoi foam (Lloyd iterations) #4,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 8, ""lloyd"": 4, ""fillet_sigma"": 1.47}",0.35,100x100
+lloyd_voronoi_05,Voronoi foam (Lloyd iterations) #5,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 23, ""lloyd"": 32, ""fillet_sigma"": 1.11}",0.35,100x100
+lloyd_voronoi_06,Voronoi foam (Lloyd iterations) #6,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 12, ""lloyd"": 16, ""fillet_sigma"": 1.95}",0.35,100x100
+lloyd_voronoi_07,Voronoi foam (Lloyd iterations) #7,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 14, ""lloyd"": 0, ""fillet_sigma"": 1.17}",0.35,100x100
+lloyd_voronoi_08,Voronoi foam (Lloyd iterations) #8,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 23, ""lloyd"": 0, ""fillet_sigma"": 2.35}",0.35,100x100
+lloyd_voronoi_09,Voronoi foam (Lloyd iterations) #9,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 24, ""lloyd"": 32, ""fillet_sigma"": 1.15}",0.35,100x100
+lloyd_voronoi_10,Voronoi foam (Lloyd iterations) #10,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 8, ""lloyd"": 4, ""fillet_sigma"": 1.54}",0.35,100x100
+lloyd_voronoi_11,Voronoi foam (Lloyd iterations) #11,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 19, ""lloyd"": 32, ""fillet_sigma"": 1.15}",0.35,100x100
+lloyd_voronoi_12,Voronoi foam (Lloyd iterations) #12,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 19, ""lloyd"": 8, ""fillet_sigma"": 2.01}",0.35,100x100
+lloyd_voronoi_13,Voronoi foam (Lloyd iterations) #13,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 16, ""lloyd"": 1, ""fillet_sigma"": 1.33}",0.35,100x100
+lloyd_voronoi_14,Voronoi foam (Lloyd iterations) #14,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 9, ""lloyd"": 16, ""fillet_sigma"": 1.96}",0.35,100x100
+lloyd_voronoi_15,Voronoi foam (Lloyd iterations) #15,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 20, ""lloyd"": 0, ""fillet_sigma"": 2.45}",0.35,100x100
+lloyd_voronoi_16,Voronoi foam (Lloyd iterations) #16,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 8, ""lloyd"": 8, ""fillet_sigma"": 2.0}",0.35,100x100
+lloyd_voronoi_17,Voronoi foam (Lloyd iterations) #17,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 24, ""lloyd"": 8, ""fillet_sigma"": 1.25}",0.35,100x100
+lloyd_voronoi_18,Voronoi foam (Lloyd iterations) #18,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 10, ""lloyd"": 0, ""fillet_sigma"": 1.76}",0.35,100x100
+lloyd_voronoi_19,Voronoi foam (Lloyd iterations) #19,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 6, ""lloyd"": 1, ""fillet_sigma"": 1.84}",0.35,100x100
+lloyd_voronoi_20,Voronoi foam (Lloyd iterations) #20,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 17, ""lloyd"": 1, ""fillet_sigma"": 2.04}",0.35,100x100
+lloyd_voronoi_21,Voronoi foam (Lloyd iterations) #21,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 7, ""lloyd"": 32, ""fillet_sigma"": 2.14}",0.35,100x100
+lloyd_voronoi_22,Voronoi foam (Lloyd iterations) #22,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 16, ""lloyd"": 2, ""fillet_sigma"": 1.38}",0.35,100x100
+lloyd_voronoi_23,Voronoi foam (Lloyd iterations) #23,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 18, ""lloyd"": 16, ""fillet_sigma"": 1.62}",0.35,100x100
+lloyd_voronoi_24,Voronoi foam (Lloyd iterations) #24,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 11, ""lloyd"": 8, ""fillet_sigma"": 2.47}",0.35,100x100
+lloyd_voronoi_25,Voronoi foam (Lloyd iterations) #25,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 23, ""lloyd"": 4, ""fillet_sigma"": 1.09}",0.35,100x100
+lloyd_voronoi_26,Voronoi foam (Lloyd iterations) #26,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 24, ""lloyd"": 32, ""fillet_sigma"": 1.39}",0.35,100x100
+lloyd_voronoi_27,Voronoi foam (Lloyd iterations) #27,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 15, ""lloyd"": 8, ""fillet_sigma"": 2.12}",0.35,100x100
+lloyd_voronoi_28,Voronoi foam (Lloyd iterations) #28,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 8, ""lloyd"": 4, ""fillet_sigma"": 2.12}",0.35,100x100
+lloyd_voronoi_29,Voronoi foam (Lloyd iterations) #29,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 9, ""lloyd"": 32, ""fillet_sigma"": 2.08}",0.35,100x100
+lloyd_voronoi_30,Voronoi foam (Lloyd iterations) #30,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 21, ""lloyd"": 32, ""fillet_sigma"": 1.98}",0.35,100x100
+lloyd_voronoi_31,Voronoi foam (Lloyd iterations) #31,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 20, ""lloyd"": 2, ""fillet_sigma"": 2.36}",0.35,100x100
+lloyd_voronoi_32,Voronoi foam (Lloyd iterations) #32,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 30, ""lloyd"": 8, ""fillet_sigma"": 1.58}",0.35,100x100
+lloyd_voronoi_33,Voronoi foam (Lloyd iterations) #33,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 25, ""lloyd"": 4, ""fillet_sigma"": 1.35}",0.35,100x100
+lloyd_voronoi_34,Voronoi foam (Lloyd iterations) #34,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 20, ""lloyd"": 0, ""fillet_sigma"": 2.07}",0.35,100x100
+lloyd_voronoi_35,Voronoi foam (Lloyd iterations) #35,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 17, ""lloyd"": 16, ""fillet_sigma"": 1.11}",0.35,100x100
+lloyd_voronoi_36,Voronoi foam (Lloyd iterations) #36,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 7, ""lloyd"": 2, ""fillet_sigma"": 2.28}",0.35,100x100
+lloyd_voronoi_37,Voronoi foam (Lloyd iterations) #37,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 15, ""lloyd"": 1, ""fillet_sigma"": 2.12}",0.35,100x100
+lloyd_voronoi_38,Voronoi foam (Lloyd iterations) #38,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 19, ""lloyd"": 0, ""fillet_sigma"": 1.05}",0.35,100x100
+lloyd_voronoi_39,Voronoi foam (Lloyd iterations) #39,random,lloyd_voronoi,lloyd_voronoi,"{""seeds"": 28, ""lloyd"": 16, ""fillet_sigma"": 1.11}",0.35,100x100
+bimodal_foam_00,bimodal power-diagram foam #0,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 16, ""r_big"": 0.19, ""fillet_sigma"": 1.11}",0.35,100x100
+bimodal_foam_01,bimodal power-diagram foam #1,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 20, ""r_big"": 0.205, ""fillet_sigma"": 1.82}",0.35,100x100
+bimodal_foam_02,bimodal power-diagram foam #2,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 18, ""r_big"": 0.16, ""fillet_sigma"": 1.41}",0.35,100x100
+bimodal_foam_03,bimodal power-diagram foam #3,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 9, ""r_big"": 0.152, ""fillet_sigma"": 1.7}",0.35,100x100
+bimodal_foam_04,bimodal power-diagram foam #4,random,bimodal_foam,bimodal_foam,"{""big"": 4, ""small"": 22, ""r_big"": 0.236, ""fillet_sigma"": 1.36}",0.35,100x100
+bimodal_foam_05,bimodal power-diagram foam #5,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 22, ""r_big"": 0.149, ""fillet_sigma"": 2.28}",0.35,100x100
+bimodal_foam_06,bimodal power-diagram foam #6,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 14, ""r_big"": 0.201, ""fillet_sigma"": 1.89}",0.35,100x100
+bimodal_foam_07,bimodal power-diagram foam #7,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 11, ""r_big"": 0.169, ""fillet_sigma"": 1.54}",0.35,100x100
+bimodal_foam_08,bimodal power-diagram foam #8,random,bimodal_foam,bimodal_foam,"{""big"": 4, ""small"": 12, ""r_big"": 0.211, ""fillet_sigma"": 1.28}",0.35,100x100
+bimodal_foam_09,bimodal power-diagram foam #9,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 12, ""r_big"": 0.166, ""fillet_sigma"": 2.33}",0.35,100x100
+bimodal_foam_10,bimodal power-diagram foam #10,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 8, ""r_big"": 0.181, ""fillet_sigma"": 2.42}",0.35,100x100
+bimodal_foam_11,bimodal power-diagram foam #11,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 19, ""r_big"": 0.167, ""fillet_sigma"": 1.63}",0.35,100x100
+bimodal_foam_12,bimodal power-diagram foam #12,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 24, ""r_big"": 0.237, ""fillet_sigma"": 1.7}",0.35,100x100
+bimodal_foam_13,bimodal power-diagram foam #13,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 19, ""r_big"": 0.237, ""fillet_sigma"": 2.43}",0.35,100x100
+bimodal_foam_14,bimodal power-diagram foam #14,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 23, ""r_big"": 0.168, ""fillet_sigma"": 2.34}",0.35,100x100
+bimodal_foam_15,bimodal power-diagram foam #15,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 24, ""r_big"": 0.234, ""fillet_sigma"": 1.18}",0.35,100x100
+bimodal_foam_16,bimodal power-diagram foam #16,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 12, ""r_big"": 0.215, ""fillet_sigma"": 1.79}",0.35,100x100
+bimodal_foam_17,bimodal power-diagram foam #17,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 22, ""r_big"": 0.192, ""fillet_sigma"": 1.95}",0.35,100x100
+bimodal_foam_18,bimodal power-diagram foam #18,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 8, ""r_big"": 0.183, ""fillet_sigma"": 1.62}",0.35,100x100
+bimodal_foam_19,bimodal power-diagram foam #19,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 11, ""r_big"": 0.162, ""fillet_sigma"": 1.16}",0.35,100x100
+bimodal_foam_20,bimodal power-diagram foam #20,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 12, ""r_big"": 0.178, ""fillet_sigma"": 1.21}",0.35,100x100
+bimodal_foam_21,bimodal power-diagram foam #21,random,bimodal_foam,bimodal_foam,"{""big"": 4, ""small"": 18, ""r_big"": 0.147, ""fillet_sigma"": 1.61}",0.35,100x100
+bimodal_foam_22,bimodal power-diagram foam #22,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 9, ""r_big"": 0.192, ""fillet_sigma"": 1.19}",0.35,100x100
+bimodal_foam_23,bimodal power-diagram foam #23,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 22, ""r_big"": 0.148, ""fillet_sigma"": 1.71}",0.35,100x100
+bimodal_foam_24,bimodal power-diagram foam #24,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 9, ""r_big"": 0.215, ""fillet_sigma"": 1.12}",0.35,100x100
+bimodal_foam_25,bimodal power-diagram foam #25,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 13, ""r_big"": 0.178, ""fillet_sigma"": 2.28}",0.35,100x100
+bimodal_foam_26,bimodal power-diagram foam #26,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 21, ""r_big"": 0.182, ""fillet_sigma"": 1.45}",0.35,100x100
+bimodal_foam_27,bimodal power-diagram foam #27,random,bimodal_foam,bimodal_foam,"{""big"": 4, ""small"": 8, ""r_big"": 0.237, ""fillet_sigma"": 1.84}",0.35,100x100
+bimodal_foam_28,bimodal power-diagram foam #28,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 23, ""r_big"": 0.157, ""fillet_sigma"": 1.61}",0.35,100x100
+bimodal_foam_29,bimodal power-diagram foam #29,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 17, ""r_big"": 0.187, ""fillet_sigma"": 2.25}",0.35,100x100
+bimodal_foam_30,bimodal power-diagram foam #30,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 12, ""r_big"": 0.148, ""fillet_sigma"": 2.46}",0.35,100x100
+bimodal_foam_31,bimodal power-diagram foam #31,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 12, ""r_big"": 0.23, ""fillet_sigma"": 1.17}",0.35,100x100
+bimodal_foam_32,bimodal power-diagram foam #32,random,bimodal_foam,bimodal_foam,"{""big"": 3, ""small"": 12, ""r_big"": 0.144, ""fillet_sigma"": 1.72}",0.35,100x100
+bimodal_foam_33,bimodal power-diagram foam #33,random,bimodal_foam,bimodal_foam,"{""big"": 4, ""small"": 24, ""r_big"": 0.232, ""fillet_sigma"": 1.97}",0.35,100x100
+bimodal_foam_34,bimodal power-diagram foam #34,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 9, ""r_big"": 0.232, ""fillet_sigma"": 1.45}",0.35,100x100
+bimodal_foam_35,bimodal power-diagram foam #35,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 20, ""r_big"": 0.212, ""fillet_sigma"": 1.21}",0.35,100x100
+bimodal_foam_36,bimodal power-diagram foam #36,random,bimodal_foam,bimodal_foam,"{""big"": 4, ""small"": 12, ""r_big"": 0.203, ""fillet_sigma"": 1.47}",0.35,100x100
+bimodal_foam_37,bimodal power-diagram foam #37,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 9, ""r_big"": 0.205, ""fillet_sigma"": 1.43}",0.35,100x100
+bimodal_foam_38,bimodal power-diagram foam #38,random,bimodal_foam,bimodal_foam,"{""big"": 2, ""small"": 21, ""r_big"": 0.238, ""fillet_sigma"": 1.35}",0.35,100x100
+bimodal_foam_39,bimodal power-diagram foam #39,random,bimodal_foam,bimodal_foam,"{""big"": 5, ""small"": 20, ""r_big"": 0.184, ""fillet_sigma"": 1.2}",0.35,100x100
+labyrinth_00,isotropic labyrinth (GRF band) #0,random,labyrinth,labyrinth,"{""ell"": 5.0, ""fillet_sigma"": 1.07}",0.35,100x100
+labyrinth_01,isotropic labyrinth (GRF band) #1,random,labyrinth,labyrinth,"{""ell"": 6.5, ""fillet_sigma"": 2.37}",0.35,100x100
+labyrinth_02,isotropic labyrinth (GRF band) #2,random,labyrinth,labyrinth,"{""ell"": 9.65, ""fillet_sigma"": 1.43}",0.35,100x100
+labyrinth_03,isotropic labyrinth (GRF band) #3,random,labyrinth,labyrinth,"{""ell"": 5.27, ""fillet_sigma"": 2.05}",0.35,100x100
+labyrinth_04,isotropic labyrinth (GRF band) #4,random,labyrinth,labyrinth,"{""ell"": 6.64, ""fillet_sigma"": 2.06}",0.35,100x100
+labyrinth_05,isotropic labyrinth (GRF band) #5,random,labyrinth,labyrinth,"{""ell"": 8.01, ""fillet_sigma"": 1.65}",0.35,100x100
+labyrinth_06,isotropic labyrinth (GRF band) #6,random,labyrinth,labyrinth,"{""ell"": 9.68, ""fillet_sigma"": 2.37}",0.35,100x100
+labyrinth_07,isotropic labyrinth (GRF band) #7,random,labyrinth,labyrinth,"{""ell"": 7.43, ""fillet_sigma"": 2.45}",0.35,100x100
+labyrinth_08,isotropic labyrinth (GRF band) #8,random,labyrinth,labyrinth,"{""ell"": 4.44, ""fillet_sigma"": 1.65}",0.35,100x100
+labyrinth_09,isotropic labyrinth (GRF band) #9,random,labyrinth,labyrinth,"{""ell"": 4.25, ""fillet_sigma"": 1.63}",0.35,100x100
+labyrinth_10,isotropic labyrinth (GRF band) #10,random,labyrinth,labyrinth,"{""ell"": 9.4, ""fillet_sigma"": 1.43}",0.35,100x100
+labyrinth_11,isotropic labyrinth (GRF band) #11,random,labyrinth,labyrinth,"{""ell"": 8.93, ""fillet_sigma"": 1.17}",0.35,100x100
+labyrinth_12,isotropic labyrinth (GRF band) #12,random,labyrinth,labyrinth,"{""ell"": 6.19, ""fillet_sigma"": 1.64}",0.35,100x100
+labyrinth_13,isotropic labyrinth (GRF band) #13,random,labyrinth,labyrinth,"{""ell"": 7.19, ""fillet_sigma"": 1.09}",0.35,100x100
+labyrinth_14,isotropic labyrinth (GRF band) #14,random,labyrinth,labyrinth,"{""ell"": 3.83, ""fillet_sigma"": 1.7}",0.35,100x100
+labyrinth_15,isotropic labyrinth (GRF band) #15,random,labyrinth,labyrinth,"{""ell"": 6.73, ""fillet_sigma"": 2.49}",0.35,100x100
+labyrinth_16,isotropic labyrinth (GRF band) #16,random,labyrinth,labyrinth,"{""ell"": 5.71, ""fillet_sigma"": 1.52}",0.35,100x100
+labyrinth_17,isotropic labyrinth (GRF band) #17,random,labyrinth,labyrinth,"{""ell"": 3.93, ""fillet_sigma"": 1.75}",0.35,100x100
+labyrinth_18,isotropic labyrinth (GRF band) #18,random,labyrinth,labyrinth,"{""ell"": 3.24, ""fillet_sigma"": 2.21}",0.35,100x100
+labyrinth_19,isotropic labyrinth (GRF band) #19,random,labyrinth,labyrinth,"{""ell"": 7.29, ""fillet_sigma"": 1.25}",0.35,100x100
+labyrinth_20,isotropic labyrinth (GRF band) #20,random,labyrinth,labyrinth,"{""ell"": 8.23, ""fillet_sigma"": 2.03}",0.35,100x100
+labyrinth_21,isotropic labyrinth (GRF band) #21,random,labyrinth,labyrinth,"{""ell"": 4.28, ""fillet_sigma"": 2.11}",0.35,100x100
+labyrinth_22,isotropic labyrinth (GRF band) #22,random,labyrinth,labyrinth,"{""ell"": 9.5, ""fillet_sigma"": 1.26}",0.35,100x100
+labyrinth_23,isotropic labyrinth (GRF band) #23,random,labyrinth,labyrinth,"{""ell"": 6.7, ""fillet_sigma"": 2.36}",0.35,100x100
+labyrinth_24,isotropic labyrinth (GRF band) #24,random,labyrinth,labyrinth,"{""ell"": 4.95, ""fillet_sigma"": 1.3}",0.35,100x100
+labyrinth_25,isotropic labyrinth (GRF band) #25,random,labyrinth,labyrinth,"{""ell"": 5.7, ""fillet_sigma"": 1.65}",0.35,100x100
+labyrinth_26,isotropic labyrinth (GRF band) #26,random,labyrinth,labyrinth,"{""ell"": 7.0, ""fillet_sigma"": 1.59}",0.35,100x100
+labyrinth_27,isotropic labyrinth (GRF band) #27,random,labyrinth,labyrinth,"{""ell"": 8.65, ""fillet_sigma"": 1.02}",0.35,100x100
+labyrinth_28,isotropic labyrinth (GRF band) #28,random,labyrinth,labyrinth,"{""ell"": 4.69, ""fillet_sigma"": 1.9}",0.35,100x100
+labyrinth_29,isotropic labyrinth (GRF band) #29,random,labyrinth,labyrinth,"{""ell"": 8.07, ""fillet_sigma"": 2.31}",0.35,100x100
+labyrinth_30,isotropic labyrinth (GRF band) #30,random,labyrinth,labyrinth,"{""ell"": 6.33, ""fillet_sigma"": 1.08}",0.35,100x100
+labyrinth_31,isotropic labyrinth (GRF band) #31,random,labyrinth,labyrinth,"{""ell"": 6.25, ""fillet_sigma"": 1.3}",0.35,100x100
+labyrinth_32,isotropic labyrinth (GRF band) #32,random,labyrinth,labyrinth,"{""ell"": 8.06, ""fillet_sigma"": 2.01}",0.35,100x100
+labyrinth_33,isotropic labyrinth (GRF band) #33,random,labyrinth,labyrinth,"{""ell"": 8.0, ""fillet_sigma"": 2.25}",0.35,100x100
+labyrinth_34,isotropic labyrinth (GRF band) #34,random,labyrinth,labyrinth,"{""ell"": 4.21, ""fillet_sigma"": 2.08}",0.35,100x100
+labyrinth_35,isotropic labyrinth (GRF band) #35,random,labyrinth,labyrinth,"{""ell"": 3.26, ""fillet_sigma"": 1.16}",0.35,100x100
+labyrinth_36,isotropic labyrinth (GRF band) #36,random,labyrinth,labyrinth,"{""ell"": 3.16, ""fillet_sigma"": 1.33}",0.35,100x100
+labyrinth_37,isotropic labyrinth (GRF band) #37,random,labyrinth,labyrinth,"{""ell"": 4.69, ""fillet_sigma"": 2.37}",0.35,100x100
+labyrinth_38,isotropic labyrinth (GRF band) #38,random,labyrinth,labyrinth,"{""ell"": 4.22, ""fillet_sigma"": 1.68}",0.35,100x100
+labyrinth_39,isotropic labyrinth (GRF band) #39,random,labyrinth,labyrinth,"{""ell"": 8.2, ""fillet_sigma"": 1.99}",0.35,100x100
+stretched_labyrinth_00,stretched labyrinth (anisotropic GRF band) #0,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 4.91, ""aspect"": 2.64, ""theta_deg"": 94.2, ""fillet_sigma"": 1.29}",0.35,100x100
+stretched_labyrinth_01,stretched labyrinth (anisotropic GRF band) #1,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.51, ""aspect"": 4.0, ""theta_deg"": 34.4, ""fillet_sigma"": 1.99}",0.35,100x100
+stretched_labyrinth_02,stretched labyrinth (anisotropic GRF band) #2,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.31, ""aspect"": 2.93, ""theta_deg"": 23.7, ""fillet_sigma"": 1.96}",0.35,100x100
+stretched_labyrinth_03,stretched labyrinth (anisotropic GRF band) #3,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 6.64, ""aspect"": 2.27, ""theta_deg"": 179.1, ""fillet_sigma"": 1.19}",0.35,100x100
+stretched_labyrinth_04,stretched labyrinth (anisotropic GRF band) #4,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 6.49, ""aspect"": 3.21, ""theta_deg"": 153.8, ""fillet_sigma"": 2.27}",0.35,100x100
+stretched_labyrinth_05,stretched labyrinth (anisotropic GRF band) #5,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.4, ""aspect"": 3.09, ""theta_deg"": 142.5, ""fillet_sigma"": 1.44}",0.35,100x100
+stretched_labyrinth_06,stretched labyrinth (anisotropic GRF band) #6,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 6.43, ""aspect"": 2.03, ""theta_deg"": 89.4, ""fillet_sigma"": 2.4}",0.35,100x100
+stretched_labyrinth_07,stretched labyrinth (anisotropic GRF band) #7,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 4.51, ""aspect"": 2.77, ""theta_deg"": 120.2, ""fillet_sigma"": 1.09}",0.35,100x100
+stretched_labyrinth_08,stretched labyrinth (anisotropic GRF band) #8,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.86, ""aspect"": 2.81, ""theta_deg"": 76.6, ""fillet_sigma"": 2.17}",0.35,100x100
+stretched_labyrinth_09,stretched labyrinth (anisotropic GRF band) #9,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.72, ""aspect"": 3.82, ""theta_deg"": 75.3, ""fillet_sigma"": 1.13}",0.35,100x100
+stretched_labyrinth_10,stretched labyrinth (anisotropic GRF band) #10,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.22, ""aspect"": 3.57, ""theta_deg"": 120.3, ""fillet_sigma"": 2.06}",0.35,100x100
+stretched_labyrinth_11,stretched labyrinth (anisotropic GRF band) #11,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.03, ""aspect"": 3.33, ""theta_deg"": 73.3, ""fillet_sigma"": 1.11}",0.35,100x100
+stretched_labyrinth_12,stretched labyrinth (anisotropic GRF band) #12,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.48, ""aspect"": 2.35, ""theta_deg"": 33.0, ""fillet_sigma"": 1.11}",0.35,100x100
+stretched_labyrinth_13,stretched labyrinth (anisotropic GRF band) #13,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 4.59, ""aspect"": 2.65, ""theta_deg"": 111.8, ""fillet_sigma"": 1.93}",0.35,100x100
+stretched_labyrinth_14,stretched labyrinth (anisotropic GRF band) #14,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.85, ""aspect"": 2.85, ""theta_deg"": 22.9, ""fillet_sigma"": 1.43}",0.35,100x100
+stretched_labyrinth_15,stretched labyrinth (anisotropic GRF band) #15,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.39, ""aspect"": 2.62, ""theta_deg"": 118.4, ""fillet_sigma"": 2.11}",0.35,100x100
+stretched_labyrinth_16,stretched labyrinth (anisotropic GRF band) #16,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 6.46, ""aspect"": 2.91, ""theta_deg"": 153.7, ""fillet_sigma"": 1.67}",0.35,100x100
+stretched_labyrinth_17,stretched labyrinth (anisotropic GRF band) #17,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.32, ""aspect"": 2.88, ""theta_deg"": 130.6, ""fillet_sigma"": 1.55}",0.35,100x100
+stretched_labyrinth_18,stretched labyrinth (anisotropic GRF band) #18,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.24, ""aspect"": 2.6, ""theta_deg"": 169.9, ""fillet_sigma"": 1.07}",0.35,100x100
+stretched_labyrinth_19,stretched labyrinth (anisotropic GRF band) #19,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.65, ""aspect"": 2.55, ""theta_deg"": 156.6, ""fillet_sigma"": 2.31}",0.35,100x100
+stretched_labyrinth_20,stretched labyrinth (anisotropic GRF band) #20,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 6.85, ""aspect"": 3.0, ""theta_deg"": 55.7, ""fillet_sigma"": 2.19}",0.35,100x100
+stretched_labyrinth_21,stretched labyrinth (anisotropic GRF band) #21,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.97, ""aspect"": 3.93, ""theta_deg"": 50.0, ""fillet_sigma"": 1.41}",0.35,100x100
+stretched_labyrinth_22,stretched labyrinth (anisotropic GRF band) #22,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.57, ""aspect"": 3.98, ""theta_deg"": 26.9, ""fillet_sigma"": 1.45}",0.35,100x100
+stretched_labyrinth_23,stretched labyrinth (anisotropic GRF band) #23,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 4.05, ""aspect"": 2.8, ""theta_deg"": 163.6, ""fillet_sigma"": 1.56}",0.35,100x100
+stretched_labyrinth_24,stretched labyrinth (anisotropic GRF band) #24,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.11, ""aspect"": 2.74, ""theta_deg"": 176.1, ""fillet_sigma"": 2.22}",0.35,100x100
+stretched_labyrinth_25,stretched labyrinth (anisotropic GRF band) #25,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.12, ""aspect"": 2.91, ""theta_deg"": 119.2, ""fillet_sigma"": 1.97}",0.35,100x100
+stretched_labyrinth_26,stretched labyrinth (anisotropic GRF band) #26,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.33, ""aspect"": 2.7, ""theta_deg"": 83.0, ""fillet_sigma"": 2.16}",0.35,100x100
+stretched_labyrinth_27,stretched labyrinth (anisotropic GRF band) #27,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.6, ""aspect"": 2.1, ""theta_deg"": 60.0, ""fillet_sigma"": 2.01}",0.35,100x100
+stretched_labyrinth_28,stretched labyrinth (anisotropic GRF band) #28,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.42, ""aspect"": 2.58, ""theta_deg"": 136.2, ""fillet_sigma"": 1.35}",0.35,100x100
+stretched_labyrinth_29,stretched labyrinth (anisotropic GRF band) #29,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 4.56, ""aspect"": 2.63, ""theta_deg"": 30.2, ""fillet_sigma"": 1.43}",0.35,100x100
+stretched_labyrinth_30,stretched labyrinth (anisotropic GRF band) #30,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.68, ""aspect"": 2.8, ""theta_deg"": 104.3, ""fillet_sigma"": 2.48}",0.35,100x100
+stretched_labyrinth_31,stretched labyrinth (anisotropic GRF band) #31,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 4.06, ""aspect"": 2.55, ""theta_deg"": 58.8, ""fillet_sigma"": 2.46}",0.35,100x100
+stretched_labyrinth_32,stretched labyrinth (anisotropic GRF band) #32,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.11, ""aspect"": 3.24, ""theta_deg"": 133.7, ""fillet_sigma"": 1.64}",0.35,100x100
+stretched_labyrinth_33,stretched labyrinth (anisotropic GRF band) #33,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.72, ""aspect"": 2.97, ""theta_deg"": 93.5, ""fillet_sigma"": 1.41}",0.35,100x100
+stretched_labyrinth_34,stretched labyrinth (anisotropic GRF band) #34,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 7.66, ""aspect"": 3.22, ""theta_deg"": 27.9, ""fillet_sigma"": 2.42}",0.35,100x100
+stretched_labyrinth_35,stretched labyrinth (anisotropic GRF band) #35,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.24, ""aspect"": 3.46, ""theta_deg"": 80.2, ""fillet_sigma"": 2.32}",0.35,100x100
+stretched_labyrinth_36,stretched labyrinth (anisotropic GRF band) #36,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 6.91, ""aspect"": 3.13, ""theta_deg"": 48.0, ""fillet_sigma"": 1.01}",0.35,100x100
+stretched_labyrinth_37,stretched labyrinth (anisotropic GRF band) #37,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.63, ""aspect"": 3.69, ""theta_deg"": 85.1, ""fillet_sigma"": 1.44}",0.35,100x100
+stretched_labyrinth_38,stretched labyrinth (anisotropic GRF band) #38,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 5.66, ""aspect"": 2.7, ""theta_deg"": 95.8, ""fillet_sigma"": 1.99}",0.35,100x100
+stretched_labyrinth_39,stretched labyrinth (anisotropic GRF band) #39,random,stretched_labyrinth,stretched_labyrinth,"{""ell"": 3.21, ""aspect"": 2.17, ""theta_deg"": 68.0, ""fillet_sigma"": 1.07}",0.35,100x100
+jittered_running_bond_00,jittered running bond #0,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.87}",0.35,100x100
+jittered_running_bond_01,jittered running bond #1,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 1.75}",0.35,100x100
+jittered_running_bond_02,jittered running bond #2,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.49}",0.35,100x100
+jittered_running_bond_03,jittered running bond #3,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.13}",0.35,100x100
+jittered_running_bond_04,jittered running bond #4,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.88}",0.35,100x100
+jittered_running_bond_05,jittered running bond #5,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.96}",0.35,100x100
+jittered_running_bond_06,jittered running bond #6,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.3}",0.35,100x100
+jittered_running_bond_07,jittered running bond #7,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.88}",0.35,100x100
+jittered_running_bond_08,jittered running bond #8,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.7}",0.35,100x100
+jittered_running_bond_09,jittered running bond #9,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.86}",0.35,100x100
+jittered_running_bond_10,jittered running bond #10,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 2.28}",0.35,100x100
+jittered_running_bond_11,jittered running bond #11,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.28}",0.35,100x100
+jittered_running_bond_12,jittered running bond #12,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.87}",0.35,100x100
+jittered_running_bond_13,jittered running bond #13,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 2.06}",0.35,100x100
+jittered_running_bond_14,jittered running bond #14,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 2.45}",0.35,100x100
+jittered_running_bond_15,jittered running bond #15,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 2.39}",0.35,100x100
+jittered_running_bond_16,jittered running bond #16,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 2.4}",0.35,100x100
+jittered_running_bond_17,jittered running bond #17,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.38}",0.35,100x100
+jittered_running_bond_18,jittered running bond #18,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.85}",0.35,100x100
+jittered_running_bond_19,jittered running bond #19,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 1.77}",0.35,100x100
+jittered_running_bond_20,jittered running bond #20,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.67}",0.35,100x100
+jittered_running_bond_21,jittered running bond #21,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 1.71}",0.35,100x100
+jittered_running_bond_22,jittered running bond #22,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 2.12}",0.35,100x100
+jittered_running_bond_23,jittered running bond #23,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.1}",0.35,100x100
+jittered_running_bond_24,jittered running bond #24,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 2.01}",0.35,100x100
+jittered_running_bond_25,jittered running bond #25,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 1.2}",0.35,100x100
+jittered_running_bond_26,jittered running bond #26,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 1.82}",0.35,100x100
+jittered_running_bond_27,jittered running bond #27,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.47}",0.35,100x100
+jittered_running_bond_28,jittered running bond #28,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 2.47}",0.35,100x100
+jittered_running_bond_29,jittered running bond #29,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 2.37}",0.35,100x100
+jittered_running_bond_30,jittered running bond #30,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.91}",0.35,100x100
+jittered_running_bond_31,jittered running bond #31,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.25}",0.35,100x100
+jittered_running_bond_32,jittered running bond #32,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.35}",0.35,100x100
+jittered_running_bond_33,jittered running bond #33,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 1.63}",0.35,100x100
+jittered_running_bond_34,jittered running bond #34,random,jittered_running_bond,jittered_running_bond,"{""rows"": 5, ""fillet_sigma"": 1.77}",0.35,100x100
+jittered_running_bond_35,jittered running bond #35,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 2.1}",0.35,100x100
+jittered_running_bond_36,jittered running bond #36,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 2.1}",0.35,100x100
+jittered_running_bond_37,jittered running bond #37,random,jittered_running_bond,jittered_running_bond,"{""rows"": 6, ""fillet_sigma"": 2.24}",0.35,100x100
+jittered_running_bond_38,jittered running bond #38,random,jittered_running_bond,jittered_running_bond,"{""rows"": 4, ""fillet_sigma"": 2.07}",0.35,100x100
+jittered_running_bond_39,jittered running bond #39,random,jittered_running_bond,jittered_running_bond,"{""rows"": 8, ""fillet_sigma"": 1.06}",0.35,100x100
+strut_network_00,random strut network (Mikado) #0,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 1.39}",0.35,100x100
+strut_network_01,random strut network (Mikado) #1,random,strut_network,strut_network,"{""struts"": 21, ""fillet_sigma"": 1.13}",0.35,100x100
+strut_network_02,random strut network (Mikado) #2,random,strut_network,strut_network,"{""struts"": 15, ""fillet_sigma"": 2.29}",0.35,100x100
+strut_network_03,random strut network (Mikado) #3,random,strut_network,strut_network,"{""struts"": 8, ""fillet_sigma"": 1.58}",0.35,100x100
+strut_network_04,random strut network (Mikado) #4,random,strut_network,strut_network,"{""struts"": 11, ""fillet_sigma"": 1.63}",0.35,100x100
+strut_network_05,random strut network (Mikado) #5,random,strut_network,strut_network,"{""struts"": 19, ""fillet_sigma"": 1.96}",0.35,100x100
+strut_network_06,random strut network (Mikado) #6,random,strut_network,strut_network,"{""struts"": 19, ""fillet_sigma"": 2.39}",0.35,100x100
+strut_network_07,random strut network (Mikado) #7,random,strut_network,strut_network,"{""struts"": 8, ""fillet_sigma"": 1.68}",0.35,100x100
+strut_network_08,random strut network (Mikado) #8,random,strut_network,strut_network,"{""struts"": 17, ""fillet_sigma"": 2.39}",0.35,100x100
+strut_network_09,random strut network (Mikado) #9,random,strut_network,strut_network,"{""struts"": 12, ""fillet_sigma"": 2.23}",0.35,100x100
+strut_network_10,random strut network (Mikado) #10,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 2.45}",0.35,100x100
+strut_network_11,random strut network (Mikado) #11,random,strut_network,strut_network,"{""struts"": 16, ""fillet_sigma"": 1.46}",0.35,100x100
+strut_network_12,random strut network (Mikado) #12,random,strut_network,strut_network,"{""struts"": 17, ""fillet_sigma"": 1.1}",0.35,100x100
+strut_network_13,random strut network (Mikado) #13,random,strut_network,strut_network,"{""struts"": 15, ""fillet_sigma"": 2.2}",0.35,100x100
+strut_network_14,random strut network (Mikado) #14,random,strut_network,strut_network,"{""struts"": 16, ""fillet_sigma"": 1.66}",0.35,100x100
+strut_network_15,random strut network (Mikado) #15,random,strut_network,strut_network,"{""struts"": 19, ""fillet_sigma"": 2.11}",0.35,100x100
+strut_network_16,random strut network (Mikado) #16,random,strut_network,strut_network,"{""struts"": 16, ""fillet_sigma"": 2.27}",0.35,100x100
+strut_network_17,random strut network (Mikado) #17,random,strut_network,strut_network,"{""struts"": 11, ""fillet_sigma"": 1.08}",0.35,100x100
+strut_network_18,random strut network (Mikado) #18,random,strut_network,strut_network,"{""struts"": 15, ""fillet_sigma"": 1.52}",0.35,100x100
+strut_network_19,random strut network (Mikado) #19,random,strut_network,strut_network,"{""struts"": 14, ""fillet_sigma"": 1.85}",0.35,100x100
+strut_network_20,random strut network (Mikado) #20,random,strut_network,strut_network,"{""struts"": 13, ""fillet_sigma"": 1.67}",0.35,100x100
+strut_network_21,random strut network (Mikado) #21,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 2.45}",0.35,100x100
+strut_network_22,random strut network (Mikado) #22,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 2.1}",0.35,100x100
+strut_network_23,random strut network (Mikado) #23,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 1.67}",0.35,100x100
+strut_network_24,random strut network (Mikado) #24,random,strut_network,strut_network,"{""struts"": 15, ""fillet_sigma"": 1.18}",0.35,100x100
+strut_network_25,random strut network (Mikado) #25,random,strut_network,strut_network,"{""struts"": 21, ""fillet_sigma"": 1.13}",0.35,100x100
+strut_network_26,random strut network (Mikado) #26,random,strut_network,strut_network,"{""struts"": 15, ""fillet_sigma"": 1.77}",0.35,100x100
+strut_network_27,random strut network (Mikado) #27,random,strut_network,strut_network,"{""struts"": 8, ""fillet_sigma"": 1.77}",0.35,100x100
+strut_network_28,random strut network (Mikado) #28,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 1.33}",0.35,100x100
+strut_network_29,random strut network (Mikado) #29,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 1.13}",0.35,100x100
+strut_network_30,random strut network (Mikado) #30,random,strut_network,strut_network,"{""struts"": 16, ""fillet_sigma"": 1.77}",0.35,100x100
+strut_network_31,random strut network (Mikado) #31,random,strut_network,strut_network,"{""struts"": 18, ""fillet_sigma"": 2.06}",0.35,100x100
+strut_network_32,random strut network (Mikado) #32,random,strut_network,strut_network,"{""struts"": 9, ""fillet_sigma"": 1.82}",0.35,100x100
+strut_network_33,random strut network (Mikado) #33,random,strut_network,strut_network,"{""struts"": 18, ""fillet_sigma"": 1.37}",0.35,100x100
+strut_network_34,random strut network (Mikado) #34,random,strut_network,strut_network,"{""struts"": 10, ""fillet_sigma"": 1.95}",0.35,100x100
+strut_network_35,random strut network (Mikado) #35,random,strut_network,strut_network,"{""struts"": 11, ""fillet_sigma"": 2.2}",0.35,100x100
+strut_network_36,random strut network (Mikado) #36,random,strut_network,strut_network,"{""struts"": 10, ""fillet_sigma"": 1.08}",0.35,100x100
+strut_network_37,random strut network (Mikado) #37,random,strut_network,strut_network,"{""struts"": 8, ""fillet_sigma"": 2.21}",0.35,100x100
+strut_network_38,random strut network (Mikado) #38,random,strut_network,strut_network,"{""struts"": 12, ""fillet_sigma"": 1.36}",0.35,100x100
+strut_network_39,random strut network (Mikado) #39,random,strut_network,strut_network,"{""struts"": 12, ""fillet_sigma"": 2.37}",0.35,100x100

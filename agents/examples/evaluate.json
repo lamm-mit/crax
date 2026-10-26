@@ -1,0 +1,32 @@
+{
+  "command": "evaluate",
+  "design": {
+    "name": "crax_womega"
+  },
+  "model": {
+    "phase_field_length": 0.025
+  },
+  "realizations": {
+    "set": "certification_rose"
+  },
+  "protocol": {
+    "name": "certification"
+  },
+  "directions_deg": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+  ],
+  "output": {
+    "directory": "runs/evaluate_crax_womega"
+  }
+}

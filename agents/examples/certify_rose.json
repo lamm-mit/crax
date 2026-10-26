@@ -1,0 +1,24 @@
+{
+  "command": "certify",
+  "design": {
+    "name": "crax_womega"
+  },
+  "references": [
+    {
+      "name": "squashed_honeycomb"
+    },
+    {
+      "name": "regular_hexagon"
+    },
+    {
+      "name": "running_bond"
+    },
+    {
+      "name": "simp_komega"
+    }
+  ],
+  "mode": "rose",
+  "output": {
+    "directory": "runs/certify_crax_womega_rose"
+  }
+}

@@ -1,0 +1,374 @@
+{
+ "items": [
+  "mload2b_bin_support",
+  "v7b_bin_support",
+  "v6c_bin_support",
+  "wqc_bin_support",
+  "wuc_bin_support",
+  "m3w_bin_support",
+  "m4p_bin_support",
+  "isostiff_binsup",
+  "slab_nolv_binsup",
+  "rb_binsup",
+  "hc_binsup",
+  "hex_binsup",
+  "voronoi_binsup",
+  "glass_sponge",
+  "hierarchical",
+  "triangulated",
+  "voronoi_ladder_08",
+  "voronoi_ladder_36",
+  "voronoi_ladder_12",
+  "voronoi_ladder_21",
+  "bimodal_foam_17",
+  "bimodal_foam_39",
+  "bimodal_foam_26",
+  "bimodal_foam_14",
+  "labyrinth_32",
+  "labyrinth_27",
+  "labyrinth_11",
+  "stretched_lab_09",
+  "stretched_lab_38",
+  "stretched_lab_32",
+  "brick_jitter_15",
+  "brick_jitter_16",
+  "brick_jitter_11",
+  "mikado_22",
+  "mikado_39",
+  "mikado_17"
+ ],
+ "key": {
+  "r1": {
+   "img_01": "brick_jitter_15",
+   "img_02": "slab_nolv_binsup",
+   "img_03": "mikado_22",
+   "img_04": "stretched_lab_38",
+   "img_05": "hierarchical",
+   "img_06": "isostiff_binsup",
+   "img_07": "mikado_17",
+   "img_08": "stretched_lab_32",
+   "img_09": "labyrinth_27",
+   "img_10": "v6c_bin_support",
+   "img_11": "voronoi_ladder_36",
+   "img_12": "brick_jitter_16",
+   "img_13": "labyrinth_11",
+   "img_14": "rb_binsup",
+   "img_15": "bimodal_foam_39",
+   "img_16": "wuc_bin_support",
+   "img_17": "voronoi_ladder_08",
+   "img_18": "bimodal_foam_26",
+   "img_19": "triangulated",
+   "img_20": "mload2b_bin_support",
+   "img_21": "v7b_bin_support",
+   "img_22": "voronoi_ladder_21",
+   "img_23": "m4p_bin_support",
+   "img_24": "stretched_lab_09",
+   "img_25": "mikado_39",
+   "img_26": "brick_jitter_11",
+   "img_27": "bimodal_foam_17",
+   "img_28": "voronoi_ladder_12",
+   "img_29": "hex_binsup",
+   "img_30": "bimodal_foam_14",
+   "img_31": "glass_sponge",
+   "img_32": "hc_binsup",
+   "img_33": "labyrinth_32",
+   "img_34": "m3w_bin_support",
+   "img_35": "voronoi_binsup",
+   "img_36": "wqc_bin_support"
+  },
+  "r2": {
+   "img_01": "wqc_bin_support",
+   "img_02": "voronoi_ladder_36",
+   "img_03": "bimodal_foam_39",
+   "img_04": "stretched_lab_32",
+   "img_05": "voronoi_binsup",
+   "img_06": "m3w_bin_support",
+   "img_07": "m4p_bin_support",
+   "img_08": "mikado_39",
+   "img_09": "stretched_lab_38",
+   "img_10": "hex_binsup",
+   "img_11": "mikado_17",
+   "img_12": "labyrinth_32",
+   "img_13": "hc_binsup",
+   "img_14": "brick_jitter_15",
+   "img_15": "brick_jitter_11",
+   "img_16": "mload2b_bin_support",
+   "img_17": "bimodal_foam_14",
+   "img_18": "stretched_lab_09",
+   "img_19": "labyrinth_27",
+   "img_20": "isostiff_binsup",
+   "img_21": "v7b_bin_support",
+   "img_22": "voronoi_ladder_08",
+   "img_23": "glass_sponge",
+   "img_24": "bimodal_foam_26",
+   "img_25": "v6c_bin_support",
+   "img_26": "voronoi_ladder_21",
+   "img_27": "voronoi_ladder_12",
+   "img_28": "bimodal_foam_17",
+   "img_29": "wuc_bin_support",
+   "img_30": "triangulated",
+   "img_31": "brick_jitter_16",
+   "img_32": "slab_nolv_binsup",
+   "img_33": "rb_binsup",
+   "img_34": "hierarchical",
+   "img_35": "labyrinth_11",
+   "img_36": "mikado_22"
+  },
+  "r3": {
+   "img_01": "voronoi_ladder_21",
+   "img_02": "mikado_39",
+   "img_03": "isostiff_binsup",
+   "img_04": "voronoi_ladder_12",
+   "img_05": "m4p_bin_support",
+   "img_06": "wuc_bin_support",
+   "img_07": "mikado_17",
+   "img_08": "glass_sponge",
+   "img_09": "m3w_bin_support",
+   "img_10": "stretched_lab_09",
+   "img_11": "hex_binsup",
+   "img_12": "slab_nolv_binsup",
+   "img_13": "bimodal_foam_39",
+   "img_14": "wqc_bin_support",
+   "img_15": "brick_jitter_15",
+   "img_16": "v7b_bin_support",
+   "img_17": "bimodal_foam_17",
+   "img_18": "labyrinth_27",
+   "img_19": "rb_binsup",
+   "img_20": "labyrinth_32",
+   "img_21": "labyrinth_11",
+   "img_22": "brick_jitter_11",
+   "img_23": "voronoi_ladder_08",
+   "img_24": "triangulated",
+   "img_25": "v6c_bin_support",
+   "img_26": "hc_binsup",
+   "img_27": "bimodal_foam_26",
+   "img_28": "mload2b_bin_support",
+   "img_29": "voronoi_binsup",
+   "img_30": "mikado_22",
+   "img_31": "voronoi_ladder_36",
+   "img_32": "stretched_lab_38",
+   "img_33": "stretched_lab_32",
+   "img_34": "hierarchical",
+   "img_35": "bimodal_foam_14",
+   "img_36": "brick_jitter_16"
+  }
+ },
+ "groups": {
+  "mload2b_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "CRAX-W\u03a9"
+  ],
+  "v7b_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "CRAX-WU"
+  ],
+  "v6c_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "CRAX-WU-LV"
+  ],
+  "wqc_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "W\u03a9-conv"
+  ],
+  "wuc_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "WU-conv"
+  ],
+  "m3w_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "M3W (macro)"
+  ],
+  "m4p_bin_support": [
+   "design",
+   "CRAX",
+   "",
+   "M4P (macro)"
+  ],
+  "isostiff_binsup": [
+   "design",
+   "SIMP",
+   "",
+   "SIMP-K\u03a9"
+  ],
+  "slab_nolv_binsup": [
+   "design",
+   "SIMP",
+   "",
+   "SIMP-KU (slab)"
+  ],
+  "rb_binsup": [
+   "library",
+   "bio-inspired",
+   "",
+   "running bond (nacre brick)"
+  ],
+  "hc_binsup": [
+   "library",
+   "bio-inspired",
+   "",
+   "squashed honeycomb"
+  ],
+  "hex_binsup": [
+   "library",
+   "bio-inspired",
+   "",
+   "regular hexagon"
+  ],
+  "voronoi_binsup": [
+   "library",
+   "bio-inspired",
+   "",
+   "Voronoi foam"
+  ],
+  "glass_sponge": [
+   "library",
+   "bio-inspired",
+   "",
+   "glass sponge"
+  ],
+  "hierarchical": [
+   "library",
+   "bio-inspired",
+   "",
+   "hierarchical"
+  ],
+  "triangulated": [
+   "library",
+   "engineering",
+   "",
+   "triangulated"
+  ],
+  "voronoi_ladder_08": [
+   "null",
+   "voronoi_ladder",
+   "voronoi_ladder",
+   "Voronoi foam (Lloyd ladder) #8"
+  ],
+  "voronoi_ladder_36": [
+   "null",
+   "voronoi_ladder",
+   "voronoi_ladder",
+   "Voronoi foam (Lloyd ladder) #36"
+  ],
+  "voronoi_ladder_12": [
+   "null",
+   "voronoi_ladder",
+   "voronoi_ladder",
+   "Voronoi foam (Lloyd ladder) #12"
+  ],
+  "voronoi_ladder_21": [
+   "null",
+   "voronoi_ladder",
+   "voronoi_ladder",
+   "Voronoi foam (Lloyd ladder) #21"
+  ],
+  "bimodal_foam_17": [
+   "null",
+   "bimodal_foam",
+   "bimodal_foam",
+   "bimodal power-diagram foam #17"
+  ],
+  "bimodal_foam_39": [
+   "null",
+   "bimodal_foam",
+   "bimodal_foam",
+   "bimodal power-diagram foam #39"
+  ],
+  "bimodal_foam_26": [
+   "null",
+   "bimodal_foam",
+   "bimodal_foam",
+   "bimodal power-diagram foam #26"
+  ],
+  "bimodal_foam_14": [
+   "null",
+   "bimodal_foam",
+   "bimodal_foam",
+   "bimodal power-diagram foam #14"
+  ],
+  "labyrinth_32": [
+   "null",
+   "labyrinth",
+   "labyrinth",
+   "isotropic labyrinth (GRF band) #32"
+  ],
+  "labyrinth_27": [
+   "null",
+   "labyrinth",
+   "labyrinth",
+   "isotropic labyrinth (GRF band) #27"
+  ],
+  "labyrinth_11": [
+   "null",
+   "labyrinth",
+   "labyrinth",
+   "isotropic labyrinth (GRF band) #11"
+  ],
+  "stretched_lab_09": [
+   "null",
+   "stretched_lab",
+   "stretched_lab",
+   "stretched labyrinth (anisotropic GRF band) #9"
+  ],
+  "stretched_lab_38": [
+   "null",
+   "stretched_lab",
+   "stretched_lab",
+   "stretched labyrinth (anisotropic GRF band) #38"
+  ],
+  "stretched_lab_32": [
+   "null",
+   "stretched_lab",
+   "stretched_lab",
+   "stretched labyrinth (anisotropic GRF band) #32"
+  ],
+  "brick_jitter_15": [
+   "null",
+   "brick_jitter",
+   "brick_jitter",
+   "jittered running bond #15"
+  ],
+  "brick_jitter_16": [
+   "null",
+   "brick_jitter",
+   "brick_jitter",
+   "jittered running bond #16"
+  ],
+  "brick_jitter_11": [
+   "null",
+   "brick_jitter",
+   "brick_jitter",
+   "jittered running bond #11"
+  ],
+  "mikado_22": [
+   "null",
+   "mikado",
+   "mikado",
+   "random strut network (Mikado) #22"
+  ],
+  "mikado_39": [
+   "null",
+   "mikado",
+   "mikado",
+   "random strut network (Mikado) #39"
+  ],
+  "mikado_17": [
+   "null",
+   "mikado",
+   "mikado",
+   "random strut network (Mikado) #17"
+  ]
+ }
+}

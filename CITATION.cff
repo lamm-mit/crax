@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use CRAX, please cite the paper listed under preferred-citation."
+title: "CRAX: differentiable fracture simulation and stochastic fracture topology optimization of periodic cellular solids"
+type: software
+abstract: >-
+  CRAX is a differentiable fracture simulator and topology optimizer for two-dimensional periodic cells of
+  quasi-brittle architected materials. It couples a phase-field cohesive-zone model of fracture with periodic
+  homogenization, spatially correlated random fields of strength and fracture energy, and automatic differentiation
+  through the history-dependent softening response, written in JAX.
+authors:
+  - family-names: Berkovich
+    given-names: Jaime A.
+    orcid: "https://orcid.org/0000-0003-3379-7231"
+    affiliation: "Laboratory for Atomistic and Molecular Mechanics (LAMM), Department of Materials Science and Engineering, Massachusetts Institute of Technology"
+  - family-names: Buehler
+    given-names: Markus J.
+    orcid: "https://orcid.org/0000-0002-4173-9659"
+    affiliation: "Laboratory for Atomistic and Molecular Mechanics (LAMM), Department of Civil and Environmental Engineering, Massachusetts Institute of Technology"
+repository-code: "https://github.com/lamm-mit/crax"
+license: Apache-2.0
+keywords:
+  - topology optimization
+  - phase-field fracture
+  - architected materials
+  - mechanical metamaterials
+  - conditional value-at-risk
+  - random fields
+  - automatic differentiation
+  - JAX
+# version and date-released are set at the first tagged release; the archived software DOI is added then.
+preferred-citation:
+  type: article
+  title: "Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization Converges on and Rivals Bioinspired Architected Materials"
+  authors:
+    - family-names: Berkovich
+      given-names: Jaime A.
+      orcid: "https://orcid.org/0000-0003-3379-7231"
+      affiliation: "Massachusetts Institute of Technology"
+    - family-names: Buehler
+      given-names: Markus J.
+      orcid: "https://orcid.org/0000-0002-4173-9659"
+      affiliation: "Massachusetts Institute of Technology"
+  year: 2026
+  journal: "arXiv preprint"
+  # arXiv identifier pending: add `identifiers: [{type: other, value: "arXiv:XXXX.XXXXX"}]` and `url` when assigned.

@@ -1,0 +1,37 @@
+{
+  "problem": "sent_mixed_mode",
+  "problem_paper_name": "Mixed-mode SENT",
+  "variant": "warm_work",
+  "variant_description": "warm start, work objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "square",
+    "nelx": 48,
+    "nely": 48,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.05208333333333333,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/sent_mixed_mode/warm_work.json",
+  "recorded_run": "suite_shear_mixed_canon_v035_48x48_20260913/work",
+  "sha256": {
+    "design.npy": "24252e0c2de788d9572017cc420fe8e24a9292c5663de8cdb6970613d5ee3e46",
+    "physical_density.npy": "7fd048b5945b8b0c6f44bac40d8c7b4e4fdd89310ae3b051f760b6d471e4b1ef"
+  }
+}

@@ -1,0 +1,406 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/optimize.input.schema.json",
+  "title": "crax optimize: input",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "description": "Fracture topology optimization of a periodic cell (crax.optimize). Defaults are the paper's CRAX-WU recipe; loading.type random_direction gives the CRAX-WOmega recipe. Alternatively recipe_file runs a recipe file (crax.load_recipe).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "output"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "recipe_file"
+      ]
+    },
+    {
+      "required": [
+        "model",
+        "loading"
+      ]
+    }
+  ],
+  "properties": {
+    "command": {
+      "const": "optimize"
+    },
+    "recipe_file": {
+      "type": "string",
+      "description": "A crax.Recipe in to_dict form, or a configs/optimization file carrying it under \"crax\"."
+    },
+    "model": {
+      "$ref": "common.schema.json#/$defs/model"
+    },
+    "disorder": {
+      "$ref": "common.schema.json#/$defs/disorder"
+    },
+    "objective": {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "enum": [
+            "work",
+            "peak_load",
+            "stiffness"
+          ],
+          "default": "work",
+          "description": "stiffness: deterministic pre-damage modulus without a fracture solve (the SIMP baselines)."
+        },
+        "risk": {
+          "type": "object",
+          "properties": {
+            "measure": {
+              "enum": [
+                "cvar",
+                "mean"
+              ],
+              "default": "cvar"
+            },
+            "alpha": {
+              "type": "number",
+              "description": "CVaR level: mean of the worst ceil(alpha * batch) realizations.",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "default": 0.5
+            }
+          },
+          "additionalProperties": false
+        },
+        "batch_size": {
+          "type": "integer",
+          "description": "Fresh realizations per iteration.",
+          "minimum": 1,
+          "default": 4
+        },
+        "grey_penalty": {
+          "type": "number",
+          "description": "Weight of the grey penalty 4 mean(rho (1 - rho)).",
+          "minimum": 0,
+          "default": 0.04
+        }
+      },
+      "additionalProperties": false
+    },
+    "loading": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "uniaxial_strain"
+            },
+            "direction_deg": {
+              "$ref": "common.schema.json#/$defs/direction_deg"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "random_direction",
+              "description": "One direction drawn uniformly on [0, 180) per realization and iteration."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "worst_load_case"
+            },
+            "load_cases": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "uniaxial_x",
+                  "uniaxial_y",
+                  "shear",
+                  "biaxial"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "load_cases"
+          ]
+        }
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "volume_fraction": {
+          "type": "number",
+          "description": "Volume fraction (equality).",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1,
+          "default": 0.35
+        },
+        "local_volume": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "min_density": {
+                  "type": "number",
+                  "description": "Minimum disk average of the physical density.",
+                  "default": 0.15
+                },
+                "radius_elements": {
+                  "type": "number",
+                  "description": "Disk radius [elements].",
+                  "default": 6.0
+                },
+                "pnorm": {
+                  "type": "number",
+                  "description": "p of the smooth minimum.",
+                  "default": 16.0
+                },
+                "penalty_weight": {
+                  "type": "number",
+                  "description": "Penalty weight.",
+                  "default": 20.0
+                }
+              },
+              "additionalProperties": false
+            }
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "discretization": {
+      "type": "object",
+      "properties": {
+        "resolution": {
+          "type": "integer",
+          "description": "Elements per cell width.",
+          "minimum": 4,
+          "default": 100
+        },
+        "max_strain": {
+          "type": "number",
+          "description": "Strain window.",
+          "exclusiveMinimum": 0,
+          "default": 0.02
+        },
+        "load_steps": {
+          "type": "integer",
+          "description": "Load steps.",
+          "minimum": 1,
+          "default": 20
+        },
+        "staggered_sweeps": {
+          "type": "integer",
+          "description": "Staggered sweeps per step.",
+          "minimum": 1,
+          "default": 2
+        }
+      },
+      "additionalProperties": false,
+      "description": "Memory of the backward pass grows with resolution^2 x load_steps x staggered_sweeps x batch; the paper recipe requests about 38 GB."
+    },
+    "gradient": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "straight-through",
+            "exact-adjoint"
+          ],
+          "default": "straight-through"
+        },
+        "straight_through_temperature": {
+          "type": "number",
+          "description": "Logistic temperature.",
+          "exclusiveMinimum": 0,
+          "default": 0.001
+        },
+        "rematerialize": {
+          "type": "boolean",
+          "default": false
+        },
+        "sequential_batch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Differentiate the realizations of each batch one at a time (crax.Recipe.sequential_batch): the same loss and gradient as the vectorized batch (agreeing to rounding) in about 15 GB instead of 38 GB for the paper recipe."
+        }
+      },
+      "additionalProperties": false
+    },
+    "filter": {
+      "type": "object",
+      "properties": {
+        "radius_elements": {
+          "type": "number",
+          "description": "Filter radius [elements].",
+          "exclusiveMinimum": 0,
+          "default": 2.5
+        }
+      },
+      "additionalProperties": false
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "eta": {
+          "type": "number",
+          "description": "Threshold.",
+          "default": 0.5
+        },
+        "beta_start": {
+          "type": "number",
+          "description": "",
+          "default": 1.0
+        },
+        "beta_factor": {
+          "type": "number",
+          "description": "",
+          "default": 1.5
+        },
+        "beta_max": {
+          "type": "number",
+          "description": "",
+          "default": 1024.0
+        },
+        "max_stage_iterations": {
+          "type": "integer",
+          "description": "Iterations per continuation stage at most.",
+          "default": 20
+        },
+        "slope_cap_fraction": {
+          "type": "number",
+          "description": "Hold beta if more than this fraction of elements would sit where the projection slope vanishes.",
+          "default": 0.5
+        }
+      },
+      "additionalProperties": false
+    },
+    "optimizer": {
+      "type": "object",
+      "properties": {
+        "move_limit": {
+          "type": "number",
+          "description": "MMA move limit.",
+          "exclusiveMinimum": 0,
+          "default": 0.012
+        },
+        "max_iterations": {
+          "type": "integer",
+          "description": "Iterations.",
+          "minimum": 1,
+          "default": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "initial_design": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "uniform_with_dip"
+            },
+            "dip_amplitude": {
+              "type": "number",
+              "description": "Depth of the central Gaussian dip relative to the volume fraction.",
+              "default": 0.5
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "uniform"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "design"
+            },
+            "design": {
+              "$ref": "common.schema.json#/$defs/design"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "design"
+          ]
+        }
+      ]
+    },
+    "random_seeds": {
+      "type": "object",
+      "properties": {
+        "stream": {
+          "type": "integer",
+          "description": "Seed of the fresh optimization realizations.",
+          "default": 12345
+        },
+        "monitor": {
+          "type": "integer",
+          "description": "Seed of the fixed monitor realizations.",
+          "default": 7
+        }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "directory": {
+          "type": "string",
+          "description": "Run folder: checkpoint.npz, history.json, recipe.json and the final design/."
+        },
+        "resume": {
+          "type": "boolean",
+          "default": true
+        },
+        "binarization": {
+          "enum": [
+            "support",
+            "threshold_0.5"
+          ],
+          "default": "support",
+          "description": "Rule for design/design.npy: support (physical density > 0.01, the paper's rule at l_ch/L = 1.64) or 0.5."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "directory"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "problem": "precracked_cantilever",
+  "problem_paper_name": "Pre-cracked cantilever",
+  "variant": "uniform_work",
+  "variant_description": "uniform start, work objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/precracked_cantilever/uniform_work.json",
+  "recorded_run": "suite_cantilever_precracked_unbiased_v035_64x32_20260915/work",
+  "sha256": {
+    "design.npy": "74098c02188af7362a5b943a8322c0d48ba8aec1258643ad78d60dd782aa0a92",
+    "physical_density.npy": "b785cf6a4c3068427dd7c50a39e13cc3e74623b24e16d74fa5823e5400a4bc32"
+  }
+}

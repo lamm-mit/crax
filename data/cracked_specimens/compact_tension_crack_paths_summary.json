@@ -1,0 +1,3167 @@
+{
+ "method": {
+  "input": "Zenodo compact_tension_fields: finite_ct_{micro,macro} (= production, printed regime)/<KEY>_deg<label>/fields/<KEY>__<seed>__<i>_history.npz, damage on the (nelx+1)(nely+1) node grid every 4th load step; rho = solid mask of the specimen",
+  "geometry": "ct_masks_manifest.json geometry_cells + each run's protocol.json (make_ct_masks.py / evaluate_finite_specimens.configure_ct): E399 CT, W 11.72 cells (50.8 mm, 1 cell = 4.333 mm), load line x 2.93, notch (2 mm slot, 30 deg V tip) to x 8.206 (a_n/W 0.45), phase-field crack seed on node row y 7.03 from x 8.19 to 8.79 (a/W 0.50; its tip P0 = (8.79, 7.03) is the origin of all crack measures), notch plane = y 7.03, ligament x 8.79 -> back face 14.654 (5.86 cells), solid frame to x 5.86, lattice elsewhere",
+  "frames": "last stored frame (production: step 92 of 96; printed: step 88 of 90) and the frame at/before peak load",
+  "broken_threshold_d": 0.9,
+  "crack": "broken = solid with element max nodal damage > thr in the lattice region; crack network = 8-connected open set (pores + broken struts + seed) containing the seed, plus broken clusters reachable across <= one partly damaged strut (bridge allowance); main crack = penalized geodesic from the seed to the back face (if separated) or to the farthest broken pixel of the network; Douglas-Peucker 2 px before lengths",
+  "angles": "deg, + = counterclockwise (towards +y) from the notch plane; theta_fit = total-least-squares direction of the main path, theta_tip = chord P0 -> tip, theta_init = chord P0 -> first path point >= 2 cells from P0",
+  "tortuosity": "tau_x = path length / x-extent crossed; tau_chord = path length / chord",
+  "branches": "broken material of the crack network > 0.5 cell from the main path, grouped, counted if it reaches >= 1 cell; secondary = broken clusters not linked to the network (>= 30 px)",
+  "diffuse": "share of damaged solid (element mean d > 0.5) more than 0.25 cell from the main path",
+  "separation": "separated = network reaches the back face (bridged); separated_strict = without bridges; separated_load = R(last frame) < 0.1 x peak",
+  "lattice_reference": "structure tensor of the solid field in the ligament window x 8.9-14.4, y 3-11 cells: alpha_fabric = mean strut direction, A_fabric = (l1 - l2)/(l1 + l2) (0 isotropic); FFT peaks (lambda 1/8-3.3 cells) = lattice-plane families; primary planes = power >= 0.5 x strongest. plane_dist_crack / _straight = angle from the crack direction / from the notch plane to the nearest primary plane",
+  "phi": "(label - 90) mod 180 = angle between the cell x axis and the load axis (ct_rose_analysis.py); the lattice is rotated clockwise by the label in the specimen frame"
+ },
+ "n_histories": 312,
+ "per_design": {
+  "production/crax_womega": {
+   "design": "CRAX-WΩ",
+   "n": 24,
+   "mean_abs_theta_fit": 7.41,
+   "mean_abs_theta_tip": 7.3,
+   "mean_abs_theta_init": 15.79,
+   "sd_theta_fit_all": 9.48,
+   "label_mean_theta_fit": {
+    "0": 3.5075,
+    "30": 0.4825,
+    "60": -1.4625,
+    "90": 9.005,
+    "120": -8.4575,
+    "150": 5.0375
+   },
+   "label_sd_theta_fit": {
+    "0": 6.8417,
+    "30": 6.8365,
+    "60": 9.0001,
+    "90": 10.2406,
+    "120": 12.9419,
+    "150": 5.5067
+   },
+   "phi_mean_theta_fit": {
+    "0": 9.005,
+    "30": -8.4575,
+    "60": 5.0375,
+    "90": 3.5075,
+    "120": 0.4825,
+    "150": -1.4625
+   },
+   "phi_mean_tau_x": {
+    "0": 1.2075,
+    "30": 1.2747,
+    "60": 1.2047,
+    "90": 1.2497,
+    "120": 1.143,
+    "150": 1.1939
+   },
+   "range_of_label_mean_theta_fit": 17.46,
+   "within_label_sd_theta_fit": 8.56,
+   "mean_tau_x": 1.2123,
+   "sd_tau_x": 0.0766,
+   "mean_tau_chord": 1.1948,
+   "mean_branches": 0,
+   "runs_with_branch": 0,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.122,
+   "separated_back": 13,
+   "separated_strict": 9,
+   "separated_load": 13,
+   "mean_peak_da": 0.339,
+   "median_peak_da": 0.077,
+   "A_fabric": 0.093
+  },
+  "production/crax_wu": {
+   "design": "CRAX-WU",
+   "n": 24,
+   "mean_abs_theta_fit": 22.17,
+   "mean_abs_theta_tip": 21.86,
+   "mean_abs_theta_init": 30.97,
+   "sd_theta_fit_all": 26.6,
+   "label_mean_theta_fit": {
+    "0": 1.76,
+    "30": -25.8575,
+    "60": -32.0125,
+    "90": 23.4425,
+    "120": 31.715,
+    "150": 10.0825
+   },
+   "label_sd_theta_fit": {
+    "0": 4.6518,
+    "30": 0.988,
+    "60": 11.4333,
+    "90": 28.5507,
+    "120": 13.6128,
+    "150": 7.4462
+   },
+   "phi_mean_theta_fit": {
+    "0": 23.4425,
+    "30": 31.715,
+    "60": 10.0825,
+    "90": 1.76,
+    "120": -25.8575,
+    "150": -32.0125
+   },
+   "phi_mean_tau_x": {
+    "0": 1.6633,
+    "30": 1.5368,
+    "60": 1.2602,
+    "90": 1.0928,
+    "120": 1.245,
+    "150": 1.4014
+   },
+   "range_of_label_mean_theta_fit": 63.73,
+   "within_label_sd_theta_fit": 11.11,
+   "mean_tau_x": 1.3666,
+   "sd_tau_x": 0.2558,
+   "mean_tau_chord": 1.2181,
+   "mean_branches": 0.12,
+   "runs_with_branch": 2,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.085,
+   "separated_back": 14,
+   "separated_strict": 8,
+   "separated_load": 13,
+   "mean_peak_da": 1.135,
+   "median_peak_da": 0.831,
+   "A_fabric": 0.444
+  },
+  "production/crax_wu_lv": {
+   "design": "CRAX-WU-LV",
+   "n": 24,
+   "mean_abs_theta_fit": 19.43,
+   "mean_abs_theta_tip": 18.88,
+   "mean_abs_theta_init": 27.72,
+   "sd_theta_fit_all": 22.18,
+   "label_mean_theta_fit": {
+    "0": -2.65,
+    "30": -16.205,
+    "60": -19.105,
+    "90": 0.4475,
+    "120": 29.23,
+    "150": 26.14
+   },
+   "label_sd_theta_fit": {
+    "0": 4.124,
+    "30": 10.1159,
+    "60": 1.923,
+    "90": 30.1179,
+    "120": 7.092,
+    "150": 5.3976
+   },
+   "phi_mean_theta_fit": {
+    "0": 0.4475,
+    "30": 29.23,
+    "60": 26.14,
+    "90": -2.65,
+    "120": -16.205,
+    "150": -19.105
+   },
+   "phi_mean_tau_x": {
+    "0": 1.79,
+    "30": 1.4537,
+    "60": 1.2839,
+    "90": 1.1056,
+    "120": 1.2308,
+    "150": 1.3674
+   },
+   "range_of_label_mean_theta_fit": 48.34,
+   "within_label_sd_theta_fit": 9.8,
+   "mean_tau_x": 1.3719,
+   "sd_tau_x": 0.2332,
+   "mean_tau_chord": 1.2724,
+   "mean_branches": 0.08,
+   "runs_with_branch": 1,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.089,
+   "separated_back": 13,
+   "separated_strict": 9,
+   "separated_load": 12,
+   "mean_peak_da": 0.985,
+   "median_peak_da": 0.891,
+   "A_fabric": 0.525
+  },
+  "production/squashed_honeycomb": {
+   "design": "squashed honeycomb",
+   "n": 24,
+   "mean_abs_theta_fit": 7.45,
+   "mean_abs_theta_tip": 5.84,
+   "mean_abs_theta_init": 11.52,
+   "sd_theta_fit_all": 8.99,
+   "label_mean_theta_fit": {
+    "0": 4.5725,
+    "30": -4.2125,
+    "60": -8.4475,
+    "90": 1.43,
+    "120": 2.635,
+    "150": 7.11
+   },
+   "label_sd_theta_fit": {
+    "0": 12.4148,
+    "30": 8.0774,
+    "60": 4.6074,
+    "90": 4.2343,
+    "120": 9.8304,
+    "150": 8.2171
+   },
+   "phi_mean_theta_fit": {
+    "0": 1.43,
+    "30": 2.635,
+    "60": 7.11,
+    "90": 4.5725,
+    "120": -4.2125,
+    "150": -8.4475
+   },
+   "phi_mean_tau_x": {
+    "0": 1.2781,
+    "30": 1.1502,
+    "60": 1.2393,
+    "90": 1.1674,
+    "120": 1.1582,
+    "150": 1.1909
+   },
+   "range_of_label_mean_theta_fit": 15.56,
+   "within_label_sd_theta_fit": 7.9,
+   "mean_tau_x": 1.1974,
+   "sd_tau_x": 0.0664,
+   "mean_tau_chord": 1.1854,
+   "mean_branches": 0,
+   "runs_with_branch": 0,
+   "mean_secondary": 0.04,
+   "mean_diffuse_area_frac": 0.161,
+   "separated_back": 8,
+   "separated_strict": 7,
+   "separated_load": 8,
+   "mean_peak_da": 0.418,
+   "median_peak_da": 0.342,
+   "A_fabric": 0.068
+  },
+  "production/regular_hexagon": {
+   "design": "regular hexagon",
+   "n": 24,
+   "mean_abs_theta_fit": 6.27,
+   "mean_abs_theta_tip": 5.96,
+   "mean_abs_theta_init": 14.65,
+   "sd_theta_fit_all": 8.32,
+   "label_mean_theta_fit": {
+    "0": 5.715,
+    "30": -4.7475,
+    "60": 4.1025,
+    "90": -1.42,
+    "120": 7.495,
+    "150": -3.5675
+   },
+   "label_sd_theta_fit": {
+    "0": 5.7545,
+    "30": 9.23,
+    "60": 6.625,
+    "90": 10.3667,
+    "120": 6.4807,
+    "150": 7.9825
+   },
+   "phi_mean_theta_fit": {
+    "0": -1.42,
+    "30": 7.495,
+    "60": -3.5675,
+    "90": 5.715,
+    "120": -4.7475,
+    "150": 4.1025
+   },
+   "phi_mean_tau_x": {
+    "0": 1.1836,
+    "30": 1.1718,
+    "60": 1.1774,
+    "90": 1.258,
+    "120": 1.1736,
+    "150": 1.2132
+   },
+   "range_of_label_mean_theta_fit": 12.24,
+   "within_label_sd_theta_fit": 7.74,
+   "mean_tau_x": 1.1963,
+   "sd_tau_x": 0.069,
+   "mean_tau_chord": 1.1851,
+   "mean_branches": 0,
+   "runs_with_branch": 0,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.075,
+   "separated_back": 5,
+   "separated_strict": 3,
+   "separated_load": 3,
+   "mean_peak_da": 0.264,
+   "median_peak_da": 0.038,
+   "A_fabric": 0.015
+  },
+  "production/running_bond": {
+   "design": "running bond",
+   "n": 24,
+   "mean_abs_theta_fit": 19.12,
+   "mean_abs_theta_tip": 15.92,
+   "mean_abs_theta_init": 23.59,
+   "sd_theta_fit_all": 21.5,
+   "label_mean_theta_fit": {
+    "0": 22.74,
+    "30": 18.005,
+    "60": -6.73,
+    "90": -2.17,
+    "120": 8.935,
+    "150": -18.995
+   },
+   "label_sd_theta_fit": {
+    "0": 6.7467,
+    "30": 3.3372,
+    "60": 8.2695,
+    "90": 42.8307,
+    "120": 5.9921,
+    "150": 5.652
+   },
+   "phi_mean_theta_fit": {
+    "0": -2.17,
+    "30": 8.935,
+    "60": -18.995,
+    "90": 22.74,
+    "120": 18.005,
+    "150": -6.73
+   },
+   "phi_mean_tau_x": {
+    "0": 1.3377,
+    "30": 1.1206,
+    "60": 1.1791,
+    "90": 1.5346,
+    "120": 1.1999,
+    "150": 1.1069
+   },
+   "range_of_label_mean_theta_fit": 41.73,
+   "within_label_sd_theta_fit": 12.14,
+   "mean_tau_x": 1.2465,
+   "sd_tau_x": 0.1534,
+   "mean_tau_chord": 1.1745,
+   "mean_branches": 0,
+   "runs_with_branch": 0,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.106,
+   "separated_back": 10,
+   "separated_strict": 10,
+   "separated_load": 10,
+   "mean_peak_da": 0.91,
+   "median_peak_da": 0.855,
+   "A_fabric": 0.44
+  },
+  "printed/crax_womega": {
+   "design": "CRAX-WΩ",
+   "n": 24,
+   "mean_abs_theta_fit": 7.95,
+   "mean_abs_theta_tip": 6.4,
+   "mean_abs_theta_init": 15.35,
+   "sd_theta_fit_all": 9.93,
+   "label_mean_theta_fit": {
+    "0": -1.8825,
+    "30": 4.3825,
+    "60": -1.26,
+    "90": 12.98,
+    "120": -0.4825,
+    "150": 1.085
+   },
+   "label_sd_theta_fit": {
+    "0": 11.5606,
+    "30": 5.812,
+    "60": 10.2896,
+    "90": 11.1899,
+    "120": 4.2464,
+    "150": 12.7238
+   },
+   "phi_mean_theta_fit": {
+    "0": 12.98,
+    "30": -0.4825,
+    "60": 1.085,
+    "90": -1.8825,
+    "120": 4.3825,
+    "150": -1.26
+   },
+   "phi_mean_tau_x": {
+    "0": 1.2669,
+    "30": 1.2183,
+    "60": 1.182,
+    "90": 1.2366,
+    "120": 1.1818,
+    "150": 1.1832
+   },
+   "range_of_label_mean_theta_fit": 14.86,
+   "within_label_sd_theta_fit": 9.3,
+   "mean_tau_x": 1.2115,
+   "sd_tau_x": 0.05,
+   "mean_tau_chord": 1.1977,
+   "mean_branches": 0,
+   "runs_with_branch": 0,
+   "mean_secondary": 0.12,
+   "mean_diffuse_area_frac": 0.117,
+   "separated_back": 16,
+   "separated_strict": 16,
+   "separated_load": 16,
+   "mean_peak_da": 0.334,
+   "median_peak_da": 0.208,
+   "A_fabric": 0.093
+  },
+  "printed/crax_mwomega": {
+   "design": "CRAX-MWΩ",
+   "n": 24,
+   "mean_abs_theta_fit": 10.98,
+   "mean_abs_theta_tip": 9.24,
+   "mean_abs_theta_init": 16.95,
+   "sd_theta_fit_all": 14.39,
+   "label_mean_theta_fit": {
+    "0": 9.9025,
+    "30": -10.0725,
+    "60": -10.6,
+    "90": -4.5025,
+    "120": 14.1075,
+    "150": 1.84
+   },
+   "label_sd_theta_fit": {
+    "0": 6.1223,
+    "30": 14.9593,
+    "60": 6.0471,
+    "90": 10.6793,
+    "120": 16.9457,
+    "150": 15.6537
+   },
+   "phi_mean_theta_fit": {
+    "0": -4.5025,
+    "30": 14.1075,
+    "60": 1.84,
+    "90": 9.9025,
+    "120": -10.0725,
+    "150": -10.6
+   },
+   "phi_mean_tau_x": {
+    "0": 1.1242,
+    "30": 1.3613,
+    "60": 1.3416,
+    "90": 1.1704,
+    "120": 1.1595,
+    "150": 1.2325
+   },
+   "range_of_label_mean_theta_fit": 24.71,
+   "within_label_sd_theta_fit": 11.73,
+   "mean_tau_x": 1.2316,
+   "sd_tau_x": 0.1168,
+   "mean_tau_chord": 1.202,
+   "mean_branches": 0.21,
+   "runs_with_branch": 3,
+   "mean_secondary": 0.25,
+   "mean_diffuse_area_frac": 0.175,
+   "separated_back": 9,
+   "separated_strict": 9,
+   "separated_load": 9,
+   "mean_peak_da": 0.323,
+   "median_peak_da": 0.089,
+   "A_fabric": 0.313
+  },
+  "printed/crax_wu": {
+   "design": "CRAX-WU",
+   "n": 24,
+   "mean_abs_theta_fit": 23.39,
+   "mean_abs_theta_tip": 22.06,
+   "mean_abs_theta_init": 28.57,
+   "sd_theta_fit_all": 27.68,
+   "label_mean_theta_fit": {
+    "0": 2.5625,
+    "30": -24.345,
+    "60": -30.9825,
+    "90": 12.07,
+    "120": 33.5925,
+    "150": 14.84
+   },
+   "label_sd_theta_fit": {
+    "0": 6.9703,
+    "30": 2.101,
+    "60": 9.9979,
+    "90": 41.4271,
+    "120": 8.2903,
+    "150": 11.5326
+   },
+   "phi_mean_theta_fit": {
+    "0": 12.07,
+    "30": 33.5925,
+    "60": 14.84,
+    "90": 2.5625,
+    "120": -24.345,
+    "150": -30.9825
+   },
+   "phi_mean_tau_x": {
+    "0": 1.8618,
+    "30": 1.4948,
+    "60": 1.271,
+    "90": 1.0798,
+    "120": 1.238,
+    "150": 1.3443
+   },
+   "range_of_label_mean_theta_fit": 64.58,
+   "within_label_sd_theta_fit": 13.39,
+   "mean_tau_x": 1.3816,
+   "sd_tau_x": 0.3216,
+   "mean_tau_chord": 1.2156,
+   "mean_branches": 0.04,
+   "runs_with_branch": 1,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.09,
+   "separated_back": 17,
+   "separated_strict": 17,
+   "separated_load": 16,
+   "mean_peak_da": 0.605,
+   "median_peak_da": 0.422,
+   "A_fabric": 0.444
+  },
+  "printed/crax_wu_lv": {
+   "design": "CRAX-WU-LV",
+   "n": 24,
+   "mean_abs_theta_fit": 16.07,
+   "mean_abs_theta_tip": 19.02,
+   "mean_abs_theta_init": 31.98,
+   "sd_theta_fit_all": 18.79,
+   "label_mean_theta_fit": {
+    "0": -2.8475,
+    "30": -19.1125,
+    "60": -12.915,
+    "90": 0.245,
+    "120": 25.685,
+    "150": 29.72
+   },
+   "label_sd_theta_fit": {
+    "0": 4.0727,
+    "30": 3.6886,
+    "60": 6.8267,
+    "90": 5.8952,
+    "120": 5.677,
+    "150": 0.1291
+   },
+   "phi_mean_theta_fit": {
+    "0": 0.245,
+    "30": 25.685,
+    "60": 29.72,
+    "90": -2.8475,
+    "120": -19.1125,
+    "150": -12.915
+   },
+   "phi_mean_tau_x": {
+    "0": 1.7146,
+    "30": 1.413,
+    "60": 1.3096,
+    "90": 1.0972,
+    "120": 1.2269,
+    "150": 1.4416
+   },
+   "range_of_label_mean_theta_fit": 48.83,
+   "within_label_sd_theta_fit": 4.38,
+   "mean_tau_x": 1.3672,
+   "sd_tau_x": 0.2072,
+   "mean_tau_chord": 1.2738,
+   "mean_branches": 0.12,
+   "runs_with_branch": 2,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.078,
+   "separated_back": 22,
+   "separated_strict": 22,
+   "separated_load": 22,
+   "mean_peak_da": 1.268,
+   "median_peak_da": 1.362,
+   "A_fabric": 0.525
+  },
+  "printed/squashed_honeycomb": {
+   "design": "squashed honeycomb",
+   "n": 24,
+   "mean_abs_theta_fit": 9.25,
+   "mean_abs_theta_tip": 8.27,
+   "mean_abs_theta_init": 17.35,
+   "sd_theta_fit_all": 10.8,
+   "label_mean_theta_fit": {
+    "0": 10.025,
+    "30": 5.935,
+    "60": -9.56,
+    "90": 2.54,
+    "120": 10.9775,
+    "150": 4.1325
+   },
+   "label_sd_theta_fit": {
+    "0": 9.5552,
+    "30": 7.8722,
+    "60": 15.3591,
+    "90": 7.7782,
+    "120": 8.5637,
+    "150": 6.6006
+   },
+   "phi_mean_theta_fit": {
+    "0": 2.54,
+    "30": 10.9775,
+    "60": 4.1325,
+    "90": 10.025,
+    "120": 5.935,
+    "150": -9.56
+   },
+   "phi_mean_tau_x": {
+    "0": 1.2851,
+    "30": 1.176,
+    "60": 1.2856,
+    "90": 1.155,
+    "120": 1.2715,
+    "150": 1.2257
+   },
+   "range_of_label_mean_theta_fit": 20.54,
+   "within_label_sd_theta_fit": 9.29,
+   "mean_tau_x": 1.2331,
+   "sd_tau_x": 0.0677,
+   "mean_tau_chord": 1.2127,
+   "mean_branches": 0.25,
+   "runs_with_branch": 2,
+   "mean_secondary": 0.25,
+   "mean_diffuse_area_frac": 0.187,
+   "separated_back": 18,
+   "separated_strict": 18,
+   "separated_load": 17,
+   "mean_peak_da": 0.35,
+   "median_peak_da": 0.362,
+   "A_fabric": 0.068
+  },
+  "printed/regular_hexagon": {
+   "design": "regular hexagon",
+   "n": 24,
+   "mean_abs_theta_fit": 7.25,
+   "mean_abs_theta_tip": 5.02,
+   "mean_abs_theta_init": 16.12,
+   "sd_theta_fit_all": 9.28,
+   "label_mean_theta_fit": {
+    "0": 0.185,
+    "30": -6.4975,
+    "60": 4.335,
+    "90": -2.37,
+    "120": 6.3325,
+    "150": -7.55
+   },
+   "label_sd_theta_fit": {
+    "0": 17.1536,
+    "30": 4.4349,
+    "60": 3.7624,
+    "90": 7.3271,
+    "120": 6.1242,
+    "150": 7.6426
+   },
+   "phi_mean_theta_fit": {
+    "0": -2.37,
+    "30": 6.3325,
+    "60": -7.55,
+    "90": 0.185,
+    "120": -6.4975,
+    "150": 4.335
+   },
+   "phi_mean_tau_x": {
+    "0": 1.2088,
+    "30": 1.223,
+    "60": 1.1888,
+    "90": 1.2913,
+    "120": 1.1938,
+    "150": 1.3105
+   },
+   "range_of_label_mean_theta_fit": 13.88,
+   "within_label_sd_theta_fit": 7.74,
+   "mean_tau_x": 1.236,
+   "sd_tau_x": 0.0762,
+   "mean_tau_chord": 1.2276,
+   "mean_branches": 0.17,
+   "runs_with_branch": 2,
+   "mean_secondary": 0.17,
+   "mean_diffuse_area_frac": 0.121,
+   "separated_back": 16,
+   "separated_strict": 16,
+   "separated_load": 16,
+   "mean_peak_da": 0.428,
+   "median_peak_da": 0.343,
+   "A_fabric": 0.015
+  },
+  "printed/running_bond": {
+   "design": "running bond",
+   "n": 24,
+   "mean_abs_theta_fit": 11.39,
+   "mean_abs_theta_tip": 10.0,
+   "mean_abs_theta_init": 17.97,
+   "sd_theta_fit_all": 13.19,
+   "label_mean_theta_fit": {
+    "0": -6.73,
+    "30": 12.7475,
+    "60": -5.9575,
+    "90": 3.76,
+    "120": 8.9675,
+    "150": -21.995
+   },
+   "label_sd_theta_fit": {
+    "0": 14.9334,
+    "30": 4.5291,
+    "60": 1.4292,
+    "90": 6.9466,
+    "120": 4.1828,
+    "150": 1.8239
+   },
+   "phi_mean_theta_fit": {
+    "0": 3.76,
+    "30": 8.9675,
+    "60": -21.995,
+    "90": -6.73,
+    "120": 12.7475,
+    "150": -5.9575
+   },
+   "phi_mean_tau_x": {
+    "0": 1.1904,
+    "30": 1.1212,
+    "60": 1.2108,
+    "90": 1.4017,
+    "120": 1.1345,
+    "150": 1.1087
+   },
+   "range_of_label_mean_theta_fit": 34.74,
+   "within_label_sd_theta_fit": 5.64,
+   "mean_tau_x": 1.1945,
+   "sd_tau_x": 0.1026,
+   "mean_tau_chord": 1.1685,
+   "mean_branches": 0,
+   "runs_with_branch": 0,
+   "mean_secondary": 0,
+   "mean_diffuse_area_frac": 0.096,
+   "separated_back": 18,
+   "separated_strict": 18,
+   "separated_load": 18,
+   "mean_peak_da": 0.659,
+   "median_peak_da": 0.552,
+   "A_fabric": 0.44
+  }
+ },
+ "statistics": {
+  "phi_dependence": {
+   "production/crax_womega": {
+    "theta_fit": {
+     "F": 1.83,
+     "p_anova": 0.158,
+     "p_kruskal": 0.296,
+     "eta2": 0.337
+    },
+    "abs_theta_fit": {
+     "F": 0.95,
+     "p_anova": 0.475,
+     "p_kruskal": 0.619,
+     "eta2": 0.208
+    },
+    "tau_x": {
+     "F": 1.53,
+     "p_anova": 0.229,
+     "p_kruskal": 0.227,
+     "eta2": 0.299
+    }
+   },
+   "production/crax_wu": {
+    "theta_fit": {
+     "F": 13.26,
+     "p_anova": 1.66e-05,
+     "p_kruskal": 0.00201,
+     "eta2": 0.786
+    },
+    "abs_theta_fit": {
+     "F": 4.34,
+     "p_anova": 0.00907,
+     "p_kruskal": 0.0112,
+     "eta2": 0.547
+    },
+    "tau_x": {
+     "F": 4.55,
+     "p_anova": 0.00737,
+     "p_kruskal": 0.00163,
+     "eta2": 0.558
+    }
+   },
+   "production/crax_wu_lv": {
+    "theta_fit": {
+     "F": 9.17,
+     "p_anova": 0.000179,
+     "p_kruskal": 0.00942,
+     "eta2": 0.718
+    },
+    "abs_theta_fit": {
+     "F": 3.95,
+     "p_anova": 0.0136,
+     "p_kruskal": 0.0384,
+     "eta2": 0.523
+    },
+    "tau_x": {
+     "F": 21.81,
+     "p_anova": 4.63e-07,
+     "p_kruskal": 0.00158,
+     "eta2": 0.858
+    }
+   },
+   "production/squashed_honeycomb": {
+    "theta_fit": {
+     "F": 1.91,
+     "p_anova": 0.143,
+     "p_kruskal": 0.16,
+     "eta2": 0.346
+    },
+    "abs_theta_fit": {
+     "F": 0.79,
+     "p_anova": 0.573,
+     "p_kruskal": 0.554,
+     "eta2": 0.179
+    },
+    "tau_x": {
+     "F": 3.46,
+     "p_anova": 0.0229,
+     "p_kruskal": 0.0685,
+     "eta2": 0.49
+    }
+   },
+   "production/regular_hexagon": {
+    "theta_fit": {
+     "F": 1.71,
+     "p_anova": 0.184,
+     "p_kruskal": 0.275,
+     "eta2": 0.321
+    },
+    "abs_theta_fit": {
+     "F": 0.07,
+     "p_anova": 0.996,
+     "p_kruskal": 0.991,
+     "eta2": 0.02
+    },
+    "tau_x": {
+     "F": 0.9,
+     "p_anova": 0.501,
+     "p_kruskal": 0.632,
+     "eta2": 0.2
+    }
+   },
+   "production/running_bond": {
+    "theta_fit": {
+     "F": 2.97,
+     "p_anova": 0.0399,
+     "p_kruskal": 0.0356,
+     "eta2": 0.452
+    },
+    "abs_theta_fit": {
+     "F": 15.32,
+     "p_anova": 6.08e-06,
+     "p_kruskal": 0.00247,
+     "eta2": 0.81
+    },
+    "tau_x": {
+     "F": 61.18,
+     "p_anova": 1.15e-10,
+     "p_kruskal": 0.000597,
+     "eta2": 0.944
+    }
+   },
+   "printed/crax_womega": {
+    "theta_fit": {
+     "F": 1.31,
+     "p_anova": 0.305,
+     "p_kruskal": 0.393,
+     "eta2": 0.266
+    },
+    "abs_theta_fit": {
+     "F": 1.62,
+     "p_anova": 0.205,
+     "p_kruskal": 0.367,
+     "eta2": 0.311
+    },
+    "tau_x": {
+     "F": 2.61,
+     "p_anova": 0.0603,
+     "p_kruskal": 0.168,
+     "eta2": 0.421
+    }
+   },
+   "printed/crax_mwomega": {
+    "theta_fit": {
+     "F": 2.72,
+     "p_anova": 0.0534,
+     "p_kruskal": 0.0402,
+     "eta2": 0.43
+    },
+    "abs_theta_fit": {
+     "F": 0.27,
+     "p_anova": 0.925,
+     "p_kruskal": 0.745,
+     "eta2": 0.069
+    },
+    "tau_x": {
+     "F": 5.47,
+     "p_anova": 0.0031,
+     "p_kruskal": 0.014,
+     "eta2": 0.603
+    }
+   },
+   "printed/crax_wu": {
+    "theta_fit": {
+     "F": 7.05,
+     "p_anova": 0.000823,
+     "p_kruskal": 0.00819,
+     "eta2": 0.662
+    },
+    "abs_theta_fit": {
+     "F": 2.97,
+     "p_anova": 0.0397,
+     "p_kruskal": 0.0449,
+     "eta2": 0.452
+    },
+    "tau_x": {
+     "F": 5.27,
+     "p_anova": 0.00373,
+     "p_kruskal": 0.000927,
+     "eta2": 0.594
+    }
+   },
+   "printed/crax_wu_lv": {
+    "theta_fit": {
+     "F": 67.14,
+     "p_anova": 5.26e-11,
+     "p_kruskal": 0.000903,
+     "eta2": 0.949
+    },
+    "abs_theta_fit": {
+     "F": 27.08,
+     "p_anova": 8.81e-08,
+     "p_kruskal": 0.00122,
+     "eta2": 0.883
+    },
+    "tau_x": {
+     "F": 24.17,
+     "p_anova": 2.11e-07,
+     "p_kruskal": 0.00115,
+     "eta2": 0.87
+    }
+   },
+   "printed/squashed_honeycomb": {
+    "theta_fit": {
+     "F": 2.33,
+     "p_anova": 0.0851,
+     "p_kruskal": 0.199,
+     "eta2": 0.393
+    },
+    "abs_theta_fit": {
+     "F": 0.9,
+     "p_anova": 0.503,
+     "p_kruskal": 0.403,
+     "eta2": 0.2
+    },
+    "tau_x": {
+     "F": 5.29,
+     "p_anova": 0.00367,
+     "p_kruskal": 0.0125,
+     "eta2": 0.595
+    }
+   },
+   "printed/regular_hexagon": {
+    "theta_fit": {
+     "F": 1.59,
+     "p_anova": 0.212,
+     "p_kruskal": 0.0829,
+     "eta2": 0.307
+    },
+    "abs_theta_fit": {
+     "F": 1.34,
+     "p_anova": 0.294,
+     "p_kruskal": 0.45,
+     "eta2": 0.271
+    },
+    "tau_x": {
+     "F": 2.28,
+     "p_anova": 0.0898,
+     "p_kruskal": 0.102,
+     "eta2": 0.388
+    }
+   },
+   "printed/running_bond": {
+    "theta_fit": {
+     "F": 12.32,
+     "p_anova": 2.71e-05,
+     "p_kruskal": 0.00318,
+     "eta2": 0.774
+    },
+    "abs_theta_fit": {
+     "F": 8.46,
+     "p_anova": 0.000291,
+     "p_kruskal": 0.00586,
+     "eta2": 0.701
+    },
+    "tau_x": {
+     "F": 58.74,
+     "p_anova": 1.63e-10,
+     "p_kruskal": 0.00156,
+     "eta2": 0.942
+    }
+   }
+  },
+  "vs_CRAX_WOmega": {
+   "production/crax_wu": {
+    "abs_theta_fit": {
+     "median_crax_womega": 5.21,
+     "median_other": 22.165,
+     "mean_crax_womega": 7.415,
+     "mean_other": 22.173,
+     "p_mannwhitney": 0.000233
+    },
+    "tau_x": {
+     "median_crax_womega": 1.21,
+     "median_other": 1.282,
+     "mean_crax_womega": 1.212,
+     "mean_other": 1.367,
+     "p_mannwhitney": 0.00353
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.125,
+     "p_mannwhitney": 0.162
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.13,
+     "median_other": 0.081,
+     "mean_crax_womega": 0.122,
+     "mean_other": 0.085,
+     "p_mannwhitney": 0.0204
+    }
+   },
+   "production/crax_wu_lv": {
+    "abs_theta_fit": {
+     "median_crax_womega": 5.21,
+     "median_other": 20.31,
+     "mean_crax_womega": 7.415,
+     "mean_other": 19.429,
+     "p_mannwhitney": 0.000198
+    },
+    "tau_x": {
+     "median_crax_womega": 1.21,
+     "median_other": 1.309,
+     "mean_crax_womega": 1.212,
+     "mean_other": 1.372,
+     "p_mannwhitney": 0.00649
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.083,
+     "p_mannwhitney": 0.338
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.13,
+     "median_other": 0.09,
+     "mean_crax_womega": 0.122,
+     "mean_other": 0.089,
+     "p_mannwhitney": 0.0328
+    }
+   },
+   "production/squashed_honeycomb": {
+    "abs_theta_fit": {
+     "median_crax_womega": 5.21,
+     "median_other": 6.25,
+     "mean_crax_womega": 7.415,
+     "mean_other": 7.453,
+     "p_mannwhitney": 0.781
+    },
+    "tau_x": {
+     "median_crax_womega": 1.21,
+     "median_other": 1.192,
+     "mean_crax_womega": 1.212,
+     "mean_other": 1.197,
+     "p_mannwhitney": 0.543
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.0,
+     "p_mannwhitney": 1.0
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.13,
+     "median_other": 0.148,
+     "mean_crax_womega": 0.122,
+     "mean_other": 0.161,
+     "p_mannwhitney": 0.101
+    }
+   },
+   "production/regular_hexagon": {
+    "abs_theta_fit": {
+     "median_crax_womega": 5.21,
+     "median_other": 3.895,
+     "mean_crax_womega": 7.415,
+     "mean_other": 6.266,
+     "p_mannwhitney": 0.452
+    },
+    "tau_x": {
+     "median_crax_womega": 1.21,
+     "median_other": 1.169,
+     "mean_crax_womega": 1.212,
+     "mean_other": 1.196,
+     "p_mannwhitney": 0.307
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.0,
+     "p_mannwhitney": 1.0
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.13,
+     "median_other": 0.069,
+     "mean_crax_womega": 0.122,
+     "mean_other": 0.075,
+     "p_mannwhitney": 0.0027
+    }
+   },
+   "production/running_bond": {
+    "abs_theta_fit": {
+     "median_crax_womega": 5.21,
+     "median_other": 16.925,
+     "mean_crax_womega": 7.415,
+     "mean_other": 19.122,
+     "p_mannwhitney": 5.55e-05
+    },
+    "tau_x": {
+     "median_crax_womega": 1.21,
+     "median_other": 1.186,
+     "mean_crax_womega": 1.212,
+     "mean_other": 1.246,
+     "p_mannwhitney": 0.765
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.0,
+     "p_mannwhitney": 1.0
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.13,
+     "median_other": 0.091,
+     "mean_crax_womega": 0.122,
+     "mean_other": 0.106,
+     "p_mannwhitney": 0.279
+    }
+   },
+   "printed/crax_mwomega": {
+    "abs_theta_fit": {
+     "median_crax_womega": 6.955,
+     "median_other": 7.77,
+     "mean_crax_womega": 7.95,
+     "mean_other": 10.98,
+     "p_mannwhitney": 0.298
+    },
+    "tau_x": {
+     "median_crax_womega": 1.206,
+     "median_other": 1.23,
+     "mean_crax_womega": 1.211,
+     "mean_other": 1.232,
+     "p_mannwhitney": 0.797
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.208,
+     "p_mannwhitney": 0.081
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.11,
+     "median_other": 0.138,
+     "mean_crax_womega": 0.117,
+     "mean_other": 0.175,
+     "p_mannwhitney": 0.0779
+    }
+   },
+   "printed/crax_wu": {
+    "abs_theta_fit": {
+     "median_crax_womega": 6.955,
+     "median_other": 23.315,
+     "mean_crax_womega": 7.95,
+     "mean_other": 23.393,
+     "p_mannwhitney": 0.000131
+    },
+    "tau_x": {
+     "median_crax_womega": 1.206,
+     "median_other": 1.308,
+     "mean_crax_womega": 1.211,
+     "mean_other": 1.382,
+     "p_mannwhitney": 0.00488
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.042,
+     "p_mannwhitney": 0.338
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.11,
+     "median_other": 0.079,
+     "mean_crax_womega": 0.117,
+     "mean_other": 0.09,
+     "p_mannwhitney": 0.152
+    }
+   },
+   "printed/crax_wu_lv": {
+    "abs_theta_fit": {
+     "median_crax_womega": 6.955,
+     "median_other": 17.2,
+     "mean_crax_womega": 7.95,
+     "mean_other": 16.07,
+     "p_mannwhitney": 0.00458
+    },
+    "tau_x": {
+     "median_crax_womega": 1.206,
+     "median_other": 1.329,
+     "mean_crax_womega": 1.211,
+     "mean_other": 1.367,
+     "p_mannwhitney": 0.0022
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.125,
+     "p_mannwhitney": 0.162
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.11,
+     "median_other": 0.083,
+     "mean_crax_womega": 0.117,
+     "mean_other": 0.078,
+     "p_mannwhitney": 0.0513
+    }
+   },
+   "printed/squashed_honeycomb": {
+    "abs_theta_fit": {
+     "median_crax_womega": 6.955,
+     "median_other": 8.045,
+     "mean_crax_womega": 7.95,
+     "mean_other": 9.248,
+     "p_mannwhitney": 0.599
+    },
+    "tau_x": {
+     "median_crax_womega": 1.206,
+     "median_other": 1.236,
+     "mean_crax_womega": 1.211,
+     "mean_other": 1.233,
+     "p_mannwhitney": 0.27
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.25,
+     "p_mannwhitney": 0.162
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.11,
+     "median_other": 0.183,
+     "mean_crax_womega": 0.117,
+     "mean_other": 0.187,
+     "p_mannwhitney": 0.00205
+    }
+   },
+   "printed/regular_hexagon": {
+    "abs_theta_fit": {
+     "median_crax_womega": 6.955,
+     "median_other": 5.56,
+     "mean_crax_womega": 7.95,
+     "mean_other": 7.245,
+     "p_mannwhitney": 0.813
+    },
+    "tau_x": {
+     "median_crax_womega": 1.206,
+     "median_other": 1.214,
+     "mean_crax_womega": 1.211,
+     "mean_other": 1.236,
+     "p_mannwhitney": 0.317
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.167,
+     "p_mannwhitney": 0.162
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.11,
+     "median_other": 0.111,
+     "mean_crax_womega": 0.117,
+     "mean_other": 0.121,
+     "p_mannwhitney": 0.718
+    }
+   },
+   "printed/running_bond": {
+    "abs_theta_fit": {
+     "median_crax_womega": 6.955,
+     "median_other": 11.8,
+     "mean_crax_womega": 7.95,
+     "mean_other": 11.394,
+     "p_mannwhitney": 0.0929
+    },
+    "tau_x": {
+     "median_crax_womega": 1.206,
+     "median_other": 1.154,
+     "mean_crax_womega": 1.211,
+     "mean_other": 1.195,
+     "p_mannwhitney": 0.0565
+    },
+    "n_branches": {
+     "median_crax_womega": 0.0,
+     "median_other": 0.0,
+     "mean_crax_womega": 0.0,
+     "mean_other": 0.0,
+     "p_mannwhitney": 1.0
+    },
+    "diffuse_area_frac": {
+     "median_crax_womega": 0.11,
+     "median_other": 0.09,
+     "mean_crax_womega": 0.117,
+     "mean_other": 0.096,
+     "p_mannwhitney": 0.332
+    }
+   }
+  },
+  "fabric_fit": {
+   "production/crax_womega": {
+    "A_fabric": 0.08,
+    "k": -0.004,
+    "r": -0.022,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 44.75,
+    "mean_plane_dist_crack": 15.24,
+    "mean_plane_dist_straight": 14.07
+   },
+   "production/crax_wu": {
+    "A_fabric": 0.449,
+    "k": 0.548,
+    "r": 0.934,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 24.22,
+    "mean_plane_dist_crack": 20.59,
+    "mean_plane_dist_straight": 35.9
+   },
+   "production/crax_wu_lv": {
+    "A_fabric": 0.525,
+    "k": 0.457,
+    "r": 0.928,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 27.22,
+    "mean_plane_dist_crack": 28.45,
+    "mean_plane_dist_straight": 44.92
+   },
+   "production/squashed_honeycomb": {
+    "A_fabric": 0.065,
+    "k": 0.114,
+    "r": 0.492,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 42.15,
+    "mean_plane_dist_crack": 13.49,
+    "mean_plane_dist_straight": 15.47
+   },
+   "production/regular_hexagon": {
+    "A_fabric": 0.023,
+    "k": 0.843,
+    "r": 0.059,
+    "n": 12,
+    "mean_abs_dtheta_fabric": 44.55,
+    "mean_plane_dist_crack": 15.26,
+    "mean_plane_dist_straight": 15.15
+   },
+   "production/running_bond": {
+    "A_fabric": 0.437,
+    "k": 0.193,
+    "r": 0.381,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 43.77,
+    "mean_plane_dist_crack": 43.8,
+    "mean_plane_dist_straight": 45.0
+   },
+   "printed/crax_womega": {
+    "A_fabric": 0.08,
+    "k": 0.025,
+    "r": 0.089,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 44.98,
+    "mean_plane_dist_crack": 13.32,
+    "mean_plane_dist_straight": 14.07
+   },
+   "printed/crax_mwomega": {
+    "A_fabric": 0.3,
+    "k": 0.142,
+    "r": 0.392,
+    "n": 16,
+    "mean_abs_dtheta_fabric": 42.49,
+    "mean_plane_dist_crack": 15.42,
+    "mean_plane_dist_straight": 14.37
+   },
+   "printed/crax_wu": {
+    "A_fabric": 0.449,
+    "k": 0.562,
+    "r": 0.946,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 23.86,
+    "mean_plane_dist_crack": 19.09,
+    "mean_plane_dist_straight": 35.9
+   },
+   "printed/crax_wu_lv": {
+    "A_fabric": 0.525,
+    "k": 0.413,
+    "r": 0.88,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 30.91,
+    "mean_plane_dist_crack": 32.23,
+    "mean_plane_dist_straight": 44.92
+   },
+   "printed/squashed_honeycomb": {
+    "A_fabric": 0.065,
+    "k": 0.13,
+    "r": 0.48,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 42.52,
+    "mean_plane_dist_crack": 12.79,
+    "mean_plane_dist_straight": 15.47
+   },
+   "printed/regular_hexagon": {
+    "A_fabric": 0.023,
+    "k": -0.752,
+    "r": -0.07,
+    "n": 12,
+    "mean_abs_dtheta_fabric": 44.02,
+    "mean_plane_dist_crack": 16.02,
+    "mean_plane_dist_straight": 15.15
+   },
+   "printed/running_bond": {
+    "A_fabric": 0.437,
+    "k": 0.181,
+    "r": 0.588,
+    "n": 20,
+    "mean_abs_dtheta_fabric": 40.22,
+    "mean_plane_dist_crack": 40.25,
+    "mean_plane_dist_straight": 45.0
+   }
+  },
+  "anisotropy_vs_deflection": {
+   "production": {
+    "designs": [
+     "crax_womega",
+     "crax_wu",
+     "crax_wu_lv",
+     "squashed_honeycomb",
+     "regular_hexagon",
+     "running_bond"
+    ],
+    "A_fabric": [
+     0.08,
+     0.449,
+     0.525,
+     0.065,
+     0.023,
+     0.437
+    ],
+    "mean_abs_theta_fit": [
+     7.41,
+     22.17,
+     19.43,
+     7.45,
+     6.27,
+     19.12
+    ],
+    "spearman_rho": 0.886,
+    "p": 0.0188
+   },
+   "printed": {
+    "designs": [
+     "crax_womega",
+     "crax_mwomega",
+     "crax_wu",
+     "crax_wu_lv",
+     "squashed_honeycomb",
+     "regular_hexagon",
+     "running_bond"
+    ],
+    "A_fabric": [
+     0.08,
+     0.3,
+     0.449,
+     0.525,
+     0.065,
+     0.023,
+     0.437
+    ],
+    "mean_abs_theta_fit": [
+     7.95,
+     10.98,
+     23.39,
+     16.07,
+     9.25,
+     7.25,
+     11.39
+    ],
+    "spearman_rho": 0.929,
+    "p": 0.00252
+   }
+  },
+  "K_Q_link": {
+   "production": {
+    "tau_x": {
+     "spearman_rho": 0.455,
+     "p": 0.00529,
+     "n": 36
+    },
+    "abs_theta_fit": {
+     "spearman_rho": 0.223,
+     "p": 0.191,
+     "n": 36
+    },
+    "peak_da": {
+     "spearman_rho": 0.096,
+     "p": 0.576,
+     "n": 36
+    },
+    "diffuse_area_frac": {
+     "spearman_rho": 0.057,
+     "p": 0.741,
+     "n": 36
+    },
+    "within/crax_womega": {
+     "tau_x": -0.2,
+     "abs_theta_fit": -0.029
+    },
+    "within/crax_wu": {
+     "tau_x": 0.943,
+     "abs_theta_fit": 0.771
+    },
+    "within/crax_wu_lv": {
+     "tau_x": 0.886,
+     "abs_theta_fit": 0.371
+    },
+    "within/squashed_honeycomb": {
+     "tau_x": -0.029,
+     "abs_theta_fit": -0.6
+    },
+    "within/regular_hexagon": {
+     "tau_x": 0.257,
+     "abs_theta_fit": 0.314
+    },
+    "within/running_bond": {
+     "tau_x": 0.714,
+     "abs_theta_fit": 0.657
+    }
+   },
+   "printed": {
+    "tau_x": {
+     "spearman_rho": 0.553,
+     "p": 0.000147,
+     "n": 42
+    },
+    "abs_theta_fit": {
+     "spearman_rho": 0.11,
+     "p": 0.489,
+     "n": 42
+    },
+    "peak_da": {
+     "spearman_rho": -0.161,
+     "p": 0.309,
+     "n": 42
+    },
+    "diffuse_area_frac": {
+     "spearman_rho": 0.011,
+     "p": 0.947,
+     "n": 42
+    },
+    "within/crax_womega": {
+     "tau_x": -0.143,
+     "abs_theta_fit": -0.486
+    },
+    "within/crax_mwomega": {
+     "tau_x": 0.257,
+     "abs_theta_fit": -0.2
+    },
+    "within/crax_wu": {
+     "tau_x": 0.886,
+     "abs_theta_fit": 0.771
+    },
+    "within/crax_wu_lv": {
+     "tau_x": 0.943,
+     "abs_theta_fit": -0.086
+    },
+    "within/squashed_honeycomb": {
+     "tau_x": 0.257,
+     "abs_theta_fit": -0.543
+    },
+    "within/regular_hexagon": {
+     "tau_x": 0.771,
+     "abs_theta_fit": -0.314
+    },
+    "within/running_bond": {
+     "tau_x": 0.714,
+     "abs_theta_fit": 0.771
+    }
+   }
+  }
+ },
+ "lattice": {
+  "crax_womega/0": {
+   "phi": 90,
+   "alpha": -87.7,
+   "A": 0.093,
+   "families": [
+    {
+     "angle": 0.0,
+     "wavelength": 0.5,
+     "power": 1.0
+    },
+    {
+     "angle": -36.6,
+     "wavelength": 0.2,
+     "power": 0.8
+    },
+    {
+     "angle": -45.0,
+     "wavelength": 0.724,
+     "power": 0.747
+    },
+    {
+     "angle": 45.0,
+     "wavelength": 0.353,
+     "power": 0.6
+    },
+    {
+     "angle": 26.0,
+     "wavelength": 0.449,
+     "power": 0.588
+    }
+   ],
+   "primary": [
+    0.0,
+    -36.6,
+    -45.0,
+    45.0,
+    26.0
+   ]
+  },
+  "crax_womega/30": {
+   "phi": 120,
+   "alpha": 61.1,
+   "A": 0.076,
+   "families": [
+    {
+     "angle": -29.7,
+     "wavelength": 0.508,
+     "power": 1.0
+    },
+    {
+     "angle": -66.9,
+     "wavelength": 0.2,
+     "power": 0.862
+    },
+    {
+     "angle": -76.0,
+     "wavelength": 0.71,
+     "power": 0.833
+    },
+    {
+     "angle": 15.0,
+     "wavelength": 0.353,
+     "power": 0.652
+    },
+    {
+     "angle": -3.7,
+     "wavelength": 0.444,
+     "power": 0.636
+    }
+   ],
+   "primary": [
+    -29.7,
+    -66.9,
+    -76.0,
+    15.0,
+    -3.7
+   ]
+  },
+  "crax_womega/60": {
+   "phi": 150,
+   "alpha": 32.2,
+   "A": 0.08,
+   "families": [
+    {
+     "angle": -60.3,
+     "wavelength": 0.508,
+     "power": 1.0
+    },
+    {
+     "angle": 83.3,
+     "wavelength": 0.199,
+     "power": 0.853
+    },
+    {
+     "angle": 76.0,
+     "wavelength": 0.71,
+     "power": 0.834
+    },
+    {
+     "angle": -15.0,
+     "wavelength": 0.353,
+     "power": 0.652
+    },
+    {
+     "angle": -33.3,
+     "wavelength": 0.45,
+     "power": 0.641
+    }
+   ],
+   "primary": [
+    -60.3,
+    83.3,
+    76.0,
+    -15.0,
+    -33.3
+   ]
+  },
+  "crax_womega/90": {
+   "phi": 0,
+   "alpha": 3.2,
+   "A": 0.078,
+   "families": [
+    {
+     "angle": 90.0,
+     "wavelength": 0.5,
+     "power": 1.0
+    },
+    {
+     "angle": 53.4,
+     "wavelength": 0.2,
+     "power": 0.788
+    },
+    {
+     "angle": 45.0,
+     "wavelength": 0.724,
+     "power": 0.746
+    },
+    {
+     "angle": -45.0,
+     "wavelength": 0.353,
+     "power": 0.604
+    },
+    {
+     "angle": -64.0,
+     "wavelength": 0.449,
+     "power": 0.575
+    }
+   ],
+   "primary": [
+    90.0,
+    53.4,
+    45.0,
+    -45.0,
+    -64.0
+   ]
+  },
+  "crax_womega/120": {
+   "phi": 30,
+   "alpha": -28.1,
+   "A": 0.077,
+   "families": [
+    {
+     "angle": 60.3,
+     "wavelength": 0.508,
+     "power": 1.0
+    },
+    {
+     "angle": 23.1,
+     "wavelength": 0.2,
+     "power": 0.861
+    },
+    {
+     "angle": 14.0,
+     "wavelength": 0.71,
+     "power": 0.85
+    },
+    {
+     "angle": -75.0,
+     "wavelength": 0.353,
+     "power": 0.649
+    },
+    {
+     "angle": 86.3,
+     "wavelength": 0.444,
+     "power": 0.637
+    }
+   ],
+   "primary": [
+    60.3,
+    23.1,
+    14.0,
+    -75.0,
+    86.3
+   ]
+  },
+  "crax_womega/150": {
+   "phi": 60,
+   "alpha": -56.1,
+   "A": 0.078,
+   "families": [
+    {
+     "angle": 29.7,
+     "wavelength": 0.508,
+     "power": 1.0
+    },
+    {
+     "angle": -15.9,
+     "wavelength": 0.703,
+     "power": 0.851
+    },
+    {
+     "angle": -6.7,
+     "wavelength": 0.199,
+     "power": 0.848
+    },
+    {
+     "angle": 75.0,
+     "wavelength": 0.353,
+     "power": 0.648
+    },
+    {
+     "angle": 56.7,
+     "wavelength": 0.45,
+     "power": 0.635
+    }
+   ],
+   "primary": [
+    29.7,
+    -15.9,
+    -6.7,
+    75.0,
+    56.7
+   ]
+  },
+  "crax_mwomega/0": {
+   "phi": 90,
+   "alpha": 43.5,
+   "A": 0.313,
+   "families": [
+    {
+     "angle": 0.0,
+     "wavelength": 1.024,
+     "power": 1.0
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 1.024,
+     "power": 0.674
+    },
+    {
+     "angle": 45.0,
+     "wavelength": 0.724,
+     "power": 0.504
+    },
+    {
+     "angle": 64.0,
+     "wavelength": 0.449,
+     "power": 0.15
+    },
+    {
+     "angle": 56.1,
+     "wavelength": 0.279,
+     "power": 0.143
+    }
+   ],
+   "primary": [
+    0.0,
+    90.0,
+    45.0
+   ]
+  },
+  "crax_mwomega/30": {
+   "phi": 120,
+   "alpha": 17.1,
+   "A": 0.295,
+   "families": [
+    {
+     "angle": -29.1,
+     "wavelength": 0.995,
+     "power": 1.0
+    },
+    {
+     "angle": 60.9,
+     "wavelength": 0.995,
+     "power": 0.656
+    },
+    {
+     "angle": 14.0,
+     "wavelength": 0.71,
+     "power": 0.513
+    },
+    {
+     "angle": 33.3,
+     "wavelength": 0.45,
+     "power": 0.149
+    },
+    {
+     "angle": 26.6,
+     "wavelength": 0.278,
+     "power": 0.139
+    }
+   ],
+   "primary": [
+    -29.1,
+    60.9,
+    14.0
+   ]
+  },
+  "crax_mwomega/60": {
+   "phi": 150,
+   "alpha": -13.6,
+   "A": 0.297,
+   "families": [
+    {
+     "angle": -60.9,
+     "wavelength": 0.995,
+     "power": 1.0
+    },
+    {
+     "angle": 29.1,
+     "wavelength": 0.995,
+     "power": 0.656
+    },
+    {
+     "angle": -14.0,
+     "wavelength": 0.71,
+     "power": 0.512
+    },
+    {
+     "angle": 3.7,
+     "wavelength": 0.444,
+     "power": 0.148
+    },
+    {
+     "angle": -3.9,
+     "wavelength": 0.276,
+     "power": 0.138
+    }
+   ],
+   "primary": [
+    -60.9,
+    29.1,
+    -14.0
+   ]
+  },
+  "crax_mwomega/90": {
+   "phi": 0,
+   "alpha": -42.6,
+   "A": 0.305,
+   "families": [
+    {
+     "angle": 90.0,
+     "wavelength": 1.024,
+     "power": 1.0
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 1.024,
+     "power": 0.64
+    },
+    {
+     "angle": -45.0,
+     "wavelength": 0.724,
+     "power": 0.494
+    },
+    {
+     "angle": -26.0,
+     "wavelength": 0.449,
+     "power": 0.149
+    },
+    {
+     "angle": -33.9,
+     "wavelength": 0.279,
+     "power": 0.135
+    }
+   ],
+   "primary": [
+    90.0,
+    0.0
+   ]
+  },
+  "crax_mwomega/120": {
+   "phi": 30,
+   "alpha": -72.7,
+   "A": 0.294,
+   "families": [
+    {
+     "angle": 60.9,
+     "wavelength": 0.995,
+     "power": 1.0
+    },
+    {
+     "angle": -29.1,
+     "wavelength": 0.995,
+     "power": 0.654
+    },
+    {
+     "angle": -76.0,
+     "wavelength": 0.71,
+     "power": 0.499
+    },
+    {
+     "angle": -56.7,
+     "wavelength": 0.45,
+     "power": 0.149
+    },
+    {
+     "angle": -63.4,
+     "wavelength": 0.278,
+     "power": 0.138
+    }
+   ],
+   "primary": [
+    60.9,
+    -29.1
+   ]
+  },
+  "crax_mwomega/150": {
+   "phi": 60,
+   "alpha": 76.2,
+   "A": 0.295,
+   "families": [
+    {
+     "angle": 29.1,
+     "wavelength": 0.995,
+     "power": 1.0
+    },
+    {
+     "angle": -60.9,
+     "wavelength": 0.995,
+     "power": 0.658
+    },
+    {
+     "angle": 76.0,
+     "wavelength": 0.71,
+     "power": 0.501
+    },
+    {
+     "angle": -86.3,
+     "wavelength": 0.444,
+     "power": 0.149
+    },
+    {
+     "angle": 86.1,
+     "wavelength": 0.276,
+     "power": 0.139
+    }
+   ],
+   "primary": [
+    29.1,
+    -60.9,
+    76.0
+   ]
+  },
+  "crax_wu/0": {
+   "phi": 90,
+   "alpha": -3.3,
+   "A": 0.444,
+   "families": [
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 18.2,
+     "wavelength": 0.319,
+     "power": 0.674
+    },
+    {
+     "angle": -9.2,
+     "wavelength": 0.164,
+     "power": 0.343
+    },
+    {
+     "angle": -18.2,
+     "wavelength": 0.319,
+     "power": 0.327
+    },
+    {
+     "angle": -56.1,
+     "wavelength": 0.279,
+     "power": 0.276
+    }
+   ],
+   "primary": [
+    0.0,
+    18.2
+   ]
+  },
+  "crax_wu/30": {
+   "phi": 120,
+   "alpha": -33.3,
+   "A": 0.452,
+   "families": [
+    {
+     "angle": -30.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": -11.7,
+     "wavelength": 0.318,
+     "power": 0.695
+    },
+    {
+     "angle": -39.5,
+     "wavelength": 0.165,
+     "power": 0.347
+    },
+    {
+     "angle": -48.1,
+     "wavelength": 0.318,
+     "power": 0.34
+    },
+    {
+     "angle": -86.1,
+     "wavelength": 0.276,
+     "power": 0.285
+    }
+   ],
+   "primary": [
+    -30.0,
+    -11.7
+   ]
+  },
+  "crax_wu/60": {
+   "phi": 150,
+   "alpha": -62.6,
+   "A": 0.447,
+   "families": [
+    {
+     "angle": -60.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": -41.9,
+     "wavelength": 0.318,
+     "power": 0.695
+    },
+    {
+     "angle": -78.3,
+     "wavelength": 0.318,
+     "power": 0.343
+    },
+    {
+     "angle": -69.4,
+     "wavelength": 0.164,
+     "power": 0.341
+    },
+    {
+     "angle": 63.4,
+     "wavelength": 0.278,
+     "power": 0.286
+    }
+   ],
+   "primary": [
+    -60.0,
+    -41.9
+   ]
+  },
+  "crax_wu/90": {
+   "phi": 0,
+   "alpha": 87.0,
+   "A": 0.448,
+   "families": [
+    {
+     "angle": 90.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": -71.8,
+     "wavelength": 0.319,
+     "power": 0.673
+    },
+    {
+     "angle": 80.8,
+     "wavelength": 0.164,
+     "power": 0.336
+    },
+    {
+     "angle": 71.8,
+     "wavelength": 0.319,
+     "power": 0.326
+    },
+    {
+     "angle": 33.9,
+     "wavelength": 0.279,
+     "power": 0.27
+    }
+   ],
+   "primary": [
+    90.0,
+    -71.8
+   ]
+  },
+  "crax_wu/120": {
+   "phi": 30,
+   "alpha": 56.6,
+   "A": 0.454,
+   "families": [
+    {
+     "angle": 60.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 78.3,
+     "wavelength": 0.318,
+     "power": 0.709
+    },
+    {
+     "angle": 50.5,
+     "wavelength": 0.165,
+     "power": 0.346
+    },
+    {
+     "angle": 41.9,
+     "wavelength": 0.318,
+     "power": 0.333
+    },
+    {
+     "angle": 3.9,
+     "wavelength": 0.276,
+     "power": 0.282
+    }
+   ],
+   "primary": [
+    60.0,
+    78.3
+   ]
+  },
+  "crax_wu/150": {
+   "phi": 60,
+   "alpha": 27.4,
+   "A": 0.448,
+   "families": [
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 48.1,
+     "wavelength": 0.318,
+     "power": 0.708
+    },
+    {
+     "angle": 20.6,
+     "wavelength": 0.164,
+     "power": 0.338
+    },
+    {
+     "angle": 11.7,
+     "wavelength": 0.318,
+     "power": 0.335
+    },
+    {
+     "angle": -26.6,
+     "wavelength": 0.278,
+     "power": 0.288
+    }
+   ],
+   "primary": [
+    30.0,
+    48.1
+   ]
+  },
+  "crax_wu_lv/0": {
+   "phi": 90,
+   "alpha": -4.5,
+   "A": 0.525,
+   "families": [
+    {
+     "angle": -7.0,
+     "wavelength": 0.125,
+     "power": 1.0
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.143,
+     "power": 0.333
+    },
+    {
+     "angle": 11.1,
+     "wavelength": 0.197,
+     "power": 0.188
+    },
+    {
+     "angle": 21.9,
+     "wavelength": 0.186,
+     "power": 0.123
+    },
+    {
+     "angle": -29.7,
+     "wavelength": 0.125,
+     "power": 0.121
+    }
+   ],
+   "primary": [
+    -7.0
+   ]
+  },
+  "crax_wu_lv/30": {
+   "phi": 120,
+   "alpha": -34.4,
+   "A": 0.529,
+   "families": [
+    {
+     "angle": -36.8,
+     "wavelength": 0.125,
+     "power": 1.0
+    },
+    {
+     "angle": -30.1,
+     "wavelength": 0.143,
+     "power": 0.237
+    },
+    {
+     "angle": -18.4,
+     "wavelength": 0.196,
+     "power": 0.143
+    },
+    {
+     "angle": -59.5,
+     "wavelength": 0.125,
+     "power": 0.099
+    },
+    {
+     "angle": -8.4,
+     "wavelength": 0.186,
+     "power": 0.086
+    }
+   ],
+   "primary": [
+    -36.8
+   ]
+  },
+  "crax_wu_lv/60": {
+   "phi": 150,
+   "alpha": -63.0,
+   "A": 0.523,
+   "families": [
+    {
+     "angle": -67.4,
+     "wavelength": 0.125,
+     "power": 1.0
+    },
+    {
+     "angle": -59.9,
+     "wavelength": 0.143,
+     "power": 0.246
+    },
+    {
+     "angle": -48.5,
+     "wavelength": 0.197,
+     "power": 0.149
+    },
+    {
+     "angle": -38.0,
+     "wavelength": 0.185,
+     "power": 0.09
+    },
+    {
+     "angle": 86.1,
+     "wavelength": 0.276,
+     "power": 0.09
+    }
+   ],
+   "primary": [
+    -67.4
+   ]
+  },
+  "crax_wu_lv/90": {
+   "phi": 0,
+   "alpha": 85.7,
+   "A": 0.518,
+   "families": [
+    {
+     "angle": 83.0,
+     "wavelength": 0.125,
+     "power": 1.0
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.143,
+     "power": 0.238
+    },
+    {
+     "angle": -78.9,
+     "wavelength": 0.197,
+     "power": 0.133
+    },
+    {
+     "angle": 60.3,
+     "wavelength": 0.125,
+     "power": 0.095
+    },
+    {
+     "angle": -68.1,
+     "wavelength": 0.186,
+     "power": 0.089
+    }
+   ],
+   "primary": [
+    83.0
+   ]
+  },
+  "crax_wu_lv/120": {
+   "phi": 30,
+   "alpha": 55.5,
+   "A": 0.528,
+   "families": [
+    {
+     "angle": 52.7,
+     "wavelength": 0.125,
+     "power": 1.0
+    },
+    {
+     "angle": 59.9,
+     "wavelength": 0.143,
+     "power": 0.233
+    },
+    {
+     "angle": 71.6,
+     "wavelength": 0.196,
+     "power": 0.139
+    },
+    {
+     "angle": 26.6,
+     "wavelength": 0.278,
+     "power": 0.087
+    },
+    {
+     "angle": 81.6,
+     "wavelength": 0.186,
+     "power": 0.085
+    }
+   ],
+   "primary": [
+    52.7
+   ]
+  },
+  "crax_wu_lv/150": {
+   "phi": 60,
+   "alpha": 26.9,
+   "A": 0.524,
+   "families": [
+    {
+     "angle": 22.6,
+     "wavelength": 0.125,
+     "power": 1.0
+    },
+    {
+     "angle": 30.1,
+     "wavelength": 0.143,
+     "power": 0.245
+    },
+    {
+     "angle": 41.5,
+     "wavelength": 0.197,
+     "power": 0.145
+    },
+    {
+     "angle": 52.0,
+     "wavelength": 0.185,
+     "power": 0.09
+    },
+    {
+     "angle": -3.9,
+     "wavelength": 0.276,
+     "power": 0.089
+    }
+   ],
+   "primary": [
+    22.6
+   ]
+  },
+  "squashed_honeycomb/0": {
+   "phi": 90,
+   "alpha": -0.0,
+   "A": 0.068,
+   "families": [
+    {
+     "angle": 26.0,
+     "wavelength": 0.449,
+     "power": 1.0
+    },
+    {
+     "angle": -26.0,
+     "wavelength": 0.449,
+     "power": 0.999
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.5,
+     "power": 0.913
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 0.481
+    },
+    {
+     "angle": -56.1,
+     "wavelength": 0.279,
+     "power": 0.242
+    }
+   ],
+   "primary": [
+    26.0,
+    -26.0,
+    90.0
+   ]
+  },
+  "squashed_honeycomb/30": {
+   "phi": 120,
+   "alpha": -31.5,
+   "A": 0.063,
+   "families": [
+    {
+     "angle": -56.7,
+     "wavelength": 0.45,
+     "power": 1.0
+    },
+    {
+     "angle": -3.7,
+     "wavelength": 0.444,
+     "power": 0.99
+    },
+    {
+     "angle": 60.3,
+     "wavelength": 0.508,
+     "power": 0.849
+    },
+    {
+     "angle": -30.0,
+     "wavelength": 0.25,
+     "power": 0.475
+    },
+    {
+     "angle": 26.6,
+     "wavelength": 0.278,
+     "power": 0.242
+    }
+   ],
+   "primary": [
+    -56.7,
+    -3.7,
+    60.3
+   ]
+  },
+  "squashed_honeycomb/60": {
+   "phi": 150,
+   "alpha": -58.8,
+   "A": 0.064,
+   "families": [
+    {
+     "angle": -33.3,
+     "wavelength": 0.45,
+     "power": 1.0
+    },
+    {
+     "angle": -86.3,
+     "wavelength": 0.444,
+     "power": 0.989
+    },
+    {
+     "angle": 29.7,
+     "wavelength": 0.508,
+     "power": 0.849
+    },
+    {
+     "angle": -60.0,
+     "wavelength": 0.25,
+     "power": 0.474
+    },
+    {
+     "angle": 63.4,
+     "wavelength": 0.278,
+     "power": 0.241
+    }
+   ],
+   "primary": [
+    -33.3,
+    -86.3,
+    29.7
+   ]
+  },
+  "squashed_honeycomb/90": {
+   "phi": 0,
+   "alpha": 90.0,
+   "A": 0.067,
+   "families": [
+    {
+     "angle": -64.0,
+     "wavelength": 0.449,
+     "power": 1.0
+    },
+    {
+     "angle": 64.0,
+     "wavelength": 0.449,
+     "power": 0.999
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.5,
+     "power": 0.934
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.25,
+     "power": 0.493
+    },
+    {
+     "angle": 33.9,
+     "wavelength": 0.279,
+     "power": 0.243
+    }
+   ],
+   "primary": [
+    -64.0,
+    64.0,
+    0.0
+   ]
+  },
+  "squashed_honeycomb/120": {
+   "phi": 30,
+   "alpha": 58.0,
+   "A": 0.063,
+   "families": [
+    {
+     "angle": 33.3,
+     "wavelength": 0.45,
+     "power": 1.0
+    },
+    {
+     "angle": 86.3,
+     "wavelength": 0.444,
+     "power": 0.989
+    },
+    {
+     "angle": -29.7,
+     "wavelength": 0.508,
+     "power": 0.85
+    },
+    {
+     "angle": 60.0,
+     "wavelength": 0.25,
+     "power": 0.474
+    },
+    {
+     "angle": 3.9,
+     "wavelength": 0.276,
+     "power": 0.24
+    }
+   ],
+   "primary": [
+    33.3,
+    86.3,
+    -29.7
+   ]
+  },
+  "squashed_honeycomb/150": {
+   "phi": 60,
+   "alpha": 30.2,
+   "A": 0.066,
+   "families": [
+    {
+     "angle": 56.7,
+     "wavelength": 0.45,
+     "power": 1.0
+    },
+    {
+     "angle": 3.7,
+     "wavelength": 0.444,
+     "power": 0.988
+    },
+    {
+     "angle": -60.3,
+     "wavelength": 0.508,
+     "power": 0.849
+    },
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 0.475
+    },
+    {
+     "angle": -26.6,
+     "wavelength": 0.278,
+     "power": 0.242
+    }
+   ],
+   "primary": [
+    56.7,
+    3.7,
+    -60.3
+   ]
+  },
+  "regular_hexagon/0": {
+   "phi": 90,
+   "alpha": 90.0,
+   "A": 0.015,
+   "families": [
+    {
+     "angle": 59.7,
+     "wavelength": 0.431,
+     "power": 1.0
+    },
+    {
+     "angle": -59.7,
+     "wavelength": 0.431,
+     "power": 1.0
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.436,
+     "power": 0.919
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.25,
+     "power": 0.317
+    },
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 0.284
+    }
+   ],
+   "primary": [
+    59.7,
+    -59.7,
+    0.0
+   ]
+  },
+  "regular_hexagon/30": {
+   "phi": 120,
+   "alpha": -0.7,
+   "A": 0.03,
+   "families": [
+    {
+     "angle": 30.3,
+     "wavelength": 0.431,
+     "power": 1.0
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.436,
+     "power": 0.988
+    },
+    {
+     "angle": -30.3,
+     "wavelength": 0.431,
+     "power": 0.924
+    },
+    {
+     "angle": 60.0,
+     "wavelength": 0.25,
+     "power": 0.309
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 0.283
+    }
+   ],
+   "primary": [
+    30.3,
+    90.0,
+    -30.3
+   ]
+  },
+  "regular_hexagon/60": {
+   "phi": 150,
+   "alpha": -87.3,
+   "A": 0.017,
+   "families": [
+    {
+     "angle": 0.0,
+     "wavelength": 0.436,
+     "power": 1.0
+    },
+    {
+     "angle": 59.7,
+     "wavelength": 0.431,
+     "power": 0.95
+    },
+    {
+     "angle": -59.7,
+     "wavelength": 0.431,
+     "power": 0.882
+    },
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 0.32
+    },
+    {
+     "angle": -30.0,
+     "wavelength": 0.25,
+     "power": 0.286
+    }
+   ],
+   "primary": [
+    0.0,
+    59.7,
+    -59.7
+   ]
+  },
+  "regular_hexagon/90": {
+   "phi": 0,
+   "alpha": -0.0,
+   "A": 0.027,
+   "families": [
+    {
+     "angle": -30.3,
+     "wavelength": 0.431,
+     "power": 1.0
+    },
+    {
+     "angle": 30.3,
+     "wavelength": 0.431,
+     "power": 1.0
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.436,
+     "power": 0.921
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 0.313
+    },
+    {
+     "angle": 60.0,
+     "wavelength": 0.25,
+     "power": 0.281
+    }
+   ],
+   "primary": [
+    -30.3,
+    30.3,
+    90.0
+   ]
+  },
+  "regular_hexagon/120": {
+   "phi": 30,
+   "alpha": 87.4,
+   "A": 0.017,
+   "families": [
+    {
+     "angle": 0.0,
+     "wavelength": 0.436,
+     "power": 1.0
+    },
+    {
+     "angle": -59.7,
+     "wavelength": 0.431,
+     "power": 0.949
+    },
+    {
+     "angle": 59.7,
+     "wavelength": 0.431,
+     "power": 0.881
+    },
+    {
+     "angle": -30.0,
+     "wavelength": 0.25,
+     "power": 0.32
+    },
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 0.286
+    }
+   ],
+   "primary": [
+    0.0,
+    -59.7,
+    59.7
+   ]
+  },
+  "regular_hexagon/150": {
+   "phi": 60,
+   "alpha": 0.7,
+   "A": 0.03,
+   "families": [
+    {
+     "angle": -30.3,
+     "wavelength": 0.431,
+     "power": 1.0
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.436,
+     "power": 0.99
+    },
+    {
+     "angle": 30.3,
+     "wavelength": 0.431,
+     "power": 0.924
+    },
+    {
+     "angle": -60.0,
+     "wavelength": 0.25,
+     "power": 0.31
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 0.283
+    }
+   ],
+   "primary": [
+    -30.3,
+    90.0,
+    30.3
+   ]
+  },
+  "running_bond/0": {
+   "phi": 90,
+   "alpha": -90.0,
+   "A": 0.44,
+   "families": [
+    {
+     "angle": 90.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 0.179
+    },
+    {
+     "angle": 45.0,
+     "wavelength": 0.353,
+     "power": 0.139
+    },
+    {
+     "angle": -45.0,
+     "wavelength": 0.353,
+     "power": 0.139
+    },
+    {
+     "angle": -18.4,
+     "wavelength": 0.158,
+     "power": 0.078
+    }
+   ],
+   "primary": [
+    90.0
+   ]
+  },
+  "running_bond/30": {
+   "phi": 120,
+   "alpha": 59.5,
+   "A": 0.437,
+   "families": [
+    {
+     "angle": 60.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": -30.0,
+     "wavelength": 0.25,
+     "power": 0.181
+    },
+    {
+     "angle": 15.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": -75.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": -48.4,
+     "wavelength": 0.158,
+     "power": 0.077
+    }
+   ],
+   "primary": [
+    60.0
+   ]
+  },
+  "running_bond/60": {
+   "phi": 150,
+   "alpha": 30.4,
+   "A": 0.438,
+   "families": [
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": -60.0,
+     "wavelength": 0.25,
+     "power": 0.181
+    },
+    {
+     "angle": 75.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": -15.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": -78.4,
+     "wavelength": 0.158,
+     "power": 0.077
+    }
+   ],
+   "primary": [
+    30.0
+   ]
+  },
+  "running_bond/90": {
+   "phi": 0,
+   "alpha": -0.0,
+   "A": 0.432,
+   "families": [
+    {
+     "angle": 0.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 90.0,
+     "wavelength": 0.25,
+     "power": 0.179
+    },
+    {
+     "angle": -45.0,
+     "wavelength": 0.353,
+     "power": 0.139
+    },
+    {
+     "angle": 45.0,
+     "wavelength": 0.353,
+     "power": 0.139
+    },
+    {
+     "angle": -71.6,
+     "wavelength": 0.158,
+     "power": 0.078
+    }
+   ],
+   "primary": [
+    0.0
+   ]
+  },
+  "running_bond/120": {
+   "phi": 30,
+   "alpha": -30.4,
+   "A": 0.438,
+   "families": [
+    {
+     "angle": -30.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 60.0,
+     "wavelength": 0.25,
+     "power": 0.181
+    },
+    {
+     "angle": -75.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": 15.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": 78.4,
+     "wavelength": 0.158,
+     "power": 0.077
+    }
+   ],
+   "primary": [
+    -30.0
+   ]
+  },
+  "running_bond/150": {
+   "phi": 60,
+   "alpha": -59.5,
+   "A": 0.437,
+   "families": [
+    {
+     "angle": -60.0,
+     "wavelength": 0.25,
+     "power": 1.0
+    },
+    {
+     "angle": 30.0,
+     "wavelength": 0.25,
+     "power": 0.181
+    },
+    {
+     "angle": 75.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": -15.0,
+     "wavelength": 0.353,
+     "power": 0.141
+    },
+    {
+     "angle": 48.4,
+     "wavelength": 0.158,
+     "power": 0.077
+    }
+   ],
+   "primary": [
+    -60.0
+   ]
+  }
+ },
+ "source_labels": {
+  "crax_mwomega": [
+   "M3W"
+  ],
+  "crax_womega": [
+   "WQ"
+  ],
+  "crax_wu": [
+   "WU"
+  ],
+  "crax_wu_lv": [
+   "WULV"
+  ],
+  "regular_hexagon": [
+   "hex"
+  ],
+  "running_bond": [
+   "rb"
+  ],
+  "squashed_honeycomb": [
+   "hc"
+  ]
+ }
+}

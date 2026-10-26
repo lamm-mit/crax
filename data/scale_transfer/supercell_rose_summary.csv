@@ -1,0 +1,43 @@
+design,scale,paper_name,n_angles,work_mean_x1e3,work_worst_x1e3,work_worst_deg,work_swing,peak_mean,peak_worst,peak_worst_deg,peak_swing
+crax_womega,"1x1 single cell, 136x6, n 16",CRAX-WΩ,12,0.7902,0.659,90,1.401,0.10986,0.10554,120,1.076
+crax_wu,"1x1 single cell, 136x6, n 16",CRAX-WU,12,0.7013,0.2979,90,3.067,0.10117,0.0499,90,3.198
+crax_wu_lv,"1x1 single cell, 136x6, n 16",CRAX-WU-LV,12,0.6129,0.2994,90,2.516,0.07057,0.02217,75,5.414
+crax_womega_certification_steps,"1x1 single cell, 136x6, n 16","CRAX-WΩ, re-optimized at the certification discretization",12,0.7796,0.6992,0,1.382,0.10141,0.09211,165,1.187
+crax_wu_certification_steps,"1x1 single cell, 136x6, n 16","CRAX-WU, re-optimized at the certification discretization",12,0.6088,0.337,90,2.242,0.10162,0.03045,105,5.566
+crax_mwomega,"1x1 single cell, 136x6, n 16",CRAX-MWΩ,12,0.5754,0.36,90,2.254,0.11777,0.07919,120,1.888
+crax_mpomega,"1x1 single cell, 136x6, n 16",CRAX-MPΩ,12,0.5582,0.4279,90,1.738,0.11405,0.10263,45,1.186
+crax_mwomega_0p6,"1x1 single cell, 136x6, n 16",CRAX-MWΩ_0.6,12,0.547,0.2931,0,2.448,0.11657,0.09956,30,1.374
+crax_mpomega_0p6,"1x1 single cell, 136x6, n 16",CRAX-MPΩ_0.6,12,0.6716,0.5654,75,1.426,0.11833,0.11599,120,1.041
+simp_ku,"1x1 single cell, 136x6, n 16",SIMP-KU,12,0.6051,0.0,90,3330094.293,0.12482,0.0,90,10166945.361
+simp_komega,"1x1 single cell, 136x6, n 16",SIMP-KΩ (diamond),12,0.7472,0.5859,165,1.662,0.11934,0.10838,165,1.213
+voronoi_foam,"1x1 single cell, 136x6, n 16",voronoi,12,0.5941,0.4397,0,1.88,0.0775,0.06524,135,1.384
+running_bond,"1x1 single cell, 136x6, n 16",running bond,12,0.7507,0.6789,120,1.271,0.10523,0.05219,150,3.397
+squashed_honeycomb,"1x1 single cell, 136x6, n 16",squashed honeycomb,12,0.8516,0.6223,105,1.66,0.1184,0.11286,90,1.107
+regular_hexagon,"1x1 single cell, 136x6, n 16",regular hexagon (√3 cell),12,0.7453,0.5730,105,1.591,0.11592,0.11152,60,1.072
+crax_womega,"1x1 supercell, 68x6, n 4",CRAX-WΩ,12,0.9193,0.6434,90,1.765,0.12551,0.11865,135,1.116
+crax_wu,"1x1 supercell, 68x6, n 4",CRAX-WU,12,0.7625,0.3902,90,2.575,0.11384,0.05659,90,3.161
+crax_womega_certification_steps,"1x1 supercell, 68x6, n 4","CRAX-WΩ, re-optimized at the certification discretization",12,0.8364,0.6626,105,1.672,0.11228,0.09962,165,1.217
+crax_wu_certification_steps,"1x1 supercell, 68x6, n 4","CRAX-WU, re-optimized at the certification discretization",12,0.7039,0.3605,90,2.571,0.11117,0.03468,105,5.34
+running_bond,"1x1 supercell, 68x6, n 4",running bond,12,0.7765,0.6363,135,1.413,0.11394,0.05625,150,3.427
+squashed_honeycomb,"1x1 supercell, 68x6, n 4",squashed honeycomb,12,0.939,0.6256,75,1.921,0.13767,0.13304,90,1.078
+crax_womega,"4x4 supercell, 68x6, n 4",CRAX-WΩ,12,0.4873,0.3527,90,1.62,0.1067,0.10389,150,1.051
+crax_wu,"4x4 supercell, 68x6, n 4",CRAX-WU,12,0.4101,0.1947,90,2.725,0.09949,0.04946,90,3.142
+crax_womega_certification_steps,"4x4 supercell, 68x6, n 4","CRAX-WΩ, re-optimized at the certification discretization",12,0.4605,0.3445,90,1.699,0.10109,0.09199,165,1.181
+crax_wu_certification_steps,"4x4 supercell, 68x6, n 4","CRAX-WU, re-optimized at the certification discretization",12,0.3644,0.1568,90,2.771,0.09634,0.03013,105,5.35
+running_bond,"4x4 supercell, 68x6, n 4",running bond,12,0.454,0.3647,135,1.693,0.09797,0.05173,30,3.236
+squashed_honeycomb,"4x4 supercell, 68x6, n 4",squashed honeycomb,12,0.4605,0.333,0,1.761,0.11246,0.10664,90,1.122
+regular_hexagon,"4x4 supercell, 68x6, n 4",regular hexagon (√3 cell),12,0.4416,0.2968,90,1.908,0.11501,0.1132,60,1.031
+crax_womega,"8x8 supercell, 68x6, n 4",CRAX-WΩ,12,0.3678,0.2868,90,1.416,0.10606,0.1031,150,1.059
+crax_wu,"8x8 supercell, 68x6, n 4",CRAX-WU,12,0.3271,0.1501,90,2.775,0.09769,0.04815,90,3.16
+crax_womega_certification_steps,"8x8 supercell, 68x6, n 4","CRAX-WΩ, re-optimized at the certification discretization",12,0.3474,0.2565,0,1.565,0.09923,0.08986,165,1.188
+crax_wu_certification_steps,"8x8 supercell, 68x6, n 4","CRAX-WU, re-optimized at the certification discretization",12,0.3001,0.1717,90,2.077,0.09524,0.03034,105,5.253
+running_bond,"8x8 supercell, 68x6, n 4",running bond,12,0.3794,0.2911,150,1.826,0.09603,0.05076,30,3.22
+squashed_honeycomb,"8x8 supercell, 68x6, n 4",squashed honeycomb,12,0.3718,0.2632,90,1.695,0.11036,0.10387,90,1.136
+regular_hexagon,"8x8 supercell, 68x6, n 4",regular hexagon (√3 cell),12,0.3664,0.2294,90,2.125,0.11255,0.10843,0,1.081
+crax_womega,"16x16 supercell, 68x6, n 4",CRAX-WΩ,2,0.2902,0.27,90,1.149,0.10635,0.10523,90,1.021
+crax_wu,"16x16 supercell, 68x6, n 4",CRAX-WU,2,0.3135,0.2252,90,1.784,0.10037,0.04858,90,3.132
+crax_womega_certification_steps,"16x16 supercell, 68x6, n 4","CRAX-WΩ, re-optimized at the certification discretization",2,0.3262,0.288,0,1.266,0.09881,0.09123,0,1.166
+crax_wu_certification_steps,"16x16 supercell, 68x6, n 4","CRAX-WU, re-optimized at the certification discretization",2,0.2762,0.1854,90,1.979,0.09722,0.03462,90,4.616
+running_bond,"16x16 supercell, 68x6, n 4",running bond,2,0.4115,0.3581,90,1.298,0.11236,0.06261,0,2.589
+squashed_honeycomb,"16x16 supercell, 68x6, n 4",squashed honeycomb,2,0.3251,0.3148,0,1.065,0.1101,0.10303,90,1.137
+regular_hexagon,"16x16 supercell, 68x6, n 4",regular hexagon (√3 cell),2,0.3315,0.2846,90,1.329,0.11285,0.10992,0,1.053

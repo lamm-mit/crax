@@ -1,0 +1,25 @@
+id,name,group,nearest_motif,d_motif,d_motif_random_pct,typical_family,typical_p,typical_nn_dist,p_lloyd_voronoi,p_bimodal_foam,p_labyrinth,p_stretched_labyrinth,p_jittered_running_bond,p_strut_network,knn7,n_pores,pore_d_mean,xi,strut_t_mean
+crax_womega,CRAX-WΩ,design,Voronoi foam,3.293,41.2,bimodal_foam,0.4,1.16,0.05,0.4,0.25,0.0,0.0,0.2,bimodal_foam 7,18.0,17.10255,4.63459,5.6747
+crax_wu,CRAX-WU,design,Voronoi foam,3.079,35.0,strut_network,0.125,2.81,0.0,0.025,0.1,0.0,0.0,0.125,"bimodal_foam 6, labyrinth 1",16.0,19.92714,4.12545,5.25026
+crax_wu_lv,CRAX-WU-LV,design,Voronoi foam,3.211,39.2,strut_network,0.125,2.97,0.0,0.0,0.075,0.025,0.0,0.125,"lloyd_voronoi 3, stretched_labyrinth 2, labyrinth 1, strut_network 1",23.0,18.10418,2.41903,3.55333
+crax_womega_certification_steps,CRAX-WΩ re-optimized,design,Voronoi foam,3.029,33.3,bimodal_foam,0.4,1.13,0.125,0.4,0.225,0.025,0.0,0.25,bimodal_foam 7,21.0,17.30148,3.79661,4.70143
+crax_wu_certification_steps,CRAX-WU re-optimized,design,Voronoi foam,4.494,72.5,strut_network,0.05,3.34,0.0,0.0,0.05,0.0,0.0,0.05,"stretched_labyrinth 4, strut_network 2, jittered_running_bond 1",13.0,22.18293,4.94966,5.72573
+crax_mwomega,CRAX-MWΩ,design,Voronoi foam,3.354,42.1,strut_network,0.2,2.45,0.0,0.025,0.175,0.0,0.0,0.2,"strut_network 3, bimodal_foam 3, labyrinth 1",4.0,33.35176,11.4065,12.54693
+crax_mpomega,CRAX-MPΩ,design,Voronoi foam,2.567,13.3,labyrinth,0.175,2.32,0.05,0.025,0.175,0.0,0.0,0.125,"bimodal_foam 6, lloyd_voronoi 1",3.0,50.12463,10.13139,12.56994
+crax_mwomega_0p6,CRAX-MWΩ_0.6,design,Voronoi foam,3.742,55.4,strut_network,0.2,2.3,0.0,0.0,0.05,0.0,0.0,0.2,"strut_network 6, stretched_labyrinth 1",4.0,35.45608,10.37402,11.46489
+crax_mpomega_0p6,CRAX-MPΩ_0.6,design,squashed honeycomb,2.646,15.8,strut_network,0.125,2.75,0.05,0.025,0.05,0.0,0.0,0.125,lloyd_voronoi 7,2.0,62.6863,11.27722,15.21141
+warm_start_beta16,warm start β₀ = 16,design,Voronoi foam,3.58,49.6,bimodal_foam,0.4,1.15,0.05,0.4,0.2,0.0,0.0,0.2,bimodal_foam 7,19.0,16.36714,4.65758,5.56829
+warm_start_beta8,warm start β₀ = 8,design,Voronoi foam,3.619,50.4,bimodal_foam,0.7,1.03,0.05,0.7,0.175,0.0,0.0,0.2,bimodal_foam 7,19.0,16.30912,4.67018,5.59084
+warm_start_beta4,warm start β₀ = 4,design,Voronoi foam,3.367,42.1,strut_network,0.4,1.71,0.05,0.375,0.225,0.075,0.0,0.4,bimodal_foam 7,23.0,16.03036,3.77669,4.61745
+simp_komega,SIMP-KΩ,design,hierarchical,2.178,4.6,strut_network,0.025,7.07,0.0,0.0,0.0,0.0,0.0,0.025,"lloyd_voronoi 2, motif:hierarchical 1, motif:glass sponge 1, strut_network 1, labyrinth 1, motif:Voronoi foam 1",2.0,64.28723,10.60085,14.14214
+simp_ku,SIMP-KU,design,running bond,7.493,97.5,jittered_running_bond,0.0,5.49,0.0,0.0,0.0,0.0,0.0,0.0,jittered_running_bond 7,0.0,,22.53926,34.9285
+crax_womega_threshold05,CRAX-WΩ threshold 0.5,twin,Voronoi foam,3.295,41.2,bimodal_foam,0.275,1.18,0.05,0.275,0.275,0.0,0.0,0.2,bimodal_foam 7,18.0,17.20466,4.57942,5.61052
+crax_wu_threshold05,CRAX-WU threshold 0.5,twin,Voronoi foam,3.664,52.1,strut_network,0.125,2.7,0.025,0.025,0.075,0.025,0.0,0.125,"bimodal_foam 4, lloyd_voronoi 2, strut_network 1",17.0,18.86505,4.09964,5.26112
+crax_wu_lv_threshold05,CRAX-WU-LV threshold 0.5,twin,Voronoi foam,4.414,72.1,strut_network,0.05,3.56,0.0,0.0,0.05,0.0,0.0,0.05,"bimodal_foam 3, lloyd_voronoi 1, strut_network 1, labyrinth 1, jittered_running_bond 1",24.0,17.61414,2.37143,3.44483
+running_bond,running bond,motif,squashed honeycomb,5.138,83.8,jittered_running_bond,0.025,1.93,0.0,0.0,0.025,0.0,0.025,0.025,jittered_running_bond 7,8.0,31.31125,5.00705,8.0
+squashed_honeycomb,squashed honeycomb,motif,regular hexagon,2.281,6.2,lloyd_voronoi,0.05,1.85,0.05,0.0,0.025,0.0,0.0,0.025,"lloyd_voronoi 6, motif:regular hexagon 1",4.0,45.46541,7.78156,10.66667
+regular_hexagon,regular hexagon,motif,squashed honeycomb,2.281,6.2,lloyd_voronoi,0.025,2.34,0.025,0.0,0.025,0.0,0.0,0.025,"lloyd_voronoi 6, motif:squashed honeycomb 1",4.62428,42.15971,7.29998,10.0
+voronoi_foam,Voronoi foam,motif,squashed honeycomb,3.705,54.2,lloyd_voronoi,0.625,1.1,0.625,0.025,0.175,0.0,0.0,0.125,"lloyd_voronoi 6, bimodal_foam 1",5.0,40.36001,6.42,8.25514
+glass_sponge,glass sponge,motif,Voronoi foam,3.708,54.6,labyrinth,0.05,3.12,0.0,0.025,0.05,0.0,0.0,0.05,"bimodal_foam 6, labyrinth 1",20.0,16.30569,3.56219,5.23607
+hierarchical,hierarchical,motif,glass sponge,6.599,96.2,strut_network,0.025,7.46,0.0,0.0,0.0,0.0,0.0,0.025,"lloyd_voronoi 2, motif:glass sponge 1, strut_network 1, motif:Voronoi foam 1, labyrinth 1, bimodal_foam 1",4.0,45.48292,7.35643,10.12311
+triangulated,triangulated,motif,hierarchical,10.84,99.6,strut_network,0.0,14.71,0.0,0.0,0.0,0.0,0.0,0.0,"strut_network 2, motif:hierarchical 1, motif:glass sponge 1, labyrinth 1, stretched_labyrinth 1, motif:Voronoi foam 1",4.0,45.48292,6.18124,8.40559

@@ -1,0 +1,7778 @@
+{
+ "geometry": {
+  "A0_mm2": 41.6,
+  "V_gauge_mm3": 2080.0,
+  "rho_resin_g_cm3": 1.195,
+  "grip_separation_mm": 115.0,
+  "gauge_solid_fraction": {
+   "crax_mwomega_0": 0.34597,
+   "crax_mwomega_60": 0.34072,
+   "crax_mwomega_90": 0.35487,
+   "crax_mwomega_120": 0.34505,
+   "crax_womega_0": 0.35124,
+   "crax_womega_15": 0.35325,
+   "crax_womega_30": 0.35066,
+   "crax_womega_45": 0.34777,
+   "crax_womega_60": 0.35203,
+   "crax_womega_75": 0.35169,
+   "crax_womega_90": 0.34655,
+   "crax_womega_105": 0.3517,
+   "crax_womega_120": 0.35313,
+   "crax_womega_135": 0.35963,
+   "crax_womega_150": 0.35193,
+   "crax_womega_165": 0.35267,
+   "crax_wu_90": 0.35066,
+   "regular_hexagon_0": 0.34884,
+   "regular_hexagon_15": 0.35116,
+   "regular_hexagon_30": 0.33977,
+   "running_bond_0": 0.38444,
+   "solid_vertical_0": 1.0,
+   "squashed_honeycomb_0": 0.35037,
+   "squashed_honeycomb_30": 0.34549,
+   "squashed_honeycomb_60": 0.34434,
+   "squashed_honeycomb_90": 0.34726,
+   "solid_flat_None": 1.0
+  }
+ },
+ "primary": {
+  "n_peak": 77,
+  "n_work": 76,
+  "n_by_design_peak": {
+   "crax_womega": 35,
+   "crax_wu": 3,
+   "crax_mwomega": 11,
+   "squashed_honeycomb": 11,
+   "regular_hexagon": 9,
+   "running_bond": 2,
+   "solid_vertical": 3,
+   "solid_flat": 3
+  },
+  "design": {
+   "spec_sigma": {
+    "crax_womega": {
+     "name": "CRAX-WΩ",
+     "coverage": "full rose (12 directions)",
+     "n": 35,
+     "raster_angles": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+     ],
+     "load_directions": [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      13.035008,
+      15.103789,
+      13.686024,
+      13.522525,
+      12.910283,
+      13.785037,
+      11.918245,
+      13.670608,
+      13.8332,
+      13.070975,
+      12.911211,
+      13.834825
+     ],
+     "weights": [
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333
+     ],
+     "mean": 13.440144,
+     "ci95": [
+      13.034041,
+      13.8589
+     ],
+     "se_log": 0.015233,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 14.076816,
+      "ci95": [
+       13.540413,
+       14.634469
+      ],
+      "se_log": 0.019289
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 11.918245,
+     "days": {
+      "day1": 16,
+      "day2": 19
+     }
+    },
+    "crax_wu": {
+     "name": "CRAX-WU",
+     "coverage": "single direction (phi = 0, its optimization direction)",
+     "n": 3,
+     "raster_angles": [
+      90
+     ],
+     "load_directions": [
+      0
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      22.435728
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 22.435728,
+     "ci95": [
+      20.216881,
+      24.898099
+     ],
+     "se_log": 0.051704,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 23.253919,
+      "ci95": [
+       20.924883,
+       25.842186
+      ],
+      "se_log": 0.052398
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 22.435728,
+     "days": {
+      "day1": 1,
+      "day2": 2
+     }
+    },
+    "crax_mwomega": {
+     "name": "CRAX-MWΩ",
+     "coverage": "partial (4 of 12 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      60,
+      90,
+      120
+     ],
+     "load_directions": [
+      90,
+      150,
+      0,
+      30
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "direction_means": [
+      15.653841,
+      8.788042,
+      17.887312,
+      15.104376
+     ],
+     "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "mean": 14.358393,
+     "ci95": [
+      13.586923,
+      15.173667
+     ],
+     "se_log": 0.02742,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 14.507762,
+      "ci95": [
+       13.684366,
+       15.380702
+      ],
+      "se_log": 0.02901
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 8.788042,
+     "days": {
+      "day1": 2,
+      "day2": 9
+     }
+    },
+    "squashed_honeycomb": {
+     "name": "squashed honeycomb",
+     "coverage": "full rose by symmetry (4 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "load_directions": [
+      90,
+      120,
+      150,
+      0
+     ],
+     "n_per_direction": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "direction_means": [
+      12.471204,
+      15.05679,
+      10.344907,
+      17.608602
+     ],
+     "weights": [
+      0.166667,
+      0.333333,
+      0.333333,
+      0.166667
+     ],
+     "mean": 13.480533,
+     "ci95": [
+      12.693922,
+      14.315889
+     ],
+     "se_log": 0.029851,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 13.552326,
+      "ci95": [
+       12.74896,
+       14.406316
+      ],
+      "se_log": 0.03034
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 10.344907,
+     "days": {
+      "day1": 1,
+      "day2": 10
+     }
+    },
+    "regular_hexagon": {
+     "name": "regular hexagon",
+     "coverage": "full rose by symmetry (3 directions)",
+     "n": 9,
+     "raster_angles": [
+      0,
+      15,
+      30
+     ],
+     "load_directions": [
+      90,
+      105,
+      120
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      16.202121,
+      12.782233,
+      11.233427
+     ],
+     "weights": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "mean": 13.250004,
+     "ci95": [
+      12.431423,
+      14.122486
+     ],
+     "se_log": 0.031662,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 14.152254,
+      "ci95": [
+       13.168628,
+       15.209351
+      ],
+      "se_log": 0.035766
+     },
+     "weakest_raster_angle": 30,
+     "weakest_direction_mean": 11.233427,
+     "days": {
+      "day1": 6,
+      "day2": 3
+     }
+    },
+    "running_bond": {
+     "name": "running bond",
+     "coverage": "single direction (phi = 90 deg, bricks along the load)",
+     "n": 2,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      90
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      24.741933
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 24.741933,
+     "ci95": [
+      21.779269,
+      28.107613
+     ],
+     "se_log": 0.063324,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 26.108946,
+      "ci95": [
+       22.923841,
+       29.736598
+      ],
+      "se_log": 0.064595
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 24.741933,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "solid_vertical": {
+     "name": "solid, vertical",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      39.796558
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 39.796558,
+     "ci95": [
+      35.035623,
+      45.204448
+     ],
+     "se_log": 0.029613,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 39.796558,
+      "ci95": [
+       35.035623,
+       45.204448
+      ],
+      "se_log": 0.029613,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 39.796558,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    },
+    "solid_flat": {
+     "name": "solid, flat",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      null
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      18.997883
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 18.997883,
+     "ci95": [
+      6.901175,
+      52.298279
+     ],
+     "se_log": 0.235352,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 18.997883,
+      "ci95": [
+       6.901175,
+       52.298279
+      ],
+      "se_log": 0.235352,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": null,
+     "weakest_direction_mean": 18.997883,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    }
+   },
+   "spec_W": {
+    "crax_womega": {
+     "name": "CRAX-WΩ",
+     "coverage": "full rose (12 directions)",
+     "n": 35,
+     "raster_angles": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+     ],
+     "load_directions": [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      250.23291,
+      260.474985,
+      242.609148,
+      269.2846,
+      211.584921,
+      228.084952,
+      204.324689,
+      201.563485,
+      207.08909,
+      238.185939,
+      254.09651,
+      231.291962
+     ],
+     "weights": [
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333
+     ],
+     "mean": 233.235266,
+     "ci95": [
+      216.127851,
+      251.696804
+     ],
+     "se_log": 0.037798,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 228.425973,
+      "ci95": [
+       207.376841,
+       251.611631
+      ],
+      "se_log": 0.047969
+     },
+     "weakest_raster_angle": 105,
+     "weakest_direction_mean": 201.563485,
+     "days": {
+      "day1": 16,
+      "day2": 19
+     }
+    },
+    "crax_wu": {
+     "name": "CRAX-WU",
+     "coverage": "single direction (phi = 0, its optimization direction)",
+     "n": 2,
+     "raster_angles": [
+      90
+     ],
+     "load_directions": [
+      0
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      450.320286
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 450.320286,
+     "ci95": [
+      328.092313,
+      618.083242
+     ],
+     "se_log": 0.157125,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 444.168886,
+      "ci95": [
+       321.532784,
+       613.57973
+      ],
+      "se_log": 0.160321
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 450.320286,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "crax_mwomega": {
+     "name": "CRAX-MWΩ",
+     "coverage": "partial (4 of 12 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      60,
+      90,
+      120
+     ],
+     "load_directions": [
+      90,
+      150,
+      0,
+      30
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "direction_means": [
+      273.038928,
+      239.78981,
+      316.210189,
+      298.452048
+     ],
+     "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "mean": 281.872744,
+     "ci95": [
+      245.755255,
+      323.298249
+     ],
+     "se_log": 0.068037,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 274.187362,
+      "ci95": [
+       238.343941,
+       315.421107
+      ],
+      "se_log": 0.069514
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 239.78981,
+     "days": {
+      "day1": 2,
+      "day2": 9
+     }
+    },
+    "squashed_honeycomb": {
+     "name": "squashed honeycomb",
+     "coverage": "full rose by symmetry (4 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "load_directions": [
+      90,
+      120,
+      150,
+      0
+     ],
+     "n_per_direction": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "direction_means": [
+      240.362268,
+      336.992534,
+      137.93547,
+      368.643145
+     ],
+     "weights": [
+      0.166667,
+      0.333333,
+      0.333333,
+      0.166667
+     ],
+     "mean": 259.810237,
+     "ci95": [
+      223.782508,
+      301.638228
+     ],
+     "se_log": 0.074069,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 255.987965,
+      "ci95": [
+       217.42355,
+       301.39255
+      ],
+      "se_log": 0.081019
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 137.93547,
+     "days": {
+      "day1": 1,
+      "day2": 10
+     }
+    },
+    "regular_hexagon": {
+     "name": "regular hexagon",
+     "coverage": "full rose by symmetry (3 directions)",
+     "n": 9,
+     "raster_angles": [
+      0,
+      15,
+      30
+     ],
+     "load_directions": [
+      90,
+      105,
+      120
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      354.420447,
+      203.250329,
+      152.266043
+     ],
+     "weights": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "mean": 228.296787,
+     "ci95": [
+      194.866449,
+      267.462271
+     ],
+     "se_log": 0.078562,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 221.220674,
+      "ci95": [
+       184.787346,
+       264.837327
+      ],
+      "se_log": 0.089291
+     },
+     "weakest_raster_angle": 30,
+     "weakest_direction_mean": 152.266043,
+     "days": {
+      "day1": 6,
+      "day2": 3
+     }
+    },
+    "running_bond": {
+     "name": "running bond",
+     "coverage": "single direction (phi = 90 deg, bricks along the load)",
+     "n": 2,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      90
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      381.662328
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 381.662328,
+     "ci95": [
+      278.069808,
+      523.847351
+     ],
+     "se_log": 0.157125,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 370.065145,
+      "ci95": [
+       267.889265,
+       511.212017
+      ],
+      "se_log": 0.160321
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 381.662328,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "solid_vertical": {
+     "name": "solid, vertical",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      1454.363854
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 1454.363854,
+     "ci95": [
+      864.605833,
+      2446.402905
+     ],
+     "se_log": 0.120867,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 1454.363854,
+      "ci95": [
+       864.605833,
+       2446.402905
+      ],
+      "se_log": 0.120867,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 1454.363854,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    },
+    "solid_flat": {
+     "name": "solid, flat",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      null
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      107.859562
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 107.859562,
+     "ci95": [
+      10.471905,
+      1110.942528
+     ],
+     "se_log": 0.542022,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 107.859562,
+      "ci95": [
+       10.471905,
+       1110.942528
+      ],
+      "se_log": 0.542022,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": null,
+     "weakest_direction_mean": 107.859562,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    }
+   },
+   "k_20_60": {
+    "crax_womega": {
+     "name": "CRAX-WΩ",
+     "coverage": "full rose (12 directions)",
+     "n": 35,
+     "raster_angles": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+     ],
+     "load_directions": [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      89.60655,
+      101.030177,
+      87.792757,
+      78.082817,
+      88.4363,
+      92.90447,
+      77.964433,
+      97.907085,
+      104.77322,
+      90.943403,
+      86.769503,
+      96.19477
+     ],
+     "weights": [
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333
+     ],
+     "mean": 91.03379,
+     "ci95": [
+      88.195611,
+      93.963304
+     ],
+     "se_log": 0.015716,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 96.584955,
+      "ci95": [
+       92.774426,
+       100.551994
+      ],
+      "se_log": 0.019973
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 77.964433,
+     "days": {
+      "day1": 16,
+      "day2": 19
+     }
+    },
+    "crax_wu": {
+     "name": "CRAX-WU",
+     "coverage": "single direction (phi = 0, its optimization direction)",
+     "n": 2,
+     "raster_angles": [
+      90
+     ],
+     "load_directions": [
+      0
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      138.240145
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 138.240145,
+     "ci95": [
+      121.186156,
+      157.694066
+     ],
+     "se_log": 0.06533,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 148.261668,
+      "ci95": [
+       129.623752,
+       169.579433
+      ],
+      "se_log": 0.066659
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 138.240145,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "crax_mwomega": {
+     "name": "CRAX-MWΩ",
+     "coverage": "partial (4 of 12 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      60,
+      90,
+      120
+     ],
+     "load_directions": [
+      90,
+      150,
+      0,
+      30
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "direction_means": [
+      114.705107,
+      32.42666,
+      139.09768,
+      87.04778
+     ],
+     "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "mean": 93.319307,
+     "ci95": [
+      88.14777,
+      98.794252
+     ],
+     "se_log": 0.028289,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 94.717339,
+      "ci95": [
+       88.755357,
+       101.079807
+      ],
+      "se_log": 0.032259
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 32.42666,
+     "days": {
+      "day1": 2,
+      "day2": 9
+     }
+    },
+    "squashed_honeycomb": {
+     "name": "squashed honeycomb",
+     "coverage": "full rose by symmetry (4 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "load_directions": [
+      90,
+      120,
+      150,
+      0
+     ],
+     "n_per_direction": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "direction_means": [
+      81.920267,
+      69.73723,
+      75.678543,
+      90.113267
+     ],
+     "weights": [
+      0.166667,
+      0.333333,
+      0.333333,
+      0.166667
+     ],
+     "mean": 77.14418,
+     "ci95": [
+      72.501619,
+      82.084022
+     ],
+     "se_log": 0.030797,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 77.616951,
+      "ci95": [
+       73.094718,
+       82.418967
+      ],
+      "se_log": 0.029786
+     },
+     "weakest_raster_angle": 30,
+     "weakest_direction_mean": 69.73723,
+     "days": {
+      "day1": 1,
+      "day2": 10
+     }
+    },
+    "regular_hexagon": {
+     "name": "regular hexagon",
+     "coverage": "full rose by symmetry (3 directions)",
+     "n": 9,
+     "raster_angles": [
+      0,
+      15,
+      30
+     ],
+     "load_directions": [
+      90,
+      105,
+      120
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      80.075203,
+      81.844427,
+      82.1259
+     ],
+     "weights": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "mean": 81.472489,
+     "ci95": [
+      76.281707,
+      87.016492
+     ],
+     "se_log": 0.032665,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 89.336954,
+      "ci95": [
+       82.887134,
+       96.288663
+      ],
+      "se_log": 0.037182
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 80.075203,
+     "days": {
+      "day1": 6,
+      "day2": 3
+     }
+    },
+    "running_bond": {
+     "name": "running bond",
+     "coverage": "single direction (phi = 90 deg, bricks along the load)",
+     "n": 2,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      90
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      194.878575
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 194.878575,
+     "ci95": [
+      170.837389,
+      222.30297
+     ],
+     "se_log": 0.06533,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 207.821346,
+      "ci95": [
+       181.696205,
+       237.702883
+      ],
+      "se_log": 0.066659
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 194.878575,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "solid_vertical": {
+     "name": "solid, vertical",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      707.899887
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 707.899887,
+     "ci95": [
+      619.448997,
+      808.980646
+     ],
+     "se_log": 0.031021,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 707.899887,
+      "ci95": [
+       619.448997,
+       808.980646
+      ],
+      "se_log": 0.031021,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 707.899887,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    },
+    "solid_flat": {
+     "name": "solid, flat",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      null
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      934.61587
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 934.61587,
+     "ci95": [
+      888.381812,
+      983.256088
+     ],
+     "se_log": 0.011791,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 934.61587,
+      "ci95": [
+       888.381812,
+       983.256088
+      ],
+      "se_log": 0.011791,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": null,
+     "weakest_direction_mean": 934.61587,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    }
+   },
+   "eps_fail_pct": {
+    "crax_womega": {
+     "name": "CRAX-WΩ",
+     "coverage": "full rose (12 directions)",
+     "n": 35,
+     "raster_angles": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+     ],
+     "load_directions": [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      3.125351,
+      2.977441,
+      3.001264,
+      3.412838,
+      2.813867,
+      2.854197,
+      2.962919,
+      2.584313,
+      2.53618,
+      3.032267,
+      3.222119,
+      2.870435
+     ],
+     "weights": [
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333
+     ],
+     "mean": 2.949432,
+     "ci95": [
+      2.815372,
+      3.089877
+     ],
+     "se_log": 0.023082,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 2.800061,
+      "ci95": [
+       2.640169,
+       2.969636
+      ],
+      "se_log": 0.029175
+     },
+     "weakest_raster_angle": 120,
+     "weakest_direction_mean": 2.53618,
+     "days": {
+      "day1": 16,
+      "day2": 19
+     }
+    },
+    "crax_wu": {
+     "name": "CRAX-WU",
+     "coverage": "single direction (phi = 0, its optimization direction)",
+     "n": 2,
+     "raster_angles": [
+      90
+     ],
+     "load_directions": [
+      0
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      3.453757
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 3.453757,
+     "ci95": [
+      2.846497,
+      4.190566
+     ],
+     "se_log": 0.095949,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 3.28455,
+      "ci95": [
+       2.696415,
+       4.000969
+      ],
+      "se_log": 0.097901
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 3.453757,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "crax_mwomega": {
+     "name": "CRAX-MWΩ",
+     "coverage": "partial (4 of 12 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      60,
+      90,
+      120
+     ],
+     "load_directions": [
+      90,
+      150,
+      0,
+      30
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "direction_means": [
+      2.931148,
+      4.758232,
+      2.789117,
+      3.376832
+     ],
+     "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "mean": 3.463832,
+     "ci95": [
+      3.185606,
+      3.766359
+     ],
+     "se_log": 0.041547,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 3.380904,
+      "ci95": [
+       3.104943,
+       3.681392
+      ],
+      "se_log": 0.042249
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 2.789117,
+     "days": {
+      "day1": 2,
+      "day2": 9
+     }
+    },
+    "squashed_honeycomb": {
+     "name": "squashed honeycomb",
+     "coverage": "full rose by symmetry (4 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "load_directions": [
+      90,
+      120,
+      150,
+      0
+     ],
+     "n_per_direction": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "direction_means": [
+      3.12038,
+      3.957404,
+      2.370649,
+      3.760672
+     ],
+     "weights": [
+      0.166667,
+      0.333333,
+      0.333333,
+      0.166667
+     ],
+     "mean": 3.256193,
+     "ci95": [
+      2.972495,
+      3.566968
+     ],
+     "se_log": 0.045231,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 3.21562,
+      "ci95": [
+       2.920007,
+       3.541161
+      ],
+      "se_log": 0.047849
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 2.370649,
+     "days": {
+      "day1": 1,
+      "day2": 10
+     }
+    },
+    "regular_hexagon": {
+     "name": "regular hexagon",
+     "coverage": "full rose by symmetry (3 directions)",
+     "n": 9,
+     "raster_angles": [
+      0,
+      15,
+      30
+     ],
+     "load_directions": [
+      90,
+      105,
+      120
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      3.715493,
+      2.67211,
+      2.34809
+     ],
+     "weights": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "mean": 2.851951,
+     "ci95": [
+      2.589116,
+      3.141467
+     ],
+     "se_log": 0.047975,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 2.65265,
+      "ci95": [
+       2.378756,
+       2.95808
+      ],
+      "se_log": 0.054075
+     },
+     "weakest_raster_angle": 30,
+     "weakest_direction_mean": 2.34809,
+     "days": {
+      "day1": 6,
+      "day2": 3
+     }
+    },
+    "running_bond": {
+     "name": "running bond",
+     "coverage": "single direction (phi = 90 deg, bricks along the load)",
+     "n": 2,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      90
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      2.78293
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 2.78293,
+     "ci95": [
+      2.29362,
+      3.376629
+     ],
+     "se_log": 0.095949,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 2.591718,
+      "ci95": [
+       2.127641,
+       3.157017
+      ],
+      "se_log": 0.097901
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 2.78293,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "solid_vertical": {
+     "name": "solid, vertical",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      5.016377
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 5.016377,
+     "ci95": [
+      3.480922,
+      7.229129
+     ],
+     "se_log": 0.084927,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 5.016377,
+      "ci95": [
+       3.480922,
+       7.229129
+      ],
+      "se_log": 0.084927,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 5.016377,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    },
+    "solid_flat": {
+     "name": "solid, flat",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      null
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      0.959414
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 0.959414,
+     "ci95": [
+      0.270599,
+      3.401621
+     ],
+     "se_log": 0.294164,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 0.959414,
+      "ci95": [
+       0.270599,
+       3.401621
+      ],
+      "se_log": 0.294164,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": null,
+     "weakest_direction_mean": 0.959414,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    }
+   },
+   "sigma_MPa": {
+    "crax_womega": {
+     "name": "CRAX-WΩ",
+     "coverage": "full rose (12 directions)",
+     "n": 35,
+     "raster_angles": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+     ],
+     "load_directions": [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      5.471208,
+      6.375819,
+      5.734974,
+      5.61976,
+      5.431044,
+      5.793431,
+      4.93567,
+      5.745504,
+      5.837477,
+      5.617354,
+      5.429892,
+      5.830558
+     ],
+     "weights": [
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333
+     ],
+     "mean": 5.651891,
+     "ci95": [
+      5.481115,
+      5.827987
+     ],
+     "se_log": 0.015233,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 5.919838,
+      "ci95": [
+       5.694196,
+       6.154422
+      ],
+      "se_log": 0.019295
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 4.93567,
+     "days": {
+      "day1": 16,
+      "day2": 19
+     }
+    },
+    "crax_wu": {
+     "name": "CRAX-WU",
+     "coverage": "single direction (phi = 0, its optimization direction)",
+     "n": 3,
+     "raster_angles": [
+      90
+     ],
+     "load_directions": [
+      0
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      9.401438
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 9.401438,
+     "ci95": [
+      8.471655,
+      10.433267
+     ],
+     "se_log": 0.051704,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 9.744292,
+      "ci95": [
+       8.768336,
+       10.828876
+      ],
+      "se_log": 0.052398
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 9.401438,
+     "days": {
+      "day1": 1,
+      "day2": 2
+     }
+    },
+    "crax_mwomega": {
+     "name": "CRAX-MWΩ",
+     "coverage": "partial (4 of 12 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      60,
+      90,
+      120
+     ],
+     "load_directions": [
+      90,
+      150,
+      0,
+      30
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "direction_means": [
+      6.471833,
+      3.578143,
+      7.585466,
+      6.228059
+     ],
+     "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "mean": 5.965875,
+     "ci95": [
+      5.645331,
+      6.304619
+     ],
+     "se_log": 0.02742,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 6.026898,
+      "ci95": [
+       5.683202,
+       6.391378
+      ],
+      "se_log": 0.029153
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 3.578143,
+     "days": {
+      "day1": 2,
+      "day2": 9
+     }
+    },
+    "squashed_honeycomb": {
+     "name": "squashed honeycomb",
+     "coverage": "full rose by symmetry (4 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "load_directions": [
+      90,
+      120,
+      150,
+      0
+     ],
+     "n_per_direction": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "direction_means": [
+      5.221595,
+      6.216355,
+      4.256788,
+      7.307142
+     ],
+     "weights": [
+      0.166667,
+      0.333333,
+      0.333333,
+      0.166667
+     ],
+     "mean": 5.57917,
+     "ci95": [
+      5.253616,
+      5.924898
+     ],
+     "se_log": 0.029851,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 5.60895,
+      "ci95": [
+       5.276892,
+       5.961903
+      ],
+      "se_log": 0.030299
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 4.256788,
+     "days": {
+      "day1": 1,
+      "day2": 10
+     }
+    },
+    "regular_hexagon": {
+     "name": "regular hexagon",
+     "coverage": "full rose by symmetry (3 directions)",
+     "n": 9,
+     "raster_angles": [
+      0,
+      15,
+      30
+     ],
+     "load_directions": [
+      90,
+      105,
+      120
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      6.754078,
+      5.363888,
+      4.561054
+     ],
+     "weights": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "mean": 5.510727,
+     "ci95": [
+      5.170276,
+      5.873596
+     ],
+     "se_log": 0.031662,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 5.88588,
+      "ci95": [
+       5.475764,
+       6.326713
+      ],
+      "se_log": 0.035859
+     },
+     "weakest_raster_angle": 30,
+     "weakest_direction_mean": 4.561054,
+     "days": {
+      "day1": 6,
+      "day2": 3
+     }
+    },
+    "running_bond": {
+     "name": "running bond",
+     "coverage": "single direction (phi = 90 deg, bricks along the load)",
+     "n": 2,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      90
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      11.366588
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 11.366588,
+     "ci95": [
+      10.005523,
+      12.9128
+     ],
+     "se_log": 0.063324,
+     "df": 45,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 11.994601,
+      "ci95": [
+       10.531345,
+       13.661166
+      ],
+      "se_log": 0.064595
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 11.366588,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "solid_vertical": {
+     "name": "solid, vertical",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      47.556886
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 47.556886,
+     "ci95": [
+      41.867569,
+      54.019315
+     ],
+     "se_log": 0.029613,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 47.556886,
+      "ci95": [
+       41.867569,
+       54.019315
+      ],
+      "se_log": 0.029613,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 47.556886,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    },
+    "solid_flat": {
+     "name": "solid, flat",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      null
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      22.70247
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 22.70247,
+     "ci95": [
+      8.246904,
+      62.496444
+     ],
+     "se_log": 0.235352,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 22.70247,
+      "ci95": [
+       8.246904,
+       62.496444
+      ],
+      "se_log": 0.235352,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": null,
+     "weakest_direction_mean": 22.70247,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    }
+   },
+   "W_fail_mJ": {
+    "crax_womega": {
+     "name": "CRAX-WΩ",
+     "coverage": "full rose (12 directions)",
+     "n": 35,
+     "raster_angles": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+     ],
+     "load_directions": [
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      0,
+      15,
+      30,
+      45,
+      60,
+      75
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      218.463877,
+      228.706987,
+      211.458253,
+      232.774217,
+      185.138027,
+      199.382893,
+      176.002157,
+      176.20388,
+      181.770363,
+      212.913537,
+      222.272753,
+      202.749737
+     ],
+     "weights": [
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333,
+      0.083333
+     ],
+     "mean": 203.98639,
+     "ci95": [
+      189.024331,
+      220.132758
+     ],
+     "se_log": 0.037798,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 199.783425,
+      "ci95": [
+       181.370111,
+       220.066122
+      ],
+      "se_log": 0.047978
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 176.002157,
+     "days": {
+      "day1": 16,
+      "day2": 19
+     }
+    },
+    "crax_wu": {
+     "name": "CRAX-WU",
+     "coverage": "single direction (phi = 0, its optimization direction)",
+     "n": 2,
+     "raster_angles": [
+      90
+     ],
+     "load_directions": [
+      0
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      392.499385
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 392.499385,
+     "ci95": [
+      285.965422,
+      538.72166
+     ],
+     "se_log": 0.157125,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 387.137821,
+      "ci95": [
+       280.248134,
+       534.796397
+      ],
+      "se_log": 0.160321
+     },
+     "weakest_raster_angle": 90,
+     "weakest_direction_mean": 392.499385,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "crax_mwomega": {
+     "name": "CRAX-MWΩ",
+     "coverage": "partial (4 of 12 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      60,
+      90,
+      120
+     ],
+     "load_directions": [
+      90,
+      150,
+      0,
+      30
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "direction_means": [
+      234.797923,
+      203.076463,
+      278.9179,
+      255.969273
+     ],
+     "weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ],
+     "mean": 243.19039,
+     "ci95": [
+      212.029427,
+      278.930933
+     ],
+     "se_log": 0.068037,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 236.469055,
+      "ci95": [
+       205.45801,
+       272.160789
+      ],
+      "se_log": 0.069752
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 203.076463,
+     "days": {
+      "day1": 2,
+      "day2": 9
+     }
+    },
+    "squashed_honeycomb": {
+     "name": "squashed honeycomb",
+     "coverage": "full rose by symmetry (4 directions)",
+     "n": 11,
+     "raster_angles": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "load_directions": [
+      90,
+      120,
+      150,
+      0
+     ],
+     "n_per_direction": [
+      3,
+      2,
+      3,
+      3
+     ],
+     "direction_means": [
+      209.326613,
+      289.39232,
+      118.057797,
+      318.19413
+     ],
+     "weights": [
+      0.166667,
+      0.333333,
+      0.333333,
+      0.166667
+     ],
+     "mean": 223.736829,
+     "ci95": [
+      192.711378,
+      259.757204
+     ],
+     "se_log": 0.074069,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 220.42759,
+      "ci95": [
+       187.264639,
+       259.463413
+      ],
+      "se_log": 0.080902
+     },
+     "weakest_raster_angle": 60,
+     "weakest_direction_mean": 118.057797,
+     "days": {
+      "day1": 1,
+      "day2": 10
+     }
+    },
+    "regular_hexagon": {
+     "name": "regular hexagon",
+     "coverage": "full rose by symmetry (3 directions)",
+     "n": 9,
+     "raster_angles": [
+      0,
+      15,
+      30
+     ],
+     "load_directions": [
+      90,
+      105,
+      120
+     ],
+     "n_per_direction": [
+      3,
+      3,
+      3
+     ],
+     "direction_means": [
+      307.309713,
+      177.405687,
+      128.593593
+     ],
+     "weights": [
+      0.25,
+      0.5,
+      0.25
+     ],
+     "mean": 197.67867,
+     "ci95": [
+      168.731855,
+      231.591459
+     ],
+     "se_log": 0.078562,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 191.530284,
+      "ci95": [
+       159.92155,
+       229.38653
+      ],
+      "se_log": 0.089494
+     },
+     "weakest_raster_angle": 30,
+     "weakest_direction_mean": 128.593593,
+     "days": {
+      "day1": 6,
+      "day2": 3
+     }
+    },
+    "running_bond": {
+     "name": "running bond",
+     "coverage": "single direction (phi = 90 deg, bricks along the load)",
+     "n": 2,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      90
+     ],
+     "n_per_direction": [
+      2
+     ],
+     "direction_means": [
+      364.702805
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 364.702805,
+     "ci95": [
+      265.713516,
+      500.569703
+     ],
+     "se_log": 0.157125,
+     "df": 44,
+     "interval": "pooled t (lattice model, log)",
+     "day_adjusted": {
+      "mean_day2_ref": 353.620954,
+      "ci95": [
+       255.985355,
+       488.495832
+      ],
+      "se_log": 0.160321
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 364.702805,
+     "days": {
+      "day1": 1,
+      "day2": 1
+     }
+    },
+    "solid_vertical": {
+     "name": "solid, vertical",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      0
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      3614.966797
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 3614.966797,
+     "ci95": [
+      2149.064258,
+      6080.779062
+     ],
+     "se_log": 0.120867,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 3614.966797,
+      "ci95": [
+       2149.064258,
+       6080.779062
+      ],
+      "se_log": 0.120867,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": 0,
+     "weakest_direction_mean": 3614.966797,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    },
+    "solid_flat": {
+     "name": "solid, flat",
+     "coverage": "isotropic in-plane",
+     "n": 3,
+     "raster_angles": [
+      null
+     ],
+     "load_directions": [
+      null
+     ],
+     "n_per_direction": [
+      3
+     ],
+     "direction_means": [
+      268.095727
+     ],
+     "weights": [
+      1.0
+     ],
+     "mean": 268.095727,
+     "ci95": [
+      26.028968,
+      2761.358747
+     ],
+     "se_log": 0.542022,
+     "df": 2,
+     "interval": "own sd, t(2)",
+     "day_adjusted": {
+      "mean_day2_ref": 268.095727,
+      "ci95": [
+       26.028968,
+       2761.358747
+      ],
+      "se_log": 0.542022,
+      "note": "all tests on day 2: no adjustment"
+     },
+     "weakest_raster_angle": null,
+     "weakest_direction_mean": 268.095727,
+     "days": {
+      "day1": 0,
+      "day2": 3
+     }
+    }
+   }
+  },
+  "day_model": {
+   "spec_sigma": {
+    "s": 0.089554,
+    "dof": 45,
+    "n": 71,
+    "has_day": true,
+    "b_day": 0.107569,
+    "se_day": 0.0255,
+    "day_ratio": 1.113567,
+    "day_ci": [
+     1.057819,
+     1.172254
+    ],
+    "day_p": 0.000117
+   },
+   "spec_W": {
+    "s": 0.222208,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": -0.019083,
+    "se_day": 0.063705,
+    "day_ratio": 0.981098,
+    "day_ci": [
+     0.862887,
+     1.115504
+    ],
+    "day_p": 0.765928
+   },
+   "k_20_60": {
+    "s": 0.092391,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": 0.140807,
+    "se_day": 0.026488,
+    "day_ratio": 1.151202,
+    "day_ci": [
+     1.09136,
+     1.214326
+    ],
+    "day_p": 3e-06
+   },
+   "eps_fail_pct": {
+    "s": 0.135693,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": -0.099444,
+    "se_day": 0.038902,
+    "day_ratio": 0.905341,
+    "day_ci": [
+     0.837072,
+     0.979178
+    ],
+    "day_p": 0.014109
+   },
+   "sigma_MPa": {
+    "s": 0.089554,
+    "dof": 45,
+    "n": 71,
+    "has_day": true,
+    "b_day": 0.107569,
+    "se_day": 0.0255,
+    "day_ratio": 1.113567,
+    "day_ci": [
+     1.057819,
+     1.172254
+    ],
+    "day_p": 0.000117
+   },
+   "W_fail_mJ": {
+    "s": 0.222208,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": -0.019083,
+    "se_day": 0.063705,
+    "day_ratio": 0.981098,
+    "day_ci": [
+     0.862887,
+     1.115504
+    ],
+    "day_p": 0.765928
+   }
+  },
+  "crax_womega_rose_over": {
+   "spec_sigma": {
+    "squashed_honeycomb": {
+     "raw": {
+      "ratio": 0.997004,
+      "ci95": [
+       0.931928,
+       1.066624
+      ],
+      "df": 45
+     },
+     "day_adjusted": {
+      "ratio": 1.038701,
+      "ci95": [
+       0.96737,
+       1.115292
+      ],
+      "df": 45,
+      "p_ne_1": 0.28813
+     },
+     "weakest_direction_ratio": 1.152088,
+     "weakest_ratio_expected_under_equal_isotropy": 0.97074
+    },
+    "regular_hexagon": {
+     "raw": {
+      "ratio": 1.01435,
+      "ci95": [
+       0.945048,
+       1.088734
+      ],
+      "df": 45
+     },
+     "day_adjusted": {
+      "ratio": 0.99467,
+      "ci95": [
+       0.926285,
+       1.068103
+      ],
+      "df": 45,
+      "p_ne_1": 0.880548
+     },
+     "weakest_direction_ratio": 1.060963,
+     "weakest_ratio_expected_under_equal_isotropy": 0.958538
+    },
+    "solid_vertical": {
+     "raw": {
+      "ratio": 0.337721,
+      "ci95": [
+       0.292638,
+       0.38975
+      ],
+      "df": 2
+     },
+     "day_adjusted": {
+      "ratio": 0.353719,
+      "ci95": [
+       0.303822,
+       0.411811
+      ],
+      "df": 2,
+      "p_ne_1": 0.001154
+     },
+     "weakest_direction_ratio": 0.299479,
+     "weakest_ratio_expected_under_equal_isotropy": null
+    }
+   },
+   "spec_W": {
+    "squashed_honeycomb": {
+     "raw": {
+      "ratio": 0.897714,
+      "ci95": [
+       0.759197,
+       1.061504
+      ],
+      "df": 44
+     },
+     "day_adjusted": {
+      "ratio": 0.892331,
+      "ci95": [
+       0.740477,
+       1.075327
+      ],
+      "df": 44,
+      "p_ne_1": 0.224956
+     },
+     "weakest_direction_ratio": 1.461288,
+     "weakest_ratio_expected_under_equal_isotropy": 0.929576
+    },
+    "regular_hexagon": {
+     "raw": {
+      "ratio": 1.021632,
+      "ci95": [
+       0.857012,
+       1.217873
+      ],
+      "df": 44
+     },
+     "day_adjusted": {
+      "ratio": 1.032571,
+      "ci95": [
+       0.86457,
+       1.233216
+      ],
+      "df": 44,
+      "p_ne_1": 0.717775
+     },
+     "weakest_direction_ratio": 1.323759,
+     "weakest_ratio_expected_under_equal_isotropy": 0.898967
+    },
+    "solid_vertical": {
+     "raw": {
+      "ratio": 0.160369,
+      "ci95": [
+       0.092999,
+       0.276543
+      ],
+      "df": 2
+     },
+     "day_adjusted": {
+      "ratio": 0.157062,
+      "ci95": [
+       0.08976,
+       0.27483
+      ],
+      "df": 2,
+      "p_ne_1": 0.004899
+     },
+     "weakest_direction_ratio": 0.138592,
+     "weakest_ratio_expected_under_equal_isotropy": null
+    }
+   }
+  },
+  "regular_hexagon_rose_over_squashed_honeycomb": {
+   "spec_sigma": {
+    "raw": {
+     "ratio": 0.982899,
+     "ci95": [
+      0.900421,
+      1.072932
+     ],
+     "df": 45
+    },
+    "day_adjusted": {
+     "ratio": 1.044268,
+     "ci95": [
+      0.951468,
+      1.146118
+     ],
+     "df": 45,
+     "p_ne_1": 0.353539
+    },
+    "weakest_direction_ratio": 1.08589,
+    "weakest_ratio_expected_under_equal_isotropy": 1.01242
+   },
+   "spec_W": {
+    "raw": {
+     "ratio": 0.878706,
+     "ci95": [
+      0.706868,
+      1.092317
+     ],
+     "df": 44
+    },
+    "day_adjusted": {
+     "ratio": 0.864184,
+     "ci95": [
+      0.680206,
+      1.097924
+     ],
+     "df": 44,
+     "p_ne_1": 0.225648
+    },
+    "weakest_direction_ratio": 1.103893,
+    "weakest_ratio_expected_under_equal_isotropy": 1.031901
+   }
+  },
+  "single_direction_over_crax_wu": {
+   "spec_sigma": {
+    "squashed_honeycomb": {
+     "raster_angle": 90,
+     "n": 3,
+     "n_crax_wu": 3,
+     "raw": 0.784846,
+     "ci95": [
+      0.677369,
+      0.909377
+     ],
+     "day_adjusted": 0.782816,
+     "ci95_adj": [
+      0.675617,
+      0.907025
+     ]
+    },
+    "crax_mwomega": {
+     "raster_angle": 90,
+     "n": 2,
+     "n_crax_wu": 3,
+     "raw": 0.797269,
+     "ci95": [
+      0.676233,
+      0.939969
+     ],
+     "day_adjusted": 0.763951,
+     "ci95_adj": [
+      0.647398,
+      0.901487
+     ]
+    },
+    "solid_vertical": {
+     "raster_angle": 0,
+     "n": 3,
+     "n_crax_wu": 3,
+     "raw": 1.773803,
+     "ci95": [
+      1.37267,
+      2.292158
+     ],
+     "day_adjusted": 1.711391,
+     "ci95_adj": [
+      1.310892,
+      2.234249
+     ]
+    }
+   },
+   "spec_W": {
+    "squashed_honeycomb": {
+     "raster_angle": 90,
+     "n": 3,
+     "n_crax_wu": 2,
+     "raw": 0.818624,
+     "ci95": [
+      0.543926,
+      1.232053
+     ],
+     "day_adjusted": 0.820047,
+     "ci95_adj": [
+      0.544567,
+      1.234884
+     ]
+    },
+    "crax_mwomega": {
+     "raster_angle": 90,
+     "n": 2,
+     "n_crax_wu": 2,
+     "raw": 0.70219,
+     "ci95": [
+      0.448708,
+      1.098866
+     ],
+     "day_adjusted": 0.660154,
+     "ci95_adj": [
+      0.419921,
+      1.037825
+     ]
+    },
+    "solid_vertical": {
+     "raster_angle": 0,
+     "n": 3,
+     "n_crax_wu": 2,
+     "raw": 3.229621,
+     "ci95": [
+      1.376341,
+      7.578391
+     ],
+     "day_adjusted": 3.274349,
+     "ci95_adj": [
+      1.380219,
+      7.767867
+     ]
+    }
+   }
+  },
+  "profiles": {
+   "spec_sigma": {
+    "crax_womega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       13.035008,
+       15.103789,
+       13.686024,
+       13.522525,
+       12.910283,
+       13.785037,
+       11.918245,
+       13.670608,
+       13.8332,
+       13.070975,
+       12.911211,
+       13.834825
+      ],
+      "grand_mean": 13.433559,
+      "ci95_pooled_t": [
+       [
+        11.44572,
+        14.624297
+       ],
+       [
+        13.5145,
+        16.693077
+       ],
+       [
+        12.096735,
+        15.275312
+       ],
+       [
+        11.933236,
+        15.111813
+       ],
+       [
+        11.320994,
+        14.499571
+       ],
+       [
+        12.195748,
+        15.374325
+       ],
+       [
+        10.328956,
+        13.507533
+       ],
+       [
+        11.724135,
+        15.617081
+       ],
+       [
+        12.243911,
+        15.422488
+       ],
+       [
+        11.481687,
+        14.660263
+       ],
+       [
+        11.321923,
+        14.500499
+       ],
+       [
+        12.245537,
+        15.424113
+       ]
+      ],
+      "pooled_sd": 1.330683,
+      "df_within": 23,
+      "swing_max_over_min": 1.267283,
+      "swing_null_median": 1.215828,
+      "swing_null_95pct": 1.313625,
+      "swing_perm_p": 0.1799,
+      "strongest_raster_angle": 15,
+      "weakest_raster_angle": 90,
+      "F": 0.997469,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.477386,
+      "p_perm_F": 0.4823,
+      "cv_raw": 0.05717,
+      "cv_corrected": 0.0
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       13.453777,
+       15.669895,
+       14.662802,
+       14.510036,
+       13.394697,
+       13.785037,
+       12.317649,
+       14.444687,
+       14.302694,
+       14.053257,
+       13.862675,
+       14.846503
+      ],
+      "grand_mean": 14.099041,
+      "ci95_pooled_t": [
+       [
+        12.052813,
+        14.854741
+       ],
+       [
+        14.268931,
+        17.070859
+       ],
+       [
+        13.261838,
+        16.063766
+       ],
+       [
+        13.109072,
+        15.911
+       ],
+       [
+        11.993733,
+        14.795661
+       ],
+       [
+        12.384072,
+        15.186001
+       ],
+       [
+        10.916685,
+        13.718613
+       ],
+       [
+        12.728863,
+        16.16051
+       ],
+       [
+        12.90173,
+        15.703659
+       ],
+       [
+        12.652293,
+        15.454221
+       ],
+       [
+        12.461711,
+        15.263639
+       ],
+       [
+        13.445538,
+        16.247467
+       ]
+      ],
+      "pooled_sd": 1.173003,
+      "df_within": 23,
+      "swing_max_over_min": 1.27215,
+      "swing_null_median": 1.191597,
+      "swing_null_95pct": 1.276865,
+      "swing_perm_p": 0.059,
+      "strongest_raster_angle": 15,
+      "weakest_raster_angle": 90,
+      "F": 1.561226,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.177012,
+      "p_perm_F": 0.1708,
+      "cv_raw": 0.060124,
+      "cv_corrected": 0.03651
+     },
+     "direction_given_day": {
+      "F": 1.457851,
+      "df": [
+       11,
+       22
+      ],
+      "p": 0.217087,
+      "n": 35
+     }
+    },
+    "squashed_honeycomb": {
+     "raw": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       12.471204,
+       15.05679,
+       10.344907,
+       17.608602
+      ],
+      "grand_mean": 13.76252,
+      "ci95_pooled_t": [
+       [
+        10.556033,
+        14.386376
+       ],
+       [
+        12.711194,
+        17.402386
+       ],
+       [
+        8.429736,
+        12.260079
+       ],
+       [
+        15.69343,
+        19.523773
+       ]
+      ],
+      "pooled_sd": 1.402833,
+      "df_within": 7,
+      "swing_max_over_min": 1.702152,
+      "swing_null_median": 1.346788,
+      "swing_null_95pct": 1.615825,
+      "swing_perm_p": 0.0072,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 14.866635,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.002025,
+      "p_perm_F": 0.0024,
+      "cv_raw": 0.227107,
+      "cv_corrected": 0.229842
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       12.471204,
+       15.05679,
+       10.344907,
+       18.211491
+      ],
+      "grand_mean": 13.926944,
+      "ci95_pooled_t": [
+       [
+        10.850124,
+        14.092285
+       ],
+       [
+        13.07138,
+        17.0422
+       ],
+       [
+        8.723827,
+        11.965988
+       ],
+       [
+        16.59041,
+        19.832572
+       ]
+      ],
+      "pooled_sd": 1.187417,
+      "df_within": 7,
+      "swing_max_over_min": 1.760431,
+      "swing_null_median": 1.358538,
+      "swing_null_95pct": 1.638381,
+      "swing_perm_p": 0.0051,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 24.226632,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.000452,
+      "p_perm_F": 0.0007,
+      "cv_raw": 0.242032,
+      "cv_corrected": 0.248815
+     }
+    },
+    "regular_hexagon": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       16.202121,
+       12.782233,
+       11.233427
+      ],
+      "grand_mean": 13.405927,
+      "ci95_pooled_t": [
+       [
+        14.042046,
+        18.362196
+       ],
+       [
+        10.622158,
+        14.942309
+       ],
+       [
+        9.073351,
+        13.393502
+       ]
+      ],
+      "pooled_sd": 1.529013,
+      "df_within": 6,
+      "swing_max_over_min": 1.442313,
+      "swing_null_median": 1.19575,
+      "swing_null_95pct": 1.418271,
+      "swing_perm_p": 0.0345,
+      "strongest_raster_angle": 0,
+      "weakest_raster_angle": 30,
+      "F": 8.294341,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.01874,
+      "p_perm_F": 0.0308,
+      "cv_raw": 0.189646,
+      "cv_corrected": 0.177847
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       17.390543,
+       13.680282,
+       12.030591
+      ],
+      "grand_mean": 14.367139,
+      "ci95_pooled_t": [
+       [
+        15.817692,
+        18.963394
+       ],
+       [
+        12.107431,
+        15.253133
+       ],
+       [
+        10.457739,
+        13.603442
+       ]
+      ],
+      "pooled_sd": 1.113345,
+      "df_within": 6,
+      "swing_max_over_min": 1.445527,
+      "swing_null_median": 1.177718,
+      "swing_null_95pct": 1.396125,
+      "swing_perm_p": 0.009,
+      "strongest_raster_angle": 0,
+      "weakest_raster_angle": 30,
+      "F": 18.2393,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.002818,
+      "p_perm_F": 0.0072,
+      "cv_raw": 0.191075,
+      "cv_corrected": 0.185763
+     }
+    },
+    "crax_mwomega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       15.653841,
+       8.788042,
+       17.887312,
+       15.104376
+      ],
+      "grand_mean": 14.037582,
+      "ci95_pooled_t": [
+       [
+        13.205456,
+        18.102227
+       ],
+       [
+        6.339656,
+        11.236427
+       ],
+       [
+        14.888665,
+        20.88596
+       ],
+       [
+        12.655991,
+        17.552762
+       ]
+      ],
+      "pooled_sd": 1.793405,
+      "df_within": 7,
+      "swing_max_over_min": 2.035415,
+      "swing_null_median": 1.41985,
+      "swing_null_95pct": 1.852671,
+      "swing_perm_p": 0.0155,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 12.806113,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.003139,
+      "p_perm_F": 0.0063,
+      "cv_raw": 0.271876,
+      "cv_corrected": 0.265812
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       16.183829,
+       9.098634,
+       17.887312,
+       15.104376
+      ],
+      "grand_mean": 14.266831,
+      "ci95_pooled_t": [
+       [
+        13.968468,
+        18.39919
+       ],
+       [
+        6.883274,
+        11.313995
+       ],
+       [
+        15.174061,
+        20.600564
+       ],
+       [
+        12.889016,
+        17.319737
+       ]
+      ],
+      "pooled_sd": 1.622718,
+      "df_within": 7,
+      "swing_max_over_min": 1.965934,
+      "swing_null_median": 1.398759,
+      "swing_null_95pct": 1.824884,
+      "swing_perm_p": 0.0164,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 15.124192,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.001924,
+      "p_perm_F": 0.0053,
+      "cv_raw": 0.262368,
+      "cv_corrected": 0.258841
+     }
+    }
+   },
+   "spec_W": {
+    "crax_womega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       250.23291,
+       260.474985,
+       242.609148,
+       269.2846,
+       211.584921,
+       228.084952,
+       204.324689,
+       201.563485,
+       207.08909,
+       238.185939,
+       254.09651,
+       231.291962
+      ],
+      "grand_mean": 234.140174,
+      "ci95_pooled_t": [
+       [
+        198.207492,
+        302.258329
+       ],
+       [
+        208.449566,
+        312.500403
+       ],
+       [
+        190.583729,
+        294.634566
+       ],
+       [
+        217.259182,
+        321.310019
+       ],
+       [
+        159.559503,
+        263.61034
+       ],
+       [
+        176.059534,
+        280.11037
+       ],
+       [
+        152.299271,
+        256.350107
+       ],
+       [
+        137.845621,
+        265.281349
+       ],
+       [
+        155.063672,
+        259.114509
+       ],
+       [
+        186.160521,
+        290.211358
+       ],
+       [
+        202.071091,
+        306.121928
+       ],
+       [
+        179.266544,
+        283.31738
+       ]
+      ],
+      "pooled_sd": 43.559972,
+      "df_within": 23,
+      "swing_max_over_min": 1.335979,
+      "swing_null_median": 1.416348,
+      "swing_null_95pct": 1.616891,
+      "swing_perm_p": 0.7875,
+      "strongest_raster_angle": 45,
+      "weakest_raster_angle": 105,
+      "F": 0.798533,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.640505,
+      "p_perm_F": 0.6321,
+      "cv_raw": 0.099294,
+      "cv_corrected": 0.0
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       248.914973,
+       258.865911,
+       239.906721,
+       265.835836,
+       210.143367,
+       228.084952,
+       202.874617,
+       199.574972,
+       205.719541,
+       234.926946,
+       250.484423,
+       228.329718
+      ],
+      "grand_mean": 232.040313,
+      "ci95_pooled_t": [
+       [
+        197.648,
+        300.181946
+       ],
+       [
+        207.598938,
+        310.132884
+       ],
+       [
+        188.639748,
+        291.173694
+       ],
+       [
+        214.568863,
+        317.102809
+       ],
+       [
+        158.876395,
+        261.41034
+       ],
+       [
+        176.81798,
+        279.351925
+       ],
+       [
+        151.607644,
+        254.14159
+       ],
+       [
+        136.78601,
+        262.363934
+       ],
+       [
+        154.452569,
+        256.986514
+       ],
+       [
+        183.659973,
+        286.193918
+       ],
+       [
+        199.217451,
+        301.751396
+       ],
+       [
+        177.062745,
+        279.59669
+       ]
+      ],
+      "pooled_sd": 42.924939,
+      "df_within": 23,
+      "swing_max_over_min": 1.33201,
+      "swing_null_median": 1.415948,
+      "swing_null_95pct": 1.613645,
+      "swing_perm_p": 0.7881,
+      "strongest_raster_angle": 45,
+      "weakest_raster_angle": 105,
+      "F": 0.786244,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.65114,
+      "p_perm_F": 0.6524,
+      "cv_raw": 0.098082,
+      "cv_corrected": 0.0
+     },
+     "direction_given_day": {
+      "F": 0.659015,
+      "df": [
+       11,
+       22
+      ],
+      "p": 0.760345,
+      "n": 35
+     }
+    },
+    "squashed_honeycomb": {
+     "raw": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       240.362268,
+       336.992534,
+       137.93547,
+       368.643145
+      ],
+      "grand_mean": 264.98252,
+      "ci95_pooled_t": [
+       [
+        154.392684,
+        326.331852
+       ],
+       [
+        231.701727,
+        442.283342
+       ],
+       [
+        51.965886,
+        223.905054
+       ],
+       [
+        282.673561,
+        454.612729
+       ]
+      ],
+      "pooled_sd": 62.971395,
+      "df_within": 7,
+      "swing_max_over_min": 2.672577,
+      "swing_null_median": 1.687943,
+      "swing_null_95pct": 2.590762,
+      "swing_perm_p": 0.0318,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 7.804918,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.012334,
+      "p_perm_F": 0.014,
+      "cv_raw": 0.384296,
+      "cv_corrected": 0.375382
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       240.362268,
+       336.992534,
+       137.93547,
+       365.966179
+      ],
+      "grand_mean": 264.252438,
+      "ci95_pooled_t": [
+       [
+        155.735036,
+        324.989501
+       ],
+       [
+        233.345765,
+        440.639304
+       ],
+       [
+        53.308237,
+        222.562702
+       ],
+       [
+        281.338946,
+        450.593412
+       ]
+      ],
+      "pooled_sd": 61.988143,
+      "df_within": 7,
+      "swing_max_over_min": 2.653169,
+      "swing_null_median": 1.674802,
+      "swing_null_95pct": 2.580612,
+      "swing_perm_p": 0.0335,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 7.911407,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.011905,
+      "p_perm_F": 0.0123,
+      "cv_raw": 0.382171,
+      "cv_corrected": 0.373429
+     }
+    },
+    "regular_hexagon": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       354.420447,
+       203.250329,
+       152.266043
+      ],
+      "grand_mean": 236.645606,
+      "ci95_pooled_t": [
+       [
+        297.219584,
+        411.621311
+       ],
+       [
+        146.049465,
+        260.451192
+       ],
+       [
+        95.065179,
+        209.466907
+       ]
+      ],
+      "pooled_sd": 40.489731,
+      "df_within": 6,
+      "swing_max_over_min": 2.327639,
+      "swing_null_median": 1.510765,
+      "swing_null_95pct": 2.183681,
+      "swing_perm_p": 0.0225,
+      "strongest_raster_angle": 0,
+      "weakest_raster_angle": 30,
+      "F": 20.226139,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.002155,
+      "p_perm_F": 0.0156,
+      "cv_raw": 0.444265,
+      "cv_corrected": 0.433144
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       350.015296,
+       201.032669,
+       150.498392
+      ],
+      "grand_mean": 233.848786,
+      "ci95_pooled_t": [
+       [
+        291.391536,
+        408.639056
+       ],
+       [
+        142.408909,
+        259.656429
+       ],
+       [
+        91.874632,
+        209.122152
+       ]
+      ],
+      "pooled_sd": 41.49693,
+      "df_within": 6,
+      "swing_max_over_min": 2.325708,
+      "swing_null_median": 1.502663,
+      "swing_null_95pct": 2.176425,
+      "swing_perm_p": 0.0235,
+      "strongest_raster_angle": 0,
+      "weakest_raster_angle": 30,
+      "F": 18.744689,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.002626,
+      "p_perm_F": 0.0115,
+      "cv_raw": 0.443567,
+      "cv_corrected": 0.431573
+     }
+    },
+    "crax_mwomega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       273.038928,
+       239.78981,
+       316.210189,
+       298.452048
+      ],
+      "grand_mean": 278.751158,
+      "ci95_pooled_t": [
+       [
+        176.368605,
+        369.70925
+       ],
+       [
+        143.119488,
+        336.460133
+       ],
+       [
+        197.813707,
+        434.606671
+       ],
+       [
+        201.781725,
+        395.122371
+       ]
+      ],
+      "pooled_sd": 70.809521,
+      "df_within": 7,
+      "swing_max_over_min": 1.318697,
+      "swing_null_median": 1.359393,
+      "swing_null_95pct": 1.621829,
+      "swing_perm_p": 0.6006,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 0.573235,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.650471,
+      "p_perm_F": 0.664,
+      "cv_raw": 0.117716,
+      "cv_corrected": 0.0
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       271.168417,
+       238.391856,
+       316.210189,
+       298.452048
+      ],
+      "grand_mean": 277.859758,
+      "ci95_pooled_t": [
+       [
+        174.614519,
+        367.722315
+       ],
+       [
+        141.837958,
+        334.945754
+       ],
+       [
+        197.956298,
+        434.464081
+       ],
+       [
+        201.89815,
+        395.005946
+       ]
+      ],
+      "pooled_sd": 70.724242,
+      "df_within": 7,
+      "swing_max_over_min": 1.32643,
+      "swing_null_median": 1.358705,
+      "swing_null_95pct": 1.617343,
+      "swing_perm_p": 0.5809,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 0.601176,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.634537,
+      "p_perm_F": 0.6366,
+      "cv_raw": 0.120771,
+      "cv_corrected": 0.0
+     }
+    }
+   },
+   "k_20_60": {
+    "crax_womega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       89.60655,
+       101.030177,
+       87.792757,
+       78.082817,
+       88.4363,
+       92.90447,
+       77.964433,
+       97.907085,
+       104.77322,
+       90.943403,
+       86.769503,
+       96.19477
+      ],
+      "grand_mean": 90.837411,
+      "ci95_pooled_t": [
+       [
+        75.845366,
+        103.367734
+       ],
+       [
+        87.268993,
+        114.791361
+       ],
+       [
+        74.031573,
+        101.553941
+       ],
+       [
+        64.321633,
+        91.844001
+       ],
+       [
+        74.675116,
+        102.197484
+       ],
+       [
+        79.143286,
+        106.665654
+       ],
+       [
+        64.203249,
+        91.725617
+       ],
+       [
+        81.053145,
+        114.761025
+       ],
+       [
+        91.012036,
+        118.534404
+       ],
+       [
+        77.182219,
+        104.704587
+       ],
+       [
+        73.008319,
+        100.530687
+       ],
+       [
+        82.433586,
+        109.955954
+       ]
+      ],
+      "pooled_sd": 11.521999,
+      "df_within": 23,
+      "swing_max_over_min": 1.343859,
+      "swing_null_median": 1.307762,
+      "swing_null_95pct": 1.454514,
+      "swing_perm_p": 0.3219,
+      "strongest_raster_angle": 120,
+      "weakest_raster_angle": 90,
+      "F": 1.491239,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.201525,
+      "p_perm_F": 0.1987,
+      "cv_raw": 0.090226,
+      "cv_corrected": 0.052077
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       93.330657,
+       106.073476,
+       96.578838,
+       85.311424,
+       92.932152,
+       92.90447,
+       81.149159,
+       105.437223,
+       109.42515,
+       99.568425,
+       94.924801,
+       105.534227
+      ],
+      "grand_mean": 96.687794,
+      "ci95_pooled_t": [
+       [
+        81.115374,
+        105.545939
+       ],
+       [
+        93.858193,
+        118.288759
+       ],
+       [
+        84.363556,
+        108.794121
+       ],
+       [
+        73.096142,
+        97.526707
+       ],
+       [
+        80.716869,
+        105.147434
+       ],
+       [
+        80.689187,
+        105.119753
+       ],
+       [
+        68.933876,
+        93.364442
+       ],
+       [
+        90.476618,
+        120.397828
+       ],
+       [
+        97.209868,
+        121.640433
+       ],
+       [
+        87.353143,
+        111.783708
+       ],
+       [
+        82.709519,
+        107.140084
+       ],
+       [
+        93.318944,
+        117.749509
+       ]
+      ],
+      "pooled_sd": 10.227642,
+      "df_within": 23,
+      "swing_max_over_min": 1.348445,
+      "swing_null_median": 1.265182,
+      "swing_null_95pct": 1.379521,
+      "swing_perm_p": 0.1108,
+      "strongest_raster_angle": 120,
+      "weakest_raster_angle": 90,
+      "F": 2.089956,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.065683,
+      "p_perm_F": 0.0612,
+      "cv_raw": 0.089421,
+      "cv_corrected": 0.064691
+     },
+     "direction_given_day": {
+      "F": 2.125103,
+      "df": [
+       11,
+       22
+      ],
+      "p": 0.063747,
+      "n": 35
+     }
+    },
+    "squashed_honeycomb": {
+     "raw": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       81.920267,
+       69.73723,
+       75.678543,
+       90.113267
+      ],
+      "grand_mean": 80.237335,
+      "ci95_pooled_t": [
+       [
+        69.123483,
+        94.717051
+       ],
+       [
+        54.064434,
+        85.410026
+       ],
+       [
+        62.881759,
+        88.475327
+       ],
+       [
+        77.316483,
+        102.910051
+       ]
+      ],
+      "pooled_sd": 9.373447,
+      "df_within": 7,
+      "swing_max_over_min": 1.292183,
+      "swing_null_median": 1.191609,
+      "swing_null_95pct": 1.314608,
+      "swing_perm_p": 0.09,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 30,
+      "F": 2.215422,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.174015,
+      "p_perm_F": 0.1683,
+      "cv_raw": 0.10993,
+      "cv_corrected": 0.077987
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       81.920267,
+       69.73723,
+       75.678543,
+       93.807744
+      ],
+      "grand_mean": 81.24492,
+      "ci95_pooled_t": [
+       [
+        72.628248,
+        91.212285
+       ],
+       [
+        58.356878,
+        81.117582
+       ],
+       [
+        66.386525,
+        84.970562
+       ],
+       [
+        84.515725,
+        103.099762
+       ]
+      ],
+      "pooled_sd": 6.80626,
+      "df_within": 7,
+      "swing_max_over_min": 1.34516,
+      "swing_null_median": 1.186779,
+      "swing_null_95pct": 1.306968,
+      "swing_perm_p": 0.0134,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 30,
+      "F": 5.991338,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.023991,
+      "p_perm_F": 0.0303,
+      "cv_raw": 0.12824,
+      "cv_corrected": 0.113333
+     }
+    },
+    "regular_hexagon": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       80.075203,
+       81.844427,
+       82.1259
+      ],
+      "grand_mean": 81.34851,
+      "ci95_pooled_t": [
+       [
+        71.544134,
+        88.606273
+       ],
+       [
+        73.313357,
+        90.375496
+       ],
+       [
+        73.59483,
+        90.65697
+       ]
+      ],
+      "pooled_sd": 6.038733,
+      "df_within": 6,
+      "swing_max_over_min": 1.02561,
+      "swing_null_median": 1.066649,
+      "swing_null_95pct": 1.123153,
+      "swing_perm_p": 0.9092,
+      "strongest_raster_angle": 30,
+      "weakest_raster_angle": 0,
+      "F": 0.101666,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.904855,
+      "p_perm_F": 0.8979,
+      "cv_raw": 0.013665,
+      "cv_corrected": 0.0
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       87.937664,
+       89.804889,
+       90.138493
+      ],
+      "grand_mean": 89.293682,
+      "ci95_pooled_t": [
+       [
+        80.328274,
+        95.547054
+       ],
+       [
+        82.195499,
+        97.41428
+       ],
+       [
+        82.529103,
+        97.747883
+       ]
+      ],
+      "pooled_sd": 5.38632,
+      "df_within": 6,
+      "swing_max_over_min": 1.025027,
+      "swing_null_median": 1.054661,
+      "swing_null_95pct": 1.099414,
+      "swing_perm_p": 0.8615,
+      "strongest_raster_angle": 30,
+      "weakest_raster_angle": 0,
+      "F": 0.14548,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.867567,
+      "p_perm_F": 0.849,
+      "cv_raw": 0.013284,
+      "cv_corrected": 0.0
+     }
+    },
+    "crax_mwomega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       114.705107,
+       32.42666,
+       139.09768,
+       87.04778
+      ],
+      "grand_mean": 89.157636,
+      "ci95_pooled_t": [
+       [
+        99.48093,
+        129.929283
+       ],
+       [
+        17.202483,
+        47.650837
+       ],
+       [
+        120.451948,
+        157.743412
+       ],
+       [
+        71.823603,
+        102.271957
+       ]
+      ],
+      "pooled_sd": 11.151475,
+      "df_within": 7,
+      "swing_max_over_min": 4.289609,
+      "swing_null_median": 1.843053,
+      "swing_null_95pct": 3.562463,
+      "swing_perm_p": 0.0028,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 44.535266,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 6.3e-05,
+      "p_perm_F": 0.0009,
+      "cv_raw": 0.491074,
+      "cv_corrected": 0.499724
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       119.440076,
+       33.928688,
+       139.09768,
+       87.04778
+      ],
+      "grand_mean": 90.858636,
+      "ci95_pooled_t": [
+       [
+        109.05389,
+        129.826261
+       ],
+       [
+        23.542502,
+        44.314874
+       ],
+       [
+        126.377252,
+        151.818108
+       ],
+       [
+        76.661594,
+        97.433966
+       ]
+      ],
+      "pooled_sd": 7.607721,
+      "df_within": 7,
+      "swing_max_over_min": 4.099707,
+      "swing_null_median": 1.814479,
+      "swing_null_95pct": 3.453856,
+      "swing_perm_p": 0.0014,
+      "strongest_raster_angle": 90,
+      "weakest_raster_angle": 60,
+      "F": 97.167036,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 5e-06,
+      "p_perm_F": 0.0001,
+      "cv_raw": 0.484326,
+      "cv_corrected": 0.497207
+     }
+    }
+   },
+   "eps_fail_pct": {
+    "crax_womega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       3.125351,
+       2.977441,
+       3.001264,
+       3.412838,
+       2.813867,
+       2.854197,
+       2.962919,
+       2.584313,
+       2.53618,
+       3.032267,
+       3.222119,
+       2.870435
+      ],
+      "grand_mean": 2.959864,
+      "ci95_pooled_t": [
+       [
+        2.643063,
+        3.607638
+       ],
+       [
+        2.495153,
+        3.459728
+       ],
+       [
+        2.518976,
+        3.483552
+       ],
+       [
+        2.93055,
+        3.895125
+       ],
+       [
+        2.331579,
+        3.296154
+       ],
+       [
+        2.371909,
+        3.336485
+       ],
+       [
+        2.480631,
+        3.445207
+       ],
+       [
+        1.993634,
+        3.174992
+       ],
+       [
+        2.053892,
+        3.018467
+       ],
+       [
+        2.549979,
+        3.514554
+       ],
+       [
+        2.739831,
+        3.704407
+       ],
+       [
+        2.388147,
+        3.352723
+       ]
+      ],
+      "pooled_sd": 0.403811,
+      "df_within": 23,
+      "swing_max_over_min": 1.345661,
+      "swing_null_median": 1.299459,
+      "swing_null_95pct": 1.410411,
+      "swing_perm_p": 0.2551,
+      "strongest_raster_angle": 45,
+      "weakest_raster_angle": 120,
+      "F": 1.041372,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.444846,
+      "p_perm_F": 0.4463,
+      "cv_raw": 0.083573,
+      "cv_corrected": 0.016255
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30,
+       45,
+       60,
+       75,
+       90,
+       105,
+       120,
+       135,
+       150,
+       165
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       3,
+       2,
+       3,
+       3,
+       3,
+       3
+      ],
+      "means": [
+       3.026315,
+       2.882588,
+       2.823423,
+       3.186404,
+       2.720956,
+       2.854197,
+       2.849314,
+       2.460111,
+       2.446538,
+       2.826202,
+       2.99491,
+       2.682028
+      ],
+      "grand_mean": 2.822824,
+      "ci95_pooled_t": [
+       [
+        2.630323,
+        3.422306
+       ],
+       [
+        2.486597,
+        3.27858
+       ],
+       [
+        2.427432,
+        3.219415
+       ],
+       [
+        2.790413,
+        3.582396
+       ],
+       [
+        2.324965,
+        3.116948
+       ],
+       [
+        2.458206,
+        3.250189
+       ],
+       [
+        2.453323,
+        3.245306
+       ],
+       [
+        1.975123,
+        2.9451
+       ],
+       [
+        2.050547,
+        2.84253
+       ],
+       [
+        2.43021,
+        3.222193
+       ],
+       [
+        2.598919,
+        3.390901
+       ],
+       [
+        2.286036,
+        3.078019
+       ]
+      ],
+      "pooled_sd": 0.331557,
+      "df_within": 23,
+      "swing_max_over_min": 1.302413,
+      "swing_null_median": 1.259819,
+      "swing_null_95pct": 1.361814,
+      "swing_perm_p": 0.2435,
+      "strongest_raster_angle": 45,
+      "weakest_raster_angle": 120,
+      "F": 1.161023,
+      "df": [
+       11,
+       23
+      ],
+      "p_F": 0.364132,
+      "p_perm_F": 0.3705,
+      "cv_raw": 0.076598,
+      "cv_corrected": 0.027609
+     },
+     "direction_given_day": {
+      "F": 1.105447,
+      "df": [
+       11,
+       22
+      ],
+      "p": 0.401879,
+      "n": 35
+     }
+    },
+    "squashed_honeycomb": {
+     "raw": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       3.12038,
+       3.957404,
+       2.370649,
+       3.760672
+      ],
+      "grand_mean": 3.242719,
+      "ci95_pooled_t": [
+       [
+        2.364231,
+        3.876528
+       ],
+       [
+        3.031316,
+        4.883493
+       ],
+       [
+        1.614501,
+        3.126798
+       ],
+       [
+        3.004524,
+        4.516821
+       ]
+      ],
+      "pooled_sd": 0.553867,
+      "df_within": 7,
+      "swing_max_over_min": 1.669334,
+      "swing_null_median": 1.372125,
+      "swing_null_95pct": 1.675994,
+      "swing_perm_p": 0.0577,
+      "strongest_raster_angle": 30,
+      "weakest_raster_angle": 60,
+      "F": 4.512407,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.046103,
+      "p_perm_F": 0.0478,
+      "cv_raw": 0.216987,
+      "cv_corrected": 0.193836
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       30,
+       60,
+       90
+      ],
+      "n_per_direction": [
+       3,
+       2,
+       3,
+       3
+      ],
+      "means": [
+       3.12038,
+       3.957404,
+       2.370649,
+       3.615581
+      ],
+      "grand_mean": 3.203149,
+      "ci95_pooled_t": [
+       [
+        2.479107,
+        3.761653
+       ],
+       [
+        3.172008,
+        4.7428
+       ],
+       [
+        1.729376,
+        3.011922
+       ],
+       [
+        2.974308,
+        4.256854
+       ]
+      ],
+      "pooled_sd": 0.469723,
+      "df_within": 7,
+      "swing_max_over_min": 1.669334,
+      "swing_null_median": 1.336102,
+      "swing_null_95pct": 1.629567,
+      "swing_perm_p": 0.0286,
+      "strongest_raster_angle": 30,
+      "weakest_raster_angle": 60,
+      "F": 5.662063,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.02747,
+      "p_perm_F": 0.0365,
+      "cv_raw": 0.210883,
+      "cv_corrected": 0.19173
+     }
+    },
+    "regular_hexagon": {
+     "raw": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       3.715493,
+       2.67211,
+       2.34809
+      ],
+      "grand_mean": 2.911898,
+      "ci95_pooled_t": [
+       [
+        3.28565,
+        4.145335
+       ],
+       [
+        2.242267,
+        3.101953
+       ],
+       [
+        1.918247,
+        2.777933
+       ]
+      ],
+      "pooled_sd": 0.304265,
+      "df_within": 6,
+      "swing_max_over_min": 1.582347,
+      "swing_null_median": 1.247099,
+      "swing_null_95pct": 1.527347,
+      "swing_perm_p": 0.0194,
+      "strongest_raster_angle": 0,
+      "weakest_raster_angle": 30,
+      "F": 16.545273,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.003616,
+      "p_perm_F": 0.0112,
+      "cv_raw": 0.245387,
+      "cv_corrected": 0.237856
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       15,
+       30
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       3
+      ],
+      "means": [
+       3.48013,
+       2.516463,
+       2.205454
+      ],
+      "grand_mean": 2.734016,
+      "ci95_pooled_t": [
+       [
+        2.930902,
+        4.029359
+       ],
+       [
+        1.967234,
+        3.065692
+       ],
+       [
+        1.656225,
+        2.754683
+       ]
+      ],
+      "pooled_sd": 0.388772,
+      "df_within": 6,
+      "swing_max_over_min": 1.577966,
+      "swing_null_median": 1.257318,
+      "swing_null_95pct": 1.576592,
+      "swing_perm_p": 0.0486,
+      "strongest_raster_angle": 0,
+      "weakest_raster_angle": 30,
+      "F": 8.767074,
+      "df": [
+       2,
+       6
+      ],
+      "p_F": 0.016571,
+      "p_perm_F": 0.0286,
+      "cv_raw": 0.243087,
+      "cv_corrected": 0.228803
+     }
+    },
+    "crax_mwomega": {
+     "raw": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       2.931148,
+       4.758232,
+       2.789117,
+       3.376832
+      ],
+      "grand_mean": 3.52517,
+      "ci95_pooled_t": [
+       [
+        2.383261,
+        3.479035
+       ],
+       [
+        4.210345,
+        5.306119
+       ],
+       [
+        2.118095,
+        3.46014
+       ],
+       [
+        2.828945,
+        3.924719
+       ]
+      ],
+      "pooled_sd": 0.401319,
+      "df_within": 7,
+      "swing_max_over_min": 1.705999,
+      "swing_null_median": 1.384048,
+      "swing_null_95pct": 1.693584,
+      "swing_perm_p": 0.043,
+      "strongest_raster_angle": 60,
+      "weakest_raster_angle": 90,
+      "F": 14.010514,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.002413,
+      "p_perm_F": 0.0068,
+      "cv_raw": 0.259402,
+      "cv_corrected": 0.248652
+     },
+     "day_adjusted": {
+      "raster_angles": [
+       0,
+       60,
+       90,
+       120
+      ],
+      "n_per_direction": [
+       3,
+       3,
+       2,
+       3
+      ],
+      "means": [
+       2.82274,
+       4.606646,
+       2.789117,
+       3.376832
+      ],
+      "grand_mean": 3.454262,
+      "ci95_pooled_t": [
+       [
+        2.315638,
+        3.329841
+       ],
+       [
+        4.099544,
+        5.113747
+       ],
+       [
+        2.168047,
+        3.410187
+       ],
+       [
+        2.86973,
+        3.883933
+       ]
+      ],
+      "pooled_sd": 0.371444,
+      "df_within": 7,
+      "swing_max_over_min": 1.65165,
+      "swing_null_median": 1.374036,
+      "swing_null_95pct": 1.657337,
+      "swing_perm_p": 0.053,
+      "strongest_raster_angle": 60,
+      "weakest_raster_angle": 90,
+      "F": 14.696955,
+      "df": [
+       3,
+       7
+      ],
+      "p_F": 0.002095,
+      "p_perm_F": 0.0053,
+      "cv_raw": 0.249822,
+      "cv_corrected": 0.240983
+     }
+    }
+   }
+  },
+  "vertical_vs_flat": {
+   "vertical": [
+    {
+     "test": "20261009_160115_02_solid000d3",
+     "specimen_id": "solid000d3",
+     "gauge_source": "design ratio",
+     "sigma_MPa": 45.00205,
+     "peak_N": 1872.0853,
+     "k_20_60": 739.16894,
+     "k_50_300": 642.03674,
+     "k0_N_per_mm": 599.30977,
+     "W_fail_mJ": 2990.07135,
+     "spec_W": 1202.957576,
+     "eps_fail_pct": 4.463557,
+     "d_start": 0.0012
+    },
+    {
+     "test": "20261009_181604_13_solid000d1",
+     "specimen_id": "solid000d1",
+     "gauge_source": "measured",
+     "sigma_MPa": 47.838649,
+     "peak_N": 1990.0878,
+     "k_20_60": 666.16312,
+     "k_50_300": 571.41251,
+     "k0_N_per_mm": 511.13181,
+     "W_fail_mJ": 4491.24484,
+     "spec_W": 1806.905713,
+     "eps_fail_pct": 5.885896,
+     "d_start": -5.2283
+    },
+    {
+     "test": "20261009_181604_14_solid000d2",
+     "specimen_id": "solid000d2",
+     "gauge_source": "measured",
+     "sigma_MPa": 49.829959,
+     "peak_N": 2072.9263,
+     "k_20_60": 718.3676,
+     "k_50_300": 651.23215,
+     "k0_N_per_mm": 600.98095,
+     "W_fail_mJ": 3363.5842,
+     "spec_W": 1353.228275,
+     "eps_fail_pct": 4.699678,
+     "d_start": -9.7499
+    }
+   ],
+   "flat": [
+    {
+     "test": "20261009_191117_12_solidflat-F1",
+     "specimen_id": "solidflat F1",
+     "gauge_source": "measured",
+     "sigma_MPa": 16.0367,
+     "peak_N": 667.1267,
+     "k_20_60": 915.39989,
+     "k_50_300": 819.69428,
+     "k0_N_per_mm": 874.51838,
+     "W_fail_mJ": 111.47053,
+     "spec_W": 44.846528,
+     "eps_fail_pct": 0.652687,
+     "d_start": -13.5741
+    },
+    {
+     "test": "20261009_191117_13_solidflat-F2",
+     "specimen_id": "solidflat F2",
+     "gauge_source": "measured",
+     "sigma_MPa": 17.938002,
+     "peak_N": 746.2209,
+     "k_20_60": 953.55826,
+     "k_50_300": 863.20784,
+     "k0_N_per_mm": 901.64786,
+     "W_fail_mJ": 115.6859,
+     "spec_W": 46.542444,
+     "eps_fail_pct": 0.6506,
+     "d_start": -11.2314
+    },
+    {
+     "test": "20261009_191117_14_solidflat-F3",
+     "specimen_id": "solidflat F3",
+     "gauge_source": "design ratio",
+     "sigma_MPa": 34.132709,
+     "peak_N": 1419.9207,
+     "k_20_60": 934.88946,
+     "k_50_300": 832.86013,
+     "k0_N_per_mm": 809.52195,
+     "W_fail_mJ": 577.13075,
+     "spec_W": 232.189713,
+     "eps_fail_pct": 1.574957,
+     "d_start": -10.2924
+    }
+   ],
+   "k_20_60": {
+    "ratio_flat_over_vertical_geo": 1.321344,
+    "ci95": [
+     1.176069,
+     1.484563
+    ],
+    "welch_df": 2.566113,
+    "p": 0.006225,
+    "ratio_of_means": 1.320266
+   },
+   "k_50_300": {
+    "ratio_flat_over_vertical_geo": 1.351133,
+    "ci95": [
+     1.155671,
+     1.579653
+    ],
+    "welch_df": 2.535421,
+    "p": 0.010816,
+    "ratio_of_means": 1.349165
+   },
+   "sigma_MPa": {
+    "ratio_flat_over_vertical_geo": 0.450664,
+    "ci95": [
+     0.167257,
+     1.214285
+    ],
+    "welch_df": 2.063312,
+    "p": 0.075014,
+    "ratio_of_means": 0.477375
+   },
+   "W_fail_mJ": {
+    "ratio_flat_over_vertical_geo": 0.054822,
+    "ci95": [
+     0.00611,
+     0.491909
+    ],
+    "welch_df": 2.198413,
+    "p": 0.028277,
+    "ratio_of_means": 0.074163
+   },
+   "vertical_mean_sigma": 47.556886,
+   "vertical_mean_specW": 1454.363854,
+   "flat_each_over_vertical_mean_sigma": {
+    "solidflat F1": 0.337211,
+    "solidflat F2": 0.37719,
+    "solidflat F3": 0.717724
+   },
+   "lattice_start_position_mm": {
+    "median": 0.0097,
+    "min": -2.1966,
+    "max": 17.4598
+   }
+  },
+  "measured_vs_predicted": {
+   "rows": [
+    {
+     "design": "crax_womega",
+     "raster_angle": 0,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 13.035008,
+     "meas_spec_W": 250.23291,
+     "pred_spec_P": 1.022045,
+     "pred_spec_W": 0.127722,
+     "adj_spec_sigma": 13.428888,
+     "adj_spec_W": 246.687524,
+     "meas_sigma_over_solid": 0.327541,
+     "pred_P_over_solid": 0.258727,
+     "meas_W_over_solid": 0.172057,
+     "pred_W_over_solid": 0.285
+    },
+    {
+     "design": "crax_womega",
+     "raster_angle": 30,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 13.686024,
+     "meas_spec_W": 242.609148,
+     "pred_spec_P": 1.034003,
+     "pred_spec_W": 0.123967,
+     "adj_spec_sigma": 14.546583,
+     "adj_spec_W": 230.247253,
+     "meas_sigma_over_solid": 0.3439,
+     "pred_P_over_solid": 0.261754,
+     "meas_W_over_solid": 0.166815,
+     "pred_W_over_solid": 0.276622
+    },
+    {
+     "design": "crax_womega",
+     "raster_angle": 60,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 12.910283,
+     "meas_spec_W": 211.584921,
+     "pred_spec_P": 0.987774,
+     "pred_spec_W": 0.119554,
+     "adj_spec_sigma": 13.380869,
+     "adj_spec_W": 209.641001,
+     "meas_sigma_over_solid": 0.324407,
+     "pred_P_over_solid": 0.250051,
+     "meas_W_over_solid": 0.145483,
+     "pred_W_over_solid": 0.266773
+    },
+    {
+     "design": "crax_womega",
+     "raster_angle": 90,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 11.918245,
+     "meas_spec_W": 204.324689,
+     "pred_spec_P": 1.033529,
+     "pred_spec_W": 0.110308,
+     "adj_spec_sigma": 12.262522,
+     "adj_spec_W": 197.367001,
+     "meas_sigma_over_solid": 0.299479,
+     "pred_P_over_solid": 0.261634,
+     "meas_W_over_solid": 0.140491,
+     "pred_W_over_solid": 0.246143
+    },
+    {
+     "design": "crax_womega",
+     "raster_angle": 120,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 13.8332,
+     "meas_spec_W": 207.08909,
+     "pred_spec_P": 1.063326,
+     "pred_spec_W": 0.125633,
+     "adj_spec_sigma": 14.277419,
+     "adj_spec_W": 204.688299,
+     "meas_sigma_over_solid": 0.347598,
+     "pred_P_over_solid": 0.269177,
+     "meas_W_over_solid": 0.142392,
+     "pred_W_over_solid": 0.28034
+    },
+    {
+     "design": "crax_womega",
+     "raster_angle": 150,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 12.911211,
+     "meas_spec_W": 254.09651,
+     "pred_spec_P": 1.036794,
+     "pred_spec_W": 0.12248,
+     "adj_spec_sigma": 13.860606,
+     "adj_spec_W": 246.268027,
+     "meas_sigma_over_solid": 0.32443,
+     "pred_P_over_solid": 0.26246,
+     "meas_W_over_solid": 0.174713,
+     "pred_W_over_solid": 0.273304
+    },
+    {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "n_peak": 3,
+     "n_work": 2,
+     "meas_spec_sigma": 22.435728,
+     "meas_spec_W": 450.320286,
+     "pred_spec_P": 1.507289,
+     "pred_spec_W": 0.180593,
+     "adj_spec_sigma": 23.253919,
+     "adj_spec_W": 444.168886,
+     "meas_sigma_over_solid": 0.563761,
+     "pred_P_over_solid": 0.381565,
+     "meas_W_over_solid": 0.309634,
+     "pred_W_over_solid": 0.402977
+    },
+    {
+     "design": "crax_mwomega",
+     "raster_angle": 0,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 15.653841,
+     "meas_spec_W": 273.038928,
+     "pred_spec_P": 1.157692,
+     "pred_spec_W": 0.114615,
+     "adj_spec_sigma": 16.12645,
+     "adj_spec_W": 270.304268,
+     "meas_sigma_over_solid": 0.393347,
+     "pred_P_over_solid": 0.293065,
+     "meas_W_over_solid": 0.187738,
+     "pred_W_over_solid": 0.255754
+    },
+    {
+     "design": "crax_mwomega",
+     "raster_angle": 60,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 8.788042,
+     "meas_spec_W": 239.78981,
+     "pred_spec_P": 0.681623,
+     "pred_spec_W": 0.094035,
+     "adj_spec_sigma": 9.049634,
+     "adj_spec_W": 235.354535,
+     "meas_sigma_over_solid": 0.220824,
+     "pred_P_over_solid": 0.17255,
+     "meas_W_over_solid": 0.164876,
+     "pred_W_over_solid": 0.20983
+    },
+    {
+     "design": "crax_mwomega",
+     "raster_angle": 90,
+     "n_peak": 2,
+     "n_work": 2,
+     "meas_spec_sigma": 17.887312,
+     "meas_spec_W": 316.210189,
+     "pred_spec_P": 1.565641,
+     "pred_spec_W": 0.178674,
+     "adj_spec_sigma": 17.764845,
+     "adj_spec_W": 293.220046,
+     "meas_sigma_over_solid": 0.449469,
+     "pred_P_over_solid": 0.396336,
+     "meas_W_over_solid": 0.217422,
+     "pred_W_over_solid": 0.398696
+    },
+    {
+     "design": "crax_mwomega",
+     "raster_angle": 120,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 15.104376,
+     "meas_spec_W": 298.452048,
+     "pred_spec_P": 0.976148,
+     "pred_spec_W": 0.130784,
+     "adj_spec_sigma": 15.090119,
+     "adj_spec_W": 297.870598,
+     "meas_sigma_over_solid": 0.37954,
+     "pred_P_over_solid": 0.247108,
+     "meas_W_over_solid": 0.205211,
+     "pred_W_over_solid": 0.291832
+    },
+    {
+     "design": "squashed_honeycomb",
+     "raster_angle": 0,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 12.471204,
+     "meas_spec_W": 240.362268,
+     "pred_spec_P": 0.885561,
+     "pred_spec_W": 0.098462,
+     "adj_spec_sigma": 12.388933,
+     "adj_spec_W": 227.573908,
+     "meas_sigma_over_solid": 0.313374,
+     "pred_P_over_solid": 0.224177,
+     "meas_W_over_solid": 0.16527,
+     "pred_W_over_solid": 0.219709
+    },
+    {
+     "design": "running_bond",
+     "raster_angle": 0,
+     "n_peak": 2,
+     "n_work": 2,
+     "meas_spec_sigma": 24.741933,
+     "meas_spec_W": 381.662328,
+     "pred_spec_P": 2.66752,
+     "pred_spec_W": 0.274818,
+     "adj_spec_sigma": 26.108946,
+     "adj_spec_W": 370.065145,
+     "meas_sigma_over_solid": 0.62171,
+     "pred_P_over_solid": 0.675273,
+     "meas_W_over_solid": 0.262426,
+     "pred_W_over_solid": 0.613231
+    },
+    {
+     "design": "solid_vertical",
+     "raster_angle": 0,
+     "n_peak": 3,
+     "n_work": 3,
+     "meas_spec_sigma": 39.796558,
+     "meas_spec_W": 1454.363854,
+     "pred_spec_P": 3.950285,
+     "pred_spec_W": 0.448147,
+     "adj_spec_sigma": 39.796558,
+     "adj_spec_W": 1454.363854,
+     "meas_sigma_over_solid": 1.0,
+     "pred_P_over_solid": 1.0,
+     "meas_W_over_solid": 1.0,
+     "pred_W_over_solid": 1.0
+    }
+   ],
+   "spearman": {
+    "all": {
+     "peak": {
+      "rho": 0.854945,
+      "p": 9.8e-05,
+      "n": 14
+     },
+     "work": {
+      "rho": 0.784615,
+      "p": 0.00089,
+      "n": 14
+     },
+     "peak_dayadj": {
+      "rho": 0.859341,
+      "p": 8.2e-05,
+      "n": 14
+     },
+     "work_dayadj": {
+      "rho": 0.762637,
+      "p": 0.001514,
+      "n": 14
+     }
+    },
+    "lattices": {
+     "peak": {
+      "rho": 0.818681,
+      "p": 0.000621,
+      "n": 13
+     },
+     "work": {
+      "rho": 0.730769,
+      "p": 0.004548,
+      "n": 13
+     },
+     "peak_dayadj": {
+      "rho": 0.824176,
+      "p": 0.00053,
+      "n": 13
+     },
+     "work_dayadj": {
+      "rho": 0.703297,
+      "p": 0.007319,
+      "n": 13
+     }
+    },
+    "crax_womega_directions": {
+     "peak": {
+      "rho": 0.6,
+      "p": 0.208,
+      "n": 6
+     },
+     "work": {
+      "rho": 0.428571,
+      "p": 0.396501,
+      "n": 6
+     },
+     "peak_dayadj": {
+      "rho": 0.657143,
+      "p": 0.156175,
+      "n": 6
+     },
+     "work_dayadj": {
+      "rho": 0.6,
+      "p": 0.208,
+      "n": 6
+     }
+    },
+    "crax_mwomega_directions": {
+     "peak": {
+      "rho": 1.0,
+      "p": 0.0,
+      "n": 4
+     },
+     "work": {
+      "rho": 1.0,
+      "p": 0.0,
+      "n": 4
+     },
+     "peak_dayadj": {
+      "rho": 1.0,
+      "p": 0.0,
+      "n": 4
+     },
+     "work_dayadj": {
+      "rho": 0.8,
+      "p": 0.2,
+      "n": 4
+     }
+    }
+   },
+   "crax_womega_rose_shape": [
+    {
+     "raster_angle": 0,
+     "meas_sigma_rel": 0.998928,
+     "pred_P_rel": 0.992683,
+     "meas_W_rel": 1.095961,
+     "pred_W_rel": 1.05025
+    },
+    {
+     "raster_angle": 30,
+     "meas_sigma_rel": 1.048818,
+     "pred_P_rel": 1.004297,
+     "meas_W_rel": 1.06257,
+     "pred_W_rel": 1.019377
+    },
+    {
+     "raster_angle": 60,
+     "meas_sigma_rel": 0.98937,
+     "pred_P_rel": 0.959397,
+     "meas_W_rel": 0.926692,
+     "pred_W_rel": 0.983084
+    },
+    {
+     "raster_angle": 90,
+     "meas_sigma_rel": 0.913346,
+     "pred_P_rel": 1.003837,
+     "meas_W_rel": 0.894894,
+     "pred_W_rel": 0.90706
+    },
+    {
+     "raster_angle": 120,
+     "meas_sigma_rel": 1.060097,
+     "pred_P_rel": 1.032778,
+     "meas_W_rel": 0.907001,
+     "pred_W_rel": 1.033078
+    },
+    {
+     "raster_angle": 150,
+     "meas_sigma_rel": 0.989441,
+     "pred_P_rel": 1.007008,
+     "meas_W_rel": 1.112882,
+     "pred_W_rel": 1.007151
+    }
+   ]
+  },
+  "direction_means": [
+   {
+    "design": "crax_womega",
+    "raster_angle": 0,
+    "load_direction": 90,
+    "peak_N": {
+     "mean": 227.602233,
+     "sd": 29.881437,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.471208,
+     "sd": 0.718304,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.035008,
+     "sd": 1.71134,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 218.463877,
+     "sd": 32.961286,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 105.03071,
+     "sd": 15.846772,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 250.23291,
+     "sd": 37.754518,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.075803,
+     "sd": 0.129196,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.125351,
+     "sd": 0.157889,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 89.60655,
+     "sd": 14.322471,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 247.710415,
+     "sd": 39.593368,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 91.130293,
+     "sd": 12.66957,
+     "n": 3
+    },
+    "specimens": [
+     "wq000d2",
+     "wq000d3",
+     "wq000d1"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 15,
+    "load_direction": 105,
+    "peak_N": {
+     "mean": 265.234067,
+     "sd": 34.730108,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 6.375819,
+     "sd": 0.834858,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 15.103789,
+     "sd": 1.977711,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 228.706987,
+     "sd": 38.565764,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 109.955282,
+     "sd": 18.541233,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 260.474985,
+     "sd": 43.92265,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.95149,
+     "sd": 0.062838,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.977441,
+     "sd": 0.038631,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 101.030177,
+     "sd": 12.439553,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 279.290152,
+     "sd": 34.388187,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 100.4155,
+     "sd": 12.16066,
+     "n": 3
+    },
+    "specimens": [
+     "wq015d2",
+     "wq015d1",
+     "wq015d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 30,
+    "load_direction": 120,
+    "peak_N": {
+     "mean": 238.5749,
+     "sd": 41.167304,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.734974,
+     "sd": 0.989599,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.686024,
+     "sd": 2.361592,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 211.458253,
+     "sd": 67.205663,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 101.662622,
+     "sd": 32.310415,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 242.609148,
+     "sd": 77.10604,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.93387,
+     "sd": 0.590096,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.001264,
+     "sd": 0.484953,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 87.792757,
+     "sd": 3.453357,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 242.696323,
+     "sd": 9.54654,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 89.291973,
+     "sd": 1.761675,
+     "n": 3
+    },
+    "specimens": [
+     "wq030d3",
+     "wq030d2",
+     "wq030d1"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 45,
+    "load_direction": 135,
+    "peak_N": {
+     "mean": 233.782033,
+     "sd": 15.288542,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.61976,
+     "sd": 0.367513,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.522525,
+     "sd": 0.884327,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 232.774217,
+     "sd": 7.279053,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 111.910681,
+     "sd": 3.499545,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 269.2846,
+     "sd": 8.420764,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.372075,
+     "sd": 0.273826,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.412838,
+     "sd": 0.303626,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 78.082817,
+     "sd": 11.043789,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 215.85394,
+     "sd": 30.529704,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 78.92954,
+     "sd": 10.775051,
+     "n": 3
+    },
+    "specimens": [
+     "wq045d1",
+     "wq045d2",
+     "wq045d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 60,
+    "load_direction": 150,
+    "peak_N": {
+     "mean": 225.931433,
+     "sd": 2.890735,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.431044,
+     "sd": 0.069489,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 12.910283,
+     "sd": 0.165184,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 185.138027,
+     "sd": 16.990986,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 89.008667,
+     "sd": 8.168743,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 211.584921,
+     "sd": 19.418141,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.772603,
+     "sd": 0.174016,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.813867,
+     "sd": 0.167723,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 88.4363,
+     "sd": 1.81195,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 244.475349,
+     "sd": 5.008996,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 89.93634,
+     "sd": 2.720419,
+     "n": 3
+    },
+    "specimens": [
+     "wq060d1",
+     "wq060d2",
+     "wq060d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 75,
+    "load_direction": 165,
+    "peak_N": {
+     "mean": 241.006733,
+     "sd": 8.246329,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.793431,
+     "sd": 0.198229,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.785037,
+     "sd": 0.471671,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 199.382893,
+     "sd": 32.170224,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 95.85716,
+     "sd": 15.466454,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 228.084952,
+     "sd": 36.801271,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.809614,
+     "sd": 0.318306,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.854197,
+     "sd": 0.282074,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 92.90447,
+     "sd": 2.419962,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 256.827261,
+     "sd": 6.689799,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 93.97751,
+     "sd": 3.000946,
+     "n": 3
+    },
+    "specimens": [
+     "wq075d2",
+     "wq075d1",
+     "wq075d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 90,
+    "load_direction": 0,
+    "peak_N": {
+     "mean": 205.323867,
+     "sd": 31.155802,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 4.93567,
+     "sd": 0.748938,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 11.918245,
+     "sd": 1.808472,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 176.002157,
+     "sd": 47.883392,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 84.616421,
+     "sd": 23.020861,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 204.324689,
+     "sd": 55.588859,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.928441,
+     "sd": 0.599293,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.962919,
+     "sd": 0.611155,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 77.964433,
+     "sd": 15.500806,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 215.526679,
+     "sd": 42.850785,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 79.427227,
+     "sd": 15.475587,
+     "n": 3
+    },
+    "specimens": [
+     "wq090d3",
+     "wq090d1",
+     "wq090d2"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 105,
+    "load_direction": 15,
+    "peak_N": {
+     "mean": 239.01295,
+     "sd": 0.953109,
+     "n": 2
+    },
+    "sigma_MPa": {
+     "mean": 5.745504,
+     "sd": 0.022911,
+     "n": 2
+    },
+    "spec_sigma": {
+     "mean": 13.670608,
+     "sd": 0.054514,
+     "n": 2
+    },
+    "W_fail_mJ": {
+     "mean": 176.20388,
+     "sd": 10.925662,
+     "n": 2
+    },
+    "Wv_kJ_m3": {
+     "mean": 84.713404,
+     "sd": 5.252722,
+     "n": 2
+    },
+    "spec_W": {
+     "mean": 201.563485,
+     "sd": 12.498105,
+     "n": 2
+    },
+    "eps_peak_pct": {
+     "mean": 2.578448,
+     "sd": 0.053156,
+     "n": 2
+    },
+    "eps_fail_pct": {
+     "mean": 2.584313,
+     "sd": 0.056384,
+     "n": 2
+    },
+    "k_20_60": {
+     "mean": 97.907085,
+     "sd": 2.39939,
+     "n": 2
+    },
+    "E_app_MPa": {
+     "mean": 270.656605,
+     "sd": 6.632929,
+     "n": 2
+    },
+    "k0_N_per_mm": {
+     "mean": 99.324245,
+     "sd": 3.231202,
+     "n": 2
+    },
+    "specimens": [
+     "wq105d2",
+     "wq105d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 120,
+    "load_direction": 30,
+    "peak_N": {
+     "mean": 242.839033,
+     "sd": 27.57186,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.837477,
+     "sd": 0.662785,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.8332,
+     "sd": 1.570617,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 181.770363,
+     "sd": 22.369009,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 87.389598,
+     "sd": 10.754331,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 207.08909,
+     "sd": 25.48478,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.504371,
+     "sd": 0.276916,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.53618,
+     "sd": 0.265657,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 104.77322,
+     "sd": 17.503981,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 289.637507,
+     "sd": 48.38841,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 105.787123,
+     "sd": 16.548834,
+     "n": 3
+    },
+    "specimens": [
+     "wq120d1",
+     "wq120d3",
+     "wq120d2"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 135,
+    "load_direction": 45,
+    "peak_N": {
+     "mean": 233.681933,
+     "sd": 5.244021,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.617354,
+     "sd": 0.126058,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.070975,
+     "sd": 0.293324,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 212.913537,
+     "sd": 33.555754,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 102.362277,
+     "sd": 16.132574,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 238.185939,
+     "sd": 37.538754,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.963603,
+     "sd": 0.417589,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.032267,
+     "sd": 0.446128,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 90.943403,
+     "sd": 12.777578,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 251.406043,
+     "sd": 35.322631,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 92.390953,
+     "sd": 13.051407,
+     "n": 3
+    },
+    "specimens": [
+     "wq135d2",
+     "wq135d1",
+     "wq135d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 150,
+    "load_direction": 60,
+    "peak_N": {
+     "mean": 225.8835,
+     "sd": 10.832251,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.429892,
+     "sd": 0.260391,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 12.911211,
+     "sd": 0.619158,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 222.272753,
+     "sd": 49.828779,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 106.861901,
+     "sd": 23.956144,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 254.09651,
+     "sd": 56.962982,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.109267,
+     "sd": 0.568848,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.222119,
+     "sd": 0.65854,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 86.769503,
+     "sd": 10.337783,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 239.867617,
+     "sd": 28.578005,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 88.580883,
+     "sd": 9.466438,
+     "n": 3
+    },
+    "specimens": [
+     "wq150d1",
+     "wq150d2",
+     "wq150d3"
+    ]
+   },
+   {
+    "design": "crax_womega",
+    "raster_angle": 165,
+    "load_direction": 75,
+    "peak_N": {
+     "mean": 242.5512,
+     "sd": 14.731352,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.830558,
+     "sd": 0.354119,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 13.834825,
+     "sd": 0.840258,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 202.749737,
+     "sd": 41.553183,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 97.475835,
+     "sd": 19.977492,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 231.291962,
+     "sd": 47.40286,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.860409,
+     "sd": 0.56813,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.870435,
+     "sd": 0.579106,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 96.19477,
+     "sd": 14.28685,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 265.923042,
+     "sd": 39.494899,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 97.843913,
+     "sd": 14.427,
+     "n": 3
+    },
+    "specimens": [
+     "wq165d1",
+     "wq165d3",
+     "wq165d2"
+    ]
+   },
+   {
+    "design": "crax_wu",
+    "raster_angle": 90,
+    "load_direction": 0,
+    "peak_N": {
+     "mean": 391.099833,
+     "sd": 4.128968,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 9.401438,
+     "sd": 0.099254,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 22.435728,
+     "sd": 0.236861,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 392.499385,
+     "sd": 50.843389,
+     "n": 2
+    },
+    "Wv_kJ_m3": {
+     "mean": 188.701627,
+     "sd": 24.443937,
+     "n": 2
+    },
+    "spec_W": {
+     "mean": 450.320286,
+     "sd": 58.333364,
+     "n": 2
+    },
+    "eps_peak_pct": {
+     "mean": 3.390487,
+     "sd": 0.077511,
+     "n": 2
+    },
+    "eps_fail_pct": {
+     "mean": 3.453757,
+     "sd": 0.156068,
+     "n": 2
+    },
+    "k_20_60": {
+     "mean": 138.240145,
+     "sd": 5.644049,
+     "n": 2
+    },
+    "E_app_MPa": {
+     "mean": 382.154247,
+     "sd": 15.602538,
+     "n": 2
+    },
+    "k0_N_per_mm": {
+     "mean": 113.20361,
+     "sd": 21.216202,
+     "n": 2
+    },
+    "specimens": [
+     "wu090d3",
+     "wu090d1",
+     "wu090d2"
+    ]
+   },
+   {
+    "design": "crax_mwomega",
+    "raster_angle": 0,
+    "load_direction": 90,
+    "peak_N": {
+     "mean": 269.228233,
+     "sd": 37.106842,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 6.471833,
+     "sd": 0.891991,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 15.653841,
+     "sd": 2.157517,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 234.797923,
+     "sd": 24.376181,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 112.883617,
+     "sd": 11.719318,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 273.038928,
+     "sd": 28.346274,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.927064,
+     "sd": 0.437442,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.931148,
+     "sd": 0.437353,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 114.705107,
+     "sd": 19.700483,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 317.093444,
+     "sd": 54.460469,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 115.018153,
+     "sd": 18.016534,
+     "n": 3
+    },
+    "specimens": [
+     "m3w000d2",
+     "m3w000d3",
+     "m3w000d1"
+    ]
+   },
+   {
+    "design": "crax_mwomega",
+    "raster_angle": 60,
+    "load_direction": 150,
+    "peak_N": {
+     "mean": 148.850733,
+     "sd": 21.28404,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 3.578143,
+     "sd": 0.511636,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 8.788042,
+     "sd": 1.256595,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 203.076463,
+     "sd": 39.964975,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 97.632915,
+     "sd": 19.21393,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 239.78981,
+     "sd": 47.190077,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 4.753786,
+     "sd": 0.198236,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 4.758232,
+     "sd": 0.198893,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 32.42666,
+     "sd": 3.640211,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 89.641007,
+     "sd": 10.063082,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 33.73694,
+     "sd": 3.660448,
+     "n": 3
+    },
+    "specimens": [
+     "m3w060d1",
+     "m3w060d2",
+     "m3w060d3"
+    ]
+   },
+   {
+    "design": "crax_mwomega",
+    "raster_angle": 90,
+    "load_direction": 0,
+    "peak_N": {
+     "mean": 315.5554,
+     "sd": 52.131306,
+     "n": 2
+    },
+    "sigma_MPa": {
+     "mean": 7.585466,
+     "sd": 1.253156,
+     "n": 2
+    },
+    "spec_sigma": {
+     "mean": 17.887312,
+     "sd": 2.955072,
+     "n": 2
+    },
+    "W_fail_mJ": {
+     "mean": 278.9179,
+     "sd": 147.655068,
+     "n": 2
+    },
+    "Wv_kJ_m3": {
+     "mean": 134.095144,
+     "sd": 70.988014,
+     "n": 2
+    },
+    "spec_W": {
+     "mean": 316.210189,
+     "sd": 167.397062,
+     "n": 2
+    },
+    "eps_peak_pct": {
+     "mean": 2.761861,
+     "sd": 0.819162,
+     "n": 2
+    },
+    "eps_fail_pct": {
+     "mean": 2.789117,
+     "sd": 0.786075,
+     "n": 2
+    },
+    "k_20_60": {
+     "mean": 139.09768,
+     "sd": 7.923839,
+     "n": 2
+    },
+    "E_app_MPa": {
+     "mean": 384.524837,
+     "sd": 21.904842,
+     "n": 2
+    },
+    "k0_N_per_mm": {
+     "mean": 137.207295,
+     "sd": 5.760368,
+     "n": 2
+    },
+    "specimens": [
+     "m3w090d1",
+     "m3w090d3"
+    ]
+   },
+   {
+    "design": "crax_mwomega",
+    "raster_angle": 120,
+    "load_direction": 30,
+    "peak_N": {
+     "mean": 259.087267,
+     "sd": 13.90263,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 6.228059,
+     "sd": 0.334198,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 15.104376,
+     "sd": 0.810501,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 255.969273,
+     "sd": 19.324047,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 123.062151,
+     "sd": 9.290407,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 298.452048,
+     "sd": 22.531225,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.349197,
+     "sd": 0.123362,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.376832,
+     "sd": 0.154616,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 87.04778,
+     "sd": 1.578007,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 240.636892,
+     "sd": 4.362279,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 87.29093,
+     "sd": 1.492866,
+     "n": 3
+    },
+    "specimens": [
+     "m3w120d1",
+     "m3w120d2",
+     "m3w120d3"
+    ]
+   },
+   {
+    "design": "squashed_honeycomb",
+    "raster_angle": 0,
+    "load_direction": 90,
+    "peak_N": {
+     "mean": 217.218367,
+     "sd": 31.315215,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.221595,
+     "sd": 0.75277,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 12.471204,
+     "sd": 1.797907,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 209.326613,
+     "sd": 88.090493,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 100.637795,
+     "sd": 42.351199,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 240.362268,
+     "sd": 101.151165,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.08029,
+     "sd": 0.621736,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.12038,
+     "sd": 0.653931,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 81.920267,
+     "sd": 7.276999,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 226.462276,
+     "sd": 20.116703,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 83.249527,
+     "sd": 6.571145,
+     "n": 3
+    },
+    "specimens": [
+     "hc000d1",
+     "hc000d2",
+     "hc000d3"
+    ]
+   },
+   {
+    "design": "squashed_honeycomb",
+    "raster_angle": 30,
+    "load_direction": 120,
+    "peak_N": {
+     "mean": 258.60035,
+     "sd": 18.706156,
+     "n": 2
+    },
+    "sigma_MPa": {
+     "mean": 6.216355,
+     "sd": 0.449667,
+     "n": 2
+    },
+    "spec_sigma": {
+     "mean": 15.05679,
+     "sd": 1.08915,
+     "n": 2
+    },
+    "W_fail_mJ": {
+     "mean": 289.39232,
+     "sd": 23.207725,
+     "n": 2
+    },
+    "Wv_kJ_m3": {
+     "mean": 139.130923,
+     "sd": 11.15756,
+     "n": 2
+    },
+    "spec_W": {
+     "mean": 336.992534,
+     "sd": 27.025009,
+     "n": 2
+    },
+    "eps_peak_pct": {
+     "mean": 3.945735,
+     "sd": 0.045655,
+     "n": 2
+    },
+    "eps_fail_pct": {
+     "mean": 3.957404,
+     "sd": 0.035816,
+     "n": 2
+    },
+    "k_20_60": {
+     "mean": 69.73723,
+     "sd": 4.457431,
+     "n": 2
+    },
+    "E_app_MPa": {
+     "mean": 192.783208,
+     "sd": 12.322226,
+     "n": 2
+    },
+    "k0_N_per_mm": {
+     "mean": 70.040325,
+     "sd": 3.997635,
+     "n": 2
+    },
+    "specimens": [
+     "hc030d3",
+     "hc030d1"
+    ]
+   },
+   {
+    "design": "squashed_honeycomb",
+    "raster_angle": 60,
+    "load_direction": 150,
+    "peak_N": {
+     "mean": 177.082367,
+     "sd": 14.011633,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 4.256788,
+     "sd": 0.336818,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 10.344907,
+     "sd": 0.81854,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 118.057797,
+     "sd": 25.383237,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 56.758556,
+     "sd": 12.20348,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 137.93547,
+     "sd": 29.657074,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.361768,
+     "sd": 0.342314,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.370649,
+     "sd": 0.344356,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 75.678543,
+     "sd": 5.092442,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 209.207512,
+     "sd": 14.077664,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 77.812303,
+     "sd": 4.922667,
+     "n": 3
+    },
+    "specimens": [
+     "hc060d1",
+     "hc060d3",
+     "hc060d2"
+    ]
+   },
+   {
+    "design": "squashed_honeycomb",
+    "raster_angle": 90,
+    "load_direction": 0,
+    "peak_N": {
+     "mean": 303.9771,
+     "sd": 26.70018,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 7.307142,
+     "sd": 0.641831,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 17.608602,
+     "sd": 1.546672,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 318.19413,
+     "sd": 42.308521,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 152.977947,
+     "sd": 20.340635,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 368.643145,
+     "sd": 49.016449,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.744014,
+     "sd": 0.73633,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.760672,
+     "sd": 0.725839,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 90.113267,
+     "sd": 14.788281,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 249.111194,
+     "sd": 40.881066,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 88.79404,
+     "sd": 14.754792,
+     "n": 3
+    },
+    "specimens": [
+     "hc090d2",
+     "hc090d1",
+     "hc090d3"
+    ]
+   },
+   {
+    "design": "regular_hexagon",
+    "raster_angle": 0,
+    "load_direction": 90,
+    "peak_N": {
+     "mean": 280.969633,
+     "sd": 15.28941,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 6.754078,
+     "sd": 0.367534,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 16.202121,
+     "sd": 0.881664,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 307.309713,
+     "sd": 10.292475,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 147.745054,
+     "sd": 4.948305,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 354.420447,
+     "sd": 11.870316,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 3.711612,
+     "sd": 0.066641,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 3.715493,
+     "sd": 0.066084,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 80.075203,
+     "sd": 7.457103,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 221.36174,
+     "sd": 20.614589,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 79.441367,
+     "sd": 6.727859,
+     "n": 3
+    },
+    "specimens": [
+     "hex000d2",
+     "hex000d1",
+     "hex000d3"
+    ]
+   },
+   {
+    "design": "regular_hexagon",
+    "raster_angle": 15,
+    "load_direction": 105,
+    "peak_N": {
+     "mean": 223.137733,
+     "sd": 36.500954,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 5.363888,
+     "sd": 0.877427,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 12.782233,
+     "sd": 2.090923,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 177.405687,
+     "sd": 57.026837,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 85.291196,
+     "sd": 27.416748,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 203.250329,
+     "sd": 65.334564,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.663609,
+     "sd": 0.506731,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.67211,
+     "sd": 0.49998,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 81.844427,
+     "sd": 5.076247,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 226.252622,
+     "sd": 14.032895,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 83.5679,
+     "sd": 3.794522,
+     "n": 3
+    },
+    "specimens": [
+     "hex015d3",
+     "hex015d1",
+     "hex015d2"
+    ]
+   },
+   {
+    "design": "regular_hexagon",
+    "raster_angle": 30,
+    "load_direction": 120,
+    "peak_N": {
+     "mean": 189.739833,
+     "sd": 23.062714,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 4.561054,
+     "sd": 0.554392,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 11.233427,
+     "sd": 1.365413,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 128.593593,
+     "sd": 19.048748,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 61.823843,
+     "sd": 9.158052,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 152.266043,
+     "sd": 22.555381,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 2.339374,
+     "sd": 0.156069,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 2.34809,
+     "sd": 0.152919,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 82.1259,
+     "sd": 5.293599,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 227.030733,
+     "sd": 14.633748,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 86.097153,
+     "sd": 4.388594,
+     "n": 3
+    },
+    "specimens": [
+     "hex030d3",
+     "hex030d2",
+     "hex030d1"
+    ]
+   },
+   {
+    "design": "running_bond",
+    "raster_angle": 0,
+    "load_direction": 90,
+    "peak_N": {
+     "mean": 472.85005,
+     "sd": 2.292087,
+     "n": 2
+    },
+    "sigma_MPa": {
+     "mean": 11.366588,
+     "sd": 0.055098,
+     "n": 2
+    },
+    "spec_sigma": {
+     "mean": 24.741933,
+     "sd": 0.119934,
+     "n": 2
+    },
+    "W_fail_mJ": {
+     "mean": 364.702805,
+     "sd": 105.367445,
+     "n": 2
+    },
+    "Wv_kJ_m3": {
+     "mean": 175.337887,
+     "sd": 50.657426,
+     "n": 2
+    },
+    "spec_W": {
+     "mean": 381.662328,
+     "sd": 110.267275,
+     "n": 2
+    },
+    "eps_peak_pct": {
+     "mean": 2.779143,
+     "sd": 0.806108,
+     "n": 2
+    },
+    "eps_fail_pct": {
+     "mean": 2.78293,
+     "sd": 0.806717,
+     "n": 2
+    },
+    "k_20_60": {
+     "mean": 194.878575,
+     "sd": 30.351279,
+     "n": 2
+    },
+    "E_app_MPa": {
+     "mean": 538.72683,
+     "sd": 83.903775,
+     "n": 2
+    },
+    "k0_N_per_mm": {
+     "mean": 141.769205,
+     "sd": 13.741496,
+     "n": 2
+    },
+    "specimens": [
+     "rb000d3",
+     "rb000d1"
+    ]
+   },
+   {
+    "design": "solid_vertical",
+    "raster_angle": 0,
+    "load_direction": null,
+    "peak_N": {
+     "mean": 1978.366467,
+     "sd": 100.93225,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 47.556886,
+     "sd": 2.426256,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 39.796558,
+     "sd": 2.03034,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 3614.966797,
+     "sd": 781.521189,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 1737.964806,
+     "sd": 375.731341,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 1454.363854,
+     "sd": 314.419532,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 4.650212,
+     "sd": 0.173728,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 5.016377,
+     "sd": 0.762224,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 707.899887,
+     "sd": 37.61173,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 1956.934783,
+     "sd": 103.974733,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 570.474177,
+     "sd": 51.39879,
+     "n": 3
+    },
+    "specimens": [
+     "solid000d3",
+     "solid000d1",
+     "solid000d2"
+    ]
+   },
+   {
+    "design": "solid_flat",
+    "raster_angle": null,
+    "load_direction": null,
+    "peak_N": {
+     "mean": 944.422767,
+     "sd": 413.68791,
+     "n": 3
+    },
+    "sigma_MPa": {
+     "mean": 22.70247,
+     "sd": 9.944421,
+     "n": 3
+    },
+    "spec_sigma": {
+     "mean": 18.997883,
+     "sd": 8.321691,
+     "n": 3
+    },
+    "W_fail_mJ": {
+     "mean": 268.095727,
+     "sd": 267.64048,
+     "n": 3
+    },
+    "Wv_kJ_m3": {
+     "mean": 128.892176,
+     "sd": 128.673308,
+     "n": 3
+    },
+    "spec_W": {
+     "mean": 107.859562,
+     "sd": 107.676408,
+     "n": 3
+    },
+    "eps_peak_pct": {
+     "mean": 0.955212,
+     "sd": 0.532694,
+     "n": 3
+    },
+    "eps_fail_pct": {
+     "mean": 0.959414,
+     "sd": 0.533076,
+     "n": 3
+    },
+    "k_20_60": {
+     "mean": 934.61587,
+     "sd": 19.080656,
+     "n": 3
+    },
+    "E_app_MPa": {
+     "mean": 2583.673679,
+     "sd": 52.747006,
+     "n": 3
+    },
+    "k0_N_per_mm": {
+     "mean": 861.896063,
+     "sd": 47.342243,
+     "n": 3
+    },
+    "specimens": [
+     "solidflat F1",
+     "solidflat F2",
+     "solidflat F3"
+    ]
+   }
+  ]
+ },
+ "test_day": {
+  "tests_by_design_day": {
+   "crax_womega": {
+    "day1": 16,
+    "day2": 19
+   },
+   "crax_wu": {
+    "day1": 1,
+    "day2": 2
+   },
+   "crax_mwomega": {
+    "day1": 2,
+    "day2": 9
+   },
+   "squashed_honeycomb": {
+    "day1": 1,
+    "day2": 10
+   },
+   "regular_hexagon": {
+    "day1": 6,
+    "day2": 3
+   },
+   "running_bond": {
+    "day1": 1,
+    "day2": 1
+   },
+   "solid_vertical": {
+    "day1": 0,
+    "day2": 3
+   },
+   "solid_flat": {
+    "day1": 0,
+    "day2": 3
+   }
+  },
+  "lattice_model": {
+   "spec_sigma": {
+    "s": 0.089554,
+    "dof": 45,
+    "n": 71,
+    "has_day": true,
+    "b_day": 0.107569,
+    "se_day": 0.0255,
+    "day_ratio": 1.113567,
+    "day_ci": [
+     1.057819,
+     1.172254
+    ],
+    "day_p": 0.000117
+   },
+   "k_20_60": {
+    "s": 0.092391,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": 0.140807,
+    "se_day": 0.026488,
+    "day_ratio": 1.151202,
+    "day_ci": [
+     1.09136,
+     1.214326
+    ],
+    "day_p": 3e-06
+   },
+   "eps_fail_pct": {
+    "s": 0.135693,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": -0.099444,
+    "se_day": 0.038902,
+    "day_ratio": 0.905341,
+    "day_ci": [
+     0.837072,
+     0.979178
+    ],
+    "day_p": 0.014109
+   },
+   "spec_W": {
+    "s": 0.222208,
+    "dof": 44,
+    "n": 70,
+    "has_day": true,
+    "b_day": -0.019083,
+    "se_day": 0.063705,
+    "day_ratio": 0.981098,
+    "day_ci": [
+     0.862887,
+     1.115504
+    ],
+    "day_p": 0.765928
+   }
+  },
+  "crax_womega_only_model": {
+   "spec_sigma": {
+    "s": 0.085105,
+    "dof": 22,
+    "n": 35,
+    "has_day": true,
+    "b_day": 0.100111,
+    "se_day": 0.03179,
+    "day_ratio": 1.105293,
+    "day_ci": [
+     1.034772,
+     1.18062
+    ],
+    "day_p": 0.004658
+   },
+   "k_20_60": {
+    "s": 0.105296,
+    "dof": 22,
+    "n": 35,
+    "has_day": true,
+    "b_day": 0.136533,
+    "se_day": 0.039333,
+    "day_ratio": 1.146293,
+    "day_ci": [
+     1.056501,
+     1.243717
+    ],
+    "day_p": 0.002169
+   },
+   "eps_fail_pct": {
+    "s": 0.121366,
+    "dof": 22,
+    "n": 35,
+    "has_day": true,
+    "b_day": -0.120936,
+    "se_day": 0.045335,
+    "day_ratio": 0.886091,
+    "day_ci": [
+     0.806577,
+     0.973443
+    ],
+    "day_p": 0.014063
+   },
+   "spec_W": {
+    "s": 0.199603,
+    "dof": 22,
+    "n": 35,
+    "has_day": true,
+    "b_day": -0.056541,
+    "se_day": 0.07456,
+    "day_ratio": 0.945028,
+    "day_ci": [
+     0.809637,
+     1.10306
+    ],
+    "day_p": 0.456307
+   }
+  },
+  "crax_womega_session_medians": {
+   "20261008_121914": {
+    "n": 11,
+    "k_20_60": 78.98597,
+    "peak_N": 222.7788,
+    "eps_fail_pct": 3.529252
+   },
+   "20261008_134248": {
+    "n": 5,
+    "k_20_60": 94.30938,
+    "peak_N": 227.6491,
+    "eps_fail_pct": 2.840965
+   },
+   "20261009_160115": {
+    "n": 6,
+    "k_20_60": 93.16221,
+    "peak_N": 235.8695,
+    "eps_fail_pct": 2.778087
+   },
+   "20261009_165329": {
+    "n": 1,
+    "k_20_60": 124.78294,
+    "peak_N": 272.3379,
+    "eps_fail_pct": 2.413835
+   },
+   "20261009_181604": {
+    "n": 12,
+    "k_20_60": 95.65075,
+    "peak_N": 243.30065,
+    "eps_fail_pct": 2.804465
+   }
+  },
+  "crax_womega_direction_day2_over_day1": {
+   "spec_sigma": {
+    "0": 1.267506,
+    "15": 1.014996,
+    "30": 1.182473,
+    "45": 1.110277,
+    "60": 1.013361,
+    "90": 1.194429,
+    "105": 1.005655,
+    "120": 1.173075,
+    "135": 1.022424,
+    "150": 1.082181,
+    "165": 1.106098
+   },
+   "k_20_60": {
+    "0": 1.319052,
+    "15": 1.014481,
+    "30": 1.021697,
+    "45": 1.266542,
+    "60": 0.98712,
+    "90": 1.350768,
+    "105": 0.965932,
+    "120": 1.202725,
+    "135": 1.188588,
+    "150": 1.217471,
+    "165": 1.114707
+   },
+   "eps_fail_pct": {
+    "0": 0.993618,
+    "15": 0.985689,
+    "30": 1.194967,
+    "45": 0.853436,
+    "60": 0.933416,
+    "90": 0.734403,
+    "105": 0.969614,
+    "120": 0.839076,
+    "135": 0.785841,
+    "150": 0.684785,
+    "165": 0.884321
+   },
+   "spec_W": {
+    "0": 1.294446,
+    "15": 1.029927,
+    "30": 1.39386,
+    "45": 0.951811,
+    "60": 0.887185,
+    "90": 0.831717,
+    "105": 0.915994,
+    "120": 0.929092,
+    "135": 0.762951,
+    "150": 0.659385,
+    "165": 0.951754
+   }
+  }
+ }
+}

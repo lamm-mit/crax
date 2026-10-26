@@ -1,0 +1,861 @@
+{
+ "meta": {
+  "date": "2026-10-21",
+  "script": "development analysis script (not public)",
+  "source": "data/cracked_specimens/sent_rows.csv (design crax_mwomega)",
+  "estimator": "kq_rose_stats.py (imported; run_sent() reproduced the stored json first)",
+  "rho_bin": 0.3501,
+  "kq_formula": "K_Q = Y (P/W) sqrt(pi a), Y 0.991, W 8, a 3.6 (kq_rose_stats.PEAK_TO_KQ)"
+ },
+ "design": {
+  "n_labels": 12,
+  "n_tests": 48,
+  "labels": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90,
+   105,
+   120,
+   135,
+   150,
+   165
+  ],
+  "phi": [
+   90,
+   105,
+   120,
+   135,
+   150,
+   165,
+   0,
+   15,
+   30,
+   45,
+   60,
+   75
+  ],
+  "phi_mod_period": [
+   90,
+   105,
+   120,
+   135,
+   150,
+   165,
+   0,
+   15,
+   30,
+   45,
+   60,
+   75
+  ],
+  "angle_means": [
+   0.16729984579216045,
+   0.09993411217831007,
+   0.08784412505233799,
+   0.0974405082570946,
+   0.109253154833535,
+   0.1337566585815707,
+   0.1719020551201892,
+   0.1965631198978182,
+   0.16494575764441866,
+   0.14988510516410536,
+   0.1509159825372625,
+   0.17806676534223045
+  ],
+  "angle_sd": [
+   0.007256199356747586,
+   0.005327461272133202,
+   0.009388521950238189,
+   0.004766413350686201,
+   0.002888182629438272,
+   0.0057332805721311015,
+   0.0063609082755792965,
+   0.010203450960639755,
+   0.005390547025205349,
+   0.008444224733906153,
+   0.007286568365670162,
+   0.01765452593022609
+  ],
+  "angle_ci95_halfwidth_t3": [
+   0.0115462324166437,
+   0.008477179721022653,
+   0.014939233496307863,
+   0.007584427278674442,
+   0.004595743069021008,
+   0.009122928786968335,
+   0.010121624519934713,
+   0.016235967405418574,
+   0.00857756323191292,
+   0.013436645902704812,
+   0.011594556286764097,
+   0.02809229040909662
+  ],
+  "rose_mean": 0.14231726586675278,
+  "rose_mean_realization": [
+   0.13836687692037922,
+   0.1389312668616738,
+   0.1414412821611392,
+   0.15052963752381884
+  ],
+  "rose_mean_ci95_t3": [
+   0.133349721811698,
+   0.15128480992180757
+  ],
+  "worst": 0.08784412505233799,
+  "worst_label": 30,
+  "worst_phi": 120,
+  "worst_phi_mod_period": 120,
+  "best": 0.1965631198978182,
+  "best_label": 105,
+  "best_phi": 15,
+  "cvar50": 0.11213251451836607,
+  "swing": 2.2376353544497696,
+  "swing_ci95": [
+   2.008012086772498,
+   2.510578605631422
+  ],
+  "swing_boot_percentile_plain": [
+   2.112074795068471,
+   2.379298224207126
+  ],
+  "D": 0.2586601396458838,
+  "D2": 0.0669050678416281,
+  "noise_floor_D": 0.021627808842870414,
+  "D2_ci95": [
+   0.06175028889512159,
+   0.07289342396467688
+  ],
+  "D_ci95": [
+   0.24849605408360428,
+   0.26998782188216724
+  ],
+  "D_ub95_one_sided": 0.26857493857919273,
+  "name": "CRAX-MWOmega",
+  "label": "crax_mwomega",
+  "source_label": "m3w_bin_support",
+  "rho_bin": 0.3501,
+  "paired_with_square_designs": true,
+  "rose_mean_raw_KQ": 0.049825274779950156,
+  "swing_peak_check": 2.2376353544497696,
+  "peaks_at_last_step": 0,
+  "phi0_specific": 0.1719020551201892,
+  "phi90_specific": 0.16729984579216045,
+  "protocol": {
+   "max_uy": [
+    0.09
+   ],
+   "steps": [
+    68
+   ],
+   "tiling": [
+    "8x9"
+   ],
+   "kl_max_modes": [
+    18432
+   ]
+  },
+  "work_swing": 1.424291021149169
+ },
+ "womega_vs_crax_mwomega": {
+  "rose_mean": {
+   "ratio": 1.0351346930467171,
+   "ci": [
+    0.9687654630542969,
+    1.104024779276948
+   ],
+   "t": 1.6722796282646493,
+   "df": 3,
+   "p": 0.1930625365921083,
+   "method": "Fieller, paired t on realization-level rose means, 3 dof",
+   "bootstrap_check": {
+    "ratio": 1.0351346930467171,
+    "ci": [
+     0.9746421907430645,
+     1.0994990699501166
+    ],
+    "p": 0.34375,
+    "p_unfloored": 0.34375,
+    "p_at_floor": false,
+    "B": 256,
+    "p_floor": 0.0078125
+   },
+   "signflip_p_exact": 0.25,
+   "log_t_check": {
+    "ratio": 1.0348335079064386,
+    "ci": [
+     0.9698855919429201,
+     1.104130629408266
+    ],
+    "p": 0.19132356005369308
+   },
+   "p_holm_all8": 0.2893334877353256
+  },
+  "worst": {
+   "ratio": 1.5960900890851797,
+   "ci": [
+    1.3578239201510818,
+    1.8239756988361477
+   ],
+   "p": 0.0078125,
+   "p_unfloored": 0.0,
+   "p_at_floor": true,
+   "B": 256,
+   "p_floor": 0.0078125,
+   "method": "exhaustive bootstrap over realizations (worst label re-selected), t-widened, f = 1.875",
+   "labels": [
+    15,
+    30
+   ],
+   "phi": [
+    105,
+    120
+   ],
+   "conditional_fieller_check": {
+    "ratio": 1.5960900890851797,
+    "ci": [
+     1.4065675528867279,
+     1.837702598264959
+    ],
+    "t": 12.097177084342345,
+    "df": 3,
+    "p": 0.0012157293538759327
+   },
+   "p_holm_all8": 0.0625
+  },
+  "cvar50": {
+   "ratio": 1.2522251422587236,
+   "ci": [
+    1.154676450233083,
+    1.3837024936653652
+   ],
+   "p": 0.0078125,
+   "p_unfloored": 0.0,
+   "p_at_floor": true,
+   "B": 256,
+   "p_floor": 0.0078125,
+   "method": "exhaustive bootstrap over realizations, t-widened, f = 1.875",
+   "jackknife_t_check": {
+    "ratio": 1.2522251422587236,
+    "ci": [
+     1.141701236192553,
+     1.3734484619936236
+    ],
+    "p": 0.004473889280730936,
+    "se_log": 0.029035091645884654
+   },
+   "p_holm_all8": 0.0625
+  },
+  "wins": {
+   "won": 23,
+   "of": 48,
+   "kind": "paired (label, realization) pairs"
+  },
+  "anova_logdiff_common_labels": {
+   "ms_realization": 0.021505340439236256,
+   "ms_residual": 0.004076566012166106,
+   "F": 5.275356850608013,
+   "df": [
+    3,
+    33
+   ],
+   "p_realization_effect": 0.004394317461224384
+  },
+  "common_labels": [
+   0,
+   15,
+   30,
+   45,
+   60,
+   75,
+   90,
+   105,
+   120,
+   135,
+   150,
+   165
+  ],
+  "D_contrast": {
+   "Delta_D2_ref_minus_crax_womega": 0.06669588190493296,
+   "ci95": [
+    0.05980425721390089,
+    0.07223366796441408
+   ],
+   "p_one_sided_crax_womega_flatter": 0.00390625,
+   "jackknife_t_p_one_sided": 2.9173410033610665e-05,
+   "note": "bootstrap p (one-sided) floored at 1/256 (exhaustive-bootstrap resolution)"
+  },
+  "name": "CRAX-MWOmega",
+  "family": "context (CRAX sibling)"
+ },
+ "crax_mwomega_vs_references": {
+  "squashed_honeycomb": {
+   "name": "squashed honeycomb",
+   "rose_mean": {
+    "ratio": 0.9575515599175921,
+    "ci": [
+     0.9105664515706996,
+     1.0077958485047362
+    ],
+    "t": -2.704104092879351,
+    "df": 3,
+    "p": 0.07353015356214113,
+    "method": "Fieller, paired t on realization-level rose means, 3 dof",
+    "bootstrap_check": {
+     "ratio": 0.9575515599175918,
+     "ci": [
+      0.9132626951694301,
+      1.0028060359417725
+     ],
+     "p": 0.0859375,
+     "p_unfloored": 0.0859375,
+     "p_at_floor": false,
+     "B": 256,
+     "p_floor": 0.0078125
+    },
+    "signflip_p_exact": 0.125,
+    "log_t_check": {
+     "ratio": 0.9576855424442975,
+     "ci": [
+      0.9105743577356303,
+      1.0072341598632086
+     ],
+     "p": 0.0720804634847986
+    },
+    "p_holm": 0.09908380866565762
+   },
+   "worst": {
+    "ratio": 0.6833018305018294,
+    "ci": [
+     0.6041306062980288,
+     0.8181984958382537
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations (worst label re-selected), t-widened, f = 1.875",
+    "labels": [
+     30,
+     120
+    ],
+    "phi": [
+     120,
+     30
+    ],
+    "conditional_fieller_check": {
+     "ratio": 0.6833018305018295,
+     "ci": [
+      0.570683593751679,
+      0.797259841447273
+     ],
+     "t": -8.654756128130753,
+     "df": 3,
+     "p": 0.003245022995334073
+    },
+    "p_holm": 0.0390625
+   },
+   "cvar50": {
+    "ratio": 0.8230380206111992,
+    "ci": [
+     0.7657835694259034,
+     0.8643459961366498
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations, t-widened, f = 1.875",
+    "jackknife_t_check": {
+     "ratio": 0.8230380206111992,
+     "ci": [
+      0.770524484712158,
+      0.8791305102065012
+     ],
+     "p": 0.0025502880126003257,
+     "se_log": 0.020717070744009507
+    },
+    "p_holm": 0.0390625
+   },
+   "D_contrast": {
+    "Delta_D2_ref_minus_crax_womega": -0.05901426916672095,
+    "ci95": [
+     -0.06175527519914566,
+     -0.05559635010836212
+    ],
+    "p_one_sided_crax_womega_flatter": 1.0,
+    "jackknife_t_p_one_sided": 0.9999926654038882,
+    "note": "bootstrap p (one-sided) floored at 1/256 (exhaustive-bootstrap resolution)",
+    "p_holm": 1.0
+   }
+  },
+  "regular_hexagon": {
+   "name": "regular hexagon",
+   "rose_mean": {
+    "ratio": 0.9185320630187642,
+    "ci": [
+     0.8788643210978064,
+     0.9612417824447156
+    ],
+    "t": -5.846191854474465,
+    "df": 3,
+    "p": 0.00997467286947898,
+    "method": "Fieller, paired t on realization-level rose means, 3 dof",
+    "bootstrap_check": {
+     "ratio": 0.918532063018764,
+     "ci": [
+      0.8807698244891538,
+      0.9568693274413999
+     ],
+     "p": 0.0078125,
+     "p_unfloored": 0.0,
+     "p_at_floor": true,
+     "B": 256,
+     "p_floor": 0.0078125
+    },
+    "signflip_p_exact": 0.125,
+    "log_t_check": {
+     "ratio": 0.9187247594890653,
+     "ci": [
+      0.878212920988829,
+      0.9611054034002051
+     ],
+     "p": 0.00935158642289034
+    },
+    "p_holm": 0.029924018608436943
+   },
+   "worst": {
+    "ratio": 0.642721733570251,
+    "ci": [
+     0.5737733549777819,
+     0.7485943633153659
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations (worst label re-selected), t-widened, f = 1.875",
+    "labels": [
+     30,
+     150
+    ],
+    "phi": [
+     120,
+     60
+    ],
+    "conditional_fieller_check": {
+     "ratio": 0.642721733570251,
+     "ci": [
+      0.5486327099259398,
+      0.7329806588414739
+     ],
+     "t": -13.198233722641652,
+     "df": 3,
+     "p": 0.0009397664625415552
+    },
+    "p_holm": 0.0390625
+   },
+   "cvar50": {
+    "ratio": 0.7813426025354084,
+    "ci": [
+     0.7369523892028754,
+     0.8238407638820641
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations, t-widened, f = 1.875",
+    "jackknife_t_check": {
+     "ratio": 0.7813426025354084,
+     "ci": [
+      0.7349074665004771,
+      0.8307117431312815
+     ],
+     "p": 0.0010250577970070491,
+     "se_log": 0.019252211671369
+    },
+    "p_holm": 0.0390625
+   },
+   "D_contrast": {
+    "Delta_D2_ref_minus_crax_womega": -0.06059825634135441,
+    "ci95": [
+     -0.0677376924322437,
+     -0.05527848047825359
+    ],
+    "p_one_sided_crax_womega_flatter": 1.0,
+    "jackknife_t_p_one_sided": 0.9999732645385923,
+    "note": "bootstrap p (one-sided) floored at 1/256 (exhaustive-bootstrap resolution)",
+    "p_holm": 1.0
+   }
+  },
+  "running_bond": {
+   "name": "running bond",
+   "rose_mean": {
+    "ratio": 1.161828240488099,
+    "ci": [
+     1.1262171552838698,
+     1.1996005659025606
+    ],
+    "t": 15.409205913234599,
+    "df": 3,
+    "p": 0.0005937236087941289,
+    "method": "Fieller, paired t on realization-level rose means, 3 dof",
+    "bootstrap_check": {
+     "ratio": 1.161828240488099,
+     "ci": [
+      1.1231183787315435,
+      1.1964349822041127
+     ],
+     "p": 0.0078125,
+     "p_unfloored": 0.0,
+     "p_at_floor": true,
+     "B": 256,
+     "p_floor": 0.0078125
+    },
+    "signflip_p_exact": 0.125,
+    "log_t_check": {
+     "ratio": 1.1619879768988342,
+     "ci": [
+      1.1257475385513591,
+      1.1993950794642094
+     ],
+     "p": 0.000633130785986977
+    },
+    "p_holm": 0.0029686180439706445
+   },
+   "worst": {
+    "ratio": 1.3087468112794096,
+    "ci": [
+     1.18920679537118,
+     1.4879878690065391
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations (worst label re-selected), t-widened, f = 1.875",
+    "labels": [
+     30,
+     120
+    ],
+    "phi": [
+     120,
+     30
+    ],
+    "conditional_fieller_check": {
+     "ratio": 1.3087468112794096,
+     "ci": [
+      1.1479931534336363,
+      1.4594250405791065
+     ],
+     "t": 5.890405320104477,
+     "df": 3,
+     "p": 0.009765953274282205
+    },
+    "p_holm": 0.0390625
+   },
+   "cvar50": {
+    "ratio": 1.4970966927517335,
+    "ci": [
+     1.4308369264406227,
+     1.5739462837593627
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations, t-widened, f = 1.875",
+    "jackknife_t_check": {
+     "ratio": 1.4970966927517335,
+     "ci": [
+      1.4231233939094763,
+      1.5749150896122122
+     ],
+     "p": 0.00013473654315698615,
+     "se_log": 0.015922865694468206
+    },
+    "p_holm": 0.0390625
+   },
+   "D_contrast": {
+    "Delta_D2_ref_minus_crax_womega": 0.15241297519171787,
+    "ci95": [
+     0.1435569262573121,
+     0.1630001495749743
+    ],
+    "p_one_sided_crax_womega_flatter": 0.00390625,
+    "jackknife_t_p_one_sided": 1.0362016923066979e-05,
+    "note": "bootstrap p (one-sided) floored at 1/256 (exhaustive-bootstrap resolution)",
+    "p_holm": 0.01953125
+   }
+  },
+  "voronoi_foam": {
+   "name": "Voronoi",
+   "rose_mean": {
+    "ratio": 1.2964240605604758,
+    "ci": [
+     1.2217096451886007,
+     1.3797406282447384
+    ],
+    "t": 14.462810003272356,
+    "df": 3,
+    "p": 0.0007166189493836382,
+    "method": "Fieller, paired t on realization-level rose means, 3 dof",
+    "bootstrap_check": {
+     "ratio": 1.296424060560475,
+     "ci": [
+      1.208947349577687,
+      1.3482952890652042
+     ],
+     "p": 0.0078125,
+     "p_unfloored": 0.0,
+     "p_at_floor": true,
+     "B": 256,
+     "p_floor": 0.0078125
+    },
+    "signflip_p_exact": 0.125,
+    "log_t_check": {
+     "ratio": 1.2970000559556294,
+     "ci": [
+      1.2216749854520306,
+      1.3769694601109257
+     ],
+     "p": 0.0008178363648441095
+    },
+    "p_holm": 0.0029686180439706445
+   },
+   "worst": {
+    "ratio": 0.9300325087243426,
+    "ci": [
+     0.8140194084713376,
+     1.0810620582687063
+    ],
+    "p": 0.375,
+    "p_unfloored": 0.375,
+    "p_at_floor": false,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations (worst label re-selected), t-widened, f = 1.875",
+    "labels": [
+     30,
+     60
+    ],
+    "phi": [
+     120,
+     150
+    ],
+    "conditional_fieller_check": {
+     "ratio": 0.9300325087243426,
+     "ci": [
+      0.7863189049606494,
+      1.08074039932328
+     ],
+     "t": -1.5030061216953394,
+     "df": 3,
+     "p": 0.229863530985373
+    },
+    "p_holm": 0.75
+   },
+   "cvar50": {
+    "ratio": 1.1264243467640827,
+    "ci": [
+     1.0523876287567924,
+     1.191290762009504
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations, t-widened, f = 1.875",
+    "jackknife_t_check": {
+     "ratio": 1.1264243467640827,
+     "ci": [
+      1.0465035404569296,
+      1.2124486539518886
+     ],
+     "p": 0.014206309203356955,
+     "se_log": 0.02312487557027865
+    },
+    "p_holm": 0.0390625
+   },
+   "D_contrast": {
+    "Delta_D2_ref_minus_crax_womega": -0.05770865647818896,
+    "ci95": [
+     -0.06543929747500733,
+     -0.04791502137785039
+    ],
+    "p_one_sided_crax_womega_flatter": 1.0,
+    "jackknife_t_p_one_sided": 0.9999437027253476,
+    "note": "bootstrap p (one-sided) floored at 1/256 (exhaustive-bootstrap resolution)",
+    "p_holm": 1.0
+   }
+  },
+  "simp_komega": {
+   "name": "SIMP-KOmega",
+   "rose_mean": {
+    "ratio": 1.0315365490757777,
+    "ci": [
+     1.0001145005124896,
+     1.065506549967601
+    ],
+    "t": 3.194449092805004,
+    "df": 3,
+    "p": 0.04954190433282881,
+    "method": "Fieller, paired t on realization-level rose means, 3 dof",
+    "bootstrap_check": {
+     "ratio": 1.0315365490757775,
+     "ci": [
+      0.9950260228154865,
+      1.0572648975271153
+     ],
+     "p": 0.1015625,
+     "p_unfloored": 0.1015625,
+     "p_at_floor": false,
+     "B": 256,
+     "p_floor": 0.0078125
+    },
+    "signflip_p_exact": 0.125,
+    "log_t_check": {
+     "ratio": 1.0317680992701364,
+     "ci": [
+      0.9995771139195105,
+      1.0649957825637362
+     ],
+     "p": 0.0516643751516617
+    },
+    "p_holm": 0.09908380866565762
+   },
+   "worst": {
+    "ratio": 1.0290668314395643,
+    "ci": [
+     0.8892015755402057,
+     1.2634675073999548
+    ],
+    "p": 0.6640625,
+    "p_unfloored": 0.6640625,
+    "p_at_floor": false,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations (worst label re-selected), t-widened, f = 1.875",
+    "labels": [
+     30,
+     0
+    ],
+    "phi": [
+     120,
+     90
+    ],
+    "conditional_fieller_check": {
+     "ratio": 1.0290668314395643,
+     "ci": [
+      0.8466463924083719,
+      1.2179075335154106
+     ],
+     "t": 0.5004110099640354,
+     "df": 3,
+     "p": 0.6511905564601799
+    },
+    "p_holm": 0.75
+   },
+   "cvar50": {
+    "ratio": 1.201329841973276,
+    "ci": [
+     1.189761513404888,
+     1.2262731268673719
+    ],
+    "p": 0.0078125,
+    "p_unfloored": 0.0,
+    "p_at_floor": true,
+    "B": 256,
+    "p_floor": 0.0078125,
+    "method": "exhaustive bootstrap over realizations, t-widened, f = 1.875",
+    "jackknife_t_check": {
+     "ratio": 1.201329841973276,
+     "ci": [
+      1.187593253469786,
+      1.215225318095202
+     ],
+     "p": 1.683877514693544e-05,
+     "se_log": 0.0036136860301419567
+    },
+    "p_holm": 0.0390625
+   },
+   "D_contrast": {
+    "Delta_D2_ref_minus_crax_womega": 0.05522719619483184,
+    "ci95": [
+     0.028970976160611877,
+     0.08146629771388408
+    ],
+    "p_one_sided_crax_womega_flatter": 0.00390625,
+    "jackknife_t_p_one_sided": 0.0038635809860553378,
+    "note": "bootstrap p (one-sided) floored at 1/256 (exhaustive-bootstrap resolution)",
+    "p_holm": 0.01953125
+   }
+  }
+ },
+ "preemptable_check": {
+  "label_015_phi_105": {
+   "mean": 0.09993411217831007,
+   "neighbours": [
+    0,
+    30
+   ],
+   "neighbour_mean": 0.12757198542224923,
+   "ratio_to_neighbour_mean": 0.7833546828289859,
+   "realization_corr_with_neighbours": [
+    -0.7584149859023862,
+    0.2712786974287057
+   ],
+   "cv_over_realizations": 0.05330973734601793
+  },
+  "label_030_phi_120": {
+   "mean": 0.08784412505233799,
+   "neighbours": [
+    15,
+    45
+   ],
+   "neighbour_mean": 0.09868731021770233,
+   "ratio_to_neighbour_mean": 0.8901258414942663,
+   "realization_corr_with_neighbours": [
+    0.27127869742870564,
+    0.6709586169445998
+   ],
+   "cv_over_realizations": 0.10687706143859317
+  },
+  "v100_labels": {
+   "ratio_to_neighbour_mean_range": [
+    0.920354455086707,
+    1.2035922136957948
+   ],
+   "cv_over_realizations_range": [
+    0.026435690885438404,
+    0.09914554182132453
+   ]
+  }
+ },
+ "source_labels": {
+  "crax_mwomega": [
+   "m3w",
+   "m3w_bin_support"
+  ],
+  "regular_hexagon": [
+   "hex"
+  ],
+  "running_bond": [
+   "rb"
+  ],
+  "squashed_honeycomb": [
+   "hc"
+  ]
+ }
+}

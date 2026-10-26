@@ -1,0 +1,37 @@
+{
+  "problem": "l_bracket",
+  "problem_paper_name": "L-bracket",
+  "variant": "stiffness_twin",
+  "variant_description": "stiffness twin (maximizes pre-damage stiffness)",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "square",
+    "nelx": 48,
+    "nely": 48,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.05208333333333333,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/l_bracket/stiffness_twin.json",
+  "recorded_run": "suite_lbracket_winkler_v035_48x48_20260913/stiffness",
+  "sha256": {
+    "design.npy": "cf874d0b3d8045bccb43245299287f739c482142c49e70a2f0a72b55629d13d9",
+    "physical_density.npy": "2c3def3c74edd46b80616e6285deb47e409449c467f2566c0f270d9eafccd269"
+  }
+}

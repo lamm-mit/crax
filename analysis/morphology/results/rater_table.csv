@@ -1,0 +1,10 @@
+id,structure,free_names,closest_biological_structure,origin
+simp_komega,SIMP-KΩ,diamond strut lattice / diagonal square diamond grid / Diagonal diamond grid,"honeycomb, none, honeycomb","lattice, lattice, lattice"
+simp_ku,SIMP-KU,horizontal laminate bars / parallel laminate bands / Horizontal laminate bars,"nacre, nacre, nacre","optimized, optimized, optimized"
+running_bond,running bond,vertical staggered slots / vertical staggered rectangle lattice / Vertical staggered slots,"nacre, nacre, nacre","lattice, lattice, lattice"
+squashed_honeycomb,squashed honeycomb,"regular hexagons, horizontal / flat-top hexagonal honeycomb / Thick-walled hexagonal honeycomb","honeycomb, honeycomb, honeycomb","lattice, lattice, lattice"
+regular_hexagon,regular hexagon,regular hexagonal honeycomb / regular hexagonal honeycomb / Regular hexagonal honeycomb,"honeycomb, honeycomb, honeycomb","lattice, lattice, lattice"
+voronoi_foam,Voronoi foam,thick-walled rounded polygons / rounded polygonal thick-wall cells / Smoothed rounded Voronoi cells,"closed-cell foam (cork), closed-cell foam (cork), closed-cell foam (cork)","random, random, random"
+glass_sponge,glass sponge,checkerboard braced squares / checkerboard X-braced square grid / Checkerboard X-braced square grid,"glass sponge, none, glass sponge","lattice, lattice, lattice"
+hierarchical,hierarchical,square grid cells / orthogonal square grid / Regular square grid,"wood, none, honeycomb","lattice, lattice, lattice"
+triangulated,triangulated,X-braced square grid / fully X-braced square grid / Fully X-braced square grid,"glass sponge, none, glass sponge","lattice, lattice, lattice"

@@ -1,0 +1,37 @@
+{
+  "problem": "l_bracket",
+  "problem_paper_name": "L-bracket",
+  "variant": "uniform_peak",
+  "variant_description": "uniform start, peak-load objective",
+  "shown_in_fig2b": true,
+  "cell": {
+    "shape": "square",
+    "nelx": 48,
+    "nely": 48,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.05208333333333333,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/l_bracket/uniform_peak.json",
+  "recorded_run": "suite_lbracket_winkler_peak_unbiased_v035_48x48_20261009/peak_load",
+  "sha256": {
+    "design.npy": "52ba3c3c6aaf025742701c387472b2c5f1cfdb8a1749446714e6df8bb84cf654",
+    "physical_density.npy": "575d9635a98566052732a19a4e0547992baa7f3c5d0fe03c33b3192b26df8dca"
+  }
+}

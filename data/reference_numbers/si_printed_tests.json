@@ -1,0 +1,1125 @@
+{
+ "si_exp_curves": {
+  "n_per_design_phi": {
+   "crax_womega_0": 3,
+   "crax_womega_15": 2,
+   "crax_womega_30": 3,
+   "crax_womega_45": 3,
+   "crax_womega_60": 3,
+   "crax_womega_75": 3,
+   "crax_womega_90": 3,
+   "crax_womega_105": 3,
+   "crax_womega_120": 3,
+   "crax_womega_135": 3,
+   "crax_womega_150": 3,
+   "crax_womega_165": 3,
+   "crax_wu_0": 3,
+   "crax_mwomega_0": 2,
+   "crax_mwomega_30": 3,
+   "crax_mwomega_90": 3,
+   "crax_mwomega_150": 3,
+   "squashed_honeycomb_0": 3,
+   "squashed_honeycomb_150": 3,
+   "squashed_honeycomb_120": 2,
+   "squashed_honeycomb_90": 3,
+   "regular_hexagon_120": 3,
+   "regular_hexagon_105": 3,
+   "regular_hexagon_90": 3,
+   "running_bond_90": 2,
+   "solid_vertical_None": 3,
+   "solid_flat_None": 3
+  },
+  "n_tests_of_record": 77
+ },
+ "si_exp_crax_womega_rose": {
+  "spec_sigma": {
+   "rose_mean_raw": 13.440144166666665,
+   "rose_mean_dayadj": 14.108642416666664,
+   "phi": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "mean_raw": [
+    11.918245,
+    13.670608,
+    13.8332,
+    13.070975,
+    12.911211,
+    13.834825,
+    13.035008,
+    15.103789,
+    13.686024,
+    13.522525,
+    12.910283,
+    13.785037
+   ],
+   "ci_raw": [
+    [
+     10.328956,
+     11.724135,
+     12.243911,
+     11.481687,
+     11.321923,
+     12.245537,
+     11.44572,
+     13.5145,
+     12.096735,
+     11.933236,
+     11.320994,
+     12.195748
+    ],
+    [
+     13.507533,
+     15.617081,
+     15.422488,
+     14.660263,
+     14.500499,
+     15.424113,
+     14.624297,
+     16.693077,
+     15.275312,
+     15.111813,
+     14.499571,
+     15.374325
+    ]
+   ],
+   "mean_dayadj": [
+    12.317649,
+    14.444687,
+    14.302694,
+    14.053257,
+    13.862675,
+    14.846503,
+    13.453777,
+    15.669895,
+    14.662802,
+    14.510036,
+    13.394697,
+    13.785037
+   ],
+   "n": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sim_phi": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "sim_rescaled": [
+    13.099064161121166,
+    13.476715130239665,
+    13.140442524794665,
+    12.953515669032166,
+    13.105066698897833,
+    12.5191668159145
+   ],
+   "raw": {
+    "maxmin": 1.267283,
+    "perm_p": 0.1799,
+    "anova_p": 0.477386,
+    "cv": 0.0
+   },
+   "dayadj": {
+    "maxmin": 1.27215,
+    "perm_p": 0.059,
+    "anova_p": 0.177012,
+    "cv": 0.03651,
+    "label_given_day_p": 0.217087
+   }
+  },
+  "spec_W": {
+   "rose_mean_raw": 233.2352659166667,
+   "rose_mean_dayadj": 231.13849808333336,
+   "phi": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+   ],
+   "mean_raw": [
+    204.324689,
+    201.563485,
+    207.08909,
+    238.185939,
+    254.09651,
+    231.291962,
+    250.23291,
+    260.474985,
+    242.609148,
+    269.2846,
+    211.584921,
+    228.084952
+   ],
+   "ci_raw": [
+    [
+     152.299271,
+     137.845621,
+     155.063672,
+     186.160521,
+     202.071091,
+     179.266544,
+     198.207492,
+     208.449566,
+     190.583729,
+     217.259182,
+     159.559503,
+     176.059534
+    ],
+    [
+     256.350107,
+     265.281349,
+     259.114509,
+     290.211358,
+     306.121928,
+     283.31738,
+     302.258329,
+     312.500403,
+     294.634566,
+     321.310019,
+     263.61034,
+     280.11037
+    ]
+   ],
+   "mean_dayadj": [
+    202.874617,
+    199.574972,
+    205.719541,
+    234.926946,
+    250.484423,
+    228.329718,
+    248.914973,
+    258.865911,
+    239.906721,
+    265.835836,
+    210.143367,
+    228.084952
+   ],
+   "n": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "sim_phi": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150
+   ],
+   "sim_rescaled": [
+    207.10254971868002,
+    235.87534215848402,
+    229.955614900578,
+    239.7961026195,
+    232.74709040700603,
+    224.46056819575202
+   ],
+   "raw": {
+    "maxmin": 1.335979,
+    "perm_p": 0.7875,
+    "anova_p": 0.640505,
+    "cv": 0.0
+   },
+   "dayadj": {
+    "maxmin": 1.33201,
+    "perm_p": 0.7881,
+    "anova_p": 0.65114,
+    "cv": 0.0,
+    "label_given_day_p": 0.760345
+   }
+  }
+ },
+ "si_exp_designs": {
+  "spec_sigma": {
+   "crax_womega_primary_raw": [
+    13.440144,
+    13.034041,
+    13.8589,
+    35
+   ],
+   "crax_womega_primary_adj": [
+    14.076816,
+    13.540413,
+    14.634469,
+    35
+   ],
+   "squashed_honeycomb_primary_raw": [
+    13.480533,
+    12.693922,
+    14.315889,
+    11
+   ],
+   "squashed_honeycomb_primary_adj": [
+    13.552326,
+    12.74896,
+    14.406316,
+    11
+   ],
+   "regular_hexagon_primary_raw": [
+    13.250004,
+    12.431423,
+    14.122486,
+    9
+   ],
+   "regular_hexagon_primary_adj": [
+    14.152254,
+    13.168628,
+    15.209351,
+    9
+   ],
+   "crax_mwomega_primary_raw": [
+    14.358393,
+    13.586923,
+    15.173667,
+    11
+   ],
+   "crax_mwomega_primary_adj": [
+    14.507762,
+    13.684366,
+    15.380702,
+    11
+   ],
+   "crax_wu_primary_raw": [
+    22.435728,
+    20.216881,
+    24.898099,
+    3
+   ],
+   "crax_wu_primary_adj": [
+    23.253919,
+    20.924883,
+    25.842186,
+    3
+   ],
+   "running_bond_primary_raw": [
+    24.741933,
+    21.779269,
+    28.107613,
+    2
+   ],
+   "running_bond_primary_adj": [
+    26.108946,
+    22.923841,
+    29.736598,
+    2
+   ],
+   "solid_vertical_primary_raw": [
+    39.796558,
+    35.035623,
+    45.204448,
+    3
+   ],
+   "solid_flat_primary_raw": [
+    18.997883,
+    6.901175,
+    52.298279,
+    3
+   ]
+  },
+  "spec_W": {
+   "crax_womega_primary_raw": [
+    233.235266,
+    216.127851,
+    251.696804,
+    35
+   ],
+   "crax_womega_primary_adj": [
+    228.425973,
+    207.376841,
+    251.611631,
+    35
+   ],
+   "squashed_honeycomb_primary_raw": [
+    259.810237,
+    223.782508,
+    301.638228,
+    11
+   ],
+   "squashed_honeycomb_primary_adj": [
+    255.987965,
+    217.42355,
+    301.39255,
+    11
+   ],
+   "regular_hexagon_primary_raw": [
+    228.296787,
+    194.866449,
+    267.462271,
+    9
+   ],
+   "regular_hexagon_primary_adj": [
+    221.220674,
+    184.787346,
+    264.837327,
+    9
+   ],
+   "crax_mwomega_primary_raw": [
+    281.872744,
+    245.755255,
+    323.298249,
+    11
+   ],
+   "crax_mwomega_primary_adj": [
+    274.187362,
+    238.343941,
+    315.421107,
+    11
+   ],
+   "crax_wu_primary_raw": [
+    450.320286,
+    328.092313,
+    618.083242,
+    2
+   ],
+   "crax_wu_primary_adj": [
+    444.168886,
+    321.532784,
+    613.57973,
+    2
+   ],
+   "running_bond_primary_raw": [
+    381.662328,
+    278.069808,
+    523.847351,
+    2
+   ],
+   "running_bond_primary_adj": [
+    370.065145,
+    267.889265,
+    511.212017,
+    2
+   ],
+   "solid_vertical_primary_raw": [
+    1454.363854,
+    864.605833,
+    2446.402905,
+    3
+   ],
+   "solid_flat_primary_raw": [
+    107.859562,
+    10.471905,
+    1110.942528,
+    3
+   ]
+  },
+  "ratios_spec_sigma": {
+   "CRAX-W\u03a9 / squashed honeycomb | primary raw": [
+    0.997004,
+    0.931928,
+    1.066624
+   ],
+   "CRAX-W\u03a9 / squashed honeycomb | primary adj": [
+    1.038701,
+    0.96737,
+    1.115292
+   ],
+   "CRAX-W\u03a9 / regular hexagon | primary raw": [
+    1.01435,
+    0.945048,
+    1.088734
+   ],
+   "CRAX-W\u03a9 / regular hexagon | primary adj": [
+    0.99467,
+    0.926285,
+    1.068103
+   ],
+   "squashed honeycomb $\\phi$ 0\u00b0 / CRAX-WU | primary raw": [
+    0.784846,
+    0.677369,
+    0.909377
+   ],
+   "squashed honeycomb $\\phi$ 0\u00b0 / CRAX-WU | primary adj": [
+    0.782816,
+    0.675617,
+    0.907025
+   ],
+   "CRAX-MW\u03a9 $\\phi$ 0\u00b0 / CRAX-WU | primary raw": [
+    0.797269,
+    0.676233,
+    0.939969
+   ],
+   "CRAX-MW\u03a9 $\\phi$ 0\u00b0 / CRAX-WU | primary adj": [
+    0.763951,
+    0.647398,
+    0.901487
+   ],
+   "running bond $\\phi$ 90\u00b0 / CRAX-WU | primary raw": [
+    1.102792,
+    0.935373,
+    1.300176
+   ],
+   "running bond $\\phi$ 90\u00b0 / CRAX-WU | primary adj": [
+    1.122776,
+    0.952112,
+    1.324032
+   ]
+  },
+  "ratios_spec_W": {
+   "CRAX-W\u03a9 / squashed honeycomb | primary raw": [
+    0.897714,
+    0.759197,
+    1.061504
+   ],
+   "CRAX-W\u03a9 / squashed honeycomb | primary adj": [
+    0.892331,
+    0.740477,
+    1.075327
+   ],
+   "CRAX-W\u03a9 / regular hexagon | primary raw": [
+    1.021632,
+    0.857012,
+    1.217873
+   ],
+   "CRAX-W\u03a9 / regular hexagon | primary adj": [
+    1.032571,
+    0.86457,
+    1.233216
+   ],
+   "squashed honeycomb $\\phi$ 0\u00b0 / CRAX-WU | primary raw": [
+    0.818624,
+    0.543926,
+    1.232053
+   ],
+   "squashed honeycomb $\\phi$ 0\u00b0 / CRAX-WU | primary adj": [
+    0.820047,
+    0.544567,
+    1.234884
+   ],
+   "CRAX-MW\u03a9 $\\phi$ 0\u00b0 / CRAX-WU | primary raw": [
+    0.70219,
+    0.448708,
+    1.098866
+   ],
+   "CRAX-MW\u03a9 $\\phi$ 0\u00b0 / CRAX-WU | primary adj": [
+    0.660154,
+    0.419921,
+    1.037825
+   ],
+   "running bond $\\phi$ 90\u00b0 / CRAX-WU | primary raw": [
+    0.847535,
+    0.541586,
+    1.326319
+   ],
+   "running bond $\\phi$ 90\u00b0 / CRAX-WU | primary adj": [
+    0.833163,
+    0.532402,
+    1.303828
+   ]
+  }
+ },
+ "si_exp_solids": {
+  "sigma": {
+   "ratio_flat_over_vertical_geo": 0.450664,
+   "ci95": [
+    0.167257,
+    1.214285
+   ],
+   "welch_df": 2.063312,
+   "p": 0.075014,
+   "ratio_of_means": 0.477375
+  },
+  "E_gauge": {
+   "ratio_flat_over_vertical_geo": 1.321344,
+   "ci95": [
+    1.176069,
+    1.484563
+   ],
+   "welch_df": 2.566113,
+   "p": 0.006225,
+   "ratio_of_means": 1.320266
+  },
+  "specimens": {
+   "V1": {
+    "key": "20261009_160115_02",
+    "specimen": "D3",
+    "sigma_MPa": 45.00205,
+    "E_gauge_MPa": 2043.375675
+   },
+   "V2": {
+    "key": "20261009_181604_13",
+    "specimen": "D1",
+    "sigma_MPa": 47.838649,
+    "E_gauge_MPa": 1841.556702
+   },
+   "V3": {
+    "key": "20261009_181604_14",
+    "specimen": "D2",
+    "sigma_MPa": 49.829959,
+    "E_gauge_MPa": 1985.871971
+   },
+   "F1": {
+    "key": "20261009_191117_12",
+    "specimen": "F1",
+    "sigma_MPa": 16.0367,
+    "E_gauge_MPa": 2530.552581
+   },
+   "F2": {
+    "key": "20261009_191117_13",
+    "specimen": "F2",
+    "sigma_MPa": 17.938002,
+    "E_gauge_MPa": 2636.038459
+   },
+   "F3": {
+    "key": "20261009_191117_14",
+    "specimen": "F3",
+    "sigma_MPa": 34.132709,
+    "E_gauge_MPa": 2584.429998
+   }
+  }
+ },
+ "si_exp_day": {
+  "spec_sigma": {
+   "day_ratio": 1.113567,
+   "ci": [
+    1.057819,
+    1.172254
+   ],
+   "p": 0.000117,
+   "crax_womega_label_ratios": {
+    "0": 1.267506,
+    "15": 1.014996,
+    "30": 1.182473,
+    "45": 1.110277,
+    "60": 1.013361,
+    "90": 1.194429,
+    "105": 1.005655,
+    "120": 1.173075,
+    "135": 1.022424,
+    "150": 1.082181,
+    "165": 1.106098
+   }
+  },
+  "k_20_60": {
+   "day_ratio": 1.151202,
+   "ci": [
+    1.09136,
+    1.214326
+   ],
+   "p": 3e-06,
+   "crax_womega_label_ratios": {
+    "0": 1.319052,
+    "15": 1.014481,
+    "30": 1.021697,
+    "45": 1.266542,
+    "60": 0.98712,
+    "90": 1.350768,
+    "105": 0.965932,
+    "120": 1.202725,
+    "135": 1.188588,
+    "150": 1.217471,
+    "165": 1.114707
+   }
+  },
+  "eps_fail_pct": {
+   "day_ratio": 0.905341,
+   "ci": [
+    0.837072,
+    0.979178
+   ],
+   "p": 0.014109,
+   "crax_womega_label_ratios": {
+    "0": 0.993618,
+    "15": 0.985689,
+    "30": 1.194967,
+    "45": 0.853436,
+    "60": 0.933416,
+    "90": 0.734403,
+    "105": 0.969614,
+    "120": 0.839076,
+    "135": 0.785841,
+    "150": 0.684785,
+    "165": 0.884321
+   }
+  },
+  "spec_W": {
+   "day_ratio": 0.981098,
+   "ci": [
+    0.862887,
+    1.115504
+   ],
+   "p": 0.765928,
+   "crax_womega_label_ratios": {
+    "0": 1.294446,
+    "15": 1.029927,
+    "30": 1.39386,
+    "45": 0.951811,
+    "60": 0.887185,
+    "90": 0.831717,
+    "105": 0.915994,
+    "120": 0.929092,
+    "135": 0.762951,
+    "150": 0.659385,
+    "165": 0.951754
+   }
+  },
+  "k_by_session": {
+   "20261008_121914": {
+    "n": 11,
+    "median": 218.350638
+   },
+   "20261008_134248": {
+    "n": 5,
+    "median": 260.711026
+   },
+   "20261009_160115": {
+    "n": 6,
+    "median": 257.5397635
+   },
+   "20261009_165329": {
+    "n": 1,
+    "median": 344.952839
+   },
+   "20261009_181604": {
+    "n": 12,
+    "median": 264.4191405
+   }
+  },
+  "session_numbering": {
+   "20261008_121914": "day 1, session 1",
+   "20261008_134248": "day 1, session 2",
+   "20261009_160115": "day 2, session 1",
+   "20261009_165329": "day 2, session 2",
+   "20261009_181604": "day 2, session 3"
+  },
+  "tests_by_design_day": {
+   "crax_womega": {
+    "D1": 16,
+    "D2": 19
+   },
+   "crax_wu": {
+    "D1": 1,
+    "D2": 2
+   },
+   "crax_mwomega": {
+    "D1": 2,
+    "D2": 9
+   },
+   "squashed_honeycomb": {
+    "D1": 1,
+    "D2": 10
+   },
+   "regular_hexagon": {
+    "D1": 6,
+    "D2": 3
+   },
+   "running_bond": {
+    "D1": 1,
+    "D2": 1
+   },
+   "solid_vertical": {
+    "D1": 0,
+    "D2": 3
+   },
+   "solid_flat": {
+    "D1": 0,
+    "D2": 3
+   }
+  }
+ },
+ "si_exp_predictions": {
+  "spearman": {
+   "all": {
+    "peak": {
+     "rho": 0.854945,
+     "p": 9.8e-05,
+     "n": 14
+    },
+    "work": {
+     "rho": 0.784615,
+     "p": 0.00089,
+     "n": 14
+    },
+    "peak_dayadj": {
+     "rho": 0.859341,
+     "p": 8.2e-05,
+     "n": 14
+    },
+    "work_dayadj": {
+     "rho": 0.762637,
+     "p": 0.001514,
+     "n": 14
+    }
+   },
+   "lattices": {
+    "peak": {
+     "rho": 0.818681,
+     "p": 0.000621,
+     "n": 13
+    },
+    "work": {
+     "rho": 0.730769,
+     "p": 0.004548,
+     "n": 13
+    },
+    "peak_dayadj": {
+     "rho": 0.824176,
+     "p": 0.00053,
+     "n": 13
+    },
+    "work_dayadj": {
+     "rho": 0.703297,
+     "p": 0.007319,
+     "n": 13
+    }
+   },
+   "crax_womega_labels": {
+    "peak": {
+     "rho": 0.6,
+     "p": 0.208,
+     "n": 6
+    },
+    "work": {
+     "rho": 0.428571,
+     "p": 0.396501,
+     "n": 6
+    },
+    "peak_dayadj": {
+     "rho": 0.657143,
+     "p": 0.156175,
+     "n": 6
+    },
+    "work_dayadj": {
+     "rho": 0.6,
+     "p": 0.208,
+     "n": 6
+    }
+   },
+   "crax_mwomega_labels": {
+    "peak": {
+     "rho": 1.0,
+     "p": 0.0,
+     "n": 4
+    },
+    "work": {
+     "rho": 1.0,
+     "p": 0.0,
+     "n": 4
+    },
+    "peak_dayadj": {
+     "rho": 1.0,
+     "p": 0.0,
+     "n": 4
+    },
+    "work_dayadj": {
+     "rho": 0.8,
+     "p": 0.2,
+     "n": 4
+    }
+   }
+  },
+  "rows": [
+   {
+    "design": "crax_womega",
+    "source_label": "wq",
+    "angle": 0,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 13.035008,
+    "meas_spec_W": 250.23291,
+    "pred_spec_P": 1.022045,
+    "pred_spec_W": 0.127722,
+    "adj_spec_sigma": 13.428888,
+    "adj_spec_W": 246.687524,
+    "meas_sigma_over_solid": 0.327541,
+    "pred_P_over_solid": 0.258727,
+    "meas_W_over_solid": 0.172057,
+    "pred_W_over_solid": 0.285
+   },
+   {
+    "design": "crax_womega",
+    "source_label": "wq",
+    "angle": 30,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 13.686024,
+    "meas_spec_W": 242.609148,
+    "pred_spec_P": 1.034003,
+    "pred_spec_W": 0.123967,
+    "adj_spec_sigma": 14.546583,
+    "adj_spec_W": 230.247253,
+    "meas_sigma_over_solid": 0.3439,
+    "pred_P_over_solid": 0.261754,
+    "meas_W_over_solid": 0.166815,
+    "pred_W_over_solid": 0.276622
+   },
+   {
+    "design": "crax_womega",
+    "source_label": "wq",
+    "angle": 60,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 12.910283,
+    "meas_spec_W": 211.584921,
+    "pred_spec_P": 0.987774,
+    "pred_spec_W": 0.119554,
+    "adj_spec_sigma": 13.380869,
+    "adj_spec_W": 209.641001,
+    "meas_sigma_over_solid": 0.324407,
+    "pred_P_over_solid": 0.250051,
+    "meas_W_over_solid": 0.145483,
+    "pred_W_over_solid": 0.266773
+   },
+   {
+    "design": "crax_womega",
+    "source_label": "wq",
+    "angle": 90,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 11.918245,
+    "meas_spec_W": 204.324689,
+    "pred_spec_P": 1.033529,
+    "pred_spec_W": 0.110308,
+    "adj_spec_sigma": 12.262522,
+    "adj_spec_W": 197.367001,
+    "meas_sigma_over_solid": 0.299479,
+    "pred_P_over_solid": 0.261634,
+    "meas_W_over_solid": 0.140491,
+    "pred_W_over_solid": 0.246143
+   },
+   {
+    "design": "crax_womega",
+    "source_label": "wq",
+    "angle": 120,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 13.8332,
+    "meas_spec_W": 207.08909,
+    "pred_spec_P": 1.063326,
+    "pred_spec_W": 0.125633,
+    "adj_spec_sigma": 14.277419,
+    "adj_spec_W": 204.688299,
+    "meas_sigma_over_solid": 0.347598,
+    "pred_P_over_solid": 0.269177,
+    "meas_W_over_solid": 0.142392,
+    "pred_W_over_solid": 0.28034
+   },
+   {
+    "design": "crax_womega",
+    "source_label": "wq",
+    "angle": 150,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 12.911211,
+    "meas_spec_W": 254.09651,
+    "pred_spec_P": 1.036794,
+    "pred_spec_W": 0.12248,
+    "adj_spec_sigma": 13.860606,
+    "adj_spec_W": 246.268027,
+    "meas_sigma_over_solid": 0.32443,
+    "pred_P_over_solid": 0.26246,
+    "meas_W_over_solid": 0.174713,
+    "pred_W_over_solid": 0.273304
+   },
+   {
+    "design": "crax_wu",
+    "source_label": "wu",
+    "angle": 90,
+    "n_peak": 3,
+    "n_work": 2,
+    "meas_spec_sigma": 22.435728,
+    "meas_spec_W": 450.320286,
+    "pred_spec_P": 1.507289,
+    "pred_spec_W": 0.180593,
+    "adj_spec_sigma": 23.253919,
+    "adj_spec_W": 444.168886,
+    "meas_sigma_over_solid": 0.563761,
+    "pred_P_over_solid": 0.381565,
+    "meas_W_over_solid": 0.309634,
+    "pred_W_over_solid": 0.402977
+   },
+   {
+    "design": "crax_mwomega",
+    "source_label": "m3w",
+    "angle": 0,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 15.653841,
+    "meas_spec_W": 273.038928,
+    "pred_spec_P": 1.157692,
+    "pred_spec_W": 0.114615,
+    "adj_spec_sigma": 16.12645,
+    "adj_spec_W": 270.304268,
+    "meas_sigma_over_solid": 0.393347,
+    "pred_P_over_solid": 0.293065,
+    "meas_W_over_solid": 0.187738,
+    "pred_W_over_solid": 0.255754
+   },
+   {
+    "design": "crax_mwomega",
+    "source_label": "m3w",
+    "angle": 60,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 8.788042,
+    "meas_spec_W": 239.78981,
+    "pred_spec_P": 0.681623,
+    "pred_spec_W": 0.094035,
+    "adj_spec_sigma": 9.049634,
+    "adj_spec_W": 235.354535,
+    "meas_sigma_over_solid": 0.220824,
+    "pred_P_over_solid": 0.17255,
+    "meas_W_over_solid": 0.164876,
+    "pred_W_over_solid": 0.20983
+   },
+   {
+    "design": "crax_mwomega",
+    "source_label": "m3w",
+    "angle": 90,
+    "n_peak": 2,
+    "n_work": 2,
+    "meas_spec_sigma": 17.887312,
+    "meas_spec_W": 316.210189,
+    "pred_spec_P": 1.565641,
+    "pred_spec_W": 0.178674,
+    "adj_spec_sigma": 17.764845,
+    "adj_spec_W": 293.220046,
+    "meas_sigma_over_solid": 0.449469,
+    "pred_P_over_solid": 0.396336,
+    "meas_W_over_solid": 0.217422,
+    "pred_W_over_solid": 0.398696
+   },
+   {
+    "design": "crax_mwomega",
+    "source_label": "m3w",
+    "angle": 120,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 15.104376,
+    "meas_spec_W": 298.452048,
+    "pred_spec_P": 0.976148,
+    "pred_spec_W": 0.130784,
+    "adj_spec_sigma": 15.090119,
+    "adj_spec_W": 297.870598,
+    "meas_sigma_over_solid": 0.37954,
+    "pred_P_over_solid": 0.247108,
+    "meas_W_over_solid": 0.205211,
+    "pred_W_over_solid": 0.291832
+   },
+   {
+    "design": "squashed_honeycomb",
+    "source_label": "hc",
+    "angle": 0,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 12.471204,
+    "meas_spec_W": 240.362268,
+    "pred_spec_P": 0.885561,
+    "pred_spec_W": 0.098462,
+    "adj_spec_sigma": 12.388933,
+    "adj_spec_W": 227.573908,
+    "meas_sigma_over_solid": 0.313374,
+    "pred_P_over_solid": 0.224177,
+    "meas_W_over_solid": 0.16527,
+    "pred_W_over_solid": 0.219709
+   },
+   {
+    "design": "running_bond",
+    "source_label": "rb",
+    "angle": 0,
+    "n_peak": 2,
+    "n_work": 2,
+    "meas_spec_sigma": 24.741933,
+    "meas_spec_W": 381.662328,
+    "pred_spec_P": 2.66752,
+    "pred_spec_W": 0.274818,
+    "adj_spec_sigma": 26.108946,
+    "adj_spec_W": 370.065145,
+    "meas_sigma_over_solid": 0.62171,
+    "pred_P_over_solid": 0.675273,
+    "meas_W_over_solid": 0.262426,
+    "pred_W_over_solid": 0.613231
+   },
+   {
+    "design": "solid_vertical",
+    "source_label": "solid",
+    "angle": 0,
+    "n_peak": 3,
+    "n_work": 3,
+    "meas_spec_sigma": 39.796558,
+    "meas_spec_W": 1454.363854,
+    "pred_spec_P": 3.950285,
+    "pred_spec_W": 0.448147,
+    "adj_spec_sigma": 39.796558,
+    "adj_spec_W": 1454.363854,
+    "meas_sigma_over_solid": 1.0,
+    "pred_P_over_solid": 1.0,
+    "meas_W_over_solid": 1.0,
+    "pred_W_over_solid": 1.0
+   }
+  ]
+ },
+ "_provenance": {
+  "data": "experiments/printed",
+  "set": "primary",
+  "presentation": "paper default (final data; S2 not drawn)",
+  "angles": "phi = (L - 90) mod 180 for every lattice; solids have no direction"
+ },
+ "source_labels": {
+  "crax_mwomega": [
+   "m3w"
+  ],
+  "crax_womega": [
+   "wq"
+  ],
+  "crax_wu": [
+   "wu"
+  ],
+  "regular_hexagon": [
+   "hex"
+  ],
+  "running_bond": [
+   "rb"
+  ],
+  "solid_flat": [
+   "solidflat"
+  ],
+  "solid_vertical": [
+   "solid"
+  ],
+  "squashed_honeycomb": [
+   "hc"
+  ]
+ }
+}

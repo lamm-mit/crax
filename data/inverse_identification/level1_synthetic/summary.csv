@@ -1,0 +1,6 @@
+case,design,paper_name,histories,start,rel_error_E,rel_error_Gc,rel_error_ft,J1,evaluations,status,source_run
+crax_womega_far,crax_womega,CRAX-WΩ,4,far,-4.385121931460567e-06,1.271756572407412e-05,-9.807805790296165e-06,2.777463868740568e-11,13,converged,L1W_cert4_r100s68
+solid_far_8,solid,solid,8,far,-1.2082198205809469e-05,1.0168938733734478e-05,-8.244780418831255e-06,7.663217376622869e-11,20,converged,L1S_cert8_r100s68
+solid_valley,solid,solid,4,valley,-2.6281632707680913e-05,1.5334537009081828e-06,5.641547167867245e-06,3.510655868828853e-11,15,converged,L1S_cert4_valley_r100s68
+running_bond_far,running_bond,running bond,4,far,1.7677203547616926e-06,5.14792147754406e-06,2.0903106878744637e-06,3.909120919576293e-12,18,converged,L1RB_cert4_r100s68
+solid_far_noise5,solid,solid,4,"far, 5 % noise",0.02963228602370349,0.010942564747656425,0.008311313746449223,0.0024408651546095504,19,converged,L1S_cert4_noise5_r100s68

@@ -1,0 +1,5 @@
+item,id,orientation,x_center_mm,y_center_mm,specimen_bottom_z_mm,top_z_mm,specimen_volume_mm3,support_volume_mm3,tips,tip_d_mm,support_grid_mm,supports,raft_x0_mm,raft_x1_mm,raft_y0_mm,raft_y1_mm,label
+1,solid 000 F1,flat (on its face; load axis in the layer planes),109.44,23.94,5.2,8.4,8384.7,1112.5,170,0.7,4.5,170 pillars d1.5 h3.0 + cone to d0.7 over 1.0 mm on the bottom face,24.94,193.94,12.44,35.43,"engraved 0.3 mm, top face, both tabs"
+2,solid 000 F2,flat (on its face; load axis in the layer planes),109.44,48.94,5.2,8.4,8384.5,1112.5,170,0.7,4.5,170 pillars d1.5 h3.0 + cone to d0.7 over 1.0 mm on the bottom face,24.94,193.94,37.45,60.43,"engraved 0.3 mm, top face, both tabs"
+3,solid 000 F3,flat (on its face; load axis in the layer planes),109.44,73.94,5.2,8.4,8384.5,1112.5,170,0.7,4.5,170 pillars d1.5 h3.0 + cone to d0.7 over 1.0 mm on the bottom face,24.94,193.94,62.44,85.44,"engraved 0.3 mm, top face, both tabs"
+4,solid 000 F4,flat (on its face; load axis in the layer planes),109.44,98.94,5.2,8.4,8384.5,1112.5,170,0.7,4.5,170 pillars d1.5 h3.0 + cone to d0.7 over 1.0 mm on the bottom face,24.94,193.94,87.44,110.44,"engraved 0.3 mm, top face, both tabs"

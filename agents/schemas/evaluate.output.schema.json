@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/evaluate.output.schema.json",
+  "title": "crax evaluate: output",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "required": [
+    "design",
+    "directions",
+    "rose"
+  ],
+  "properties": {
+    "design": {
+      "type": "object"
+    },
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "direction_deg": {
+            "type": "number"
+          },
+          "specific_work": {
+            "$ref": "common.schema.json#/$defs/summary_stat"
+          },
+          "specific_peak_stress": {
+            "$ref": "common.schema.json#/$defs/summary_stat"
+          },
+          "youngs_modulus": {
+            "type": "number",
+            "description": "Uniaxial-stress Young's modulus 1/(u' C^-1 u) of the homogenized undamaged cell on the native grid [S]."
+          }
+        }
+      }
+    },
+    "rose": {
+      "type": "object",
+      "properties": {
+        "specific_work": {
+          "type": "object",
+          "properties": {
+            "D": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Noise-corrected SD of the log direction means, >= 0."
+            },
+            "D2_untruncated": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "D_ci95": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "noise_floor_D": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "swing": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "worst_direction_deg": {
+              "type": "number"
+            },
+            "worst_direction_mean": {
+              "type": "number"
+            },
+            "omnidirectional_mean": {
+              "type": "number"
+            },
+            "omnidirectional_cvar50": {
+              "type": "number"
+            },
+            "direction_means": {
+              "type": "array"
+            }
+          }
+        },
+        "specific_peak_stress": {
+          "type": "object",
+          "properties": {
+            "D": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Noise-corrected SD of the log direction means, >= 0."
+            },
+            "D2_untruncated": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "D_ci95": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "noise_floor_D": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "swing": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "worst_direction_deg": {
+              "type": "number"
+            },
+            "worst_direction_mean": {
+              "type": "number"
+            },
+            "omnidirectional_mean": {
+              "type": "number"
+            },
+            "omnidirectional_cvar50": {
+              "type": "number"
+            },
+            "direction_means": {
+              "type": "array"
+            }
+          }
+        },
+        "youngs_modulus": {
+          "type": "object"
+        },
+        "paired_across_directions": {
+          "type": "boolean"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object"
+    }
+  }
+}

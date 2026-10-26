@@ -1,0 +1,839 @@
+{
+ "_about": "Fig. 3 numbers (development analysis script (not public), 2026-10-11). Work statistics in b are copied from the eval_l025 JSONs; entries marked computed_here use the certification's estimators on the same rows.",
+ "a": {
+  "CRAX-WU": {
+   "raster": "designs/crax_wu/design.npy",
+   "binary_solid_fraction_raster": 0.3519,
+   "certification_volume": 0.352,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "CRAX-WU-LV": {
+   "raster": "designs/crax_wu_lv/design.npy",
+   "binary_solid_fraction_raster": 0.3657,
+   "certification_volume": 0.366,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "CRAX-W\u03a9": {
+   "raster": "designs/crax_womega/design.npy",
+   "binary_solid_fraction_raster": 0.3543,
+   "certification_volume": 0.3543,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "SIMP-KU": {
+   "raster": "designs/simp_ku/design.npy",
+   "binary_solid_fraction_raster": 0.3504,
+   "certification_volume": 0.3504,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "SIMP-KU-LV": {
+   "raster": "designs/simp_ku_lv/design.npy",
+   "binary_solid_fraction_raster": 0.3528,
+   "certification_volume": 0.3528,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "SIMP-K\u03a9": {
+   "raster": "designs/simp_komega/design.npy",
+   "binary_solid_fraction_raster": 0.3508,
+   "certification_volume": 0.3508,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "running bond": {
+   "raster": "designs/running_bond/design.npy",
+   "binary_solid_fraction_raster": 0.384,
+   "certification_volume": 0.384,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "squashed honeycomb": {
+   "raster": "designs/squashed_honeycomb/design.npy",
+   "binary_solid_fraction_raster": 0.3506,
+   "certification_volume": 0.3506,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "regular hexagon": {
+   "raster": "designs/regular_hexagon/design.npy",
+   "binary_solid_fraction_raster": 0.3545,
+   "certification_volume": 0.3545,
+   "shape": [
+    173,
+    100
+   ]
+  },
+  "Voronoi foam": {
+   "raster": "designs/voronoi_foam/design.npy",
+   "binary_solid_fraction_raster": 0.3509,
+   "certification_volume": 0.3509,
+   "shape": [
+    100,
+    100
+   ]
+  },
+  "_note": "regular hexagon: a centred L x L window of its 1 x sqrt(3) rectangular cell; volume of the full cell. CRAX-W\u03a9 is certified on the 12-direction scan only."
+ },
+ "b": {
+  "anchor": "CRAX-WU-LV",
+  "diamond": "CRAX-WU",
+  "n": 48,
+  "rows": {
+   "SIMP-KU": {
+    "mean": {
+     "rel": 0.09782621840559313,
+     "ci95": [
+      -0.0013902625287868756,
+      0.2078357071088081
+     ],
+     "p_holm": 0.16888311168883113,
+     "resolved": false,
+     "won": 29,
+     "crax_wu_rel": 0.10754262762726263,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.simp_ku.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.6356898779951519,
+      2.1315338975337506
+     ]
+    },
+    "cvar50": {
+     "rel": 0.22808196457386765,
+     "ci95": [
+      0.11770593382727061,
+      0.3412601263622347
+     ],
+     "p_holm": 0.0011998800119988001,
+     "resolved": true,
+     "won": null,
+     "crax_wu_rel": 0.23466705408853739,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.simp_ku.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": -0.5049186316679586,
+     "ci95": [
+      -0.5218572022017638,
+      -0.4876047328069163
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 0,
+     "crax_wu_rel": -0.3441239843055004,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      0.389169648295446,
+      0.6344642837958797
+     ]
+    }
+   },
+   "SIMP-KU-LV": {
+    "mean": {
+     "rel": 0.258889440310238,
+     "ci95": [
+      0.18729358491202386,
+      0.3348075605109106
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 42,
+     "crax_wu_rel": 0.27003135399549993,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.simp_ku_lv.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.8230650919442256,
+      1.8824872150766772
+     ]
+    },
+    "cvar50": {
+     "rel": 0.2152432207390611,
+     "ci95": [
+      0.130290458209082,
+      0.3038462041239939
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": null,
+     "crax_wu_rel": 0.22175946771728228,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.simp_ku_lv.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": -0.4807215531514544,
+     "ci95": [
+      -0.49404764549580626,
+      -0.46689352204621015
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 0,
+     "crax_wu_rel": -0.31206807498635225,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      0.42706174581671125,
+      0.6245523956639463
+     ]
+    }
+   },
+   "SIMP-KOmega": {
+    "mean": {
+     "rel": 0.43308717826068843,
+     "ci95": [
+      0.2987533602470571,
+      0.5717330019331024
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 39,
+     "crax_wu_rel": 0.4457708446195876,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.simp_komega.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.7740985171365162,
+      2.352920677212905
+     ]
+    },
+    "cvar50": {
+     "rel": 0.5416248753549884,
+     "ci95": [
+      0.4345404093608192,
+      0.634117883977662
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": null,
+     "crax_wu_rel": 0.5498912110679934,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.simp_komega.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": -0.02667766161009788,
+     "ci95": [
+      -0.04932993635871831,
+      -0.004069669583266107
+     ],
+     "p_holm": 0.053594640535946404,
+     "resolved": false,
+     "won": 15,
+     "crax_wu_rel": 0.28944213643175143,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      0.7147608556089057,
+      1.161868628102128
+     ]
+    }
+   },
+   "running bond": {
+    "mean": {
+     "rel": 0.05755918897301249,
+     "ci95": [
+      -0.006294404066305775,
+      0.12584003697499432
+     ],
+     "p_holm": 0.18858114188581143,
+     "resolved": false,
+     "won": 30,
+     "crax_wu_rel": 0.06691921124604794,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.running_bond.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.7315597389060917,
+      1.9531112952156848
+     ]
+    },
+    "cvar50": {
+     "rel": 0.015774952072513893,
+     "ci95": [
+      -0.05799501439138936,
+      0.10258241515215462
+     ],
+     "p_holm": 0.835916408359164,
+     "resolved": false,
+     "won": null,
+     "crax_wu_rel": 0.021221631674618324,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.running_bond.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": 0.5774275189327345,
+     "ci95": [
+      0.5433452343003239,
+      0.6112137104507904
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 48,
+     "crax_wu_rel": 1.0897511850427333,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      1.344056627543933,
+      1.8899565945652286
+     ]
+    }
+   },
+   "squashed honeycomb": {
+    "mean": {
+     "rel": -0.02611172335206613,
+     "ci95": [
+      -0.11270880728939305,
+      0.0721952544572006
+     ],
+     "p_holm": 0.5911408859114089,
+     "resolved": false,
+     "won": 21,
+     "crax_wu_rel": -0.017492237978651848,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.squashed_honeycomb.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.4513085826753708,
+      2.292577948619013
+     ]
+    },
+    "cvar50": {
+     "rel": 0.03883967750869988,
+     "ci95": [
+      -0.053132198478574345,
+      0.13645827398712532
+     ],
+     "p_holm": 0.835916408359164,
+     "resolved": false,
+     "won": null,
+     "crax_wu_rel": 0.04441003231002538,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.squashed_honeycomb.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": -0.032861235313778825,
+     "ci95": [
+      -0.05319256073606396,
+      -0.0118123337491981
+     ],
+     "p_holm": 0.014398560143985602,
+     "resolved": true,
+     "won": 14,
+     "crax_wu_rel": 0.28125023517481806,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      0.8176884585802335,
+      1.224586850955744
+     ]
+    }
+   },
+   "regular hexagon": {
+    "mean": {
+     "rel": 0.10831755223936557,
+     "ci95": [
+      0.031558621875968064,
+      0.19284421772434626
+     ],
+     "p_holm": 0.034396560343965606,
+     "resolved": true,
+     "won": null,
+     "crax_wu_rel": 0.11812681595029861,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.regular_hexagon.vs_anchor.mean"
+    },
+    "cvar50": {
+     "rel": 0.08146575772709808,
+     "ci95": [
+      -0.008692788654746493,
+      0.18004119725141327
+     ],
+     "p_holm": 0.26037396260373963,
+     "resolved": false,
+     "won": null,
+     "crax_wu_rel": 0.0872646775281507,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.regular_hexagon.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": 0.03742125586696177,
+     "ci95": [
+      0.002579521132446283,
+      0.07266139982987632
+     ],
+     "p_holm": 0.053594640535946404,
+     "resolved": false,
+     "won": null,
+     "crax_wu_rel": 0.3743593748784795,
+     "source": "computed_here: cert_l025_stats.unpaired on peak_load / volume"
+    }
+   },
+   "Voronoi": {
+    "mean": {
+     "rel": 0.8874068898080409,
+     "ci95": [
+      0.6722567097324124,
+      1.1433791936045588
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 45,
+     "crax_wu_rel": 0.9041115534439734,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.voronoi_foam.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.8808529000738033,
+      4.093548704826223
+     ]
+    },
+    "cvar50": {
+     "rel": 1.407942070476774,
+     "ci95": [
+      1.1978372616696165,
+      1.6051512157247856
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": null,
+     "crax_wu_rel": 1.4208536794227866,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.voronoi_foam.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": 0.31474965292892754,
+     "ci95": [
+      0.263984936873283,
+      0.3675164193551342
+     ],
+     "p_holm": 0.0006999300069993001,
+     "resolved": true,
+     "won": 47,
+     "crax_wu_rel": 0.741759676604139,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      0.9494887019018433,
+      1.6689406188723084
+     ]
+    }
+   },
+   "CRAX-WU": {
+    "mean": {
+     "rel": -0.008772943794032817,
+     "ci95": [
+      -0.07906711493147654,
+      0.06834232797699373
+     ],
+     "p_unadjusted": 0.8244175582441756,
+     "resolved": false,
+     "won": 23,
+     "crax_wu_rel": null,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.crax_wu.vs_anchor.mean",
+     "per_realization_ratio_range": [
+      0.6177741801679348,
+      1.5624830539489074
+     ]
+    },
+    "cvar50": {
+     "rel": -0.005333494153637264,
+     "ci95": [
+      -0.09484824591150172,
+      0.09054459741183606
+     ],
+     "p_unadjusted": 0.9148085191480851,
+     "resolved": false,
+     "won": null,
+     "crax_wu_rel": null,
+     "source": "data/certification/statistics_anchor_crax_wu_lv.json refs.crax_wu.vs_anchor.cvar50"
+    },
+    "peak": {
+     "rel": -0.2451601270892555,
+     "ci95": [
+      -0.2590005296606817,
+      -0.231257844773379
+     ],
+     "p_unadjusted": 9.999000099990002e-05,
+     "resolved": true,
+     "won": 0,
+     "crax_wu_rel": null,
+     "source": "computed_here: cert_l025_stats.paired on peak_load / volume",
+     "per_realization_ratio_range": [
+      0.641663239832022,
+      0.8604776852746542
+     ]
+    }
+   }
+  },
+  "peak_holm_family": "the 7 references (CRAX-WU row unadjusted), as for work",
+  "crosscheck_tab_cert_wulv": "all 24 relative values and 7 won counts equal certification_draft.tex tab:cert_wulv"
+ },
+ "c": {
+  "uniaxial": {
+   "CRAX-WU": {
+    "mean_specific_work": 0.0007999152439990424,
+    "ci95_work": [
+     0.0007557443291087872,
+     0.000843791534761011
+    ],
+    "mean_specific_peak_stress": 0.15779854823789852,
+    "ci95_peak": [
+     0.1533878551841551,
+     0.16221849207150452
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0007999152439990424,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "CRAX-WU-LV": {
+    "mean_specific_work": 0.0007928976325234487,
+    "ci95_work": [
+     0.0007492235035891414,
+     0.0008359755342891007
+    ],
+    "mean_specific_peak_stress": 0.1191126360973953,
+    "ci95_peak": [
+     0.11575687564122937,
+     0.12239965583329625
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0007928976325234487,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "SIMP-KU": {
+    "mean_specific_work": 0.0007222433015627905,
+    "ci95_work": [
+     0.0006599964382190906,
+     0.0007880859289787481
+    ],
+    "mean_specific_peak_stress": 0.24059203944331986,
+    "ci95_peak": [
+     0.2318837306812171,
+     0.24976469184374345
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0007222433015627905,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "SIMP-KU-LV": {
+    "mean_specific_work": 0.000629838973252527,
+    "ci95_work": [
+     0.0006008767723164353,
+     0.0006634980183667494
+    ],
+    "mean_specific_peak_stress": 0.22938105138058243,
+    "ci95_peak": [
+     0.222221526323321,
+     0.23696079898934685
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.000629838973252527,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "SIMP-K\u03a9": {
+    "mean_specific_work": 0.0005532794128308188,
+    "ci95_work": [
+     0.0005095954922288628,
+     0.0005996792474825861
+    ],
+    "mean_specific_peak_stress": 0.12237737838672731,
+    "ci95_peak": [
+     0.11876062898170431,
+     0.12602321362708974
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0005532794128308188,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "running bond": {
+    "mean_specific_work": 0.0007497430316816834,
+    "ci95_work": [
+     0.0007131641330435106,
+     0.0007854983272792651
+    ],
+    "mean_specific_peak_stress": 0.07551068728532469,
+    "ci95_peak": [
+     0.07335983176915435,
+     0.07783521410984023
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0007497430316816834,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "squashed honeycomb": {
+    "mean_specific_work": 0.0008141566661553374,
+    "ci95_work": [
+     0.0007560478826409475,
+     0.0008736963312279857
+    ],
+    "mean_specific_peak_stress": 0.12315981992102265,
+    "ci95_peak": [
+     0.11942208756087719,
+     0.12687384671051127
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0008141566661553374,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "regular hexagon": {
+    "mean_specific_work": 0.0007154065465456104,
+    "ci95_work": [
+     0.0006819703698358561,
+     0.0007482774866855398
+    ],
+    "mean_specific_peak_stress": 0.11481607439964603,
+    "ci95_peak": [
+     0.11274933814154285,
+     0.11685226497749918
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.0007154065465456104,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   },
+   "Voronoi foam": {
+    "mean_specific_work": 0.00042009893934640165,
+    "ci95_work": [
+     0.0003668857693724126,
+     0.00047565500135208697
+    ],
+    "mean_specific_peak_stress": 0.09059719911851101,
+    "ci95_peak": [
+     0.08674374976005023,
+     0.09439242910463075
+    ],
+    "n": 48,
+    "json_mean_specific_work": 0.00042009893934640165,
+    "source": "means = JSON (asserted); CIs computed_here (percentile bootstrap of the mean, 10,000)"
+   }
+  },
+  "rose": {
+   "SIMP-KU-LV": {
+    "weakest_direction_work": 2.8292839887616014e-10,
+    "weakest_direction_work_deg": 90,
+    "weakest_direction_peak_stress": 2.829284140516843e-08,
+    "weakest_direction_peak_deg": 90,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0004710248911587128,
+    "ci95_work_12dir": [
+     0.000442128857785704,
+     0.0005036626726329373
+    ],
+    "mean_specific_peak_stress_12dir": 0.11121375067153864,
+    "ci95_peak_12dir": [
+     0.1046338137754534,
+     0.11902446802465809
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "CRAX-W\u03a9": {
+    "weakest_direction_work": 0.0006643090194692404,
+    "weakest_direction_work_deg": 90,
+    "weakest_direction_peak_stress": 0.10639802896815768,
+    "weakest_direction_peak_deg": 120,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0007966672931238487,
+    "ci95_work_12dir": [
+     0.0007549715342540737,
+     0.0008357896865291081
+    ],
+    "mean_specific_peak_stress_12dir": 0.11074813625698997,
+    "ci95_peak_12dir": [
+     0.10566611510618612,
+     0.11619041501879407
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "CRAX-WU": {
+    "weakest_direction_work": 0.00029950618859277015,
+    "weakest_direction_work_deg": 90,
+    "weakest_direction_peak_stress": 0.05016477362738006,
+    "weakest_direction_peak_deg": 90,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0007050604105790535,
+    "ci95_work_12dir": [
+     0.000670430131512324,
+     0.0007467500416134439
+    ],
+    "mean_specific_peak_stress_12dir": 0.10171364140360212,
+    "ci95_peak_12dir": [
+     0.0971185482117223,
+     0.10676149667521495
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "CRAX-WU-LV": {
+    "weakest_direction_work": 0.00030100091996279366,
+    "weakest_direction_work_deg": 90,
+    "weakest_direction_peak_stress": 0.02228586421026412,
+    "weakest_direction_peak_deg": 75,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.000616078117409923,
+    "ci95_work_12dir": [
+     0.0005804218808317509,
+     0.000657126860314694
+    ],
+    "mean_specific_peak_stress_12dir": 0.07093859474645704,
+    "ci95_peak_12dir": [
+     0.06757049062064481,
+     0.07480836418151425
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "SIMP-KU": {
+    "weakest_direction_work": 2.485508857560986e-10,
+    "weakest_direction_work_deg": 90,
+    "weakest_direction_peak_stress": 2.4855073906632396e-08,
+    "weakest_direction_peak_deg": 90,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0005222248740556868,
+    "ci95_work_12dir": [
+     0.00045627101639627557,
+     0.0005917852955550821
+    ],
+    "mean_specific_peak_stress_12dir": 0.11597717510528018,
+    "ci95_peak_12dir": [
+     0.1091273985091929,
+     0.12456598822681676
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "SIMP-K\u03a9": {
+    "weakest_direction_work": 0.0005446463995726258,
+    "weakest_direction_work_deg": 165,
+    "weakest_direction_peak_stress": 0.1080148861052853,
+    "weakest_direction_peak_deg": 105,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0007145776249138763,
+    "ci95_work_12dir": [
+     0.0006768815576079125,
+     0.0007536647693938832
+    ],
+    "mean_specific_peak_stress_12dir": 0.11921161120919115,
+    "ci95_peak_12dir": [
+     0.11095551616890723,
+     0.12753310922487665
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "running bond": {
+    "weakest_direction_work": 0.0006457659666008147,
+    "weakest_direction_work_deg": 120,
+    "weakest_direction_peak_stress": 0.05396298330182327,
+    "weakest_direction_peak_deg": 150,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0007258091799144563,
+    "ci95_work_12dir": [
+     0.0006872913658964601,
+     0.0007673126630577058
+    ],
+    "mean_specific_peak_stress_12dir": 0.10517292002028096,
+    "ci95_peak_12dir": [
+     0.09956510083663038,
+     0.1112182847365415
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "squashed honeycomb": {
+    "weakest_direction_work": 0.000584733185758722,
+    "weakest_direction_work_deg": 105,
+    "weakest_direction_peak_stress": 0.11345257037164724,
+    "weakest_direction_peak_deg": 90,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0008224244756792506,
+    "ci95_work_12dir": [
+     0.0007763712638070182,
+     0.0008684339264379024
+    ],
+    "mean_specific_peak_stress_12dir": 0.11886428914676635,
+    "ci95_peak_12dir": [
+     0.112117292939854,
+     0.125867752998764
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "regular hexagon": {
+    "weakest_direction_work": 0.0004916318815729473,
+    "weakest_direction_work_deg": 90,
+    "weakest_direction_peak_stress": 0.11144626408805412,
+    "weakest_direction_peak_deg": 60,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0007118476487896049,
+    "ci95_work_12dir": [
+     0.000675962019023392,
+     0.0007474760619902656
+    ],
+    "mean_specific_peak_stress_12dir": 0.11629704924084928,
+    "ci95_peak_12dir": [
+     0.11114664701405418,
+     0.12127386834108582
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   },
+   "Voronoi foam": {
+    "weakest_direction_work": 0.0004204599411946103,
+    "weakest_direction_work_deg": 0,
+    "weakest_direction_peak_stress": 0.06659420857949404,
+    "weakest_direction_peak_deg": 135,
+    "n_realizations_per_direction": 16,
+    "mean_specific_work_12dir": 0.0005758875938204011,
+    "ci95_work_12dir": [
+     0.0005428656282764713,
+     0.0006098055923889051
+    ],
+    "mean_specific_peak_stress_12dir": 0.07889122551619825,
+    "ci95_peak_12dir": [
+     0.07372719250311356,
+     0.08385439892438741
+    ],
+    "plotted": "weakest-direction work and peak (no CI); the 12-direction means are recorded, not drawn",
+    "source": "weakest-direction work and its direction = rose_l025_stats.json (asserted); peak = minimum of the 12 direction-mean specific peak stresses, computed_here (rose_l025_stats.load / volume); 12-direction mean CIs computed_here (realizations resampled jointly)"
+   }
+  }
+ },
+ "caveats": [
+  "SIMP-KU-LV raster: the local copy (designs/simp_ku_lv, solid fraction 0.3528 = the certification volume) has IoU 0.989 with the raster certified at l = 0.025 on the cluster (); the notebook (2026-10-08 20:15) records that re-projection as rho 0.3528 -> 0.3504. If 0.3504 is the certified binary fraction, the CRAX advantages over SIMP-KU-LV are ~0.7 percentage points too high (all numbers here use 0.3528, as the JSONs do).",
+  "SIMP-KU-LV colour (muted teal #3f7f73, as in Fig. 4) is a proposal; DCOL has no entry for it.",
+  "Peak-stress CIs and Holm p (b) and all design-mean CIs (c) are computed here with the certification's estimators; they are not in tab:validation (which gives peak point estimates and won counts only).",
+  "Weakest-direction points (c, right) have no CI (as in the certification). The weakest-direction peak stress is the minimum of the 12 direction-mean peaks and can sit at a different direction from the weakest work."
+ ],
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ],
+  "crax_wu": [
+   "v7b_bin_support"
+  ],
+  "crax_wu_lv": [
+   "v6c_bin_support"
+  ],
+  "regular_hexagon": [
+   "hex_binsup",
+   "hex_binsup_l025"
+  ],
+  "running_bond": [
+   "rb_binsup",
+   "rb_binsup_l025"
+  ],
+  "simp_komega": [
+   "isostiff_binsup_l025"
+  ],
+  "simp_ku": [
+   "slab_nolv_binsup",
+   "slab_nolv_binsup_l025"
+  ],
+  "simp_ku_lv": [
+   "slab_lv_binsup_l025"
+  ],
+  "squashed_honeycomb": [
+   "hc_binsup",
+   "hc_binsup_l025"
+  ],
+  "voronoi_foam": [
+   "voronoi_binsup",
+   "voronoi_binsup_l025"
+  ]
+ }
+}

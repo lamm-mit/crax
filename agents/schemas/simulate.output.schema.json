@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/simulate.output.schema.json",
+  "title": "crax simulate: output",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "required": [
+    "design",
+    "realizations",
+    "summary"
+  ],
+  "properties": {
+    "design": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "solid_fraction": {
+          "type": "number"
+        },
+        "specific_divisor": {
+          "type": "number",
+          "description": "Divisor of specific values (the paper's SI Table S3 solid fraction)."
+        },
+        "native_shape": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "description": "[nelx, nely]"
+        },
+        "evaluated_shape": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "cell_area": {
+          "type": "number"
+        }
+      }
+    },
+    "stiffness": {
+      "type": "object"
+    },
+    "realizations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "seed",
+          "sample",
+          "work",
+          "peak_stress"
+        ],
+        "properties": {
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sample": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "direction_deg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "work": {
+            "type": "number",
+            "description": "Absorbed work to e_max per unit cell area (trapezoid of |R| over strain) [S]."
+          },
+          "specific_work": {
+            "type": "number",
+            "description": "work / specific divisor (solid fraction) [S]."
+          },
+          "peak_stress": {
+            "type": "number",
+            "description": "max |R| per unit cell area [S]."
+          },
+          "specific_peak_stress": {
+            "type": "number",
+            "description": "peak_stress / specific divisor [S]."
+          },
+          "strain_at_peak": {
+            "type": "number",
+            "description": "Applied strain at the peak."
+          },
+          "damage_onset_strain": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "First step with maximum nodal damage > 0.5; null if none."
+          },
+          "final_max_damage": {
+            "type": "number",
+            "description": "Maximum nodal damage at the end."
+          },
+          "history": {
+            "type": "object",
+            "properties": {
+              "strain": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "stress": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Homogenized normal stress along the load, R / cell area [S]."
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "work": {
+          "$ref": "common.schema.json#/$defs/summary_stat"
+        },
+        "specific_work": {
+          "$ref": "common.schema.json#/$defs/summary_stat"
+        },
+        "peak_stress": {
+          "$ref": "common.schema.json#/$defs/summary_stat"
+        },
+        "specific_peak_stress": {
+          "$ref": "common.schema.json#/$defs/summary_stat"
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object"
+    }
+  }
+}

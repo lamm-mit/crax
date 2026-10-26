@@ -1,0 +1,65 @@
+{
+ "note": "Reconstructed, not original: the sample -> structure key obtained by re-running the shuffle of prepare_images_original.py (random.Random(20260826) on the sorted labels). The original key file was lost with the temporary folder. The reconstruction agrees with the owners of the phrases in the stored result of the joint-space run (joint_space_original.json) for all 12 structures. label = internal label used by the script; id = public identifier.",
+ "key": {
+  "sample_01": {
+   "label": "hierarchical",
+   "name_in_script": "hierarchical",
+   "id": "hierarchical"
+  },
+  "sample_02": {
+   "label": "rb_binsup",
+   "name_in_script": "running-bond",
+   "id": "running_bond"
+  },
+  "sample_03": {
+   "label": "v7b_bin_support",
+   "name_in_script": "CRAX-WU",
+   "id": "crax_wu"
+  },
+  "sample_04": {
+   "label": "isostiff_binsup",
+   "name_in_script": "SIMP-KΩ",
+   "id": "simp_komega"
+  },
+  "sample_05": {
+   "label": "voronoi_binsup",
+   "name_in_script": "voronoi",
+   "id": "voronoi_foam"
+  },
+  "sample_06": {
+   "label": "hex_binsup",
+   "name_in_script": "regular hexagon",
+   "id": "regular_hexagon"
+  },
+  "sample_07": {
+   "label": "mload2b_bin_support",
+   "name_in_script": "CRAX-WΩ",
+   "id": "crax_womega"
+  },
+  "sample_08": {
+   "label": "hc_binsup",
+   "name_in_script": "squashed honeycomb",
+   "id": "squashed_honeycomb"
+  },
+  "sample_09": {
+   "label": "glass_sponge",
+   "name_in_script": "glass sponge",
+   "id": "glass_sponge"
+  },
+  "sample_10": {
+   "label": "v6c_bin_support",
+   "name_in_script": "CRAX-WU-LV",
+   "id": "crax_wu_lv"
+  },
+  "sample_11": {
+   "label": "triangulated",
+   "name_in_script": "triangulated",
+   "id": "triangulated"
+  },
+  "sample_12": {
+   "label": "slab_nolv_binsup",
+   "name_in_script": "SIMP-KU",
+   "id": "simp_ku"
+  }
+ }
+}

@@ -1,0 +1,455 @@
+{
+ "vnotch_bending": {
+  "problems": [
+   "vnotch_bending"
+  ],
+  "designs": {
+   "vnotch_bending/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "vnotch_bending/warm_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "vnotch_bending/warm_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "vnotch_bending/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "vnotch_bending/uniform_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "bending_warm": {
+  "problems": [
+   "unnotched_bending"
+  ],
+  "designs": {
+   "unnotched_bending/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "unnotched_bending/warm_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "unnotched_bending/warm_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "bending_uniform": {
+  "problems": [
+   "slot_notch_bending",
+   "unnotched_bending"
+  ],
+  "designs": {
+   "unnotched_bending/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "slot_notch_bending/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "unnotched_bending/uniform_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "slot_notch_bending/uniform_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "sent_shear": {
+  "problems": [
+   "sent_shear"
+  ],
+  "designs": {
+   "sent_shear/stiffness_twin": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.02
+   },
+   "sent_shear/warm_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.02
+   },
+   "sent_shear/warm_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.02
+   },
+   "sent_shear/uniform_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.02
+   },
+   "sent_shear/uniform_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.02
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "cantilever_work_warm": {
+  "problems": [
+   "cantilever_bottom_corner",
+   "cantilever_mid_height"
+  ],
+  "designs": {
+   "cantilever_mid_height/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_mid_height/warm_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_bottom_corner/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_bottom_corner/warm_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "cantilever_work_uniform": {
+  "problems": [
+   "cantilever_bottom_corner",
+   "cantilever_mid_height",
+   "cantilever_top_corner"
+  ],
+  "designs": {
+   "cantilever_top_corner/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_mid_height/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_bottom_corner/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "cantilever_peak": {
+  "problems": [
+   "cantilever_bottom_corner"
+  ],
+  "designs": {
+   "cantilever_bottom_corner/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_bottom_corner/warm_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "cantilever_bottom_corner/uniform_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "precracked_cantilever_work": {
+  "problems": [
+   "precracked_cantilever"
+  ],
+  "designs": {
+   "precracked_cantilever/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "precracked_cantilever/warm_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "precracked_cantilever/uniform_work": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "precracked_cantilever_peak": {
+  "problems": [
+   "precracked_cantilever"
+  ],
+  "designs": {
+   "precracked_cantilever/stiffness_twin": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "precracked_cantilever/warm_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   },
+   "precracked_cantilever/uniform_peak": {
+    "mesh": [
+     128,
+     64
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "l_bracket_work": {
+  "problems": [
+   "l_bracket"
+  ],
+  "designs": {
+   "l_bracket/stiffness_twin": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.03
+   },
+   "l_bracket/warm_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.03
+   },
+   "l_bracket/uniform_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.03
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "l_bracket_peak": {
+  "problems": [
+   "l_bracket"
+  ],
+  "designs": {
+   "l_bracket/stiffness_twin": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.03
+   },
+   "l_bracket/warm_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.03
+   },
+   "l_bracket/uniform_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.03
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "sent_mixed_mode_warm": {
+  "problems": [
+   "sent_mixed_mode",
+   "sent_shear"
+  ],
+  "designs": {
+   "sent_shear/stiffness_twin": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_shear/warm_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_shear/warm_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_mixed_mode/stiffness_twin": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_mixed_mode/warm_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_mixed_mode/warm_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ },
+ "sent_mixed_mode_uniform": {
+  "problems": [
+   "sent_mixed_mode",
+   "sent_shear"
+  ],
+  "designs": {
+   "sent_shear/uniform_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_shear/uniform_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_mixed_mode/uniform_work": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   },
+   "sent_mixed_mode/uniform_peak": {
+    "mesh": [
+     96,
+     96
+    ],
+    "max_displacement": 0.006
+   }
+  },
+  "evaluation": "136 steps x 6 sweeps, mesh refined x2, deterministic field + 4 realizations (seed 424242)"
+ }
+}

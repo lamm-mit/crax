@@ -1,0 +1,27 @@
+{
+  "command": "simulate",
+  "design": {
+    "name": "crax_wu"
+  },
+  "model": {
+    "phase_field_length": 0.025
+  },
+  "realizations": {
+    "set": "deterministic"
+  },
+  "protocol": {
+    "name": "custom",
+    "refinement": 1,
+    "beta": 1024,
+    "max_strain": 0.02,
+    "load_steps": 6,
+    "staggered_sweeps": 1
+  },
+  "loading": {
+    "type": "uniaxial_strain",
+    "direction_deg": 0
+  },
+  "output": {
+    "history": true
+  }
+}

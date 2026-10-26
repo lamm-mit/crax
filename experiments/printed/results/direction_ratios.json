@@ -1,0 +1,786 @@
+{
+ "weakest_directions": {
+  "spec_sigma": {
+   "squashed_honeycomb": {
+    "numerator": {
+     "design": "crax_womega",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 60,
+     "load_direction": 150
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 11.918245,
+    "mean_denominator": 10.344907,
+    "raw": 1.152088,
+    "ci95": [
+     0.994321,
+     1.334888
+    ],
+    "p_raw": 0.059138,
+    "day_adjusted": 1.187808,
+    "ci95_adj": [
+     1.024133,
+     1.377641
+    ],
+    "p_adj": 0.023889,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "regular_hexagon": {
+    "numerator": {
+     "design": "crax_womega",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "regular_hexagon",
+     "raster_angle": 30,
+     "load_direction": 120
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 11.918245,
+    "mean_denominator": 11.233426,
+    "raw": 1.060963,
+    "ci95": [
+     0.915674,
+     1.229304
+    ],
+    "p_raw": 0.422598,
+    "day_adjusted": 1.021081,
+    "ci95_adj": [
+     0.88038,
+     1.184269
+    ],
+    "p_adj": 0.778166,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   }
+  },
+  "spec_W": {
+   "squashed_honeycomb": {
+    "numerator": {
+     "design": "crax_womega",
+     "raster_angle": 105,
+     "load_direction": 15
+    },
+    "denominator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 60,
+     "load_direction": 150
+    },
+    "n_numerator": 2,
+    "n_denominator": 3,
+    "mean_numerator": 201.563485,
+    "mean_denominator": 137.93547,
+    "raw": 1.461288,
+    "ci95": [
+     0.970938,
+     2.19928
+    ],
+    "p_raw": 0.06815,
+    "day_adjusted": 1.470849,
+    "ci95_adj": [
+     0.972406,
+     2.224786
+    ],
+    "p_adj": 0.066866,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "regular_hexagon": {
+    "numerator": {
+     "design": "crax_womega",
+     "raster_angle": 105,
+     "load_direction": 15
+    },
+    "denominator": {
+     "design": "regular_hexagon",
+     "raster_angle": 30,
+     "load_direction": 120
+    },
+    "n_numerator": 2,
+    "n_denominator": 3,
+    "mean_numerator": 201.563485,
+    "mean_denominator": 152.266043,
+    "raw": 1.323759,
+    "ci95": [
+     0.879557,
+     1.992294
+    ],
+    "p_raw": 0.173737,
+    "day_adjusted": 1.336341,
+    "ci95_adj": [
+     0.887421,
+     2.012357
+    ],
+    "p_adj": 0.160531,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   }
+  },
+  "holm_raw": {
+   "work_two_contrasts": {
+    "squashed_honeycomb": 0.1363,
+    "regular_hexagon": 0.173737
+   },
+   "all_four_contrasts": {
+    "spec_sigma|squashed_honeycomb": 0.236552,
+    "spec_sigma|regular_hexagon": 0.422598,
+    "spec_W|squashed_honeycomb": 0.236552,
+    "spec_W|regular_hexagon": 0.347474
+   }
+  },
+  "holm_day_adjusted": {
+   "work_two_contrasts": {
+    "squashed_honeycomb": 0.133731,
+    "regular_hexagon": 0.160531
+   },
+   "all_four_contrasts": {
+    "spec_sigma|squashed_honeycomb": 0.095558,
+    "spec_sigma|regular_hexagon": 0.778166,
+    "spec_W|squashed_honeycomb": 0.200597,
+    "spec_W|regular_hexagon": 0.321061
+   }
+  }
+ },
+ "single_direction_over_crax_wu": {
+  "spec_sigma": {
+   "running_bond_phi90": {
+    "numerator": {
+     "design": "running_bond",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 3,
+    "mean_numerator": 24.741934,
+    "mean_denominator": 22.435728,
+    "raw": 1.102792,
+    "ci95": [
+     0.935373,
+     1.300176
+    ],
+    "p_raw": 0.237626,
+    "day_adjusted": 1.122776,
+    "ci95_adj": [
+     0.952112,
+     1.324032
+    ],
+    "p_adj": 0.164056,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "squashed_honeycomb_phi0": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 17.608602,
+    "mean_denominator": 22.435728,
+    "raw": 0.784846,
+    "ci95": [
+     0.677369,
+     0.909377
+    ],
+    "p_raw": 0.001826,
+    "day_adjusted": 0.782816,
+    "ci95_adj": [
+     0.675617,
+     0.907025
+    ],
+    "p_adj": 0.001649,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "squashed_honeycomb_phi90": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 12.471204,
+    "mean_denominator": 22.435728,
+    "raw": 0.555864,
+    "ci95": [
+     0.479743,
+     0.644062
+    ],
+    "p_raw": 0.0,
+    "day_adjusted": 0.532768,
+    "ci95_adj": [
+     0.459354,
+     0.617914
+    ],
+    "p_adj": 0.0,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "crax_mwomega_phi0": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 3,
+    "mean_numerator": 17.887313,
+    "mean_denominator": 22.435728,
+    "raw": 0.797269,
+    "ci95": [
+     0.676233,
+     0.939969
+    ],
+    "p_raw": 0.008088,
+    "day_adjusted": 0.763951,
+    "ci95_adj": [
+     0.647398,
+     0.901487
+    ],
+    "p_adj": 0.002032,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "crax_mwomega_phi90": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 15.653841,
+    "mean_denominator": 22.435728,
+    "raw": 0.697719,
+    "ci95": [
+     0.602173,
+     0.808425
+    ],
+    "p_raw": 1.2e-05,
+    "day_adjusted": 0.693494,
+    "ci95_adj": [
+     0.598526,
+     0.80353
+    ],
+    "p_adj": 9e-06,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   }
+  },
+  "spec_W": {
+   "running_bond_phi90": {
+    "numerator": {
+     "design": "running_bond",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 2,
+    "mean_numerator": 381.662328,
+    "mean_denominator": 450.320286,
+    "raw": 0.847535,
+    "ci95": [
+     0.541586,
+     1.326319
+    ],
+    "p_raw": 0.460562,
+    "day_adjusted": 0.833163,
+    "ci95_adj": [
+     0.532402,
+     1.303828
+    ],
+    "p_adj": 0.415836,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "squashed_honeycomb_phi0": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 2,
+    "mean_numerator": 368.643145,
+    "mean_denominator": 450.320286,
+    "raw": 0.818624,
+    "ci95": [
+     0.543926,
+     1.232053
+    ],
+    "p_raw": 0.329231,
+    "day_adjusted": 0.820047,
+    "ci95_adj": [
+     0.544567,
+     1.234884
+    ],
+    "p_adj": 0.334053,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "squashed_honeycomb_phi90": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 2,
+    "mean_numerator": 240.362268,
+    "mean_denominator": 450.320286,
+    "raw": 0.533758,
+    "ci95": [
+     0.35465,
+     0.803321
+    ],
+    "p_raw": 0.003417,
+    "day_adjusted": 0.512359,
+    "ci95_adj": [
+     0.33873,
+     0.774987
+    ],
+    "p_adj": 0.002173,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "crax_mwomega_phi0": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 2,
+    "mean_numerator": 316.210189,
+    "mean_denominator": 450.320286,
+    "raw": 0.70219,
+    "ci95": [
+     0.448708,
+     1.098866
+    ],
+    "p_raw": 0.11875,
+    "day_adjusted": 0.660154,
+    "ci95_adj": [
+     0.419921,
+     1.037825
+    ],
+    "p_adj": 0.07104,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "crax_mwomega_phi90": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 2,
+    "mean_numerator": 273.038928,
+    "mean_denominator": 450.320286,
+    "raw": 0.606322,
+    "ci95": [
+     0.402864,
+     0.912531
+    ],
+    "p_raw": 0.017606,
+    "day_adjusted": 0.608562,
+    "ci95_adj": [
+     0.404126,
+     0.916415
+    ],
+    "p_adj": 0.018555,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   }
+  },
+  "sigma_MPa": {
+   "running_bond_phi90": {
+    "numerator": {
+     "design": "running_bond",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 3,
+    "mean_numerator": 11.366587,
+    "mean_denominator": 9.401438,
+    "raw": 1.209026,
+    "ci95": [
+     1.02548,
+     1.425425
+    ],
+    "p_raw": 0.024824,
+    "day_adjusted": 1.230936,
+    "ci95_adj": [
+     1.043831,
+     1.451579
+    ],
+    "p_adj": 0.014676,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "squashed_honeycomb_phi0": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 7.307142,
+    "mean_denominator": 9.401438,
+    "raw": 0.777237,
+    "ci95": [
+     0.670801,
+     0.90056
+    ],
+    "p_raw": 0.001242,
+    "day_adjusted": 0.775226,
+    "ci95_adj": [
+     0.669066,
+     0.89823
+    ],
+    "p_adj": 0.001119,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "squashed_honeycomb_phi90": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 5.221596,
+    "mean_denominator": 9.401438,
+    "raw": 0.555404,
+    "ci95": [
+     0.479347,
+     0.643529
+    ],
+    "p_raw": 0.0,
+    "day_adjusted": 0.532327,
+    "ci95_adj": [
+     0.458974,
+     0.617403
+    ],
+    "p_adj": 0.0,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "crax_mwomega_phi0": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 3,
+    "mean_numerator": 7.585466,
+    "mean_denominator": 9.401438,
+    "raw": 0.806841,
+    "ci95": [
+     0.684352,
+     0.951254
+    ],
+    "p_raw": 0.011783,
+    "day_adjusted": 0.773123,
+    "ci95_adj": [
+     0.65517,
+     0.91231
+    ],
+    "p_adj": 0.003061,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   },
+   "crax_mwomega_phi90": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 3,
+    "mean_numerator": 6.471833,
+    "mean_denominator": 9.401438,
+    "raw": 0.688388,
+    "ci95": [
+     0.594119,
+     0.797613
+    ],
+    "p_raw": 6e-06,
+    "day_adjusted": 0.684219,
+    "ci95_adj": [
+     0.590521,
+     0.792783
+    ],
+    "p_adj": 5e-06,
+    "df": 45,
+    "model_s": 0.089554,
+    "model_n": 71
+   }
+  },
+  "W_fail_mJ": {
+   "running_bond_phi90": {
+    "numerator": {
+     "design": "running_bond",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 2,
+    "mean_numerator": 364.702805,
+    "mean_denominator": 392.499385,
+    "raw": 0.929181,
+    "ci95": [
+     0.593758,
+     1.454087
+    ],
+    "p_raw": 0.742549,
+    "day_adjusted": 0.913424,
+    "ci95_adj": [
+     0.58369,
+     1.42943
+    ],
+    "p_adj": 0.685599,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "squashed_honeycomb_phi0": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 2,
+    "mean_numerator": 318.19413,
+    "mean_denominator": 392.499385,
+    "raw": 0.810687,
+    "ci95": [
+     0.538652,
+     1.220107
+    ],
+    "p_raw": 0.306491,
+    "day_adjusted": 0.812096,
+    "ci95_adj": [
+     0.539286,
+     1.222911
+    ],
+    "p_adj": 0.311117,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "squashed_honeycomb_phi90": {
+    "numerator": {
+     "design": "squashed_honeycomb",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 2,
+    "mean_numerator": 209.326613,
+    "mean_denominator": 392.499385,
+    "raw": 0.533317,
+    "ci95": [
+     0.354357,
+     0.802657
+    ],
+    "p_raw": 0.003379,
+    "day_adjusted": 0.511935,
+    "ci95_adj": [
+     0.33845,
+     0.774346
+    ],
+    "p_adj": 0.002148,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "crax_mwomega_phi0": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 2,
+    "n_denominator": 2,
+    "mean_numerator": 278.9179,
+    "mean_denominator": 392.499385,
+    "raw": 0.71062,
+    "ci95": [
+     0.454095,
+     1.112059
+    ],
+    "p_raw": 0.131362,
+    "day_adjusted": 0.66808,
+    "ci95_adj": [
+     0.424962,
+     1.050285
+    ],
+    "p_adj": 0.079232,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   },
+   "crax_mwomega_phi90": {
+    "numerator": {
+     "design": "crax_mwomega",
+     "raster_angle": 0,
+     "load_direction": 90
+    },
+    "denominator": {
+     "design": "crax_wu",
+     "raster_angle": 90,
+     "load_direction": 0
+    },
+    "n_numerator": 3,
+    "n_denominator": 2,
+    "mean_numerator": 234.797923,
+    "mean_denominator": 392.499385,
+    "raw": 0.598212,
+    "ci95": [
+     0.397476,
+     0.900326
+    ],
+    "p_raw": 0.01495,
+    "day_adjusted": 0.600423,
+    "ci95_adj": [
+     0.398721,
+     0.904159
+    ],
+    "p_adj": 0.015772,
+    "df": 44,
+    "model_s": 0.222208,
+    "model_n": 70
+   }
+  }
+ }
+}

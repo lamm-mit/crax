@@ -1,0 +1,56 @@
+{
+ "segments": [
+  {
+   "n": 1,
+   "start": "2026-10-10T15:15:05-04:00",
+   "host": "gpu node",
+   "slurm_job_id": "25365223",
+   "devices": [
+    {
+     "id": 0,
+     "platform": "gpu",
+     "kind": "NVIDIA H100 80GB HBM3"
+    }
+   ],
+   "gpu_model": "NVIDIA H100 80GB HBM3",
+   "jax": "0.6.2",
+   "jaxlib": "0.6.2",
+   "XLA_FLAGS": "",
+   "cli": {
+    "stop_after_evals": null,
+    "stop_after_iters": null,
+    "selftest": null,
+    "resume": null
+   },
+   "blind_code_md5": {
+    "inverse_blind/blind_id.py": "4e1f10729436cd69c2b3deadb9faec35"
+   }
+  },
+  {
+   "n": 2,
+   "start": "2026-10-11T07:00:16-04:00",
+   "host": "gpu node",
+   "slurm_job_id": "25365223",
+   "devices": [
+    {
+     "id": 0,
+     "platform": "gpu",
+     "kind": "NVIDIA H100 80GB HBM3"
+    }
+   ],
+   "gpu_model": "NVIDIA H100 80GB HBM3",
+   "jax": "0.6.2",
+   "jaxlib": "0.6.2",
+   "XLA_FLAGS": "",
+   "cli": {
+    "stop_after_evals": null,
+    "stop_after_iters": null,
+    "selftest": null,
+    "resume": null
+   },
+   "blind_code_md5": {
+    "inverse_blind/blind_id.py": "4e1f10729436cd69c2b3deadb9faec35"
+   }
+  }
+ ]
+}

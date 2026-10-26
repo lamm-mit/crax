@@ -1,0 +1,223 @@
+{
+ "name": "BLG_OBS",
+ "mode": "observe",
+ "variant": "blind_l2_multiset_v1",
+ "protocol_class": "GS32",
+ "physics_source": "configs/optimization/crax_wu_lv.json",
+ "physics": {
+  "res": 100,
+  "steps": 32,
+  "stagger_iters": 2,
+  "max_strain": 0.03,
+  "macro_strain": "uniaxial_x",
+  "l_frac": 0.025,
+  "rmin": 2.5,
+  "penal_e": 3.0,
+  "penal_gc": 3.0,
+  "penal_strength": 3.0,
+  "e_min_ratio": 1e-09,
+  "strength_min_ratio": 0.02,
+  "damage_kres": 1e-09,
+  "pfczm_softening": "linear",
+  "pfczm_damage_newton_iters": 4,
+  "damage_solve_mode": "projected_adjoint",
+  "damage_gradient_mode": "hard",
+  "damage_ste_tau": 0.001,
+  "soft_history": null,
+  "soft_drive": null,
+  "soft_irreversibility": null,
+  "soft_clip": null,
+  "linear_solve_ad_mode": "implicit",
+  "u_preconditioner": "jacobi",
+  "d_preconditioner": "jacobi",
+  "remat_load_steps": false
+ },
+ "material_reference": {
+  "E": 210.0,
+  "Gc": 0.0008,
+  "ft": 0.32,
+  "nu": 0.3
+ },
+ "truth": {
+  "E": 210.0,
+  "Gc": 0.0008,
+  "ft": 0.32,
+  "cov": 0.25,
+  "ell": 0.15,
+  "rho": 0.75
+ },
+ "kl": {
+  "model": "full",
+  "correlation_length": 0.15,
+  "energy": 0.99,
+  "max_modes": 256,
+  "strength_cov": 0.25,
+  "toughness_cov": 0.25,
+  "cross_correlation": 0.75
+ },
+ "batching": {
+  "fwd_batch": 4
+ },
+ "devices": {
+  "n": 1
+ },
+ "runtime": {
+  "xla_flags": ""
+ },
+ "budget": {
+  "segment_wall_hours": 47.0,
+  "deadline_iso": null,
+  "on_exhaust": "yield"
+ },
+ "prior": null,
+ "notes": "blind multiset observation sets, per-set graded protocols (solid 1x1 GS32, solid 2x2 GS28, WOmega GW46): S1 solid 1x1, S2 solid 2x2 supercell, W1 CRAX-WOmega; 48 observed histories per set + per-set noise bank (pool 2x16, validation 2x16)",
+ "sets": [
+  {
+   "id": "S1",
+   "design": {
+    "label": "solid",
+    "tiles": 1
+   },
+   "weight": 1.0,
+   "observations": {
+    "fields": "fresh_full",
+    "seeds": [
+     424242,
+     424243,
+     424244
+    ],
+    "per_seed": 16,
+    "features": [
+     "log_peak",
+     "log_work",
+     "log_uw50",
+     "log_mean_damage",
+     "log_upeak_soft"
+    ]
+   },
+   "noise_bank": {
+    "path": "data/inverse_identification/blind/observations/S1/curves/noise_bank.npz",
+    "create_if_missing": true,
+    "seeds": [
+     525252,
+     525253,
+     626262,
+     626263
+    ],
+    "per_seed": 16
+   },
+   "protocol_class": "GS32",
+   "physics": {
+    "steps": 32,
+    "stagger_iters": 2,
+    "max_strain": 0.03
+   },
+   "load_schedule": {
+    "type": "two_rate",
+    "knee_strain": 0.0018,
+    "n_fine": 12
+   }
+  },
+  {
+   "id": "S2",
+   "design": {
+    "label": "solid",
+    "tiles": 2
+   },
+   "weight": 1.0,
+   "observations": {
+    "fields": "fresh_full",
+    "seeds": [
+     434242,
+     434243,
+     434244
+    ],
+    "per_seed": 16,
+    "features": [
+     "log_peak",
+     "log_work",
+     "log_uw50",
+     "log_mean_damage",
+     "log_upeak_soft"
+    ]
+   },
+   "noise_bank": {
+    "path": "data/inverse_identification/blind/observations/S2/curves/noise_bank.npz",
+    "create_if_missing": true,
+    "seeds": [
+     535252,
+     535253,
+     636262,
+     636263
+    ],
+    "per_seed": 16
+   },
+   "protocol_class": "GS28",
+   "physics": {
+    "steps": 28,
+    "stagger_iters": 2,
+    "max_strain": 0.02
+   },
+   "load_schedule": {
+    "type": "two_rate",
+    "knee_strain": 0.0018,
+    "n_fine": 12
+   }
+  },
+  {
+   "id": "W1",
+   "design": {
+    "label": "crax_womega",
+    "source_label": "mload2b_bin_support",
+    "npy": "designs/crax_womega/design.npy",
+    "native": 100,
+    "beta": 1024.0,
+    "tiles": 1
+   },
+   "weight": 1.0,
+   "observations": {
+    "fields": "fresh_full",
+    "seeds": [
+     444242,
+     444243,
+     444244
+    ],
+    "per_seed": 16,
+    "features": [
+     "log_peak",
+     "log_work",
+     "log_uw50",
+     "log_mean_damage",
+     "log_upeak_soft"
+    ]
+   },
+   "noise_bank": {
+    "path": "data/inverse_identification/blind/observations/W1/curves/noise_bank.npz",
+    "create_if_missing": true,
+    "seeds": [
+     545252,
+     545253,
+     646262,
+     646263
+    ],
+    "per_seed": 16
+   },
+   "protocol_class": "GW46",
+   "physics": {
+    "steps": 46,
+    "stagger_iters": 2,
+    "max_strain": 0.06
+   },
+   "load_schedule": {
+    "type": "two_rate",
+    "knee_strain": 0.0032,
+    "n_fine": 16
+   }
+  }
+ ],
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ]
+ }
+}

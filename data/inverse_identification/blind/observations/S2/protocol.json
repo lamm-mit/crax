@@ -1,0 +1,138 @@
+{
+ "segments": [
+  {
+   "n": 1,
+   "start": "2026-10-09T06:21:56-04:00",
+   "host": "gpu node",
+   "slurm_job_id": "25365207",
+   "devices": [
+    {
+     "id": 0,
+     "platform": "gpu",
+     "kind": "NVIDIA H100 80GB HBM3"
+    }
+   ],
+   "gpu_model": "NVIDIA H100 80GB HBM3",
+   "jax": "0.6.2",
+   "jaxlib": "0.6.2",
+   "XLA_FLAGS": "",
+   "cli": {
+    "stop_after_evals": null,
+    "stop_after_iters": null,
+    "selftest": null,
+    "resume": null
+   },
+   "blind_code_md5": {
+    "inverse_blind/blind_id.py": "4e1f10729436cd69c2b3deadb9faec35"
+   }
+  }
+ ],
+ "name": "BLG_OBS-S2",
+ "mode": "observe",
+ "level": "L2",
+ "protocol_class": "GS28",
+ "cfg_sha": "a120c72989b11d3a5c612e1793e5d5cb096c52460825df7e7a6c0ae8d11a0a75",
+ "protocol_sha": "9f66dbe2929322a1bd7377a0eb0b67404afdff29e5ab6022e538549ac2333dd2",
+ "protocol": {
+  "macro_strain": "uniaxial_x",
+  "steps": 28,
+  "stagger_iters": 2,
+  "max_strain": 0.02,
+  "res": 100,
+  "l_frac": 0.025,
+  "damage_solve_mode": "projected_adjoint"
+ },
+ "physics_source": "configs/optimization/crax_wu_lv.json",
+ "design": {
+  "label": "solid",
+  "path": null,
+  "npy_md5": null,
+  "beta": null,
+  "filter_rmin_cfg": null,
+  "filter_rmin_used": null
+ },
+ "kl_model": {
+  "model": "full",
+  "correlation_length": 0.15,
+  "energy": 0.99,
+  "max_modes": 256,
+  "strength_cov": 0.25,
+  "toughness_cov": 0.25,
+  "cross_correlation": 0.75
+ },
+ "jax": "0.6.2",
+ "jaxlib": "0.6.2",
+ "devices": [
+  {
+   "id": 0,
+   "platform": "gpu",
+   "kind": "NVIDIA H100 80GB HBM3"
+  }
+ ],
+ "XLA_FLAGS": "",
+ "xla_flags_from_config": "",
+ "material_env_at_start": {},
+ "crax_data_root_env": null,
+ "hostname": "redacted",
+ "slurm_job_id": "25365207",
+ "data_root": "crax-fem-runs",
+ "updated": "2026-10-09T06:25:18-04:00",
+ "problem": {
+  "class": "PeriodicCellTopOpt",
+  "nelx": 200,
+  "nely": 200,
+  "h": 0.01,
+  "l": 0.025,
+  "E0": 210.0,
+  "Gc0": 0.0008,
+  "strength0": 0.32,
+  "nu": 0.3,
+  "Emin": 2.1e-07,
+  "Gcmin": 4e-05,
+  "strength_min": 0.0064,
+  "kres": 1e-09,
+  "penal_E": 3.0,
+  "penal_Gc": 3.0,
+  "penal_strength": 3.0,
+  "damage_solve_mode": "projected_adjoint",
+  "damage_gradient_mode": "hard",
+  "soft_history": false,
+  "soft_drive": false,
+  "soft_irreversibility": false,
+  "soft_clip": false,
+  "linear_solve_ad_mode": "implicit",
+  "remat_load_steps": false,
+  "steps": 28,
+  "stagger_iters": 2,
+  "max_uy": 0.02,
+  "rmin": 2.5,
+  "pfczm_softening": "linear",
+  "pfczm_damage_newton_iters": 4,
+  "damage_ste_tau": 0.001,
+  "u_preconditioner": "jacobi",
+  "d_preconditioner": "jacobi",
+  "macro_strain_spec": "uniaxial_x",
+  "macro_strain_voigt": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "l_ch": 1.640625
+ },
+ "variant": "blind_l2_multiset_v1",
+ "tiles": 2,
+ "field_grid": 200,
+ "noise_bank_sha": "8bb9e13354ce918720d19afa4bb0a0b6633cd041dbd6d6d0e644ee12c03ec719",
+ "blind_code_md5": {
+  "inverse_blind/blind_id.py": "4e1f10729436cd69c2b3deadb9faec35"
+ },
+ "observations": {
+  "obs_sha": "ffae8a2ce039f8bb665ccdc002ec7be20dbd376ee273aec5677bb21604efd7a9",
+  "seeds": [
+   434242,
+   434243,
+   434244
+  ],
+  "per_seed": 16
+ }
+}

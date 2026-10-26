@@ -1,0 +1,341 @@
+{
+ "printed_regime_specific_ratios": {
+  "running_bond_theta90_over_crax_wu_theta0": {
+   "n": 16,
+   "work": {
+    "ratio": 1.007268,
+    "ci95": [
+     0.910972,
+     1.113742
+    ],
+    "sd_log": 0.188574
+   },
+   "peak": {
+    "ratio": 1.119151,
+    "ci95": [
+     1.076606,
+     1.163377
+    ],
+    "sd_log": 0.072733
+   }
+  },
+  "running_bond_theta0_over_crax_wu_theta0": {
+   "n": 16,
+   "work": {
+    "ratio": 0.682995,
+    "ci95": [
+     0.615857,
+     0.757453
+    ],
+    "sd_log": 0.194184
+   },
+   "peak": {
+    "ratio": 0.290431,
+    "ci95": [
+     0.279655,
+     0.301623
+    ],
+    "sd_log": 0.070956
+   }
+  },
+  "squashed_honeycomb_theta0_over_crax_wu_theta0": {
+   "n": 16,
+   "work": {
+    "ratio": 0.900774,
+    "ci95": [
+     0.816218,
+     0.99409
+    ],
+    "sd_log": 0.184988
+   },
+   "peak": {
+    "ratio": 0.760595,
+    "ci95": [
+     0.713454,
+     0.810851
+    ],
+    "sd_log": 0.120074
+   }
+  },
+  "squashed_honeycomb_theta90_over_crax_wu_theta0": {
+   "n": 16,
+   "work": {
+    "ratio": 0.635366,
+    "ci95": [
+     0.576852,
+     0.699815
+    ],
+    "sd_log": 0.181314
+   },
+   "peak": {
+    "ratio": 0.653299,
+    "ci95": [
+     0.618197,
+     0.690394
+    ],
+    "sd_log": 0.103644
+   }
+  }
+ },
+ "finite_dogbone_peak_step": {
+  "per_design_direction": {
+   "squashed_honeycomb_L000": [
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 5,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    }
+   ],
+   "running_bond_L000": [
+    {
+     "step": 10,
+     "n_steps": 160
+    },
+    {
+     "step": 10,
+     "n_steps": 160
+    },
+    {
+     "step": 9,
+     "n_steps": 160
+    },
+    {
+     "step": 10,
+     "n_steps": 160
+    }
+   ],
+   "solid_vertical_L000": [
+    {
+     "step": 14,
+     "n_steps": 160
+    },
+    {
+     "step": 13,
+     "n_steps": 160
+    },
+    {
+     "step": 13,
+     "n_steps": 160
+    },
+    {
+     "step": 13,
+     "n_steps": 160
+    }
+   ],
+   "crax_mwomega_L000": [
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 5,
+     "n_steps": 160
+    }
+   ],
+   "crax_mwomega_L060": [
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 5,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    }
+   ],
+   "crax_mwomega_L090": [
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    }
+   ],
+   "crax_mwomega_L120": [
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 5,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    }
+   ],
+   "crax_womega_L000": [
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    }
+   ],
+   "crax_womega_L030": [
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    }
+   ],
+   "crax_womega_L060": [
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    }
+   ],
+   "crax_womega_L090": [
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    }
+   ],
+   "crax_womega_L120": [
+    {
+     "step": 8,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    }
+   ],
+   "crax_womega_L150": [
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 6,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    }
+   ],
+   "crax_wu_L090": [
+    {
+     "step": 8,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    },
+    {
+     "step": 7,
+     "n_steps": 160
+    }
+   ]
+  },
+  "min": 5,
+  "max": 14,
+  "n_steps": [
+   160
+  ]
+ }
+}

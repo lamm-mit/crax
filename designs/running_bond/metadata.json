@@ -1,0 +1,57 @@
+{
+  "key": "running_bond",
+  "paper_name": "running bond",
+  "kind": "canonical",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)"
+  },
+  "solid_fraction_binary": 0.384,
+  "physical_density_mean": 0.384,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.384,
+    "physical": 0.384
+  },
+  "specific_value_divisor": 0.384,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "parametric distance-to-mortar field of 50 x 25-element bricks (two per row, four rows, alternate rows offset by half a brick), rotated by 90 deg, smoothed by a periodic Gaussian of width 1.2 elements, thresholded to physical volume 0.35, struts >= 2 l wide; binarized by the support rule at beta 64",
+  "config": null,
+  "used_in": "Figs. 2-6; SI",
+  "notes": null,
+  "recorded_label": "rb_binsup",
+  "unbinarized_recorded_label": "running_bond_rot90",
+  "unbinarized_evaluation_beta": 64.0,
+  "checks": [
+    "solid fractions match SI Table S3 (0.384 binary, 0.384 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "84c37680b3a9feccea74476585f71beeeb0f9570e643940cb007e68a243bbd04",
+    "unbinarized_variables.npy": "769b2c3007f284042cf666b9963c5079efdc8ac09f06abe0d8a5187629a901e1"
+  }
+}

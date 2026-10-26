@@ -1,0 +1,502 @@
+{
+ "curves": {
+  "production/crax_womega": [
+   [
+    0.06999999999999999,
+    0.02819955932121862
+   ],
+   [
+    0.04499999999999999,
+    0.028301515658638064
+   ],
+   [
+    0.05499999999999999,
+    0.030807468486117255
+   ],
+   [
+    0.039999999999999994,
+    0.027247420073568857
+   ]
+  ],
+  "production/crax_wu": [
+   [
+    0.07499999999999998,
+    0.03306285616688748
+   ],
+   [
+    0.09749999999999999,
+    0.036246276033007924
+   ],
+   [
+    0.07499999999999998,
+    0.03395314774914275
+   ],
+   [
+    0.07749999999999999,
+    0.03503195409407371
+   ]
+  ],
+  "production/crax_wu_lv": [
+   [
+    0.09249999999999999,
+    0.029285054467707808
+   ],
+   [
+    0.10499999999999998,
+    0.028129541746545667
+   ],
+   [
+    0.12999999999999998,
+    0.028920725232795916
+   ],
+   [
+    0.16249999999999998,
+    0.02563083856515514
+   ]
+  ],
+  "production/running_bond": [
+   [
+    0.145,
+    0.02516554967104382
+   ],
+   [
+    0.12999999999999998,
+    0.02635169988004383
+   ],
+   [
+    0.145,
+    0.02614351232038343
+   ],
+   [
+    0.145,
+    0.02444777398420654
+   ]
+  ],
+  "production/squashed_honeycomb": [
+   [
+    0.08499999999999999,
+    0.02947060462973337
+   ],
+   [
+    0.06249999999999999,
+    0.03246298207100872
+   ],
+   [
+    0.06749999999999999,
+    0.03222716697752588
+   ],
+   [
+    0.0725,
+    0.03085961544898783
+   ]
+  ],
+  "production/regular_hexagon": [
+   [
+    0.05999999999999999,
+    0.03059393671347274
+   ],
+   [
+    0.09249999999999999,
+    0.033243078314972786
+   ],
+   [
+    0.06749999999999999,
+    0.029970689091272443
+   ],
+   [
+    0.06749999999999999,
+    0.03113997373552128
+   ]
+  ],
+  "printed/crax_womega": [
+   [
+    0.028,
+    0.01453809170081903
+   ],
+   [
+    0.024,
+    0.014951552110689489
+   ],
+   [
+    0.027,
+    0.01446151256797893
+   ],
+   [
+    0.023,
+    0.01430746311609476
+   ]
+  ],
+  "printed/crax_wu": [
+   [
+    0.039,
+    0.01771861619780884
+   ],
+   [
+    0.033,
+    0.019429603724761015
+   ],
+   [
+    0.041,
+    0.01975668075957667
+   ],
+   [
+    0.038,
+    0.019249687407174226
+   ]
+  ],
+  "printed/crax_wu_lv": [
+   [
+    0.054,
+    0.012716475388859949
+   ],
+   [
+    0.057,
+    0.014089475827609853
+   ],
+   [
+    0.034,
+    0.012952393609449383
+   ],
+   [
+    0.03,
+    0.010783475041855478
+   ]
+  ],
+  "printed/running_bond": [
+   [
+    0.037,
+    0.009192830801374376
+   ],
+   [
+    0.023,
+    0.008317672361434679
+   ],
+   [
+    0.059000000000000004,
+    0.00961299506321329
+   ],
+   [
+    0.029,
+    0.007941309424437347
+   ]
+  ],
+  "printed/squashed_honeycomb": [
+   [
+    0.021,
+    0.012754292838497362
+   ],
+   [
+    0.03,
+    0.015153645884753621
+   ],
+   [
+    0.03,
+    0.013842474362989621
+   ],
+   [
+    0.021,
+    0.013126063604766614
+   ]
+  ],
+  "printed/regular_hexagon": [
+   [
+    0.039,
+    0.012634840665688069
+   ],
+   [
+    0.024,
+    0.014302820813778407
+   ],
+   [
+    0.027,
+    0.013452242703499371
+   ],
+   [
+    0.025,
+    0.012647267629238738
+   ]
+  ],
+  "printed/crax_mwomega": [
+   [
+    0.025,
+    0.01733553284002948
+   ],
+   [
+    0.034,
+    0.016415975029615833
+   ],
+   [
+    0.04,
+    0.01920315820857122
+   ],
+   [
+    0.028,
+    0.019695435025004565
+   ]
+  ]
+ },
+ "damage": {
+  "crax_womega/090": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "crax_womega/000": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "crax_wu/090": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "crax_wu/000": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "crax_wu_lv/090": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "crax_wu_lv/000": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "running_bond/090": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "running_bond/000": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "squashed_honeycomb/090": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "squashed_honeycomb/000": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "regular_hexagon/090": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "regular_hexagon/000": {
+   "regime": "production",
+   "frame_step_index": 92,
+   "steps": 96,
+   "u_frame": 0.23249999999999996,
+   "u_final": 0.23999999999999996
+  },
+  "crax_mwomega/090": {
+   "regime": "printed",
+   "frame_step_index": 88,
+   "steps": 90,
+   "u_frame": 0.089,
+   "u_final": 0.09
+  },
+  "crax_mwomega/000": {
+   "regime": "printed",
+   "frame_step_index": 88,
+   "steps": 90,
+   "u_frame": 0.089,
+   "u_final": 0.09
+  }
+ },
+ "rmin": 2.5,
+ "ct": {
+  "info": {
+   "pin_arc_deg": 15.0,
+   "upper_arc_nodes": 83,
+   "lower_arc_nodes": 87,
+   "bearing_ring_cells": 0.3,
+   "bearing_ring_elements": 60888,
+   "upper_apex_xy": [
+    2.93,
+    11.72
+   ],
+   "lower_apex_xy": [
+    2.93,
+    2.34
+   ],
+   "crack_rows": 1,
+   "crack_y": 7.03,
+   "crack_x_from": 8.19,
+   "crack_x_to": 8.790000000000001,
+   "a_over_W": 0.5,
+   "a_cells": 5.861538461538462,
+   "W_cells": 11.723076923076924,
+   "e399_f": 9.659078631008239
+  },
+  "geometry_cells": {
+   "W": 11.723076923076924,
+   "length": 14.653846153846155,
+   "height": 14.067692307692308,
+   "hole_radius": 1.4653846153846155,
+   "hole_x": 2.930769230769231,
+   "hole_y": [
+    3.8100000000000005,
+    10.25769230769231
+   ],
+   "crack_plane_y": 7.033846153846154,
+   "notch_tip_x": 8.206153846153848,
+   "frame_to_x": 5.861538461538462,
+   "nelx": 1472,
+   "nely": 1408,
+   "pad_to": 16,
+   "note": "geometry coordinates from the front-face/bottom corner; padding is void beyond the back face and above the top face"
+  },
+  "geometry_mm": {
+   "W_mm": 50.8,
+   "length_mm": 63.5,
+   "height_mm": 60.96,
+   "hole_d_mm": 12.7,
+   "hole_x_mm": 12.7,
+   "hole_y_mm": [
+    16.51,
+    44.45
+   ],
+   "crack_plane_y_mm": 30.48,
+   "notch_width_mm": 2.0,
+   "notch_tip_x_mm": 35.56,
+   "a_n_mm": 22.86,
+   "a_n_over_W": 0.45,
+   "solid_frame_to_x_mm": 25.4,
+   "dropped_px": 0,
+   "pitch_mm": 0.04333333333333333
+  },
+  "density_check_max_abs": 0.00013010477760289074,
+  "production": {
+   "max_uy": 0.24,
+   "steps": 96,
+   "stagger_iters": 6,
+   "samples": 4
+  },
+  "bearing": {
+   "CT_BEARING_DELTA": "0.3",
+   "CT_BEARING_FACTOR": "100"
+  },
+  "n_load_nodes": 83,
+  "n_support_y_nodes": 87,
+  "n_ux_nodes": 2,
+  "n_crack_nodes": 61,
+  "printed": {
+   "max_uy": 0.09,
+   "steps": 90,
+   "stagger_iters": 6,
+   "samples": 4,
+   "material_env": {
+    "CRAX_GC": "5.0176e-5"
+   }
+  }
+ },
+ "sent": {
+  "protocol": {
+   "test": "sent",
+   "benchmark": "precracked_tension",
+   "tiling": "8x9",
+   "cells": 72,
+   "width": 8.0,
+   "height": 9.0,
+   "h": 0.01,
+   "designs": [
+    "crax_womega"
+   ],
+   "samples": 4,
+   "seeds": [
+    424242
+   ],
+   "cell_angle_deg": 90.0,
+   "max_uy": 0.09,
+   "steps": 68,
+   "stagger_iters": 6,
+   "kl_max_modes": 18432,
+   "kl_note": "periodic KL basis on the finite grid; wrap correlation across opposite free edges is a ~corr-length artifact",
+   "crack_length_a": 3.6,
+   "a_over_W": 0.45,
+   "grip_strip_depth": 0.5,
+   "K_note": "K_Q = (P/W) * sqrt(pi a) * F(0.45); F from Tada SENT polynomial"
+  },
+  "beta": 1024.0,
+  "eta": 0.5,
+  "crack_fraction": 0.45,
+  "crack_tol_h": 0.51,
+  "n_load_nodes": 801,
+  "n_support_y_nodes": 801,
+  "ux_nodes": [
+   [
+    4.0,
+    0.0
+   ]
+  ],
+  "n_crack_nodes": 361,
+  "crack_x_max": 3.6,
+  "crack_y": [
+   4.5
+  ],
+  "grip_rows": 100,
+  "solid_fraction": 0.4286111111111111
+ },
+ "window": [
+  7.6,
+  14.66,
+  3.95,
+  11.45
+ ],
+ "source_labels": {
+  "crax_mwomega": [
+   "M3W"
+  ],
+  "crax_womega": [
+   "WQ",
+   "mload2b_bin_support"
+  ],
+  "crax_wu": [
+   "WU"
+  ],
+  "crax_wu_lv": [
+   "WULV"
+  ],
+  "regular_hexagon": [
+   "hex"
+  ],
+  "running_bond": [
+   "rb"
+  ],
+  "squashed_honeycomb": [
+   "hc"
+  ]
+ }
+}

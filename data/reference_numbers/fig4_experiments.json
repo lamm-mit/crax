@@ -1,0 +1,1373 @@
+{
+ "a_frames": {
+  "frames": [
+   {
+    "key": "20261009_160115_03",
+    "display": "wq090d1",
+    "design": "CRAX-W\u03a9",
+    "phi": 0,
+    "verdict": "good",
+    "angle": 2.4318,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_181604_10",
+    "display": "wq150d3",
+    "design": "CRAX-W\u03a9",
+    "phi": 60,
+    "verdict": "good",
+    "angle": -20.4008,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_160115_09",
+    "display": "wq000d3",
+    "design": "CRAX-W\u03a9",
+    "phi": 90,
+    "verdict": "good",
+    "angle": -4.1356,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_181604_11",
+    "display": "wq030d1",
+    "design": "CRAX-W\u03a9",
+    "phi": 120,
+    "verdict": "good",
+    "angle": -7.7573,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_181604_16",
+    "display": "m3w000d3",
+    "design": "CRAX-MW\u03a9",
+    "phi": 90,
+    "verdict": "good",
+    "angle": -33.2474,
+    "crop_source": "pnas_extra_crops.npz"
+   },
+   {
+    "key": "20261009_160115_07",
+    "display": "wu090d2",
+    "design": "CRAX-WU",
+    "phi": 0,
+    "verdict": "good",
+    "angle": -22.1056,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_191117_11",
+    "display": "hex030d1",
+    "design": "regular hexagon",
+    "phi": 0,
+    "verdict": "good",
+    "angle": 0.2466,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_191117_01",
+    "display": "hc000d1",
+    "design": "squashed honeycomb",
+    "phi": 90,
+    "verdict": "good",
+    "angle": -13.8337,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_191117_03",
+    "display": "hc030d3",
+    "design": "squashed honeycomb",
+    "phi": 120,
+    "verdict": "fragmented",
+    "angle": 80.4194,
+    "crop_source": "ed_crack_crops.npz"
+   },
+   {
+    "key": "20261009_160115_12",
+    "display": "rb000d1",
+    "design": "running bond",
+    "phi": 90,
+    "verdict": "fair",
+    "angle": -55.4537,
+    "crop_source": "pnas_extra_crops.npz"
+   }
+  ],
+  "frame_px_height": 146,
+  "crop_half_width_mm": 24.0,
+  "frame_width_in": 1.1455748031496062,
+  "frame_height_in": 0.39446679542415686,
+  "effective_dpi_native": 370.1198724293413
+ },
+ "b": {
+  "representative_curve": {
+   "crax_wu": "wu090d3",
+   "running_bond": "rb000d1",
+   "squashed_honeycomb": "hc090d1"
+  }
+ },
+ "c": {
+  "spec_sigma": {
+   "crax_wu": {
+    "mean": 22.435728,
+    "ci95_raw": [
+     20.21687060287559,
+     24.898111125981455
+    ],
+    "n": 3
+   },
+   "crax_mwomega": {
+    "mean": 17.887312,
+    "ci95_raw": [
+     15.745428464829798,
+     20.320560428064706
+    ],
+    "n": 2
+   },
+   "running_bond": {
+    "mean": 24.741933,
+    "ci95_raw": [
+     21.77925538130669,
+     28.107629845872218
+    ],
+    "n": 2
+   },
+   "squashed_honeycomb": {
+    "mean": 17.608602,
+    "ci95_raw": [
+     15.86713959678671,
+     19.541194712700175
+    ],
+    "n": 3
+   },
+   "solid_vertical": {
+    "mean": 39.796558,
+    "ci95_raw": [
+     35.035623,
+     45.204448
+    ],
+    "n": 3
+   }
+  },
+  "spec_W": {
+   "crax_wu": {
+    "mean": 450.320286,
+    "ci95_raw": [
+     328.0922707818441,
+     618.0833199754355
+    ],
+    "n": 2
+   },
+   "crax_mwomega": {
+    "mean": 316.210189,
+    "ci95_raw": [
+     230.38295670598794,
+     434.01163461505695
+    ],
+    "n": 2
+   },
+   "running_bond": {
+    "mean": 381.662328,
+    "ci95_raw": [
+     278.0697733555024,
+     523.8474173464032
+    ],
+    "n": 2
+   },
+   "squashed_honeycomb": {
+    "mean": 368.643145,
+    "ci95_raw": [
+     284.6538434346305,
+     477.4141347109523
+    ],
+    "n": 3
+   },
+   "solid_vertical": {
+    "mean": 1454.363854,
+    "ci95_raw": [
+     864.605833,
+     2446.402905
+    ],
+    "n": 3
+   }
+  }
+ },
+ "d": {
+  "crax_womega_harmonic": {
+   "n": 22,
+   "F": 2.301345458204149,
+   "p": 0.12735757362931668,
+   "amp_deg": 10.920823054806238,
+   "phase_deg": 45.58139558523132,
+   "mean_deg": -2.473180030269904
+  },
+  "crax_womega": [
+   {
+    "key": "20261009_160115_03",
+    "phi_plot": 0.0,
+    "verdict": "good",
+    "angle": 2.4318
+   },
+   {
+    "key": "20261009_181604_08",
+    "phi_plot": 0.0,
+    "verdict": "good",
+    "angle": -0.3481
+   },
+   {
+    "key": "20261008_134248_06",
+    "phi_plot": 15.0,
+    "verdict": "good",
+    "angle": 9.4082
+   },
+   {
+    "key": "20261009_181604_03",
+    "phi_plot": 15.0,
+    "verdict": "good",
+    "angle": 11.8068
+   },
+   {
+    "key": "20261008_134248_08",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": -12.2318
+   },
+   {
+    "key": "20261009_165329_02",
+    "phi_plot": 30.0,
+    "verdict": "partial",
+    "angle": 16.6317
+   },
+   {
+    "key": "20261009_160115_10",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": -13.7225
+   },
+   {
+    "key": "20261008_134248_09",
+    "phi_plot": 45.0,
+    "verdict": "good",
+    "angle": 31.7827
+   },
+   {
+    "key": "20261009_181604_01",
+    "phi_plot": 45.0,
+    "verdict": "good",
+    "angle": 11.6269
+   },
+   {
+    "key": "20261009_181604_10",
+    "phi_plot": 60.0,
+    "verdict": "good",
+    "angle": -20.4008
+   },
+   {
+    "key": "20261009_181604_06",
+    "phi_plot": 75.0,
+    "verdict": "good",
+    "angle": -48.5047
+   },
+   {
+    "key": "20261008_134248_07",
+    "phi_plot": 75.0,
+    "verdict": "good",
+    "angle": -8.7851
+   },
+   {
+    "key": "20261009_181604_04",
+    "phi_plot": 90.0,
+    "verdict": "good",
+    "angle": 12.3093
+   },
+   {
+    "key": "20261009_160115_09",
+    "phi_plot": 90.0,
+    "verdict": "good",
+    "angle": -4.1356
+   },
+   {
+    "key": "20261009_160115_13",
+    "phi_plot": 105.0,
+    "verdict": "good",
+    "angle": -33.2303
+   },
+   {
+    "key": "20261009_181604_02",
+    "phi_plot": 105.0,
+    "verdict": "good",
+    "angle": 0.5319
+   },
+   {
+    "key": "20261009_181604_11",
+    "phi_plot": 120.0,
+    "verdict": "good",
+    "angle": -7.7573
+   },
+   {
+    "key": "20261009_181604_05",
+    "phi_plot": 135.0,
+    "verdict": "good",
+    "angle": -17.5606
+   },
+   {
+    "key": "20261008_134248_05",
+    "phi_plot": 150.0,
+    "verdict": "good",
+    "angle": 17.801
+   },
+   {
+    "key": "20261009_160115_08",
+    "phi_plot": 150.0,
+    "verdict": "good",
+    "angle": -3.2252
+   },
+   {
+    "key": "20261009_181604_12",
+    "phi_plot": 150.0,
+    "verdict": "good",
+    "angle": 9.5418
+   },
+   {
+    "key": "20261009_181604_07",
+    "phi_plot": 165.0,
+    "verdict": "fair",
+    "angle": 24.0093
+   },
+   {
+    "key": "20261009_160115_11",
+    "phi_plot": 165.0,
+    "verdict": "partial",
+    "angle": -11.4651
+   },
+   {
+    "key": "20261009_181604_09",
+    "phi_plot": 165.0,
+    "verdict": "good",
+    "angle": 0.5903
+   }
+  ],
+  "regular_hexagon": [
+   {
+    "key": "20261009_191117_11",
+    "phi_plot": 0.0,
+    "verdict": "good",
+    "angle": 0.2466
+   },
+   {
+    "key": "20261008_134248_03",
+    "phi_plot": 0.0,
+    "verdict": "good",
+    "angle": -9.9515
+   },
+   {
+    "key": "20261008_134248_04",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": 11.3294
+   },
+   {
+    "key": "20261009_160115_04",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": 20.1895
+   },
+   {
+    "key": "20261009_191117_02",
+    "phi_plot": 45.0,
+    "verdict": "good",
+    "angle": 2.8046
+   }
+  ],
+  "squashed_honeycomb": [
+   {
+    "key": "20261009_191117_05",
+    "phi_plot": 0.0,
+    "verdict": "fragmented",
+    "angle": 75.4347
+   },
+   {
+    "key": "20261009_191117_16",
+    "phi_plot": 0.0,
+    "verdict": "good",
+    "angle": 14.6012
+   },
+   {
+    "key": "20261009_191117_01",
+    "phi_plot": 90.0,
+    "verdict": "good",
+    "angle": -13.8337
+   },
+   {
+    "key": "20261009_191117_07",
+    "phi_plot": 90.0,
+    "verdict": "fair",
+    "angle": -10.8217
+   },
+   {
+    "key": "20261009_191117_15",
+    "phi_plot": 90.0,
+    "verdict": "fragmented",
+    "angle": 83.283
+   },
+   {
+    "key": "20261009_191117_06",
+    "phi_plot": 120.0,
+    "verdict": "fragmented",
+    "angle": -83.3823
+   },
+   {
+    "key": "20261009_191117_03",
+    "phi_plot": 120.0,
+    "verdict": "fragmented",
+    "angle": 80.4194
+   },
+   {
+    "key": "20261009_191117_04",
+    "phi_plot": 150.0,
+    "verdict": "good",
+    "angle": -24.5196
+   },
+   {
+    "key": "20261009_191117_09",
+    "phi_plot": 150.0,
+    "verdict": "good",
+    "angle": 35.5155
+   },
+   {
+    "key": "20261009_191117_08",
+    "phi_plot": 150.0,
+    "verdict": "fair",
+    "angle": -4.7874
+   }
+  ],
+  "crax_mwomega": [
+   {
+    "key": "20261009_160115_15",
+    "phi_plot": 0.0,
+    "verdict": "outside_view",
+    "angle": null
+   },
+   {
+    "key": "20261009_165329_01",
+    "phi_plot": 0.0,
+    "verdict": "good",
+    "angle": -13.9975
+   },
+   {
+    "key": "20261009_181604_17",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": -32.6727
+   },
+   {
+    "key": "20261009_181604_18",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": -15.7636
+   },
+   {
+    "key": "20261009_181604_19",
+    "phi_plot": 30.0,
+    "verdict": "good",
+    "angle": 18.2441
+   },
+   {
+    "key": "20261009_181604_20",
+    "phi_plot": 90.0,
+    "verdict": "good",
+    "angle": 28.2971
+   },
+   {
+    "key": "20261009_181604_16",
+    "phi_plot": 90.0,
+    "verdict": "good",
+    "angle": -33.2474
+   },
+   {
+    "key": "20261009_160115_05",
+    "phi_plot": 150.0,
+    "verdict": "good",
+    "angle": 16.1727
+   },
+   {
+    "key": "20261009_181604_15",
+    "phi_plot": 150.0,
+    "verdict": "fragmented",
+    "angle": -63.8389
+   }
+  ]
+ },
+ "e": {
+  "spec_sigma": {
+   "crax_womega": {
+    "rose_mean": 13.440144,
+    "labels": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     75,
+     90,
+     105,
+     120,
+     135,
+     150,
+     165
+    ],
+    "n": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "label_means": [
+     13.035008,
+     15.103789,
+     13.686024,
+     13.522525,
+     12.910283,
+     13.785037,
+     11.918245,
+     13.670608,
+     13.8332,
+     13.070975,
+     12.911211,
+     13.834825
+    ],
+    "ci95_pooled_t": [
+     [
+      11.44572,
+      14.624297
+     ],
+     [
+      13.5145,
+      16.693077
+     ],
+     [
+      12.096735,
+      15.275312
+     ],
+     [
+      11.933236,
+      15.111813
+     ],
+     [
+      11.320994,
+      14.499571
+     ],
+     [
+      12.195748,
+      15.374325
+     ],
+     [
+      10.328956,
+      13.507533
+     ],
+     [
+      11.724135,
+      15.617081
+     ],
+     [
+      12.243911,
+      15.422488
+     ],
+     [
+      11.481687,
+      14.660263
+     ],
+     [
+      11.321923,
+      14.500499
+     ],
+     [
+      12.245537,
+      15.424113
+     ]
+    ],
+    "max_over_min": 1.267283,
+    "header_sub_line_dropped": "12 printed directions"
+   },
+   "crax_mwomega": {
+    "rose_mean": 14.358393,
+    "labels": [
+     0,
+     60,
+     90,
+     120
+    ],
+    "n": [
+     3,
+     3,
+     2,
+     3
+    ],
+    "label_means": [
+     15.653841,
+     8.788042,
+     17.887312,
+     15.104376
+    ],
+    "ci95_pooled_t": [
+     [
+      13.205456,
+      18.102227
+     ],
+     [
+      6.339656,
+      11.236427
+     ],
+     [
+      14.888665,
+      20.88596
+     ],
+     [
+      12.655991,
+      17.552762
+     ]
+    ],
+    "max_over_min": 2.035415,
+    "header_sub_line_dropped": "4 printed directions"
+   },
+   "squashed_honeycomb": {
+    "rose_mean": 13.480533,
+    "labels": [
+     0,
+     30,
+     60,
+     90
+    ],
+    "n": [
+     3,
+     2,
+     3,
+     3
+    ],
+    "label_means": [
+     12.471204,
+     15.05679,
+     10.344907,
+     17.608602
+    ],
+    "ci95_pooled_t": [
+     [
+      10.556033,
+      14.386376
+     ],
+     [
+      12.711194,
+      17.402386
+     ],
+     [
+      8.429736,
+      12.260079
+     ],
+     [
+      15.69343,
+      19.523773
+     ]
+    ],
+    "max_over_min": 1.702152,
+    "header_sub_line_dropped": "4 printed + mirror copies"
+   },
+   "regular_hexagon": {
+    "rose_mean": 13.250004,
+    "labels": [
+     0,
+     15,
+     30
+    ],
+    "n": [
+     3,
+     3,
+     3
+    ],
+    "label_means": [
+     16.202121,
+     12.782233,
+     11.233427
+    ],
+    "ci95_pooled_t": [
+     [
+      14.042046,
+      18.362196
+     ],
+     [
+      10.622158,
+      14.942309
+     ],
+     [
+      9.073351,
+      13.393502
+     ]
+    ],
+    "max_over_min": 1.442313,
+    "header_sub_line_dropped": "3 printed + symmetry copies"
+   }
+  },
+  "spec_W": {
+   "crax_womega": {
+    "rose_mean": 233.235266,
+    "labels": [
+     0,
+     15,
+     30,
+     45,
+     60,
+     75,
+     90,
+     105,
+     120,
+     135,
+     150,
+     165
+    ],
+    "n": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "label_means": [
+     250.23291,
+     260.474985,
+     242.609148,
+     269.2846,
+     211.584921,
+     228.084952,
+     204.324689,
+     201.563485,
+     207.08909,
+     238.185939,
+     254.09651,
+     231.291962
+    ],
+    "ci95_pooled_t": [
+     [
+      198.207492,
+      302.258329
+     ],
+     [
+      208.449566,
+      312.500403
+     ],
+     [
+      190.583729,
+      294.634566
+     ],
+     [
+      217.259182,
+      321.310019
+     ],
+     [
+      159.559503,
+      263.61034
+     ],
+     [
+      176.059534,
+      280.11037
+     ],
+     [
+      152.299271,
+      256.350107
+     ],
+     [
+      137.845621,
+      265.281349
+     ],
+     [
+      155.063672,
+      259.114509
+     ],
+     [
+      186.160521,
+      290.211358
+     ],
+     [
+      202.071091,
+      306.121928
+     ],
+     [
+      179.266544,
+      283.31738
+     ]
+    ],
+    "max_over_min": 1.335979,
+    "header_sub_line_dropped": "12 printed directions"
+   },
+   "crax_mwomega": {
+    "rose_mean": 281.872744,
+    "labels": [
+     0,
+     60,
+     90,
+     120
+    ],
+    "n": [
+     3,
+     3,
+     2,
+     3
+    ],
+    "label_means": [
+     273.038928,
+     239.78981,
+     316.210189,
+     298.452048
+    ],
+    "ci95_pooled_t": [
+     [
+      176.368605,
+      369.70925
+     ],
+     [
+      143.119488,
+      336.460133
+     ],
+     [
+      197.813707,
+      434.606671
+     ],
+     [
+      201.781725,
+      395.122371
+     ]
+    ],
+    "max_over_min": 1.318697,
+    "header_sub_line_dropped": "4 printed directions"
+   },
+   "squashed_honeycomb": {
+    "rose_mean": 259.810237,
+    "labels": [
+     0,
+     30,
+     60,
+     90
+    ],
+    "n": [
+     3,
+     2,
+     3,
+     3
+    ],
+    "label_means": [
+     240.362268,
+     336.992534,
+     137.93547,
+     368.643145
+    ],
+    "ci95_pooled_t": [
+     [
+      154.392684,
+      326.331852
+     ],
+     [
+      231.701727,
+      442.283342
+     ],
+     [
+      51.965886,
+      223.905054
+     ],
+     [
+      282.673561,
+      454.612729
+     ]
+    ],
+    "max_over_min": 2.672577,
+    "header_sub_line_dropped": "4 printed + mirror copies"
+   },
+   "regular_hexagon": {
+    "rose_mean": 228.296787,
+    "labels": [
+     0,
+     15,
+     30
+    ],
+    "n": [
+     3,
+     3,
+     3
+    ],
+    "label_means": [
+     354.420447,
+     203.250329,
+     152.266043
+    ],
+    "ci95_pooled_t": [
+     [
+      297.219584,
+      411.621311
+     ],
+     [
+      146.049465,
+      260.451192
+     ],
+     [
+      95.065179,
+      209.466907
+     ]
+    ],
+    "max_over_min": 2.327639,
+    "header_sub_line_dropped": "3 printed + symmetry copies"
+   }
+  }
+ },
+ "f": {
+  "spec_sigma": {
+   "summary": {
+    "crax_womega": {
+     "rose_mean": 13.440144,
+     "rose_ci95_raw": [
+      13.034041,
+      13.8589
+     ],
+     "weakest_label": 90,
+     "weakest_phi_printed": 0,
+     "weakest_mean": 11.918245,
+     "weakest_ci95_pooled_t": [
+      10.328956,
+      13.507533
+     ],
+     "weakest_n": 3
+    },
+    "squashed_honeycomb": {
+     "rose_mean": 13.480533,
+     "rose_ci95_raw": [
+      12.693922,
+      14.315889
+     ],
+     "weakest_label": 60,
+     "weakest_phi_printed": 150,
+     "weakest_mean": 10.344907,
+     "weakest_ci95_pooled_t": [
+      8.429736,
+      12.260079
+     ],
+     "weakest_n": 3
+    },
+    "regular_hexagon": {
+     "rose_mean": 13.250004,
+     "rose_ci95_raw": [
+      12.431423,
+      14.122486
+     ],
+     "weakest_label": 30,
+     "weakest_phi_printed": 120,
+     "weakest_mean": 11.233427,
+     "weakest_ci95_pooled_t": [
+      9.073351,
+      13.393502
+     ],
+     "weakest_n": 3
+    },
+    "crax_mwomega": {
+     "rose_mean": 14.358393,
+     "rose_ci95_raw": [
+      13.586923,
+      15.173667
+     ],
+     "weakest_label": 60,
+     "weakest_phi_printed": 150,
+     "weakest_mean": 8.788042,
+     "weakest_ci95_pooled_t": [
+      6.339656,
+      11.236427
+     ],
+     "weakest_n": 3
+    }
+   },
+   "crax_womega_over": {
+    "squashed_honeycomb": {
+     "rose_raw": {
+      "ratio": 0.997004,
+      "ci95": [
+       0.931928,
+       1.066624
+      ],
+      "df": 45
+     },
+     "weakest_label_ratio": 1.152088,
+     "weakest_null": 0.97074
+    },
+    "regular_hexagon": {
+     "rose_raw": {
+      "ratio": 1.01435,
+      "ci95": [
+       0.945048,
+       1.088734
+      ],
+      "df": 45
+     },
+     "weakest_label_ratio": 1.060963,
+     "weakest_null": 0.958538
+    }
+   },
+   "regular_hexagon_over_squashed_honeycomb": {
+    "rose_raw": {
+     "ratio": 0.982899,
+     "ci95": [
+      0.900421,
+      1.072932
+     ],
+     "df": 45
+    },
+    "weakest_label_ratio": 1.08589,
+    "weakest_null": 1.01242
+   }
+  },
+  "spec_W": {
+   "summary": {
+    "crax_womega": {
+     "rose_mean": 233.235266,
+     "rose_ci95_raw": [
+      216.127851,
+      251.696804
+     ],
+     "weakest_label": 105,
+     "weakest_phi_printed": 15,
+     "weakest_mean": 201.563485,
+     "weakest_ci95_pooled_t": [
+      137.845621,
+      265.281349
+     ],
+     "weakest_n": 2
+    },
+    "squashed_honeycomb": {
+     "rose_mean": 259.810237,
+     "rose_ci95_raw": [
+      223.782508,
+      301.638228
+     ],
+     "weakest_label": 60,
+     "weakest_phi_printed": 150,
+     "weakest_mean": 137.93547,
+     "weakest_ci95_pooled_t": [
+      51.965886,
+      223.905054
+     ],
+     "weakest_n": 3
+    },
+    "regular_hexagon": {
+     "rose_mean": 228.296787,
+     "rose_ci95_raw": [
+      194.866449,
+      267.462271
+     ],
+     "weakest_label": 30,
+     "weakest_phi_printed": 120,
+     "weakest_mean": 152.266043,
+     "weakest_ci95_pooled_t": [
+      95.065179,
+      209.466907
+     ],
+     "weakest_n": 3
+    },
+    "crax_mwomega": {
+     "rose_mean": 281.872744,
+     "rose_ci95_raw": [
+      245.755255,
+      323.298249
+     ],
+     "weakest_label": 60,
+     "weakest_phi_printed": 150,
+     "weakest_mean": 239.78981,
+     "weakest_ci95_pooled_t": [
+      143.119488,
+      336.460133
+     ],
+     "weakest_n": 3
+    }
+   },
+   "crax_womega_over": {
+    "squashed_honeycomb": {
+     "rose_raw": {
+      "ratio": 0.897714,
+      "ci95": [
+       0.759197,
+       1.061504
+      ],
+      "df": 44
+     },
+     "weakest_label_ratio": 1.461288,
+     "weakest_null": 0.929576
+    },
+    "regular_hexagon": {
+     "rose_raw": {
+      "ratio": 1.021632,
+      "ci95": [
+       0.857012,
+       1.217873
+      ],
+      "df": 44
+     },
+     "weakest_label_ratio": 1.323759,
+     "weakest_null": 0.898967
+    }
+   },
+   "regular_hexagon_over_squashed_honeycomb": {
+    "rose_raw": {
+     "ratio": 0.878706,
+     "ci95": [
+      0.706868,
+      1.092317
+     ],
+     "df": 44
+    },
+    "weakest_label_ratio": 1.103893,
+    "weakest_null": 1.031901
+   }
+  },
+  "D_printed": {
+   "crax_womega": {
+    "peak": {
+     "D": 0.027784,
+     "ci95": [
+      0.0,
+      0.07225
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_sigma/primary_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    },
+    "work": {
+     "D": 0.0,
+     "ci95": [
+      0.0,
+      0.0995
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_W/primary_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    },
+    "k": {
+     "D": 0.060558,
+     "ci95": [
+      0.0,
+      0.104
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_k/primary_roses_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    }
+   },
+   "squashed_honeycomb": {
+    "peak": {
+     "D": 0.203528,
+     "ci95": [
+      0.13275,
+      0.2745
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_sigma/primary_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    },
+    "work": {
+     "D": 0.402593,
+     "ci95": [
+      0.23275,
+      0.57675
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_W/primary_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    },
+    "k": {
+     "D": 0.08488,
+     "ci95": [
+      0.01175,
+      0.152
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_k/primary_roses_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    }
+   },
+   "regular_hexagon": {
+    "peak": {
+     "D": 0.127949,
+     "ci95": [
+      0.069,
+      0.18775
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_sigma/primary_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    },
+    "work": {
+     "D": 0.295901,
+     "ci95": [
+      0.15275,
+      0.448
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_W/primary_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    },
+    "k": {
+     "D": 0.0,
+     "ci95": [
+      0.0,
+      0.05875
+     ],
+     "source": "experiments/printed/results/direction_dependence.json analyses spec_k/primary_roses_day_adjusted",
+     "drawn_in": "panel g (3D, fig4_3d_printed.pdf)"
+    }
+   }
+  }
+ },
+ "g": {
+  "source": "paper Fig. 4g",
+  "size_in": [
+   3.3464567396375866,
+   2.7559055752224393
+  ],
+  "placeholder": false
+ },
+ "_layout": {
+  "height_cm": 22.4282,
+  "width_cm": 17.8,
+  "rows_in": [
+   1.4,
+   2.14,
+   2.05,
+   3.0
+  ],
+  "text": {
+   "fig4a_dogbone": {
+    "min_body": [
+     8.0,
+     "165 mm"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4a_frames": {
+    "min_body": [
+     8.0,
+     "10 mm"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4b_stress_strain": {
+    "min_body": [
+     7.0,
+     "0"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4c_uniaxial": {
+    "min_body": [
+     7.43,
+     "\u22121"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4d_crack_angle": {
+    "min_body": [
+     7.0,
+     "(p = 0.13)"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4e_profiles": {
+    "min_body": [
+     7.0,
+     "n=2"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4f_rose_summary": {
+    "min_body": [
+     7.0,
+     "0\u00b0"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig4_3d_printed": {
+    "min_body": [
+     7.43,
+     "ch"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   }
+  },
+  "audit_composite": {
+   "spans_below_6p5": [],
+   "fonts": [
+    "FreeSans",
+    "FreeSansBold",
+    "FreeSansOblique"
+   ],
+   "non_black_text": {
+    "#ffffff": [
+     "10 mm",
+     "fragmented"
+    ],
+    "#d0554c": [
+     "CRAX-W\u03a9"
+    ],
+    "#5d1014": [
+     "CRAX-MW\u03a9"
+    ],
+    "#893940": [
+     "CRAX-WU"
+    ],
+    "#2a81bb": [
+     "hexagon",
+     "regular",
+     "regular hexagon"
+    ],
+    "#453867": [
+     "honeycomb",
+     "squashed",
+     "squashed honeycomb"
+    ],
+    "#b78e33": [
+     "= 90\u00b0",
+     "running bond",
+     "\u03d5"
+    ]
+   }
+  }
+ },
+ "_check": "means, n, max/min, D (peak, work, gauge modulus) and weakest ratios equal out/fig_exp_numbers.json",
+ "source_labels": {
+  "crax_mwomega": [
+   "m3w"
+  ],
+  "crax_womega": [
+   "wq"
+  ],
+  "crax_wu": [
+   "wu"
+  ],
+  "regular_hexagon": [
+   "hex"
+  ],
+  "running_bond": [
+   "rb"
+  ],
+  "solid_vertical": [
+   "solid"
+  ],
+  "squashed_honeycomb": [
+   "hc"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+  "problem": "cantilever_mid_height",
+  "problem_paper_name": "Cantilever (mid-height; text only)",
+  "variant": "stiffness_twin",
+  "variant_description": "stiffness twin (maximizes pre-damage stiffness)",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/cantilever_mid_height/stiffness_twin.json",
+  "recorded_run": "suite_cantilever_variants_v035_64x32_20260913/stiffness",
+  "sha256": {
+    "design.npy": "b5550c81ae4bb48506ad4453ff374adf42149f144dd94f05ba5b387bfe5ef838",
+    "physical_density.npy": "08af3d9e41f6e7132f63c57ec0290b70053c2de14683b9bab45c2e1efe42fcc2"
+  }
+}

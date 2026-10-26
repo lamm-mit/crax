@@ -1,0 +1,37 @@
+{
+ "note": "Internal labels of the development code (as they appear in the verbatim records of this folder) -> public identifiers of results/library.csv. Random structures keep their index: <family>_<NN> -> <public family>_<NN>.",
+ "designs": {
+  "mload2b_bin_support": "crax_womega",
+  "v7b_bin_support": "crax_wu",
+  "v6c_bin_support": "crax_wu_lv",
+  "wqc_bin_support": "crax_womega_certification_steps",
+  "wuc_bin_support": "crax_wu_certification_steps",
+  "m3w_bin_support": "crax_mwomega",
+  "m3p_bin_support": "crax_mpomega",
+  "m4w_bin_support": "crax_mwomega_0p6",
+  "m4p_bin_support": "crax_mpomega_0p6",
+  "v3warm16_bin_support": "warm_start_beta16",
+  "v3warm8_bin_support": "warm_start_beta8",
+  "v3warm4_bin_support": "warm_start_beta4",
+  "isostiff_binsup": "simp_komega",
+  "slab_nolv_binsup": "simp_ku",
+  "mload2b_bin_thr05": "crax_womega_threshold05",
+  "v7b_bin_thr05": "crax_wu_threshold05",
+  "v6c_bin_thr05": "crax_wu_lv_threshold05",
+  "rb_binsup": "running_bond",
+  "hc_binsup": "squashed_honeycomb",
+  "hex_binsup": "regular_hexagon",
+  "voronoi_binsup": "voronoi_foam",
+  "glass_sponge": "glass_sponge",
+  "hierarchical": "hierarchical",
+  "triangulated": "triangulated"
+ },
+ "random_families": {
+  "voronoi_ladder": "lloyd_voronoi",
+  "bimodal_foam": "bimodal_foam",
+  "labyrinth": "labyrinth",
+  "stretched_lab": "stretched_labyrinth",
+  "brick_jitter": "jittered_running_bond",
+  "mikado": "strut_network"
+ }
+}

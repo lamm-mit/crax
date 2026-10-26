@@ -1,0 +1,57 @@
+{
+  "key": "simp_ku",
+  "paper_name": "SIMP-KU",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)"
+  },
+  "solid_fraction_binary": 0.3504,
+  "physical_density_mean": 0.3504,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.35,
+    "physical": 0.35
+  },
+  "specific_value_divisor": 0.3504,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "stiffness-optimal SIMP baseline: maximizes the pre-damage modulus K = |R(e1)|/e1 at e1 = 1e-3 for uniaxial strain along x; stopped on convergence after 157 iterations at beta 17.09, then projected at beta 64",
+  "config": "configs/optimization/simp_ku.json",
+  "used_in": "Figs. 2, 3, 5, 6; SI",
+  "notes": null,
+  "recorded_label": "slab_nolv_binsup",
+  "unbinarized_recorded_label": "naive_slab_nolv",
+  "unbinarized_evaluation_beta": 64.0,
+  "checks": [
+    "solid fractions match SI Table S3 (0.350 binary, 0.350 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "00c93ee03605e67942a1170281ca7d44a44f7738be5bbe42c7fb9f9a89db922f",
+    "unbinarized_variables.npy": "5c52f34376c2575f7acdd0685017f50f278872a103fd5dee1f30d415a369d492"
+  }
+}

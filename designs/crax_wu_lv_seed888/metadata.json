@@ -1,0 +1,48 @@
+{
+  "key": "crax_wu_lv_seed888",
+  "paper_name": "CRAX-WU-LV recipe, seed 888",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))"
+  },
+  "solid_fraction_binary": null,
+  "physical_density_mean": 0.35,
+  "physical_density_beta": 86.49755859375,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.35,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "none",
+    "description": "not binarized: evaluated unbinarized at its final beta",
+    "final_beta": 86.49755859375
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 86.49755859375,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "note": "unbinarized design: projected at its final beta, not at 1024"
+  },
+  "how_made": "CRAX-WU-LV recipe with optimization seed 888; never binarized (evaluated unbinarized at its final beta)",
+  "config": "configs/optimization/crax_wu_lv_seed888.json",
+  "used_in": "SI Table \"Optimization seeds of the CRAX-WU-LV recipe\"",
+  "notes": "continuation stalled at beta 86.5",
+  "recorded_label": "v6c_rep888",
+  "unbinarized_recorded_label": null,
+  "unbinarized_evaluation_beta": null,
+  "checks": [],
+  "sha256": {
+    "design.npy": "e20f056ee6837be49d7c247532ff95d1bdd48792780a5335de4508fff85f04f8"
+  }
+}

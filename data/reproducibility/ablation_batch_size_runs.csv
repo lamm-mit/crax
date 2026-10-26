@@ -1,0 +1,3 @@
+design,source_label,baseline,metric,n_pairs,baseline_mean,mean_paired_diff,relative_improvement,boot_ci_lo,boot_ci_hi,signflip_p_two_sided,pairs_improved_fraction
+crax_wu_lv_recipe_batch_1,v6cb1_batch1,simp_ku_lv_unbinarized,work,48,0.00024023268187581083,-1.8131590326789882e-05,-0.07547511931021555,-3.280458356816701e-05,-4.563430510231123e-06,0.0157,0.3958333333333333
+crax_wu_lv_recipe_batch_1_steps_68,v9_finetrain,simp_ku_lv_unbinarized,work,48,0.00024023268187581083,-4.847476219053013e-07,-0.002017825460383835,-1.703395377799734e-05,1.5763400845322265e-05,0.9541,0.5

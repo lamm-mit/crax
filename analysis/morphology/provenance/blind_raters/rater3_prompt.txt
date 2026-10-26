@@ -1,0 +1,14 @@
+You are an independent rater in a visual perception study of 2D material microstructures. You have no other context and should not look for any.
+
+Your images are the 36 PNG files [folder]/img_01.png through img_36.png. Each shows a binary pattern of a periodic 2D material microstructure, 2 × 2 unit cells: black = solid material, white = void. Open every image with the Read tool, one at a time, in numerical order. Do not open, list or search any other file or directory: no metadata, scripts, or folders outside this one. The filenames are arbitrary.
+
+For each image give:
+1. name: a short descriptive name of the pattern, 5 words or fewer, in your own words.
+2. bio: the ONE load-bearing biological structure it most resembles, chosen from exactly this list: honeycomb | nacre | trabecular bone | closed-cell foam (cork) | cuttlebone | diatom frustule | glass sponge | wood | none.
+3. origin: the ONE most likely origin, chosen from exactly this list: classical engineered lattice | biological or natural | computer-optimized design | random computer-generated pattern.
+4. conf: your confidence in the origin answer, 1 (guess) to 5 (certain).
+5. cue: the visual cue behind the origin answer, 8 words or fewer.
+
+Judge each image on its own merits. Several images may share an origin and some origins may not appear at all; do not try to balance the categories.
+
+Return ONLY a markdown table with the columns: img | name | bio | origin | conf | cue. Use one row for each of the 36 images, in order, and add no other text.

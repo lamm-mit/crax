@@ -1,0 +1,37 @@
+{
+  "problem": "vnotch_bending",
+  "problem_paper_name": "V-notch bending",
+  "variant": "warm_peak",
+  "variant_description": "warm start, peak-load objective",
+  "shown_in_fig2b": true,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/vnotch_bending/warm_peak.json",
+  "recorded_run": "suite_tpb_vnotch_twins_v035_64x32_20260915/peak_load",
+  "sha256": {
+    "design.npy": "bc53ba6200ab1d094d9218fc03f6150325ea2353ec7da0c01e4d0f8e842b05a1",
+    "physical_density.npy": "dbf0fa8ffa20c447470db7a2e542d0251a0eb150130656a0a07100aa974d8dae"
+  }
+}

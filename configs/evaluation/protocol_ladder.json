@@ -1,0 +1,124 @@
+{
+  "protocol": "protocol_ladder",
+  "paper": "SI ladder figure (discretization bias)",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "residual_stiffness": 1e-09,
+    "hazard_note": "the length is a fixed physical property of every evaluation; never derive it from the mesh (a design read without its run settings would otherwise fall back to l = 2.5 h = 0.0125 L at resolution 200)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "design_processing": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "native_resolution": 100,
+    "note": "filter and project the design variables on the native grid, then replicate blocks"
+  },
+  "disorder": {
+    "model": "kl_lognormal_periodic",
+    "strength_cov": 0.25,
+    "toughness_cov": 0.25,
+    "cross_correlation": 0.75,
+    "correlation_length": 0.15,
+    "correlation_length_units": "cell widths L",
+    "kl_energy": 0.99,
+    "kl_max_modes": 256,
+    "reference_grid": 400,
+    "note": "each realization is defined once on the 400 x 400 reference grid and spectrally truncated to the evaluation mesh, so all designs and resolutions see the same field"
+  },
+  "precision": "float64",
+  "resolution": 100,
+  "designs": {
+    "fracture": "crax_wu_lv (unbinarized, at beta 129.7)",
+    "stiffness": "simp_ku_lv (SIMP-KU-LV, unbinarized, at beta 64)"
+  },
+  "loading": {
+    "max_strain": 0.02,
+    "direction": "uniaxial strain along x",
+    "grid": [
+      [
+        20,
+        2
+      ],
+      [
+        20,
+        6
+      ],
+      [
+        34,
+        6
+      ],
+      [
+        68,
+        2
+      ],
+      [
+        68,
+        6
+      ],
+      [
+        136,
+        1
+      ],
+      [
+        136,
+        2
+      ],
+      [
+        136,
+        3
+      ],
+      [
+        136,
+        6
+      ],
+      [
+        136,
+        12
+      ],
+      [
+        272,
+        6
+      ]
+    ],
+    "reference": [
+      272,
+      6
+    ],
+    "grid_units": "[steps, sweeps]"
+  },
+  "realizations": {
+    "factorial": {
+      "count": 8,
+      "note": "eight paired realizations (panels a, b)"
+    },
+    "paired_advantage": {
+      "count": 48,
+      "seeds": [
+        424242,
+        424243,
+        424244
+      ],
+      "note": "48 paired realizations (panel c)"
+    }
+  }
+}

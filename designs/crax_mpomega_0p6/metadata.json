@@ -1,0 +1,55 @@
+{
+  "key": "crax_mpomega_0p6",
+  "paper_name": "CRAX-MPΩ_0.6",
+  "description": "peak-load objective, random directions, l_ch/L = 0.10, 0.6 % strain window",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization"
+  },
+  "solid_fraction_binary": 0.3501,
+  "physical_density_mean": 0.3501,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.3501,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "half_density",
+    "threshold": 0.5,
+    "description": "solid where the physical density at the final beta exceeds 0.5",
+    "final_beta": 129.746337890625
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX-MWΩ recipe with the peak-load objective and a 0.6 % strain window, 600 MMA iterations",
+  "config": "configs/optimization/crax_mpomega_0p6.json",
+  "used_in": "SI S17 morphology study (CRAX-MPΩ, CRAX-MWΩ_0.6, CRAX-MPΩ_0.6)",
+  "notes": null,
+  "recorded_label": "m4p_bin_support",
+  "unbinarized_recorded_label": null,
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "design.npy holds the raw optimized variables; filter + projection at beta 1024 keeps exactly the elements whose final physical density exceeds 0.5",
+    "design == unbinarized_physical_density > 0.5",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "db8e8bbdc372b43021889ec788004ae8da91603518d0b0eab01246732870d0de",
+    "unbinarized_physical_density.npy": "e6110f1da528f8ab2ab0024ae5934da8ceda8cdc3d8931ebba10b07dee6a8607"
+  }
+}

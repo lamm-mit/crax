@@ -1,0 +1,238 @@
+{
+  "protocol": "rose",
+  "paper": "SI section \"Directional data\"; Fig. 3; SI Tables dirprofile, rosecert, roses",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "residual_stiffness": 1e-09,
+    "hazard_note": "the length is a fixed physical property of every evaluation; never derive it from the mesh (a design read without its run settings would otherwise fall back to l = 2.5 h = 0.0125 L at resolution 200)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "design_processing": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "native_resolution": 100,
+    "note": "filter and project the design variables on the native grid, then replicate blocks"
+  },
+  "disorder": {
+    "model": "kl_lognormal_periodic",
+    "strength_cov": 0.25,
+    "toughness_cov": 0.25,
+    "cross_correlation": 0.75,
+    "correlation_length": 0.15,
+    "correlation_length_units": "cell widths L",
+    "kl_energy": 0.99,
+    "kl_max_modes": 256,
+    "reference_grid": 400,
+    "note": "each realization is defined once on the 400 x 400 reference grid and spectrally truncated to the evaluation mesh, so all designs and resolutions see the same field"
+  },
+  "metrics": {
+    "work": "trapezoidal integral of |R| from 0 to the window (energy per unit cell area, plane strain)",
+    "peak": "maximum |R|",
+    "onset": "first load step at which the maximum nodal damage exceeds 0.5",
+    "specific": "divide by the solid fraction of the evaluated binary design (designs/<key>/metadata.json, specific_value_divisor)"
+  },
+  "precision": "float64",
+  "resolution": 200,
+  "block_replication_factor": 2,
+  "loading": {
+    "max_strain": 0.02,
+    "steps": 136,
+    "sweeps": 6,
+    "angles_deg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165
+    ],
+    "voigt_unit_trace": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0.933013,
+        0.066987,
+        0.5
+      ],
+      [
+        0.75,
+        0.25,
+        0.866025
+      ],
+      [
+        0.5,
+        0.5,
+        1
+      ],
+      [
+        0.25,
+        0.75,
+        0.866025
+      ],
+      [
+        0.066987,
+        0.933013,
+        0.5
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0.066987,
+        0.933013,
+        -0.5
+      ],
+      [
+        0.25,
+        0.75,
+        -0.866025
+      ],
+      [
+        0.5,
+        0.5,
+        -1
+      ],
+      [
+        0.75,
+        0.25,
+        -0.866025
+      ],
+      [
+        0.933013,
+        0.066987,
+        -0.5
+      ]
+    ],
+    "note": "the applied macroscopic strain is rotated, not the cell; phi and phi + 180 deg are the same uniaxial load"
+  },
+  "realizations": {
+    "name": "certification_rose",
+    "seeds": [
+      424242,
+      424243,
+      424244,
+      424245
+    ],
+    "samples_per_seed": 4,
+    "count": 16,
+    "note": "the same 16 realizations at every angle and for every square design"
+  },
+  "statistics": {
+    "rose": "mean of the 12 direction means of specific work; worst direction mean; swing = max / min of the direction means; noise-corrected cv over angles; CVaR_0.5 over all 192 simulations",
+    "D": "noise-corrected standard deviation of the log direction means (main-text Methods)",
+    "ci": "bootstrap over realizations jointly across angles, 10000 resamples (cv: 2000)",
+    "test": "sign-flip of whole realizations, Holm across the canonical and SIMP references",
+    "rng_seed": 20261009
+  },
+  "printed_regime": {
+    "paper": "SI Table \"Size of the direction effect\" (direction_D), l_ch/L = 0.103 block",
+    "material": {
+      "E0": 210.0,
+      "nu": 0.3,
+      "G0": 5.0176e-05,
+      "f0": 0.32,
+      "plane": "strain",
+      "characteristic_length_over_L": 0.1029
+    },
+    "max_strain": 0.006,
+    "max_strain_note": "0.6 % strain window: the peak of the less tough material comes earlier; steps, sweeps, resolution and realizations as in the production rose",
+    "designs": [
+      "crax_womega",
+      "squashed_honeycomb",
+      "running_bond",
+      "crax_wu"
+    ],
+    "phase_field_length": 0.025,
+    "note": "every design at l = 0.025 L: the squashed honeycomb and running bond were re-run at the matched length (2026-10-22) after their first rows had used the mesh fallback l = 0.0125 L; rows: data/directional/rose_rows_printed_regime.csv, statistics: direction_dependence_printed_regime.json"
+  },
+  "crax": {
+    "problem": {
+      "nelx": 100,
+      "nely": null,
+      "width": 1.0,
+      "specimen": "periodic_cell",
+      "material": {
+        "E": 210.0,
+        "nu": 0.3,
+        "Gc": 0.0008,
+        "ft": 0.32,
+        "E_min_ratio": 1e-09,
+        "Gc_min_ratio": 0.05,
+        "ft_min_ratio": 0.02,
+        "simp_exponent": 3.0
+      },
+      "phase_field_length": 0.025,
+      "residual_stiffness": 1e-09,
+      "damage_newton_iterations": 4,
+      "differentiation": "straight-through",
+      "ste_temperature": 0.001,
+      "adjoint_polish_sweeps": 4,
+      "filter_radius": 2.5,
+      "projection_threshold": 0.5,
+      "local_volume_radius": 6.0,
+      "grip_elements": 2,
+      "remat_load_steps": false,
+      "cg_maxiter": 5000
+    },
+    "loading": {
+      "amplitude": 0.02,
+      "steps": 136,
+      "sweeps": 6,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "disorder": {
+      "correlation_length": 0.15,
+      "strength_cov": 0.25,
+      "toughness_cov": 0.25,
+      "cross_correlation": 0.75,
+      "energy_fraction": 0.99,
+      "max_modes": 256,
+      "periodic": true
+    },
+    "refinement": 2,
+    "beta": 1024.0,
+    "seeds": [
+      424242,
+      424243,
+      424244,
+      424245
+    ],
+    "samples": 4,
+    "reference_grid": 400
+  }
+}

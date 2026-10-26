@@ -1,0 +1,159 @@
+{
+  "protocol": "certification",
+  "paper": "SI section \"Evaluation protocol\"; main-text certification (Fig. 2d,e); SI Tables S5-S6",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "residual_stiffness": 1e-09,
+    "hazard_note": "the length is a fixed physical property of every evaluation; never derive it from the mesh (a design read without its run settings would otherwise fall back to l = 2.5 h = 0.0125 L at resolution 200)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "design_processing": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "native_resolution": 100,
+    "note": "filter and project the design variables on the native grid, then replicate blocks"
+  },
+  "disorder": {
+    "model": "kl_lognormal_periodic",
+    "strength_cov": 0.25,
+    "toughness_cov": 0.25,
+    "cross_correlation": 0.75,
+    "correlation_length": 0.15,
+    "correlation_length_units": "cell widths L",
+    "kl_energy": 0.99,
+    "kl_max_modes": 256,
+    "reference_grid": 400,
+    "note": "each realization is defined once on the 400 x 400 reference grid and spectrally truncated to the evaluation mesh, so all designs and resolutions see the same field"
+  },
+  "metrics": {
+    "work": "trapezoidal integral of |R| from 0 to the window (energy per unit cell area, plane strain)",
+    "peak": "maximum |R|",
+    "onset": "first load step at which the maximum nodal damage exceeds 0.5",
+    "specific": "divide by the solid fraction of the evaluated binary design (designs/<key>/metadata.json, specific_value_divisor)"
+  },
+  "precision": "float64",
+  "resolution": 200,
+  "block_replication_factor": 2,
+  "phase_field_length_over_h": 5.0,
+  "loading": {
+    "max_strain": 0.02,
+    "direction": "uniaxial strain along x",
+    "voigt": [
+      1,
+      0,
+      0
+    ],
+    "steps": 136,
+    "sweeps": 6
+  },
+  "realizations": {
+    "name": "certification_uniaxial",
+    "seeds": [
+      424242,
+      424243,
+      424244
+    ],
+    "samples_per_seed": 16,
+    "count": 48,
+    "note": "held out: disjoint from the optimization stream"
+  },
+  "rectangular_cell": {
+    "design": "regular_hexagon",
+    "resolution": [
+      200,
+      346
+    ],
+    "realizations": "its own (unpaired)",
+    "work_normalization": "per unit cell area (area 1.73)"
+  },
+  "statistics": {
+    "effect": "relative difference anchor / reference - 1 of the mean and of CVaR_0.5 of specific work",
+    "ci": "paired bootstrap over realizations, 10000 resamples, 95 %",
+    "test": "paired sign-flip randomization, 10000 flips, two-sided",
+    "multiplicity": "Holm across the references within each metric",
+    "rng_seed": 20261009,
+    "anchors": [
+      "crax_wu",
+      "crax_wu_lv"
+    ],
+    "note": "uniaxial metrics compare CRAX-WU and CRAX-WU-LV with the references; CRAX-WΩ is compared only on the roses"
+  },
+  "crax": {
+    "problem": {
+      "nelx": 100,
+      "nely": null,
+      "width": 1.0,
+      "specimen": "periodic_cell",
+      "material": {
+        "E": 210.0,
+        "nu": 0.3,
+        "Gc": 0.0008,
+        "ft": 0.32,
+        "E_min_ratio": 1e-09,
+        "Gc_min_ratio": 0.05,
+        "ft_min_ratio": 0.02,
+        "simp_exponent": 3.0
+      },
+      "phase_field_length": 0.025,
+      "residual_stiffness": 1e-09,
+      "damage_newton_iterations": 4,
+      "differentiation": "straight-through",
+      "ste_temperature": 0.001,
+      "adjoint_polish_sweeps": 4,
+      "filter_radius": 2.5,
+      "projection_threshold": 0.5,
+      "local_volume_radius": 6.0,
+      "grip_elements": 2,
+      "remat_load_steps": false,
+      "cg_maxiter": 5000
+    },
+    "loading": {
+      "amplitude": 0.02,
+      "steps": 136,
+      "sweeps": 6,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "disorder": {
+      "correlation_length": 0.15,
+      "strength_cov": 0.25,
+      "toughness_cov": 0.25,
+      "cross_correlation": 0.75,
+      "energy_fraction": 0.99,
+      "max_modes": 256,
+      "periodic": true
+    },
+    "refinement": 2,
+    "beta": 1024.0,
+    "seeds": [
+      424242,
+      424243,
+      424244
+    ],
+    "samples": 16,
+    "reference_grid": 400
+  }
+}

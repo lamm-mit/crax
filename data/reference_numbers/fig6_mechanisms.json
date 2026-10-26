@@ -1,0 +1,932 @@
+{
+ "a": {
+  "rows": [
+   "CRAX-WU",
+   "running bond",
+   "squashed honeycomb"
+  ],
+  "per_row": {
+   "crax_wu": {
+    "peak_step": 5,
+    "peak_strain_pct": 0.1470588235294118,
+    "spec_peak": 0.16431608908234907,
+    "half_drop_step": 9,
+    "frames_steps": [
+     5,
+     9,
+     65
+    ],
+    "rho_bar": 0.3538992702960968
+   },
+   "running_bond": {
+    "peak_step": 22,
+    "peak_strain_pct": 0.6470588235294119,
+    "spec_peak": 0.0647112509243315,
+    "half_drop_step": 32,
+    "frames_steps": [
+     21,
+     33,
+     65
+    ],
+    "rho_bar": 0.3840000033378601
+   },
+   "squashed_honeycomb": {
+    "peak_step": 6,
+    "peak_strain_pct": 0.17647058823529413,
+    "spec_peak": 0.12585941843617557,
+    "half_drop_step": 11,
+    "frames_steps": [
+     5,
+     13,
+     65
+    ],
+    "rho_bar": 0.350600004196167
+   }
+  },
+  "load_path_ylim": 0.18403401977223097,
+  "ylim_from": [
+   "CRAX-W\u03a9",
+   "CRAX-WU",
+   "running bond",
+   "squashed honeycomb"
+  ]
+ },
+ "b": {
+  "crax_wu_lv": {
+   "n": 4,
+   "spec_work_x1e3": 0.8726175990680485,
+   "peak_strain_pct_fields": [
+    0.1764705882352941,
+    0.1764705882352941,
+    0.1764705882352941,
+    0.23529411764705885
+   ],
+   "u50_over_upk_fields": [
+    3.166666666666667,
+    3.166666666666667,
+    3.166666666666667,
+    2.4999999999999996
+   ]
+  },
+  "running_bond": {
+   "n": 4,
+   "spec_work_x1e3": 0.8562751699256987,
+   "peak_strain_pct_fields": [
+    1.088235294117647,
+    1.2647058823529411,
+    1.0,
+    0.7647058823529412
+   ],
+   "u50_over_upk_fields": [
+    1.0540540540540542,
+    1.0697674418604652,
+    1.088235294117647,
+    1.1153846153846154
+   ]
+  }
+ },
+ "c": {
+  "squashed_honeycomb": {
+   "n_angles": 12,
+   "row_share": 0.6122708686937889,
+   "cells_hit": 0.29282407407407407
+  },
+  "regular_hexagon": {
+   "n_angles": 12,
+   "row_share": 0.635876664891839,
+   "cells_hit": 0.3310546875
+  },
+  "simp_komega": {
+   "n_angles": 11,
+   "row_share": 0.598004855892875,
+   "cells_hit": 0.29071969696969696
+  },
+  "crax_womega": {
+   "n_angles": 12,
+   "row_share": 0.6938162700583538,
+   "cells_hit": 0.27546296296296297
+  },
+  "running_bond": {
+   "n_angles": 12,
+   "row_share": 0.5766443740576506,
+   "cells_hit": 0.3284143518518518
+  },
+  "simp_ku": {
+   "n_angles": 11,
+   "row_share": 0.616801876236092,
+   "cells_hit": 0.21811868686868685
+  },
+  "crax_wu_lv": {
+   "n_angles": 12,
+   "row_share": 0.42724172088007134,
+   "cells_hit": 0.4146412037037037
+  },
+  "crax_wu": {
+   "n_angles": 12,
+   "row_share": 0.5529643557965755,
+   "cells_hit": 0.36053240740740744
+  },
+  "voronoi_foam": {
+   "n_angles": 12,
+   "row_share": 0.7024936998883883,
+   "cells_hit": 0.23148148148148148
+  }
+ },
+ "d": {
+  "crax_womega": {
+   "coverage_gap": 0.3283912839562343,
+   "symmetry": "none",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 1.0857644769623824,
+   "work_swing": 1.2836020447059806,
+   "kq_min_label": 15.0,
+   "kq_max_label": 90.0
+  },
+  "crax_wu_lv": {
+   "coverage_gap": 0.8392984080684235,
+   "symmetry": "none",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 4.351932389903062,
+   "work_swing": 2.568507250360091,
+   "kq_min_label": 165.0,
+   "kq_max_label": 90.0
+  },
+  "crax_wu": {
+   "coverage_gap": 0.8261582033474546,
+   "symmetry": "none",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 3.325030479601713,
+   "work_swing": 2.387958271656862,
+   "kq_min_label": 0.0,
+   "kq_max_label": 90.0
+  },
+  "voronoi_foam": {
+   "coverage_gap": 0.5943879784519006,
+   "symmetry": "none",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 1.4209202200586128,
+   "work_swing": 1.559006659444938,
+   "kq_min_label": 60.0,
+   "kq_max_label": 105.0
+  },
+  "running_bond": {
+   "coverage_gap": 0.9402294850829016,
+   "symmetry": "2mm",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 4.334540753859732,
+   "work_swing": 1.4355984303932798,
+   "kq_min_label": 120.0,
+   "kq_max_label": 0.0
+  },
+  "squashed_honeycomb": {
+   "coverage_gap": 0.6599885971217431,
+   "symmetry": "2mm",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 1.4332616710224677,
+   "work_swing": 1.399768549937286,
+   "kq_min_label": 120.0,
+   "kq_max_label": 90.0
+  },
+  "regular_hexagon": {
+   "coverage_gap": 0.610000126155366,
+   "symmetry": "p6m",
+   "n_angles": 12,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 1.279683840104225,
+   "work_swing": 1.3213283011504513,
+   "kq_min_label": 150.0,
+   "kq_max_label": 120.0
+  },
+  "simp_komega": {
+   "coverage_gap": 0.9151970916970829,
+   "symmetry": "4mm",
+   "n_angles": 11,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 2.6162401104042403,
+   "work_swing": 1.3518635333553102,
+   "kq_min_label": 90.0,
+   "kq_max_label": 135.0
+  },
+  "simp_ku": {
+   "coverage_gap": 1.0,
+   "symmetry": "2mm",
+   "n_angles": 11,
+   "n_per_angle": [
+    4
+   ],
+   "kq_swing": 787337.4526402446,
+   "work_swing": 137754.9223204585,
+   "kq_min_label": 15.0,
+   "kq_max_label": 90.0
+  },
+  "spearman_gap_vs_kq_swing": {
+   "rho": 0.8571428571428572,
+   "p": 0.006530017254715292,
+   "n": 8
+  }
+ },
+ "e": {
+  "CRAX-W\u03a9": {
+   "phi": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0
+   ],
+   "theta": [
+    12.98,
+    -0.4825,
+    1.085,
+    -1.8825,
+    4.3825,
+    -1.26
+   ],
+   "sd": [
+    11.1899,
+    4.2464,
+    12.7238,
+    11.5606,
+    5.812,
+    10.2896
+   ],
+   "alpha": [
+    3.2,
+    -28.1,
+    -56.1,
+    -87.7,
+    61.1,
+    32.2
+   ],
+   "F": 1.31,
+   "p_anova": 0.305,
+   "p_kruskal": 0.393,
+   "eta2": 0.266
+  },
+  "squashed honeycomb": {
+   "phi": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0
+   ],
+   "theta": [
+    2.54,
+    10.9775,
+    4.1325,
+    10.025,
+    5.935,
+    -9.56
+   ],
+   "sd": [
+    7.7782,
+    8.5637,
+    6.6006,
+    9.5552,
+    7.8722,
+    15.3591
+   ],
+   "alpha": [
+    90.0,
+    58.0,
+    30.2,
+    -0.0,
+    -31.5,
+    -58.8
+   ],
+   "F": 2.33,
+   "p_anova": 0.0851,
+   "p_kruskal": 0.199,
+   "eta2": 0.393
+  },
+  "CRAX-WU": {
+   "phi": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0
+   ],
+   "theta": [
+    12.07,
+    33.5925,
+    14.84,
+    2.5625,
+    -24.345,
+    -30.9825
+   ],
+   "sd": [
+    41.4271,
+    8.2903,
+    11.5326,
+    6.9703,
+    2.101,
+    9.9979
+   ],
+   "alpha": [
+    87.0,
+    56.6,
+    27.4,
+    -3.3,
+    -33.3,
+    -62.6
+   ],
+   "F": 7.05,
+   "p_anova": 0.000823,
+   "p_kruskal": 0.00819,
+   "eta2": 0.662
+  },
+  "running bond": {
+   "phi": [
+    0.0,
+    30.0,
+    60.0,
+    90.0,
+    120.0,
+    150.0
+   ],
+   "theta": [
+    3.76,
+    8.9675,
+    -21.995,
+    -6.73,
+    12.7475,
+    -5.9575
+   ],
+   "sd": [
+    6.9466,
+    4.1828,
+    1.8239,
+    14.9334,
+    4.5291,
+    1.4292
+   ],
+   "alpha": [
+    -0.0,
+    -30.4,
+    -59.5,
+    -90.0,
+    59.5,
+    30.4
+   ],
+   "F": 12.32,
+   "p_anova": 2.71e-05,
+   "p_kruskal": 0.00318,
+   "eta2": 0.774
+  }
+ },
+ "f": {
+  "ct": {
+   "CRAX-W\u03a9": {
+    "A": 0.08033333333333334,
+    "mean_abs": 7.949583333333332,
+    "n": 24
+   },
+   "CRAX-MW\u03a9": {
+    "A": 0.29983333333333334,
+    "mean_abs": 10.979999999999999,
+    "n": 24
+   },
+   "CRAX-WU": {
+    "A": 0.44883333333333336,
+    "mean_abs": 23.392916666666668,
+    "n": 24
+   },
+   "CRAX-WU-LV": {
+    "A": 0.5245,
+    "mean_abs": 16.07,
+    "n": 24
+   },
+   "squashed honeycomb": {
+    "A": 0.06516666666666666,
+    "mean_abs": 9.248333333333333,
+    "n": 24
+   },
+   "regular hexagon": {
+    "A": 0.02266666666666667,
+    "mean_abs": 7.245,
+    "n": 24
+   },
+   "running bond": {
+    "A": 0.437,
+    "mean_abs": 11.393749999999999,
+    "n": 24
+   }
+  },
+  "printed": {
+   "CRAX-W\u03a9": {
+    "A": 0.08033333333333334,
+    "mean_abs": 13.715545454545456,
+    "n": 22
+   },
+   "CRAX-MW\u03a9": {
+    "A": 0.29983333333333334,
+    "mean_abs": 22.627871428571428,
+    "n": 7
+   },
+   "CRAX-WU": {
+    "A": 0.44883333333333336,
+    "mean_abs": 25.5872,
+    "n": 2
+   },
+   "squashed honeycomb": {
+    "A": 0.06516666666666666,
+    "mean_abs": 17.34651666666667,
+    "n": 6
+   },
+   "regular hexagon": {
+    "A": 0.02266666666666667,
+    "mean_abs": 8.90432,
+    "n": 5
+   },
+   "running bond": {
+    "A": 0.437,
+    "mean_abs": 55.4537,
+    "n": 1
+   }
+  },
+  "spearman": {
+   "ct_with_MWO": {
+    "rho": 0.9285714285714288,
+    "p": 0.0025194724037946874,
+    "n": 7
+   },
+   "ct_without_MWO": {
+    "rho": 0.9285714285714288,
+    "p": 0.0025194724037946874,
+    "n": 7
+   },
+   "printed_with_MWO": {
+    "rho": 0.8857142857142858,
+    "p": 0.01884548104956266,
+    "n": 6
+   },
+   "printed_without_MWO": {
+    "rho": 0.8857142857142858,
+    "p": 0.01884548104956266,
+    "n": 6
+   },
+   "ct_summary_json": {
+    "designs": [
+     "crax_womega",
+     "crax_mwomega",
+     "crax_wu",
+     "crax_wu_lv",
+     "squashed_honeycomb",
+     "regular_hexagon",
+     "running_bond"
+    ],
+    "A_fabric": [
+     0.08,
+     0.3,
+     0.449,
+     0.525,
+     0.065,
+     0.023,
+     0.437
+    ],
+    "mean_abs_theta_fit": [
+     7.95,
+     10.98,
+     23.39,
+     16.07,
+     9.25,
+     7.25,
+     11.39
+    ],
+    "spearman_rho": 0.929,
+    "p": 0.00252
+   }
+  },
+  "spearman_printed_in_panel": {
+   "virtual": {
+    "rho": 0.9285714285714288,
+    "p": 0.0025194724037946874,
+    "n": 7
+   },
+   "printed": {
+    "rho": 0.8857142857142858,
+    "p": 0.01884548104956266,
+    "n": 6
+   }
+  }
+ },
+ "fg_legend": {
+  "entries": [
+   "CRAX-W\u03a9",
+   "CRAX-MW\u03a9",
+   "CRAX-WU",
+   "CRAX-WU-LV",
+   "running bond",
+   "squashed honeycomb",
+   "regular hexagon",
+   "SIMP-K\u03a9",
+   "SIMP-KU"
+  ],
+  "in_f": [
+   "CRAX-W\u03a9",
+   "CRAX-MW\u03a9",
+   "CRAX-WU",
+   "CRAX-WU-LV",
+   "running bond",
+   "squashed honeycomb",
+   "regular hexagon"
+  ],
+  "in_g": [
+   "CRAX-WU",
+   "CRAX-WU-LV",
+   "running bond",
+   "squashed honeycomb",
+   "regular hexagon",
+   "SIMP-K\u03a9",
+   "SIMP-KU"
+  ],
+  "key": "colour swatch = design: circles in f (filled virtual, open printed), bars in g"
+ },
+ "g": {
+  "designs": {
+   "CRAX-WU": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     0.7986,
+     0.6216,
+     0.4289,
+     0.3172,
+     0.4018
+    ],
+    "se": [
+     0.1314,
+     0.0802,
+     0.0312,
+     0.0055,
+     0.0201
+    ],
+    "complete": true
+   },
+   "CRAX-WU-LV": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     0.8729,
+     0.5773,
+     0.3677,
+     0.3038,
+     0.3632
+    ],
+    "se": [
+     0.0447,
+     0.0397,
+     0.0169,
+     0.0213,
+     0.0199
+    ],
+    "complete": true
+   },
+   "running bond": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     0.8562,
+     0.6631,
+     0.4701,
+     0.4378,
+     0.4649
+    ],
+    "se": [
+     0.092,
+     0.0269,
+     0.0108,
+     0.0202,
+     0.0166
+    ],
+    "complete": true
+   },
+   "squashed honeycomb": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     1.004,
+     0.5413,
+     0.3326,
+     0.2997,
+     0.3148
+    ],
+    "se": [
+     0.0931,
+     0.0253,
+     0.0334,
+     0.0148,
+     0.0199
+    ],
+    "complete": true
+   },
+   "regular hexagon": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     0.8068,
+     0.6248,
+     0.3915,
+     0.3002,
+     0.3783
+    ],
+    "se": [
+     0.0622,
+     0.0474,
+     0.0195,
+     0.0343,
+     0.0082
+    ],
+    "complete": true
+   },
+   "SIMP-K\u03a9": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     0.6452,
+     0.4646,
+     0.4219,
+     0.271,
+     0.275
+    ],
+    "se": [
+     0.1063,
+     0.0218,
+     0.0454,
+     0.0287,
+     0.0255
+    ],
+    "complete": true
+   },
+   "SIMP-KU": {
+    "n": [
+     1,
+     2,
+     4,
+     8,
+     16
+    ],
+    "spec_work_per_cell_x1e3": [
+     0.762,
+     0.4481,
+     0.2829,
+     0.2165,
+     0.1994
+    ],
+    "se": [
+     0.1332,
+     0.0151,
+     0.0126,
+     0.0037,
+     0.0049
+    ],
+    "complete": true
+   }
+  },
+  "source": "data/scale_transfer/scale_ladder.csv",
+  "drawn": [
+   "CRAX-WU",
+   "CRAX-WU-LV",
+   "running bond",
+   "squashed honeycomb",
+   "regular hexagon",
+   "SIMP-K\u03a9",
+   "SIMP-KU"
+  ],
+  "bar_order": [
+   "CRAX-WU",
+   "CRAX-WU-LV",
+   "running bond",
+   "squashed honeycomb",
+   "regular hexagon",
+   "SIMP-K\u03a9",
+   "SIMP-KU"
+  ],
+  "empty_slots": [],
+  "excluded": [
+   "crax_womega"
+  ],
+  "chart": "grouped bars, +- s.e.",
+  "normalization": "as SI fig:scaling: spec_work_per_cell_x1e3 = work per cell / solid fraction, mean +- s.e. over n = 4 realizations"
+ },
+ "_layout": {
+  "height_cm": 19.2532,
+  "width_cm": 17.8,
+  "rows_in": [
+   2.92,
+   2.0,
+   2.0
+  ],
+  "text": {
+   "fig5a_supercell_damage": {
+    "min_body": [
+     7.0,
+     "4 \u00d7 4 periodic cells; damage d"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5b_two_routes": {
+    "min_body": [
+     6.5,
+     "\u22123"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5c_delocalization": {
+    "min_body": [
+     7.0,
+     "(SIMP-KU and SIMP-K\u03a9: 11 angle"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5d_isotropy": {
+    "min_body": [
+     7.0,
+     "2mm"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5e_ct_deflection": {
+    "min_body": [
+     7.0,
+     "p < 0.001"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5f_theta_vs_A": {
+    "min_body": [
+     7.0,
+     ":"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5g_size_ladder": {
+    "min_body": [
+     7.43,
+     "\u22123"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   },
+   "fig5fg_legend": {
+    "min_body": [
+     8.0,
+     "CRAX-MW\u03a9"
+    ],
+    "min_script": null,
+    "n_body_below_6p5": 0
+   }
+  },
+  "audit_composite": {
+   "spans_below_6p5": [],
+   "fonts": [
+    "FreeSans",
+    "FreeSansBold",
+    "FreeSansOblique"
+   ],
+   "non_black_text": {
+    "#893940": [
+     "CRAX-WU"
+    ],
+    "#b78e33": [
+     "halves at 1.05\u20131.1",
+     "peak at 0.76\u20131.26 ",
+     "running bond",
+     "running bond:"
+    ],
+    "#453867": [
+     "honeycomb",
+     "squashed",
+     "squashed honeycomb"
+    ],
+    "#1a33b3": [
+     "0.18\u20130.24 %, load ",
+     "2.5\u20133.2\u00d7 that stra",
+     "CRAX-WU-LV",
+     "CRAX-WU-LV: peak a"
+    ],
+    "#2a81bb": [
+     "regular hexagon"
+    ],
+    "#8f648e": [
+     "SIMP-K\u03a9"
+    ],
+    "#d0554c": [
+     "CRAX-W\u03a9"
+    ],
+    "#070d15": [
+     "SIMP-KU",
+     "SIMP-KU (\u221e)"
+    ],
+    "#637a0a": [
+     "Voronoi foam"
+    ],
+    "#5d1014": [
+     "CRAX-MW\u03a9"
+    ]
+   }
+  }
+ },
+ "_check": "fig6 b work, d Spearman, a frames; ED c eta2, d CT means equal the current json files",
+ "source_labels": {
+  "crax_mwomega": [
+   "M3W"
+  ],
+  "crax_womega": [
+   "WQ",
+   "mload2b_bin_support"
+  ],
+  "crax_wu": [
+   "WU",
+   "v7b_bin_support"
+  ],
+  "crax_wu_lv": [
+   "WULV",
+   "v6c_bin_support"
+  ],
+  "regular_hexagon": [
+   "hex",
+   "hex_binsup"
+  ],
+  "running_bond": [
+   "rb",
+   "rb_binsup"
+  ],
+  "simp_komega": [
+   "isostiff_binsup"
+  ],
+  "simp_ku": [
+   "slab_nolv_binsup"
+  ],
+  "squashed_honeycomb": [
+   "hc",
+   "hc_binsup"
+  ],
+  "voronoi_foam": [
+   "voronoi_binsup"
+  ]
+ }
+}

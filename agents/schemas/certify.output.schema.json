@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/certify.output.schema.json",
+  "title": "crax certify: output",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "required": [
+    "mode",
+    "designs",
+    "comparisons"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "uniaxial",
+        "rose"
+      ]
+    },
+    "designs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "reference",
+          "paired"
+        ],
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "paired": {
+            "type": "boolean"
+          },
+          "mean_specific_work": {
+            "type": "object",
+            "properties": {
+              "rel": {
+                "type": "number",
+                "description": "design / reference - 1 of the statistic."
+              },
+              "ci95": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "p": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "p_holm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "won": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "cvar50_specific_work": {
+            "type": "object",
+            "properties": {
+              "rel": {
+                "type": "number",
+                "description": "design / reference - 1 of the statistic."
+              },
+              "ci95": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "p": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "p_holm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "won": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "mean_specific_peak_stress": {
+            "type": "object",
+            "properties": {
+              "rel": {
+                "type": "number",
+                "description": "design / reference - 1 of the statistic."
+              },
+              "ci95": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "p": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "p_holm": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "won": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          },
+          "specific_work": {
+            "type": "object",
+            "description": "Rose mode: mean, cvar50, worst_direction (each rel, ci95, p, p_holm; no interval for the worst direction) and direction_dependence (D_design, D_reference, delta_D2, delta_D2_ci95, ratio, ratio_ci95, ratio_ub95_one_sided, p_one_sided_design_smaller, p_holm)."
+          },
+          "specific_peak_stress": {
+            "type": "object",
+            "description": "Rose mode: as specific_work, for specific peak stress."
+          }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object"
+    }
+  }
+}

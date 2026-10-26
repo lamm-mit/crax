@@ -1,0 +1,37 @@
+{
+  "problem": "unnotched_bending",
+  "problem_paper_name": "Unnotched bending",
+  "variant": "warm_peak",
+  "variant_description": "warm start, peak-load objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/unnotched_bending/warm_peak.json",
+  "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/peak_load",
+  "sha256": {
+    "design.npy": "735fe2ba0709a5cc718dfff9b7c5774f387a0db8c666b1abec9fb8e0969ff9f3",
+    "physical_density.npy": "b50eac0b074a1cb03b5877a5f237566b0a2dabf5a7bb3f899acab6987a0cad14"
+  }
+}

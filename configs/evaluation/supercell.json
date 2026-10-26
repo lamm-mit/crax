@@ -1,0 +1,77 @@
+{
+  "protocol": "supercell",
+  "paper": "SI section \"Scale transfer\"; Fig. 6a,b,g; SI roses figure (b)",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "residual_stiffness": 1e-09,
+    "hazard_note": "the length is a fixed physical property of every evaluation; never derive it from the mesh (a design read without its run settings would otherwise fall back to l = 2.5 h = 0.0125 L at resolution 200)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "design_processing": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "native_resolution": 100,
+    "note": "design variables tiled n x n (commutes with the periodic filter and projection)"
+  },
+  "tilings": [
+    "1x1",
+    "2x2",
+    "4x4",
+    "8x8",
+    "16x16"
+  ],
+  "element_size": 0.01,
+  "element_size_units": "cell widths L",
+  "disorder": {
+    "model": "kl_lognormal_periodic",
+    "strength_cov": 0.25,
+    "toughness_cov": 0.25,
+    "cross_correlation": 0.75,
+    "correlation_length": 0.15,
+    "correlation_length_units": "cell widths L",
+    "kl_energy": 0.99,
+    "kl_max_modes": 256,
+    "reference_grid": null,
+    "note": "drawn fresh on each supercell torus with the number of KL modes scaled with the area; fixed in absolute units (correlation length 0.15 cell)"
+  },
+  "loading": {
+    "max_strain": 0.02,
+    "direction": "uniaxial strain along x (12 angles for the supercell roses)",
+    "steps": 68,
+    "sweeps": 6
+  },
+  "realizations": {
+    "seeds": [
+      424242
+    ],
+    "samples_per_seed": 4,
+    "count": 4
+  },
+  "metrics": {
+    "work": "trapezoidal integral of |R| from 0 to the window (energy per unit cell area, plane strain)",
+    "peak": "maximum |R|",
+    "onset": "first load step at which the maximum nodal damage exceeds 0.5",
+    "specific": "divide by the physical density (differs from the binary fraction by < 1 %); also per cell"
+  },
+  "precision": "float64"
+}

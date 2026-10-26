@@ -1,0 +1,57 @@
+{
+  "key": "squashed_honeycomb",
+  "paper_name": "squashed honeycomb",
+  "kind": "canonical",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)"
+  },
+  "solid_fraction_binary": 0.3506,
+  "physical_density_mean": 0.3506,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.351,
+    "physical": 0.351
+  },
+  "specific_value_divisor": 0.3506,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "Voronoi walls of a staggered 2 x 2 seed lattice of period 50 elements, rotated by 90 deg (walls at 90 and +-26.6 deg), smoothed and thresholded as running bond; support rule at beta 64",
+  "config": null,
+  "used_in": "Figs. 2-6; SI",
+  "notes": null,
+  "recorded_label": "hc_binsup",
+  "unbinarized_recorded_label": "honeycomb_rot90",
+  "unbinarized_evaluation_beta": 64.0,
+  "checks": [
+    "solid fractions match SI Table S3 (0.351 binary, 0.351 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "cacbed86472d8235de7bf99b1aca9dc3848a0d0360e040b2ee3c55406c6484d9",
+    "unbinarized_variables.npy": "b3c99b775d3f733dc81044aa5209d3bb5c23923c38d58abe678e7496fb588196"
+  }
+}

@@ -1,0 +1,591 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/common.schema.json",
+  "title": "CRAX command line: shared definitions",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "$defs": {
+    "design": {
+      "description": "A design: a key of designs/ (e.g. crax_womega) or a path to a design folder (design.npy + metadata.json, as written by crax optimize) or a .npy array.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string",
+              "description": "Name used for this design in the output (default: the folder name)."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "beta": {
+              "type": "number",
+              "description": "Projection sharpness at which the variables are evaluated (default: metadata evaluation.projection_beta, else 1024).",
+              "minimum": 1
+            },
+            "label": {
+              "type": "string",
+              "description": "Name used for this design in the output (default: the folder name)."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ]
+        }
+      ]
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "E": {
+          "type": "number",
+          "description": "Young's modulus of the solid [S].",
+          "exclusiveMinimum": 0,
+          "default": 210.0
+        },
+        "nu": {
+          "type": "number",
+          "description": "Poisson's ratio (plane strain) [-].",
+          "minimum": 0,
+          "exclusiveMaximum": 0.5,
+          "default": 0.3
+        },
+        "Gc": {
+          "type": "number",
+          "description": "Fracture energy (critical energy release rate) of the solid [S*L].",
+          "exclusiveMinimum": 0,
+          "default": 0.0008
+        },
+        "ft": {
+          "type": "number",
+          "description": "Tensile strength of the solid [S].",
+          "exclusiveMinimum": 0,
+          "default": 0.32
+        },
+        "E_min_ratio": {
+          "type": "number",
+          "description": "Stiffness floor E_min / E [-].",
+          "minimum": 0,
+          "default": 1e-09
+        },
+        "Gc_min_ratio": {
+          "type": "number",
+          "description": "Fracture-energy floor G_min / Gc [-].",
+          "minimum": 0,
+          "default": 0.05
+        },
+        "ft_min_ratio": {
+          "type": "number",
+          "description": "Strength floor f_min / ft [-].",
+          "minimum": 0,
+          "default": 0.02
+        },
+        "simp_exponent": {
+          "type": "number",
+          "description": "SIMP exponent p for E, Gc and ft [-].",
+          "minimum": 1,
+          "default": 3.0
+        }
+      },
+      "additionalProperties": false,
+      "description": "crax.Material. Defaults: the paper's production material, l_ch = E Gc / ft^2 = 1.64 L."
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "phase_field_length": {
+          "type": "number",
+          "description": "PF-CZM regularization length l [L]. Required: never derived from the mesh. The paper uses 0.025 for every design; absolute work depends on l, so compare designs only at the same l.",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "$ref": "common.schema.json#/$defs/material"
+        },
+        "residual_stiffness": {
+          "type": "number",
+          "description": "k_res [-].",
+          "minimum": 0,
+          "default": 1e-09
+        },
+        "damage_newton_iterations": {
+          "type": "integer",
+          "description": "Projected Newton iterations per damage solve.",
+          "minimum": 1,
+          "default": 4
+        },
+        "differentiation": {
+          "enum": [
+            "straight-through",
+            "exact-adjoint"
+          ],
+          "default": "straight-through",
+          "description": "Gradient of the damage update (optimization only)."
+        },
+        "ste_temperature": {
+          "type": "number",
+          "description": "Logistic temperature of the straight-through estimator.",
+          "exclusiveMinimum": 0,
+          "default": 0.001
+        },
+        "adjoint_polish_sweeps": {
+          "type": "integer",
+          "description": "Complementarity polish sweeps of the exact adjoint.",
+          "minimum": 0,
+          "default": 4
+        },
+        "filter_radius": {
+          "type": "number",
+          "description": "Density and sensitivity filter radius [elements].",
+          "exclusiveMinimum": 0,
+          "default": 2.5
+        },
+        "projection_threshold": {
+          "type": "number",
+          "description": "Heaviside projection threshold eta [-].",
+          "default": 0.5
+        },
+        "local_volume_radius": {
+          "type": "number",
+          "description": "Disk radius of the local-volume constraint [elements].",
+          "default": 6.0
+        },
+        "remat_load_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Recompute load steps in the backward pass (memory for possible order-one gradient errors through active-set flips)."
+        },
+        "cg_maxiter": {
+          "type": "integer",
+          "description": "Iteration cap of the conjugate-gradient solves.",
+          "minimum": 1,
+          "default": 5000
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "phase_field_length"
+      ],
+      "description": "crax.Problem without its grid fields (the grid comes from the design or the discretization)."
+    },
+    "disorder": {
+      "type": "object",
+      "properties": {
+        "correlation_length": {
+          "type": "number",
+          "description": "Integral length l_c of the Gaussian autocorrelation exp(-pi r^2 / (4 l_c^2)) [L].",
+          "exclusiveMinimum": 0,
+          "default": 0.15
+        },
+        "strength_cov": {
+          "type": "number",
+          "description": "Coefficient of variation of the strength multiplier [-].",
+          "minimum": 0,
+          "default": 0.25
+        },
+        "toughness_cov": {
+          "type": "number",
+          "description": "Coefficient of variation of the fracture-energy multiplier [-].",
+          "minimum": 0,
+          "default": 0.25
+        },
+        "cross_correlation": {
+          "type": "number",
+          "description": "Correlation of the two lognormal multipliers [-].",
+          "minimum": -1,
+          "maximum": 1,
+          "default": 0.75
+        },
+        "energy_fraction": {
+          "type": "number",
+          "description": "Field energy kept by the truncated Karhunen-Loeve expansion [-].",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "default": 0.99
+        },
+        "max_modes": {
+          "type": "integer",
+          "description": "Maximum number of Karhunen-Loeve modes.",
+          "minimum": 1,
+          "default": 256
+        }
+      },
+      "additionalProperties": false,
+      "description": "crax.Disorder (periodic). Defaults: the paper's."
+    },
+    "realizations": {
+      "description": "Disorder realizations. The named sets are the paper's held-out sets, defined on the 400-column reference grid and shared by every square-cell design (a rectangular cell has its own). Never certify on the optimization stream (seed 12345) or the monitor set (seed 7).",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "set": {
+              "enum": [
+                "certification_uniaxial",
+                "certification_rose"
+              ],
+              "description": "certification_uniaxial: seeds 424242-424244 x samples 0-15 (48). certification_rose: seeds 424242-424245 x samples 0-3 (16, the same at every direction)."
+            },
+            "seeds": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 1,
+              "description": "Subset of the set's seeds (exploratory; not a certification)."
+            },
+            "samples": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "description": "Subset of the sample indices of every seed (as crax.certify's samples); the realizations equal those of the full set."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "set"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "set": {
+              "const": "deterministic",
+              "description": "No disorder (all multipliers 1)."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "set"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "set": {
+              "const": "fresh",
+              "description": "Fresh periodic realizations drawn on the evaluation grid (crax.realizations), as during optimization."
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "set",
+            "seed",
+            "count"
+          ]
+        }
+      ]
+    },
+    "protocol": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "certification",
+            "optimization",
+            "custom"
+          ],
+          "description": "certification: refinement 2 (100 -> 200), beta 1024, 136 load steps x 6 sweeps to 2 %. optimization: refinement 1, the design's own beta, 20 x 2 to 2 % (biased; never rank designs with it). Overriding a field of a named protocol makes it custom; unspecified fields of custom take the certification values."
+        },
+        "refinement": {
+          "type": "integer",
+          "description": "Block replication of the native grid before the solve.",
+          "minimum": 1
+        },
+        "beta": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "Projection sharpness of the design variables; null: the design's own."
+        },
+        "max_strain": {
+          "type": "number",
+          "description": "Strain window e_max [-].",
+          "exclusiveMinimum": 0
+        },
+        "load_steps": {
+          "type": "integer",
+          "description": "Load steps.",
+          "minimum": 1
+        },
+        "staggered_sweeps": {
+          "type": "integer",
+          "description": "Staggered sweeps per load step (fixed, not iterated to a tolerance).",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ]
+    },
+    "direction_deg": {
+      "type": "number",
+      "description": "Direction of uniaxial strain, degrees from the cell x axis; phi and phi + 180 are the same load. Non-zero angles are rounded to 6 decimals in Voigt form, as in the paper's roses.",
+      "minimum": 0,
+      "exclusiveMaximum": 180
+    },
+    "voigt_direction": {
+      "description": "Explicit macroscopic strain direction: a preset (uniaxial_x, uniaxial_y, shear, biaxial) or a Voigt triple (exx, eyy, gxy).",
+      "oneOf": [
+        {
+          "enum": [
+            "uniaxial_x",
+            "uniaxial_y",
+            "shear",
+            "biaxial"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      ]
+    },
+    "physical_scale": {
+      "type": "object",
+      "properties": {
+        "cell_width_m": {
+          "type": "number",
+          "description": "Physical cell width [m].",
+          "exclusiveMinimum": 0
+        },
+        "youngs_modulus_pa": {
+          "type": "number",
+          "description": "Physical Young's modulus of the solid [Pa]; the stress unit is S = youngs_modulus_pa / material.E.",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "cell_width_m",
+        "youngs_modulus_pa"
+      ],
+      "description": "Optional: also report SI values."
+    },
+    "statistics": {
+      "type": "object",
+      "description": "Resampling of the statistics. Defaults are the paper's: the estimators and random streams of reproduce/analyze_certification.py and reproduce/analyze_roses.py (crax.statistics).",
+      "properties": {
+        "bootstrap_resamples": {
+          "type": "integer",
+          "minimum": 100,
+          "default": 10000,
+          "description": "Bootstrap / sign-flip / permutation resamples of the paired comparisons."
+        },
+        "random_seed": {
+          "type": "integer",
+          "default": 20261009,
+          "description": "Seed of the comparison stream (also drives the cv bootstrap of the roses); not of the disorder."
+        },
+        "cv_resamples": {
+          "type": "integer",
+          "minimum": 100,
+          "default": 2000,
+          "description": "Bootstrap resamples of the interval of the noise-corrected cv over directions."
+        },
+        "direction_dependence_resamples": {
+          "type": "integer",
+          "minimum": 100,
+          "default": 20000,
+          "description": "Bootstrap resamples of D and of its contrasts."
+        },
+        "direction_dependence_seed": {
+          "type": "integer",
+          "default": 20261012,
+          "description": "Seed of the D stream."
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary_stat": {
+      "type": "object",
+      "properties": {
+        "n": {
+          "type": "integer"
+        },
+        "mean": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cvar50": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Mean of the worse (lower) half."
+        },
+        "ci95": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "95 % t interval of the mean."
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "command",
+        "status",
+        "crax_version",
+        "units",
+        "resolved_input",
+        "derived",
+        "comparable_to_paper",
+        "warnings",
+        "runtime"
+      ],
+      "properties": {
+        "command": {
+          "enum": [
+            "simulate",
+            "evaluate",
+            "optimize",
+            "certify"
+          ]
+        },
+        "status": {
+          "const": "ok"
+        },
+        "crax_version": {
+          "type": "string"
+        },
+        "units": {
+          "type": "object"
+        },
+        "resolved_input": {
+          "type": "object",
+          "description": "The input with every default filled in."
+        },
+        "derived": {
+          "type": "object",
+          "properties": {
+            "characteristic_length": {
+              "type": "number",
+              "description": "l_ch = E Gc / ft^2 [L]."
+            },
+            "phase_field_length": {
+              "type": "number",
+              "description": "l [L], as used."
+            },
+            "phase_field_length_over_h": {
+              "type": "number",
+              "description": "l / element size of the evaluation grid."
+            },
+            "pfczm_a1": {
+              "type": "number",
+              "description": "4 l_ch / (pi l)."
+            },
+            "strength_strain": {
+              "type": "number",
+              "description": "ft / E; must lie well inside the strain window."
+            }
+          }
+        },
+        "comparable_to_paper": {
+          "type": "boolean",
+          "description": "True only for the paper's model and disorder, the certification protocol and a complete held-out set."
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "runtime": {
+          "type": "object"
+        },
+        "hardware_note": {
+          "type": "string"
+        },
+        "physical": {
+          "type": "object"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "status",
+        "error"
+      ],
+      "properties": {
+        "command": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "type",
+            "message"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "validation",
+                "design_not_found",
+                "out_of_memory",
+                "runtime"
+              ]
+            },
+            "message": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "description": "JSON path of the offending input field."
+            }
+          }
+        }
+      }
+    }
+  }
+}

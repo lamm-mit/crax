@@ -1,0 +1,30 @@
+{
+ "random_d_motif": {
+  "median": 3.6066140966147078,
+  "p5": 2.2325076828015216,
+  "p95": 6.357600796900353
+ },
+ "descriptors": [
+  "pore_d_cv",
+  "pore_bimodality",
+  "mu2",
+  "n_mean",
+  "lewis_r",
+  "pore_elong",
+  "pore_circ",
+  "pore_align",
+  "void_percolating_frac",
+  "z_mean",
+  "z3_frac",
+  "dangling_frac",
+  "strut_t_cv",
+  "junction_strut_t_ratio",
+  "slenderness",
+  "s2_dip",
+  "s2_aniso",
+  "fabric_DA",
+  "q2",
+  "q4",
+  "q6"
+ ]
+}

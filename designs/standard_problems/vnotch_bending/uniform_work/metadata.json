@@ -1,0 +1,37 @@
+{
+  "problem": "vnotch_bending",
+  "problem_paper_name": "V-notch bending",
+  "variant": "uniform_work",
+  "variant_description": "uniform start, work objective",
+  "shown_in_fig2b": false,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/vnotch_bending/uniform_work.json",
+  "recorded_run": "suite_tpb_vnotch_unbiased_v035_64x32_20260915/work",
+  "sha256": {
+    "design.npy": "d319e7142df1c2a74aba8441b6e47adc18204ae417de3872b1f9d918518f71d9",
+    "physical_density.npy": "7f224480d2702c8f38f98a787d265c7a54c0c92c61fbd6f66d9724a03d454922"
+  }
+}

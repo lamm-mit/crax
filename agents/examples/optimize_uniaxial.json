@@ -1,0 +1,41 @@
+{
+  "command": "optimize",
+  "model": {
+    "phase_field_length": 0.025
+  },
+  "objective": {
+    "quantity": "work",
+    "risk": {
+      "measure": "cvar",
+      "alpha": 0.5
+    },
+    "batch_size": 4
+  },
+  "constraints": {
+    "volume_fraction": 0.35,
+    "local_volume": null
+  },
+  "discretization": {
+    "resolution": 100,
+    "max_strain": 0.02,
+    "load_steps": 20,
+    "staggered_sweeps": 2
+  },
+  "gradient": {
+    "mode": "straight-through"
+  },
+  "optimizer": {
+    "move_limit": 0.012,
+    "max_iterations": 1000
+  },
+  "initial_design": {
+    "type": "uniform_with_dip"
+  },
+  "loading": {
+    "type": "uniaxial_strain",
+    "direction_deg": 0
+  },
+  "output": {
+    "directory": "runs/optimize_uniaxial"
+  }
+}

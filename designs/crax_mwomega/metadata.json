@@ -1,0 +1,54 @@
+{
+  "key": "crax_mwomega",
+  "paper_name": "CRAX-MWΩ",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_physical_density.npy": "physical density at the final beta of the optimization"
+  },
+  "solid_fraction_binary": 0.3501,
+  "physical_density_mean": 0.3501,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": null,
+  "specific_value_divisor": 0.3501,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "half_density",
+    "threshold": 0.5,
+    "description": "solid where the physical density at the final beta exceeds 0.5",
+    "final_beta": 194.6195068359375
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "CRAX-WΩ recipe at l_ch/L = 0.10 (G0 = 5.0176e-5), 40 load steps x 12 sweeps, rematerialized load steps, 600 MMA iterations",
+  "config": "configs/optimization/crax_mwomega.json",
+  "used_in": "Figs. 2c, 3, 4 (printed), 5; SI",
+  "notes": null,
+  "recorded_label": "m3w_bin_support",
+  "unbinarized_recorded_label": null,
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "design.npy holds the raw optimized variables; filter + projection at beta 1024 keeps exactly the elements whose final physical density exceeds 0.5",
+    "design == unbinarized_physical_density > 0.5",
+    "evaluated binary structure identical to the image of the S17 morphology study"
+  ],
+  "sha256": {
+    "design.npy": "49c7286ede1b99ccdc93c460e4f60b3422c6d7f6b38875d022d052351830c127",
+    "unbinarized_physical_density.npy": "16aabdd3d817b44a48588afbb67a3ec4cdac676a2e72b15c02fff99176f87fe4"
+  }
+}

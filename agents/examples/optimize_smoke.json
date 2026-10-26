@@ -1,0 +1,24 @@
+{
+  "command": "optimize",
+  "model": {
+    "phase_field_length": 0.025
+  },
+  "loading": {
+    "type": "uniaxial_strain",
+    "direction_deg": 0
+  },
+  "objective": {
+    "batch_size": 2
+  },
+  "discretization": {
+    "resolution": 40,
+    "load_steps": 6,
+    "staggered_sweeps": 1
+  },
+  "optimizer": {
+    "max_iterations": 3
+  },
+  "output": {
+    "directory": "runs/optimize_smoke"
+  }
+}

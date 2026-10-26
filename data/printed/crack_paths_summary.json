@@ -1,0 +1,899 @@
+{
+ "description": "Fracture paths of the printed tensile dogbones from the video-extensometer frames (instron 2026-10-08/09). See crack_paths.py docstring for the method.",
+ "conventions": {
+  "angle_deg": "mean crack angle = total-least-squares line through the path, measured from the plane normal to the load (0 = perpendicular to the load), positive for a '/' crack in the camera view (upper end towards the fixed right grip), -90..90",
+  "x_mm": "along the load axis from the gauge centre (D638 width-profile fit), + towards the fixed right grip",
+  "tortuosity": "polyline length (simplified at 0.2 mm) / vertical extent of the path",
+  "zones": "gauge |x|<=25 mm, narrow_end 25-28.5, fillet 28.5-49.6, tab >49.6; in_jaw_overlay = beyond the free span (specimen behind the grey jaw overlay)",
+  "phi_deg": "load direction phi = (L - 90) mod 180 (regular hexagon: mod 60), experiments/printed/results/values.csv phi_print",
+  "lattice_dirs_deg": "cell-row directions measured in each reference frame (nearest-neighbour vectors of the cell centres), same angle convention as angle_deg; in the camera view the rows rotate by -L",
+  "reliable": "verdict good or fair (visual check of every detection on the contact sheets)"
+ },
+ "frames": "raw TIFFs (only frames listed in ImageMapping.csv): reference = mean of the first 6 mapped frames, final = last mapped frame; contact sheets display the processed lossless videos (same frames)",
+ "n_tests": 57,
+ "verdicts": {
+  "good": 43,
+  "partial": 2,
+  "fair": 6,
+  "outside_view": 1,
+  "fragmented": 5
+ },
+ "designs": {
+  "crax_womega": {
+   "n_tests": 24,
+   "n_reliable": 22,
+   "verdicts": {
+    "good": 21,
+    "partial": 2,
+    "fair": 1
+   },
+   "by_phi": {
+    "0": {
+     "angles": [
+      2.4,
+      -0.3
+     ],
+     "tests": [
+      "wq090d1",
+      "wq090d2"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "15": {
+     "angles": [
+      9.4,
+      11.8
+     ],
+     "tests": [
+      "wq105d2",
+      "wq105d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "30": {
+     "angles": [
+      -12.2,
+      -13.7
+     ],
+     "tests": [
+      "wq120d1",
+      "wq120d3"
+     ],
+     "fragmented": 0,
+     "other": [
+      "wq120d2:partial"
+     ]
+    },
+    "45": {
+     "angles": [
+      31.8,
+      11.6
+     ],
+     "tests": [
+      "wq135d1",
+      "wq135d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "60": {
+     "angles": [
+      -20.4
+     ],
+     "tests": [
+      "wq150d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "75": {
+     "angles": [
+      -48.5,
+      -8.8
+     ],
+     "tests": [
+      "wq165d2",
+      "wq165d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "90": {
+     "angles": [
+      12.3,
+      -4.1
+     ],
+     "tests": [
+      "wq000d1",
+      "wq000d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "105": {
+     "angles": [
+      -33.2,
+      0.5
+     ],
+     "tests": [
+      "wq015d1",
+      "wq015d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "120": {
+     "angles": [
+      -7.8
+     ],
+     "tests": [
+      "wq030d1"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "135": {
+     "angles": [
+      -17.6
+     ],
+     "tests": [
+      "wq045d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "150": {
+     "angles": [
+      17.8,
+      -3.2,
+      9.5
+     ],
+     "tests": [
+      "wq060d1",
+      "wq060d2",
+      "wq060d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "165": {
+     "angles": [
+      24.0,
+      0.6
+     ],
+     "tests": [
+      "wq075d1",
+      "wq075d3"
+     ],
+     "fragmented": 0,
+     "other": [
+      "wq075d2:partial"
+     ]
+    }
+   },
+   "angle": {
+    "mean": -1.7300813899192613,
+    "sd": 18.431669528338915,
+    "axial_mean": -1.0190506861296822,
+    "axial_circ_sd": 17.844860169313936,
+    "median_abs": 11.716852072468651,
+    "min": -48.504738336963996,
+    "max": 31.782747647579914,
+    "share_abs_le_15": 0.6818181818181818,
+    "share_abs_le_20": 0.7727272727272727,
+    "t_mean_vs_0_p": 0.6642441851094312
+   },
+   "tortuosity": {
+    "median": 1.1829849182307777,
+    "q25": 1.0781374463991311,
+    "q75": 1.3030014111783215,
+    "max": 1.7283256683398955
+   },
+   "segments_median": 4.0,
+   "steps_total": 18,
+   "angle_vs_phi_harmonic": {
+    "n": 22,
+    "F": 2.301345458204149,
+    "p": 0.12735757362931668,
+    "amp_deg": 10.920823054806238,
+    "phase_deg": 45.58139558523132,
+    "mean_deg": -2.473180030269904
+   },
+   "angle_vs_phi_anova_replicated_dirs": {
+    "n_dirs": 9,
+    "n": 19,
+    "F": 2.3873462418476072,
+    "p": 0.0989296353799908
+   },
+   "angle_replicate_sd": 14.844610892358213,
+   "break_location_counts": {
+    "gauge": 15,
+    "fillet": 8,
+    "narrow_end": 1
+   },
+   "x_mean_mm": [
+    -17.1,
+    22.4,
+    36.3,
+    31.8,
+    3.4,
+    -9.0,
+    -3.9,
+    -31.4,
+    32.6,
+    28.5,
+    22.0,
+    -16.6,
+    23.4,
+    -3.3,
+    12.6,
+    -7.8,
+    -9.2,
+    30.7,
+    -8.3,
+    19.8,
+    -12.7,
+    35.4,
+    28.8,
+    -30.4
+   ],
+   "lost_area_mm2": {
+    "wq090d1": -26.5,
+    "wq090d2": -26.6,
+    "wq105d2": -29.4,
+    "wq105d3": 25.3,
+    "wq120d1": -4.8,
+    "wq120d2": -17.0,
+    "wq120d3": -15.0,
+    "wq135d1": -21.3,
+    "wq135d3": -2.5,
+    "wq150d3": 18.0,
+    "wq165d2": 23.6,
+    "wq165d3": 5.0,
+    "wq000d1": -17.5,
+    "wq000d3": -23.6,
+    "wq015d1": -11.5,
+    "wq015d3": 4.9,
+    "wq030d1": -12.7,
+    "wq045d3": 19.7,
+    "wq060d1": 4.0,
+    "wq060d2": 7.8,
+    "wq060d3": -1.3,
+    "wq075d1": 23.6,
+    "wq075d2": -28.3,
+    "wq075d3": 6.1
+   }
+  },
+  "crax_mwomega": {
+   "n_tests": 9,
+   "n_reliable": 7,
+   "verdicts": {
+    "outside_view": 1,
+    "good": 7,
+    "fragmented": 1
+   },
+   "by_phi": {
+    "0": {
+     "angles": [
+      -14.0
+     ],
+     "tests": [
+      "m3w090d3"
+     ],
+     "fragmented": 0,
+     "other": [
+      "m3w090d1:outside_view"
+     ]
+    },
+    "30": {
+     "angles": [
+      -32.7,
+      -15.8,
+      18.2
+     ],
+     "tests": [
+      "m3w120d1",
+      "m3w120d2",
+      "m3w120d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "90": {
+     "angles": [
+      28.3,
+      -33.2
+     ],
+     "tests": [
+      "m3w000d1",
+      "m3w000d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "150": {
+     "angles": [
+      16.2
+     ],
+     "tests": [
+      "m3w060d2"
+     ],
+     "fragmented": 1,
+     "other": [
+      "m3w060d3:fragmented"
+     ]
+    }
+   },
+   "angle": {
+    "mean": -4.709615740550537,
+    "sd": 25.354735624121496,
+    "axial_mean": -5.093544407737516,
+    "axial_circ_sd": 24.701006294341962,
+    "median_abs": 18.24405329239424,
+    "min": -33.24739847329945,
+    "max": 28.297051666069397,
+    "share_abs_le_15": 0.14285714285714285,
+    "share_abs_le_20": 0.5714285714285714,
+    "t_mean_vs_0_p": 0.6405698679740176
+   },
+   "tortuosity": {
+    "median": 1.4196281492949312,
+    "q25": 1.4015462303852995,
+    "q75": 1.4680048706815416,
+    "max": 2.2179739851419544
+   },
+   "segments_median": 6.0,
+   "steps_total": 13,
+   "angle_vs_phi_harmonic": {
+    "n": 7,
+    "F": 0.2325093349184359,
+    "p": 0.8025524489644936,
+    "amp_deg": 12.245688343485506,
+    "phase_deg": -87.69474555076644,
+    "mean_deg": -1.5487798302393438
+   },
+   "angle_vs_phi_anova_replicated_dirs": {
+    "n_dirs": 2,
+    "n": 5,
+    "F": 0.06401329908385985,
+    "p": 0.8166080541017737
+   },
+   "angle_replicate_sd": 32.85749122105092,
+   "break_location_counts": {
+    "outside_view(jaw)": 1,
+    "tab+jaw_overlay": 1,
+    "gauge": 6,
+    "fillet": 1
+   },
+   "x_mean_mm": [
+    54.2,
+    19.0,
+    14.1,
+    -9.7,
+    -36.6,
+    4.3,
+    1.0,
+    -19.3
+   ],
+   "lost_area_mm2": {
+    "m3w090d1": -26.9,
+    "m3w090d3": -47.5,
+    "m3w120d1": 58.3,
+    "m3w120d2": 82.5,
+    "m3w120d3": 36.0,
+    "m3w000d1": 39.0,
+    "m3w000d3": 48.6,
+    "m3w060d2": 68.7,
+    "m3w060d3": 208.8
+   }
+  },
+  "crax_wu": {
+   "n_tests": 2,
+   "n_reliable": 2,
+   "verdicts": {
+    "good": 2
+   },
+   "by_phi": {
+    "0": {
+     "angles": [
+      -29.1,
+      -22.1
+     ],
+     "tests": [
+      "wu090d1",
+      "wu090d2"
+     ],
+     "fragmented": 0,
+     "other": []
+    }
+   },
+   "angle": {
+    "mean": -25.5872053900548,
+    "sd": 4.9237711323319155,
+    "axial_mean": -25.5872053900548,
+    "axial_circ_sd": 3.4859315644281232,
+    "median_abs": 25.5872053900548,
+    "min": -29.068837346737265,
+    "max": -22.10557343337234,
+    "share_abs_le_15": 0.0,
+    "share_abs_le_20": 0.0
+   },
+   "tortuosity": {
+    "median": 1.6619529195091385,
+    "q25": 1.5906458446886587,
+    "q75": 1.7332599943296185,
+    "max": 1.8045670691500986
+   },
+   "segments_median": 9.5,
+   "steps_total": 7,
+   "break_location_counts": {
+    "fillet": 1,
+    "gauge": 1
+   },
+   "x_mean_mm": [
+    -38.0,
+    -0.4
+   ],
+   "lost_area_mm2": {
+    "wu090d1": -3.7,
+    "wu090d2": 38.7
+   }
+  },
+  "running_bond": {
+   "n_tests": 1,
+   "n_reliable": 1,
+   "verdicts": {
+    "fair": 1
+   },
+   "by_phi": {
+    "90": {
+     "angles": [
+      -55.5
+     ],
+     "tests": [
+      "rb000d1"
+     ],
+     "fragmented": 0,
+     "other": []
+    }
+   },
+   "angle": {
+    "mean": -55.45373301024558,
+    "sd": null,
+    "axial_mean": -55.45373301024558,
+    "axial_circ_sd": -0.0,
+    "median_abs": 55.45373301024558,
+    "min": -55.45373301024558,
+    "max": -55.45373301024558,
+    "share_abs_le_15": 0.0,
+    "share_abs_le_20": 0.0
+   },
+   "tortuosity": {
+    "median": 3.487509976536103,
+    "q25": 3.487509976536103,
+    "q75": 3.487509976536103,
+    "max": 3.487509976536103
+   },
+   "segments_median": 8.0,
+   "steps_total": 4,
+   "break_location_counts": {
+    "fillet+near_jaw": 1
+   },
+   "x_mean_mm": [
+    -38.2
+   ],
+   "lost_area_mm2": {
+    "rb000d1": 32.2
+   }
+  },
+  "squashed_honeycomb": {
+   "n_tests": 10,
+   "n_reliable": 6,
+   "verdicts": {
+    "fragmented": 4,
+    "good": 4,
+    "fair": 2
+   },
+   "by_phi": {
+    "0": {
+     "angles": [
+      14.6
+     ],
+     "tests": [
+      "hc090d3"
+     ],
+     "fragmented": 1,
+     "other": [
+      "hc090d1:fragmented"
+     ]
+    },
+    "90": {
+     "angles": [
+      -13.8,
+      -10.8
+     ],
+     "tests": [
+      "hc000d1",
+      "hc000d2"
+     ],
+     "fragmented": 1,
+     "other": [
+      "hc000d3:fragmented"
+     ]
+    },
+    "120": {
+     "angles": [],
+     "tests": [],
+     "fragmented": 2,
+     "other": [
+      "hc030d1:fragmented",
+      "hc030d3:fragmented"
+     ]
+    },
+    "150": {
+     "angles": [
+      -24.5,
+      35.5,
+      -4.8
+     ],
+     "tests": [
+      "hc060d1",
+      "hc060d2",
+      "hc060d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    }
+   },
+   "angle": {
+    "mean": -0.6409491191215692,
+    "sd": 21.930325035403385,
+    "axial_mean": -1.97292629150356,
+    "axial_circ_sd": 20.317950362012812,
+    "median_abs": 14.217483409441861,
+    "min": -24.51961602659592,
+    "max": 35.515527317683244,
+    "share_abs_le_15": 0.6666666666666666,
+    "share_abs_le_20": 0.6666666666666666,
+    "t_mean_vs_0_p": 0.9457033397386597
+   },
+   "tortuosity": {
+    "median": 1.5419412710764968,
+    "q25": 1.4025775774997156,
+    "q75": 1.7890920612579564,
+    "max": 2.2464058230945954
+   },
+   "segments_median": 7.5,
+   "steps_total": 18,
+   "angle_vs_phi_harmonic": {
+    "n": 6,
+    "F": 0.42153120490779566,
+    "p": 0.6897087348076362,
+    "amp_deg": 15.037873476002309,
+    "phase_deg": 31.778038175068822,
+    "mean_deg": 1.1367641956403551
+   },
+   "angle_vs_phi_anova_replicated_dirs": {
+    "n_dirs": 2,
+    "n": 5,
+    "F": 0.3975160284748878,
+    "p": 0.5731298365274777
+   },
+   "angle_replicate_sd": 25.014472675171408,
+   "lattice": {
+    "dev_crack_to_nearest_row_deg": [
+     14.1,
+     11.7,
+     15.7,
+     9.0,
+     1.0,
+     28.7
+    ],
+    "dev_normal_to_nearest_row_deg": [
+     0.5,
+     25.5,
+     26.5,
+     29.5,
+     27.5,
+     29.5
+    ],
+    "mean_dev_crack": 13.359050880878435,
+    "mean_dev_if_perpendicular": 23.166666666666668,
+    "seg_aligned_share_mean": 0.24947706303388398,
+    "seg_aligned_baseline_mean": 0.35000000000000003,
+    "note": "dev_crack: |crack angle - nearest cell-row direction|; dev_if_perpendicular: same for a crack exactly normal to the load; seg_aligned: length share of crack pieces >= 0.8 mm within +-10 deg of a row direction vs the share of orientations covered by the windows"
+   },
+   "break_location_counts": {
+    "narrow_end": 2,
+    "fillet+near_jaw": 1,
+    "gauge": 7
+   },
+   "x_mean_mm": [
+    26.4,
+    43.4,
+    -24.4,
+    -6.5,
+    -1.4,
+    14.4,
+    13.1,
+    19.6,
+    -25.3,
+    12.6
+   ],
+   "lost_area_mm2": {
+    "hc090d1": 935.8,
+    "hc090d3": 29.9,
+    "hc000d1": 34.4,
+    "hc000d2": 23.9,
+    "hc000d3": 75.2,
+    "hc030d1": 613.0,
+    "hc030d3": 479.6,
+    "hc060d1": 19.2,
+    "hc060d2": 30.9,
+    "hc060d3": -7.1
+   }
+  },
+  "regular_hexagon": {
+   "n_tests": 5,
+   "n_reliable": 5,
+   "verdicts": {
+    "good": 5
+   },
+   "by_phi": {
+    "0": {
+     "angles": [
+      0.2,
+      -10.0
+     ],
+     "tests": [
+      "hex030d1",
+      "hex030d2"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "30": {
+     "angles": [
+      11.3,
+      20.2
+     ],
+     "tests": [
+      "hex000d1",
+      "hex000d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    },
+    "45": {
+     "angles": [
+      2.8
+     ],
+     "tests": [
+      "hex015d2"
+     ],
+     "fragmented": 0,
+     "other": []
+    }
+   },
+   "angle": {
+    "mean": 4.923714923462288,
+    "sd": 11.420565307739867,
+    "axial_mean": 4.905932090968695,
+    "axial_circ_sd": 10.273392185578881,
+    "median_abs": 9.951514146544906,
+    "min": -9.951514146544906,
+    "max": 20.189541445565837,
+    "share_abs_le_15": 0.8,
+    "share_abs_le_20": 0.8,
+    "t_mean_vs_0_p": 0.38962305365293143
+   },
+   "tortuosity": {
+    "median": 1.2152860877509635,
+    "q25": 1.2110998620738813,
+    "q75": 1.2212799874077644,
+    "max": 1.3424157543717115
+   },
+   "segments_median": 4.0,
+   "steps_total": 1,
+   "angle_vs_phi_harmonic": {
+    "n": 5,
+    "F": 4.717353227445323,
+    "p": 0.17490610781220325,
+    "amp_deg": 59.67798220105302,
+    "phase_deg": 19.897318292730272,
+    "mean_deg": -43.04862981553135
+   },
+   "angle_vs_phi_anova_replicated_dirs": {
+    "n_dirs": 2,
+    "n": 4,
+    "F": 9.311671999443147,
+    "p": 0.09270099819891281
+   },
+   "angle_replicate_sd": 6.754684788724023,
+   "lattice": {
+    "dev_crack_to_nearest_row_deg": [
+     29.7,
+     19.5,
+     10.8,
+     18.7,
+     17.3
+    ],
+    "dev_normal_to_nearest_row_deg": [
+     29.5,
+     29.5,
+     0.5,
+     1.5,
+     14.5
+    ],
+    "mean_dev_crack": 19.22371492346229,
+    "mean_dev_if_perpendicular": 15.1,
+    "seg_aligned_share_mean": 0.4631105998823875,
+    "seg_aligned_baseline_mean": 0.35,
+    "note": "dev_crack: |crack angle - nearest cell-row direction|; dev_if_perpendicular: same for a crack exactly normal to the load; seg_aligned: length share of crack pieces >= 0.8 mm within +-10 deg of a row direction vs the share of orientations covered by the windows"
+   },
+   "break_location_counts": {
+    "gauge": 3,
+    "fillet": 2
+   },
+   "x_mean_mm": [
+    -2.9,
+    16.0,
+    31.3,
+    -32.0,
+    -23.4
+   ],
+   "lost_area_mm2": {
+    "hex030d1": 17.4,
+    "hex030d2": 10.0,
+    "hex000d1": 33.0,
+    "hex000d3": 41.0,
+    "hex015d2": 5.9
+   }
+  },
+  "solid_vertical": {
+   "n_tests": 3,
+   "n_reliable": 3,
+   "verdicts": {
+    "good": 2,
+    "fair": 1
+   },
+   "by_phi": {
+    "": {
+     "angles": [
+      -0.5,
+      -0.5,
+      0.1
+     ],
+     "tests": [
+      "solid000d1",
+      "solid000d2",
+      "solid000d3"
+     ],
+     "fragmented": 0,
+     "other": []
+    }
+   },
+   "angle": {
+    "mean": -0.3223128669366321,
+    "sd": 0.3325558741113672,
+    "axial_mean": -0.3223157416846007,
+    "axial_circ_sd": 0.2715322587761371,
+    "median_abs": 0.5132409002116899,
+    "min": -0.5153852847198956,
+    "max": 0.06168758412168938,
+    "share_abs_le_15": 1.0,
+    "share_abs_le_20": 1.0,
+    "t_mean_vs_0_p": 0.23521668367056042
+   },
+   "tortuosity": {
+    "median": 1.0000023508893698,
+    "q25": 1.000001656856595,
+    "q75": 1.0000045711742347,
+    "max": 1.0000067914590995
+   },
+   "segments_median": 1.0,
+   "steps_total": 0,
+   "break_location_counts": {
+    "gauge": 1,
+    "fillet+jaw_overlay": 1,
+    "fillet": 1
+   },
+   "x_mean_mm": [
+    -5.7,
+    -48.9,
+    -32.5
+   ],
+   "lost_area_mm2": {
+    "solid000d1": -49.2,
+    "solid000d2": -71.5,
+    "solid000d3": -37.5
+   }
+  },
+  "solid_flat": {
+   "n_tests": 3,
+   "n_reliable": 3,
+   "verdicts": {
+    "good": 2,
+    "fair": 1
+   },
+   "by_phi": {
+    "": {
+     "angles": [
+      -3.4,
+      -6.3,
+      -10.3
+     ],
+     "tests": [
+      "solidflat F1",
+      "solidflat F2",
+      "solidflat F3"
+     ],
+     "fragmented": 0,
+     "other": []
+    }
+   },
+   "angle": {
+    "mean": -6.654566006925023,
+    "sd": 3.43654655136201,
+    "axial_mean": -6.653635714464746,
+    "axial_circ_sd": 2.807613751651004,
+    "median_abs": 6.262984246575521,
+    "min": -10.270130270439571,
+    "max": -3.4305835037599794,
+    "share_abs_le_15": 1.0,
+    "share_abs_le_20": 1.0,
+    "t_mean_vs_0_p": 0.07856313051185537
+   },
+   "tortuosity": {
+    "median": 1.0119525163713938,
+    "q25": 1.007710674732532,
+    "q75": 1.0208119177872739,
+    "max": 1.0296713192031537
+   },
+   "segments_median": 1.0,
+   "steps_total": 0,
+   "break_location_counts": {
+    "gauge": 3
+   },
+   "x_mean_mm": [
+    11.5,
+    22.1,
+    -24.1
+   ],
+   "lost_area_mm2": {
+    "solidflat F1": -23.0,
+    "solidflat F2": -8.0,
+    "solidflat F3": 161.3
+   }
+  }
+ },
+ "n_reliable": 49,
+ "source_labels": {
+  "crax_mwomega": [
+   "m3w"
+  ],
+  "crax_womega": [
+   "wq"
+  ],
+  "crax_wu": [
+   "wu"
+  ],
+  "regular_hexagon": [
+   "hex"
+  ],
+  "running_bond": [
+   "rb"
+  ],
+  "solid_flat": [
+   "solidflat"
+  ],
+  "solid_vertical": [
+   "solid"
+  ],
+  "squashed_honeycomb": [
+   "hc"
+  ]
+ }
+}

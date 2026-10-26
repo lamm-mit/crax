@@ -1,0 +1,37 @@
+{
+  "problem": "slot_notch_bending",
+  "problem_paper_name": "Slot-notch bending",
+  "variant": "warm_work",
+  "variant_description": "warm start, work objective",
+  "shown_in_fig2b": true,
+  "cell": {
+    "shape": "rectangular",
+    "nelx": 64,
+    "nely": 32,
+    "periodic": false
+  },
+  "array_layout": "design[iy, ix]: row index = y, column index = x",
+  "files": {
+    "design.npy": "design variables at the end of the optimization",
+    "physical_density.npy": "physical density at the final beta (filter + projection)"
+  },
+  "volume_fraction": 0.35,
+  "physical_density_mean": 0.35,
+  "final_beta": 64.0,
+  "evaluation": {
+    "projection_beta": 64.0,
+    "filter": "linear hat (non-periodic)",
+    "filter_radius_elements": 2.5,
+    "refinement_factor": 2,
+    "steps": 136,
+    "sweeps": 6,
+    "phase_field_length": 0.0390625,
+    "phase_field_length_note": "five elements of the evaluation mesh (2.5 elements of the optimization mesh), identical for both twins of a problem"
+  },
+  "config": "configs/optimization/standard_problems/slot_notch_bending/warm_work.json",
+  "recorded_run": "suite_tpb_canon_twins_v035_64x32_20260912/work",
+  "sha256": {
+    "design.npy": "6f800e8891d441dc01431733d8baf80474fe7734ccab02a594a21bc4f8736fb5",
+    "physical_density.npy": "9ae4d5796313d3e8409545efaad06805561785e72a2f4da1d43ca7d7734f306f"
+  }
+}

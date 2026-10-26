@@ -1,0 +1,285 @@
+{
+ "doi_source": "data/README.md (line \"Zenodo DOI: ...\")",
+ "record_title": "CRAX: printed-lattice tensile tests and simulation outputs",
+ "licenses": {
+  "data": "CC BY 4.0",
+  "code": "Apache-2.0 (printed_tensile_code.zip)"
+ },
+ "note": "One Zenodo record complements the repository. Every paper figure and table regenerates from data/ and designs/ without it; it holds the processed videos and records of the printed tests, full-resolution photographs, raw field histories, optimization histories and complete inverse-identification runs. Each archive is one or more zip files; scripts/download_data.py downloads them by archive name, checks their SHA-256 and extracts them to extract_to. Records inside the simulation archives keep the run labels recorded at simulation time (translate with data/design_labels.json); file and folder names use the public design keys.",
+ "total_size_bytes": 24355600608,
+ "total_size_human": "24.4 GB",
+ "n_files": 19,
+ "record_files": [
+  {
+   "name": "README.md",
+   "size_bytes": 17312,
+   "sha256": "d87688d75e0a5757e4aef5b2857bae27085220c2f01423a4da825ffd0e49dc8c"
+  },
+  {
+   "name": "LICENSE",
+   "size_bytes": 1617,
+   "sha256": "4ae39d0ae996b8c71cb11a12278f354755a9565cb42926f825721f4642cd2ded"
+  },
+  {
+   "name": "SHA256SUMS.txt",
+   "size_bytes": 1741
+  }
+ ],
+ "archives": [
+  {
+   "name": "printed_tensile_videos",
+   "files": [
+    {
+     "name": "printed_tensile_videos_20261008_134248.zip",
+     "size_bytes": 2798050284,
+     "sha256": "d38ed2fa529e94be0a5675c1bd2c4c79eb43bd1747243ad0e13bbc5f275f4d4b"
+    },
+    {
+     "name": "printed_tensile_videos_20261009_160115.zip",
+     "size_bytes": 4717632224,
+     "sha256": "12f2c221daccc55af7d0bf00ce2f4e24e807319bb9ae80728768f31710de3108"
+    },
+    {
+     "name": "printed_tensile_videos_20261009_165329.zip",
+     "size_bytes": 680791146,
+     "sha256": "91e3954e4fbfc51dd878731feb641b16a5b458f36adc15ad2756aba1ec1ac72d"
+    },
+    {
+     "name": "printed_tensile_videos_20261009_181604.zip",
+     "size_bytes": 7701126988,
+     "sha256": "876b11e3ad82ea291ac09a55aecbe59525d72a965987e2a4bddc100c22c72f56"
+    },
+    {
+     "name": "printed_tensile_videos_20261009_191117.zip",
+     "size_bytes": 4472674446,
+     "sha256": "9d4d3dc0a2ada36dc05e231c68dca735c39c3d5b8b3f47fe52f91d7bbb71f4a6"
+    }
+   ],
+   "size_bytes": 20370275088,
+   "size_human": "20.4 GB",
+   "n_files_inside": 57,
+   "what": "processed video-extensometer videos of the 57 printed tensile tests with video, one zip per test session (videos_lossless/<test>.mkv)",
+   "formats": "FFV1 lossless in Matroska, 2048 x 300 px, 8-bit grey (zip stored, not re-encoded)",
+   "extract_to": "data/zenodo/printed_tensile",
+   "needed_for": [
+    "re-tracking the video gauge strain (experiments/printed/04_track_gauge.py --zenodo data/zenodo/printed_tensile)",
+    "Fig. 4; SI Section S18.3"
+   ]
+  },
+  {
+   "name": "printed_tensile_videos_preview",
+   "files": [
+    {
+     "name": "printed_tensile_videos_preview.zip",
+     "size_bytes": 230418694,
+     "sha256": "1b7649c3f3908aec0a8b1cbee3e0ceced2c84ec4f35a684f245006b26bcd1882"
+    }
+   ],
+   "size_bytes": 230418694,
+   "size_human": "230.4 MB",
+   "n_files_inside": 57,
+   "what": "the same videos at half resolution (videos_preview/<test>.mp4)",
+   "formats": "H.264 in MP4, 1024 x 150 px",
+   "extract_to": "data/zenodo/printed_tensile",
+   "needed_for": [
+    "viewing the tests in an ordinary video player",
+    "Fig. 4a"
+   ]
+  },
+  {
+   "name": "printed_tensile_tables",
+   "files": [
+    {
+     "name": "printed_tensile_tables.zip",
+     "size_bytes": 7975957,
+     "sha256": "ca5206b5b8cc113da2e30f5543bcd0c4c85356a1e6c640f87eab7fc1909e0ffd"
+    }
+   ],
+   "size_bytes": 7975957,
+   "size_human": "8.0 MB",
+   "n_files_inside": 208,
+   "what": "per-test table of the 77 tests of record (tests.csv), Bluehill load records, full-precision video gauge tracks, frame times, calibration images and grey maps of the videos",
+   "formats": "CSV, JSON, TIFF calibration images",
+   "extract_to": "data/zenodo/printed_tensile",
+   "needed_for": [
+    "frame times for re-tracking the videos (step 4 of experiments/printed)",
+    "Fig. 4; SI Section S18"
+   ]
+  },
+  {
+   "name": "printed_tensile_code",
+   "files": [
+    {
+     "name": "printed_tensile_code.zip",
+     "size_bytes": 26045,
+     "sha256": "6f5d7c4bd00103d97fce7fa6f6a2acf4d15944a550986b9dfdc0515f3041d36c"
+    }
+   ],
+   "size_bytes": 26045,
+   "size_human": "26.0 kB",
+   "n_files_inside": 9,
+   "what": "scripts that made the processed videos and tables of the printed tests (code/, Apache-2.0)",
+   "formats": "Python",
+   "extract_to": "data/zenodo/printed_tensile",
+   "needed_for": [
+    "provenance of the processed videos (SI Section S18.3)"
+   ]
+  },
+  {
+   "name": "printed_crack_path_crops",
+   "files": [
+    {
+     "name": "printed_crack_path_crops.zip",
+     "size_bytes": 31998653,
+     "sha256": "dd1485049b413e7b4ecbcb9d02fd62805fb74620affd3ec39c80b4ee88963f10"
+    }
+   ],
+   "size_bytes": 31998653,
+   "size_human": "32.0 MB",
+   "n_files_inside": 57,
+   "what": "last video frames of each printed test with the traced crack faces (per_test/<session>_<test number>.npz)",
+   "formats": "NPZ",
+   "extract_to": "data/zenodo/printed_crack_path_crops",
+   "needed_for": [
+    "rebuilding data/printed/video_final_frame_crops*.npz (Fig. 4a)",
+    "Fig. 6f"
+   ]
+  },
+  {
+   "name": "fabrication_photos",
+   "files": [
+    {
+     "name": "fabrication_photos.zip",
+     "size_bytes": 296059491,
+     "sha256": "cdcfcb112f520bfaad22381fc538d5bb449714176405c90dfd4e0ea3aca87b74"
+    }
+   ],
+   "size_bytes": 296059491,
+   "size_human": "296.1 MB",
+   "n_files_inside": 6,
+   "what": "full-resolution photographs of the SI fabrication figure (six images; the repository has 1600 px previews in data/printed/photos)",
+   "formats": "LZW-compressed RGB TIFF, sRGB, no metadata (EXIF, GPS and colour-profile tags removed)",
+   "extract_to": "data/zenodo/fabrication_photos",
+   "needed_for": [
+    "the SI fabrication figure at full resolution"
+   ]
+  },
+  {
+   "name": "standard_problem_histories",
+   "files": [
+    {
+     "name": "standard_problem_histories.zip",
+     "size_bytes": 2189923222,
+     "sha256": "3db36197d4ce7e27c298e09ffbee4d96e5e054e3fc7525eb4ddf38c77e554787"
+    }
+   ],
+   "size_bytes": 2189923222,
+   "size_human": "2.2 GB",
+   "n_files_inside": 245,
+   "what": "displacement and nodal-damage histories (float32, every load step) of the twin evaluations of the standard problems (<evaluation run>/<problem>/<variant>/sample_{det,0-3}.npz; canonical boundary conditions; data/standard_problems keeps the curves and the final damage of the deterministic field)",
+   "formats": "NPZ",
+   "extract_to": "data/zenodo/standard_problem_histories",
+   "needed_for": [
+    "movies and re-analysis of Fig. 2a and the SI V-notch figure"
+   ]
+  },
+  {
+   "name": "supercell_damage_histories",
+   "files": [
+    {
+     "name": "supercell_damage_histories.zip",
+     "size_bytes": 571867037,
+     "sha256": "44a737903314b4cb601ce776503a60b01741ca8fb579c05220e7760871bbe1ce"
+    }
+   ],
+   "size_bytes": 571867037,
+   "size_human": "571.9 MB",
+   "n_files_inside": 116,
+   "what": "4 x 4 and 8 x 8 supercell damage, von Mises and driving-force histories (every 4th step) and final fields of the supercell roses (4 x 4 to 16 x 16); data/scale_transfer/supercell_4x4_damage keeps the frames Fig. 6a draws",
+   "formats": "NPZ (float16 fields)",
+   "extract_to": "data/zenodo/supercell_damage_histories",
+   "needed_for": [
+    "Fig. 6a re-analysis; SI scale transfer"
+   ]
+  },
+  {
+   "name": "compact_tension_fields",
+   "files": [
+    {
+     "name": "compact_tension_fields.zip",
+     "size_bytes": 144542213,
+     "sha256": "0045e589aa3a92d400f8e0ecce17fb72b527f2c68c10b37b7360d6798d6be899"
+    }
+   ],
+   "size_bytes": 144542213,
+   "size_human": "144.5 MB",
+   "n_files_inside": 512,
+   "what": "damage histories, per-realization rows and specimen masks of the virtual compact-tension specimens, production (l_ch/L 1.64) and printed (l_ch/L 0.103) regimes",
+   "formats": "NPZ, NPY, CSV, JSON",
+   "extract_to": "data/zenodo/compact_tension_fields",
+   "needed_for": [
+    "the extract stage of the SI specimens figure (data/cracked_specimens/specimen_figure_cache.npz)",
+    "Fig. 6e; SI CT roses"
+   ]
+  },
+  {
+   "name": "simp_komega_supercell_fields",
+   "files": [
+    {
+     "name": "simp_komega_supercell_fields.zip",
+     "size_bytes": 119901213,
+     "sha256": "40afac362c8c5d49b2a49e5ced2b90dd541e7a12f52f6a494b1ab098ab6af316"
+    }
+   ],
+   "size_bytes": 119901213,
+   "size_human": "119.9 MB",
+   "n_files_inside": 24,
+   "what": "fields and per-realization rows of the SIMP-KΩ 8 x 8 and 16 x 16 supercells",
+   "formats": "NPZ, CSV, JSON",
+   "extract_to": "data/zenodo/simp_komega_supercell_fields",
+   "needed_for": [
+    "provenance of the SIMP-KΩ rows of the scale ladder (SI scale transfer)"
+   ]
+  },
+  {
+   "name": "optimization_histories",
+   "files": [
+    {
+     "name": "optimization_histories.zip",
+     "size_bytes": 241494844,
+     "sha256": "2234d99af9475e1c549e2bb2c477d6f4b7437f54edf50bf7ef39ce2ab96f06cf"
+    }
+   ],
+   "size_bytes": 241494844,
+   "size_human": "241.5 MB",
+   "n_files_inside": 504,
+   "what": "per-iteration traces, run summaries, checkpoints, raw final variables and physical-density histories of the optimization runs of every optimized design in designs/ (<design>/<stage>/)",
+   "formats": "CSV, JSONL, JSON, NPY, NPZ, text logs",
+   "extract_to": "data/zenodo/optimization_histories",
+   "needed_for": [
+    "re-analysis of the continuation histories (Fig. 1e, SI continuation figure)",
+    "SI Tables settings and runs",
+    "SI exact-adjoint re-optimization; SI S17 designs"
+   ]
+  },
+  {
+   "name": "inverse_identification_runs",
+   "files": [
+    {
+     "name": "inverse_identification_runs.zip",
+     "size_bytes": 151097481,
+     "sha256": "cf83d5881f3f69c9dc0c6865c75ce2637d12d6deebd72376b713a3c6016164ec"
+    }
+   ],
+   "size_bytes": 151097481,
+   "size_human": "151.1 MB",
+   "n_files_inside": 337,
+   "what": "complete run folders of the inverse identification, laid out like data/inverse_identification (configs, histories, checkpoints, observations and common-random-number banks)",
+   "formats": "JSON, CSV, JSONL, NPZ",
+   "extract_to": "data/zenodo/inverse_identification_runs",
+   "needed_for": [
+    "SI inverse identification (Tables inverse_syn, inverse, inverse_blind)"
+   ]
+  }
+ ]
+}

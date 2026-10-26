@@ -1,0 +1,17 @@
+{
+ "name": "SCAN_L2S_ftcov2d_s2of4",
+ "status": "done",
+ "points_done": 14,
+ "points_total": 14,
+ "shard": [
+  2,
+  4
+ ],
+ "noise_bank_sha": "49e82f766411a6fedfbed3097a98893d8ccbb34969f68bf3023d5a81fb998dd0",
+ "gpu_model": "NVIDIA A100-SXM4-80GB",
+ "gpu_models": [
+  "NVIDIA A100-SXM4-80GB"
+ ],
+ "obs_sha": "06e4139b39cb02b333038b951b4a45b16e8beb038dcd1da6877bfeeee0d4e673",
+ "protocol_sha": "a64c9fe83c4486318d5440158f92d384da4876fca78e227b79fec8e3d70547e2"
+}

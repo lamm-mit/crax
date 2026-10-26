@@ -1,0 +1,155 @@
+{
+ "name": "L1W_setD4p_r100s68",
+ "mode": "invert",
+ "level": "L1",
+ "protocol_class": "P68",
+ "design": {
+  "label": "crax_womega",
+  "source_label": "mload2b_bin_support",
+  "npy": "designs/crax_womega/design.npy",
+  "native": 100,
+  "beta": 1024.0
+ },
+ "physics_source": "configs/optimization/crax_wu_lv.json",
+ "physics": {
+  "res": 100,
+  "steps": 68,
+  "stagger_iters": 6,
+  "max_strain": 0.02,
+  "macro_strain": "uniaxial_x",
+  "l_frac": 0.025,
+  "rmin": 2.5,
+  "penal_e": 3.0,
+  "penal_gc": 3.0,
+  "penal_strength": 3.0,
+  "e_min_ratio": 1e-09,
+  "strength_min_ratio": 0.02,
+  "damage_kres": 1e-09,
+  "pfczm_softening": "linear",
+  "pfczm_damage_newton_iters": 4,
+  "damage_solve_mode": "projected_adjoint",
+  "damage_gradient_mode": "hard",
+  "damage_ste_tau": 0.001,
+  "soft_history": null,
+  "soft_drive": null,
+  "soft_irreversibility": null,
+  "soft_clip": null,
+  "linear_solve_ad_mode": "implicit",
+  "u_preconditioner": "jacobi",
+  "d_preconditioner": "jacobi",
+  "remat_load_steps": false
+ },
+ "material_reference": {
+  "E": 210.0,
+  "Gc": 0.0008,
+  "ft": 0.32,
+  "nu": 0.3
+ },
+ "truth": {
+  "E": 210.0,
+  "Gc": 0.0008,
+  "ft": 0.32,
+  "cov": 0.25,
+  "ell": 0.15,
+  "rho": 0.75
+ },
+ "kl": {
+  "model": "cert_fields",
+  "correlation_length": 0.15,
+  "energy": 0.99,
+  "max_modes": 256,
+  "strength_cov": 0.25,
+  "toughness_cov": 0.25,
+  "cross_correlation": 0.75
+ },
+ "batching": {
+  "fwd_batch": 4
+ },
+ "devices": {
+  "n": 1
+ },
+ "runtime": {
+  "xla_flags": ""
+ },
+ "budget": {
+  "segment_wall_hours": 9.5,
+  "deadline_iso": null,
+  "on_exhaust": "finalize"
+ },
+ "prior": null,
+ "notes": "R4p: L-BFGS polish from R4c's best point (local)",
+ "params": {
+  "E": {
+   "start": 211.6282848,
+   "lo": 100.0,
+   "hi": 400.0
+  },
+  "Gc": {
+   "start": 0.0007997608621,
+   "lo": 0.00025,
+   "hi": 0.003
+  },
+  "ft": {
+   "start": 0.3238063724,
+   "lo": 0.15,
+   "hi": 0.6
+  }
+ },
+ "observations": {
+  "source": "setD",
+  "dir": "supercell_rose/1x1/deg000/curves",
+  "label": "crax_womega",
+  "source_label": "mload2b_bin_support",
+  "seed": 424242,
+  "fit_ids": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fields": "training",
+  "exclude": []
+ },
+ "loss": {
+  "type": "L1_RW",
+  "w_R": 1.0,
+  "w_W": 1.0,
+  "post_peak_weight": 1.0,
+  "window_schedule": null
+ },
+ "optimizer": {
+  "name": "lbfgs",
+  "max_iters": 12,
+  "max_evals": 14,
+  "history": 6,
+  "first_step_max_dz": 0.01,
+  "max_dz": 0.05,
+  "c1": 0.0001,
+  "max_backtracks": 3,
+  "backtrack_clip": [
+   0.1,
+   0.5
+  ],
+  "tol_dz": 0.0002,
+  "tol_rel_loss": 1e-07,
+  "tol_loss": 1e-10,
+  "sd_dz": 0.02,
+  "fallback": {
+   "name": "adam",
+   "lr0": 0.03,
+   "lr_min": 0.003,
+   "beta1": 0.9,
+   "beta2": 0.99,
+   "eps": 1e-10
+  }
+ },
+ "final_eval": {
+  "gn_jacobian": false,
+  "gn_delta": 0.02
+ },
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ]
+ }
+}

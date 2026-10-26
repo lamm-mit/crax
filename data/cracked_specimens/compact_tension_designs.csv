@@ -1,0 +1,14 @@
+design,regime,paper_name,labels,samples,complete,pore_d_areaw_cells,pore_d_numbermean_cells,rho,K_norm_mean,K_norm_min,label_min,K_norm_max,label_max,swing,K_abs_mean,K_norm_numbermean_mean,K_spec_mean,peaks_at_last_step
+crax_womega,production,CRAX-WΩ,6,24,True,0.36303,0.17103,0.3543,0.13152,0.12851,0,0.13571,30,1.056,0.07924,0.19162,0.22366,0
+crax_wu,production,CRAX-WU,6,24,True,0.30601,0.19927,0.3519,0.1229,0.09459,0,0.17212,90,1.82,0.06799,0.1523,0.1932,0
+crax_wu_lv,production,CRAX-WU-LV,6,24,True,0.20586,0.18104,0.3657,0.13584,0.10963,0,0.1699,90,1.55,0.06163,0.14485,0.16853,0
+running_bond,production,running bond,6,24,True,0.31311,0.31311,0.384,0.13241,0.11271,120,0.16143,0,1.432,0.07409,0.13241,0.19295,0
+squashed_honeycomb,production,squashed honeycomb,6,24,True,0.45465,0.45465,0.3506,0.12066,0.1156,150,0.12765,90,1.104,0.08136,0.12066,0.23205,0
+regular_hexagon,production,regular hexagon,6,24,True,0.4216,0.4216,0.3545,0.1345,0.1291,150,0.1387,0,1.074,0.08733,0.1345,0.24635,0
+crax_womega,printed,CRAX-WΩ,6,24,True,0.36303,0.17103,0.3543,0.07193,0.06657,90,0.07577,0,1.138,0.04334,0.10479,0.12232,0
+crax_wu,printed,CRAX-WU,6,24,True,0.30601,0.19927,0.3519,0.06535,0.04794,0,0.09478,90,1.977,0.03615,0.08098,0.10272,0
+crax_wu_lv,printed,CRAX-WU-LV,6,24,True,0.20586,0.18104,0.3657,0.06032,0.04892,0,0.07669,90,1.568,0.02737,0.06433,0.07484,0
+running_bond,printed,running bond,6,24,True,0.31311,0.31311,0.384,0.05112,0.04306,120,0.06531,0,1.517,0.0286,0.05112,0.07449,0
+squashed_honeycomb,printed,squashed honeycomb,6,24,True,0.45465,0.45465,0.3506,0.05678,0.05091,0,0.06133,120,1.205,0.03828,0.05678,0.1092,0
+regular_hexagon,printed,regular hexagon,6,24,True,0.4216,0.4216,0.3545,0.05826,0.05502,150,0.06082,120,1.105,0.03783,0.05826,0.10671,0
+crax_mwomega,printed,CRAX-MWΩ,6,24,True,0.79498,0.33352,0.3501,0.0533,0.04374,30,0.0652,150,1.491,0.04752,0.08228,0.13573,0

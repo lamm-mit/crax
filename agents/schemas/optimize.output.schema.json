@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lamm-mit/crax/agents/schemas/optimize.output.schema.json",
+  "title": "crax optimize: output",
+  "$comment": "Contract of the crax JSON command line (crax/cli.py). Units are CRAX code units: lengths in cell widths L, stresses in the code stress unit S, fracture energy in S*L, work in S (energy per unit cell volume). Field names inside model, material and disorder are those of crax.Problem, crax.Material and crax.Disorder (docs/api.md); see docs/physics.md for the model.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/envelope"
+    }
+  ],
+  "required": [
+    "design",
+    "iterations_completed",
+    "termination",
+    "final",
+    "certified"
+  ],
+  "properties": {
+    "design": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "solid_fraction": {
+          "type": "number"
+        },
+        "binarization": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "path"
+      ]
+    },
+    "iterations_completed": {
+      "type": "integer"
+    },
+    "termination": {
+      "enum": [
+        "max_iterations",
+        "converged"
+      ]
+    },
+    "final": {
+      "type": "object",
+      "properties": {
+        "beta": {
+          "type": "number",
+          "description": "beta at the end of the continuation."
+        },
+        "final_projection_beta": {
+          "type": "number",
+          "description": "beta of the final projection (64 if sharper)."
+        },
+        "grey_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "volume_fraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "objective": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Last batch objective (optimization discretization; biased, not a result)."
+        },
+        "local_volume_shortfall": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "history": {
+      "type": "string"
+    },
+    "certified": {
+      "const": false
+    },
+    "next_step": {
+      "type": "string"
+    }
+  }
+}

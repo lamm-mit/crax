@@ -1,0 +1,54 @@
+{
+ "name": "BLG_OBS",
+ "set": "S2",
+ "status": "observed",
+ "tiles": 2,
+ "design": "solid",
+ "obs_sha": "ffae8a2ce039f8bb665ccdc002ec7be20dbd376ee273aec5677bb21604efd7a9",
+ "noise_bank_sha": "8bb9e13354ce918720d19afa4bb0a0b6633cd041dbd6d6d0e644ee12c03ec719",
+ "n_obs": 48,
+ "tau": 0.01,
+ "P_ref": 1.0676006192257628,
+ "feature_means": {
+  "log_peak": 0.0646741967817167,
+  "log_work": -5.436700637716942,
+  "log_uw50": -5.936379682112034,
+  "log_mean_damage": -2.75398956429326,
+  "log_upeak_soft": -6.6735390911635015
+ },
+ "feature_sds": {
+  "log_peak": 0.03889496007569054,
+  "log_work": 0.20821841969640414,
+  "log_uw50": 0.15584569861153275,
+  "log_mean_damage": 0.17993708096578032,
+  "log_upeak_soft": 0.04466010433304663
+ },
+ "wall_per_history_s": 3.841027855873108,
+ "wall_this_segment_s": 193.86431074142456,
+ "protocol_class": "GS28",
+ "steps": 28,
+ "stagger_iters": 2,
+ "max_strain": 0.02,
+ "load_schedule": {
+  "type": "two_rate",
+  "knee_strain": 0.0018,
+  "n_fine": 12
+ },
+ "load_path": {
+  "n": 48,
+  "pre_peak_points_min": 6,
+  "pre_peak_points_median": 7.0,
+  "pre_peak_points_max": 8,
+  "n_pre_peak_ge4": 48,
+  "n_failed_below_5pct": 48,
+  "end_over_peak_max": 0.030569448983843724,
+  "peak_strain_range": [
+   0.00105,
+   0.0013499999999999999
+  ],
+  "window_strain": 0.02,
+  "n_steps": 28,
+  "pass": true
+ },
+ "gpu": "NVIDIA H100 80GB HBM3"
+}

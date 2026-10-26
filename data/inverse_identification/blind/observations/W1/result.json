@@ -1,0 +1,60 @@
+{
+ "name": "BLG_OBS",
+ "set": "W1",
+ "status": "observed",
+ "tiles": 1,
+ "design": "crax_womega",
+ "source_label": "mload2b_bin_support",
+ "obs_sha": "6070ec79e30c8c10b22c7b295d1acf27d2d8330d63caf16a08fbff70d142dc8f",
+ "noise_bank_sha": "fb39a7a88ce3d454368f23fe1f92d8e444af541659130485e35baf4e632f7453",
+ "n_obs": 48,
+ "tau": 0.01,
+ "P_ref": 0.04417375279260624,
+ "feature_means": {
+  "log_peak": -3.1246988000460623,
+  "log_work": -7.69796935124976,
+  "log_uw50": -4.978786527370114,
+  "log_mean_damage": -3.5890961422299115,
+  "log_upeak_soft": -6.185546024073537
+ },
+ "feature_sds": {
+  "log_peak": 0.10214951123611693,
+  "log_work": 0.3479990914416233,
+  "log_uw50": 0.34619134874835267,
+  "log_mean_damage": 0.30917955979583517,
+  "log_upeak_soft": 0.13261887950679432
+ },
+ "wall_per_history_s": 2.8078968226909637,
+ "wall_this_segment_s": 138.29395270347595,
+ "protocol_class": "GW46",
+ "steps": 46,
+ "stagger_iters": 2,
+ "max_strain": 0.06,
+ "load_schedule": {
+  "type": "two_rate",
+  "knee_strain": 0.0032,
+  "n_fine": 16
+ },
+ "load_path": {
+  "n": 48,
+  "pre_peak_points_min": 6,
+  "pre_peak_points_median": 9.0,
+  "pre_peak_points_max": 12,
+  "n_pre_peak_ge4": 48,
+  "n_failed_below_5pct": 43,
+  "end_over_peak_max": 0.13666204129252577,
+  "peak_strain_range": [
+   0.0014,
+   0.0026000000000000003
+  ],
+  "window_strain": 0.06,
+  "n_steps": 46,
+  "pass": false
+ },
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ]
+ }
+}

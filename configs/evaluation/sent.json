@@ -1,0 +1,108 @@
+{
+  "protocol": "sent",
+  "paper": "SI Table si_kq, SI specimens figure (a); Fig. 3a,d (K_Q), Fig. 6c,d",
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "residual_stiffness": 1e-09,
+    "hazard_note": "the length is a fixed physical property of every evaluation; never derive it from the mesh (a design read without its run settings would otherwise fall back to l = 2.5 h = 0.0125 L at resolution 200)"
+  },
+  "floors": {
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02,
+    "residual_stiffness": 1e-09,
+    "note": "the floors used in optimization, passed explicitly (guarded evaluation)"
+  },
+  "design_processing": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "native_resolution": 100,
+    "note": "lattice cut inside the fixed specimen at the angle phi between the cell x axis and the load axis"
+  },
+  "disorder": {
+    "model": "kl_lognormal_periodic",
+    "strength_cov": 0.25,
+    "toughness_cov": 0.25,
+    "cross_correlation": 0.75,
+    "correlation_length": 0.15,
+    "correlation_length_units": "cell widths L",
+    "kl_energy": 0.99,
+    "kl_max_modes": 256,
+    "note": "periodic K-L basis on the specimen grid; kl_max_modes is per unit cell area (crax.make_specimen uses max(256, 256 ceil(area)) modes: 18432 for the 8 x 9 block)"
+  },
+  "specimen": {
+    "tiling": [
+      8,
+      9
+    ],
+    "width": 8.0,
+    "height": 9.0,
+    "element_size": 0.01,
+    "crack_length": 3.6,
+    "a_over_W": 0.45,
+    "seeded_crack": "one row of nodes held at d = 1 from the free left edge at mid-height",
+    "grip_strip_depth": 0.5,
+    "regular_hexagon": {
+      "tiling": [
+        8,
+        5
+      ],
+      "height": 8.65,
+      "max_displacement": 0.087,
+      "note": "8 x 5 rectangular cells of 100 x 173 elements (865 element rows); top displacement 0.087 instead of 0.09 (the same nominal strain)"
+    }
+  },
+  "boundary": {
+    "top": "u_y = u on every node, u_x free",
+    "bottom": "u_y = 0, centre node also u_x = 0"
+  },
+  "loading": {
+    "max_displacement": 0.09,
+    "steps": 68,
+    "sweeps": 6
+  },
+  "lattice_angles_deg": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120,
+    135,
+    150,
+    165
+  ],
+  "realizations": {
+    "seeds": [
+      424242
+    ],
+    "samples_per_seed": 4,
+    "count": 4,
+    "same_at_every_angle": true,
+    "disorder_basis": "periodic KL basis on the finite grid",
+    "kl_max_modes": 18432
+  },
+  "metrics": {
+    "K_Q": "Y (P / W) sqrt(pi a), Y = 0.991, P = peak of the top-edge reaction",
+    "specific": "K_Q / binary solid fraction",
+    "units": "stress unit of E0 times sqrt(cell width)"
+  },
+  "precision": "float64"
+}

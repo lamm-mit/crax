@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Outputs written by scripts (regenerate; large data comes from Zenodo via scripts/download_data.py)
+reproduce/results/
+paper/figures/out/
+data/zenodo/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

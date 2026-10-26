@@ -1,0 +1,1716 @@
+{
+ "model": "Qwen/Qwen2-VL-7B-Instruct",
+ "perms_bio": [
+  [
+   "honeycomb",
+   "cuttlebone (wavy lamellae with pillars)",
+   "wood (aligned elongated cells)",
+   "trabecular bone",
+   "nacre (brick-and-mortar)",
+   "closed-cell foam (soap froth, cork)",
+   "glass sponge (square lattice with diagonal braces)",
+   "diatom frustule (perforated shell, pores of two sizes)",
+   "none of these"
+  ],
+  [
+   "glass sponge (square lattice with diagonal braces)",
+   "cuttlebone (wavy lamellae with pillars)",
+   "trabecular bone",
+   "honeycomb",
+   "wood (aligned elongated cells)",
+   "diatom frustule (perforated shell, pores of two sizes)",
+   "nacre (brick-and-mortar)",
+   "closed-cell foam (soap froth, cork)",
+   "none of these"
+  ],
+  [
+   "nacre (brick-and-mortar)",
+   "diatom frustule (perforated shell, pores of two sizes)",
+   "wood (aligned elongated cells)",
+   "cuttlebone (wavy lamellae with pillars)",
+   "honeycomb",
+   "trabecular bone",
+   "closed-cell foam (soap froth, cork)",
+   "glass sponge (square lattice with diagonal braces)",
+   "none of these"
+  ]
+ ],
+ "perms_prov": [
+  [
+   "a biological or natural structure",
+   "a classical engineered lattice",
+   "a random computer-generated pattern",
+   "a computer-optimized design"
+  ],
+  [
+   "a computer-optimized design",
+   "a classical engineered lattice",
+   "a biological or natural structure",
+   "a random computer-generated pattern"
+  ],
+  [
+   "a classical engineered lattice",
+   "a biological or natural structure",
+   "a computer-optimized design",
+   "a random computer-generated pattern"
+  ]
+ ],
+ "answers": {
+  "crax_womega": {
+   "name": "Binary Microstructure",
+   "natural": "Cell wall of plant cell",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_wu": {
+   "name": "Binary Stone Pattern",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "G",
+    "C",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "trabecular bone",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_wu_lv": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_womega_certification_steps": {
+   "name": "Random Packing",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "E",
+    "C",
+    "F"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_wu_certification_steps": {
+   "name": "Binary Material Microstructure",
+   "natural": "Bone structure",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "A"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_mwomega": {
+   "name": "Periodic 2D Material",
+   "natural": "Spider web",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_mpomega": {
+   "name": "Periodic 2D Material Microstructure",
+   "natural": "Giraffe skin",
+   "biomatch_raw": [
+    "D",
+    "C",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_mwomega_0p6": {
+   "name": "Periodic Grid Structure",
+   "natural": "Cell wall of plant cell",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "crax_mpomega_0p6": {
+   "name": "Cellular Network",
+   "natural": "Cell wall of plant cells",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "F"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "warm_start_beta16": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "H",
+    "F",
+    "B"
+   ],
+   "biomatch": [
+    "diatom frustule (perforated shell, pores of two sizes)",
+    "diatom frustule (perforated shell, pores of two sizes)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "warm_start_beta8": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "H",
+    "F",
+    "B"
+   ],
+   "biomatch": [
+    "diatom frustule (perforated shell, pores of two sizes)",
+    "diatom frustule (perforated shell, pores of two sizes)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "warm_start_beta4": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "D",
+    "C",
+    "B"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "trabecular bone",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "simp_komega": {
+   "name": "Diamond Lattice",
+   "natural": "Bamboo lattice",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "A"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a classical engineered lattice"
+   ]
+  },
+  "simp_ku": {
+   "name": "Periodic 2D Material",
+   "natural": "Bamboo reeds",
+   "biomatch_raw": [
+    "D",
+    "D",
+    "A"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "honeycomb",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "running_bond": {
+   "name": "Brick Pattern",
+   "natural": "Cell wall of plant cell",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "H"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "A"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a classical engineered lattice"
+   ]
+  },
+  "squashed_honeycomb": {
+   "name": "Hexagonal Grid",
+   "natural": "Honeycomb",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "A"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a classical engineered lattice"
+   ]
+  },
+  "regular_hexagon": {
+   "name": "Hexagonal Grid",
+   "natural": "Honeycomb",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "A"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a classical engineered lattice"
+   ]
+  },
+  "voronoi_foam": {
+   "name": "Stone Pattern",
+   "natural": "Giraffe skin",
+   "biomatch_raw": [
+    "E",
+    "C",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "trabecular bone",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "glass_sponge": {
+   "name": "Crossed Squares Pattern",
+   "natural": "Lace.",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "hierarchical": {
+   "name": "Periodic Grid Structure",
+   "natural": "Cell wall structure",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "triangulated": {
+   "name": "Diamond Lattice",
+   "natural": "Beehive",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "lloyd_voronoi_00": {
+   "name": "Hexagonal Grid",
+   "natural": "Honeycomb",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "lloyd_voronoi_01": {
+   "name": "Random Packing",
+   "natural": "Giraffe skin",
+   "biomatch_raw": [
+    "D",
+    "C",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "lloyd_voronoi_02": {
+   "name": "Hexagonal Void Pattern",
+   "natural": "Honeycomb",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "lloyd_voronoi_03": {
+   "name": "Cellular Structure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "lloyd_voronoi_04": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "lloyd_voronoi_05": {
+   "name": "Honeycomb Structure",
+   "natural": "Honeycomb",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "A"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a classical engineered lattice"
+   ]
+  },
+  "lloyd_voronoi_06": {
+   "name": "Hexagonal Grid",
+   "natural": "Honeycomb",
+   "biomatch_raw": [
+    "A",
+    "D",
+    "E"
+   ],
+   "biomatch": [
+    "honeycomb",
+    "honeycomb",
+    "honeycomb"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "B"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a biological or natural structure"
+   ]
+  },
+  "lloyd_voronoi_07": {
+   "name": "Binary Tiling",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_00": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "D",
+    "D",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "honeycomb",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_01": {
+   "name": "Binary Material Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "B"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_02": {
+   "name": "Binary Microstructure",
+   "natural": "Cell wall structure",
+   "biomatch_raw": [
+    "D",
+    "D",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "honeycomb",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_03": {
+   "name": "Binary Material Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "G",
+    "D",
+    "B"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "honeycomb",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_04": {
+   "name": "Binary Material Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "D",
+    "A",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "glass sponge (square lattice with diagonal braces)",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_05": {
+   "name": "Binary Rock Pattern",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "D",
+    "F",
+    "B"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "diatom frustule (perforated shell, pores of two sizes)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_06": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "G",
+    "D",
+    "B"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "honeycomb",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "bimodal_foam_07": {
+   "name": "Random Packing",
+   "natural": "Cell wall",
+   "biomatch_raw": [
+    "D",
+    "C",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "trabecular bone",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "B"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a biological or natural structure"
+   ]
+  },
+  "labyrinth_00": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_01": {
+   "name": "Binary Microstructure",
+   "natural": "Spider web",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "B"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_02": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_03": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_04": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_05": {
+   "name": "Black and White Pattern",
+   "natural": "Coral reef",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_06": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "labyrinth_07": {
+   "name": "Binary Microstructure",
+   "natural": "Coral reef",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_00": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_01": {
+   "name": "Binary Pattern",
+   "natural": "Feather",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_02": {
+   "name": "Binary Camouflage Pattern",
+   "natural": "Zebra stripes",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_03": {
+   "name": "Binary Camouflage Pattern",
+   "natural": "Clouds",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_04": {
+   "name": "Periodic 2D Material Microstructure",
+   "natural": "Zebra stripes",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "B"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a biological or natural structure"
+   ]
+  },
+  "stretched_labyrinth_05": {
+   "name": "Swirl Pattern",
+   "natural": "Zebra stripes",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_06": {
+   "name": "Binary Microstructure",
+   "natural": "Spider silk",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "stretched_labyrinth_07": {
+   "name": "Binary Houndstooth",
+   "natural": "Zebra fur",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "B",
+    "C",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a biological or natural structure",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_00": {
+   "name": "Brick Pattern",
+   "natural": "Beehive",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_01": {
+   "name": "Brick Pattern",
+   "natural": "Beehive",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_02": {
+   "name": "Brick Pattern",
+   "natural": "Cell wall",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "B"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_03": {
+   "name": "Brick Wall Pattern",
+   "natural": "Bamboo",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_04": {
+   "name": "Brick Wall",
+   "natural": "Brick wall",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_05": {
+   "name": "Brick Wall",
+   "natural": "Brick wall",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_06": {
+   "name": "Brick Wall",
+   "natural": "Brick wall",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "jittered_running_bond_07": {
+   "name": "Brick Wall",
+   "natural": "Brick wall",
+   "biomatch_raw": [
+    "E",
+    "G",
+    "A"
+   ],
+   "biomatch": [
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)",
+    "nacre (brick-and-mortar)"
+   ],
+   "prov_raw": [
+    "B",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_00": {
+   "name": "Crosshatch Pattern",
+   "natural": "Bamboo forest",
+   "biomatch_raw": [
+    "D",
+    "A",
+    "F"
+   ],
+   "biomatch": [
+    "trabecular bone",
+    "glass sponge (square lattice with diagonal braces)",
+    "trabecular bone"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_01": {
+   "name": "Binary Microstructure",
+   "natural": "Spider web",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "B",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a classical engineered lattice",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_02": {
+   "name": "Binary Microstructure",
+   "natural": "Spider web",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_03": {
+   "name": "Periodic 2D Material",
+   "natural": "Beehive",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_04": {
+   "name": "Binary Star Pattern",
+   "natural": "Spider web",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_05": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy bone",
+   "biomatch_raw": [
+    "B",
+    "B",
+    "D"
+   ],
+   "biomatch": [
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)",
+    "cuttlebone (wavy lamellae with pillars)"
+   ],
+   "prov_raw": [
+    "D",
+    "A",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a computer-optimized design",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_06": {
+   "name": "Binary Microstructure",
+   "natural": "Spongy tissue",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "B"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "diatom frustule (perforated shell, pores of two sizes)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  },
+  "strut_network_07": {
+   "name": "Binary Microstructure",
+   "natural": "Spider web",
+   "biomatch_raw": [
+    "G",
+    "A",
+    "H"
+   ],
+   "biomatch": [
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)",
+    "glass sponge (square lattice with diagonal braces)"
+   ],
+   "prov_raw": [
+    "D",
+    "B",
+    "C"
+   ],
+   "prov": [
+    "a computer-optimized design",
+    "a classical engineered lattice",
+    "a computer-optimized design"
+   ]
+  }
+ }
+}

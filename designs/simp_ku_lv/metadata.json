@@ -1,0 +1,59 @@
+{
+  "key": "simp_ku_lv",
+  "paper_name": "SIMP-KU-LV",
+  "kind": "optimized",
+  "cell": {
+    "shape": "square",
+    "nelx": 100,
+    "nely": 100,
+    "width": 1.0,
+    "height": 1.0,
+    "periodic": true
+  },
+  "array_layout": "design[iy, ix]: row index = y (nely rows), column index = x (nelx columns)",
+  "files": {
+    "design.npy": "design variables read by the evaluation (float64, shape (ny, nx))",
+    "unbinarized_variables.npy": "design variables before binarization (end of the optimization, or the parametric field of a canonical cell)",
+    "evaluated_structure.npy": "binary structure the evaluator simulated"
+  },
+  "solid_fraction_binary": 0.3528,
+  "physical_density_mean": 0.3504,
+  "physical_density_beta": 1024.0,
+  "si_table_s3": {
+    "binary": 0.35,
+    "physical": 0.35
+  },
+  "specific_value_divisor": 0.3504,
+  "specific_value_divisor_note": "solid fraction used for specific values",
+  "binarization": {
+    "rule": "support",
+    "threshold": 0.01,
+    "description": "support rule: solid where the physical density at the final beta exceeds 0.01",
+    "final_beta": 64.0
+  },
+  "evaluation": {
+    "filter": "periodic linear hat",
+    "filter_radius_elements": 2.5,
+    "projection_eta": 0.5,
+    "projection_beta": 1024.0,
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L"
+  },
+  "how_made": "as SIMP-KU plus the local-volume constraint of CRAX-WU-LV; 1000 iterations at beta 25.6, then projected at beta 64",
+  "config": "configs/optimization/simp_ku_lv.json",
+  "used_in": "Figs. 2, 3; SI",
+  "notes": "the stored raster (solid fraction 0.3528) is re-projected by the evaluator (filter r_min 2.5, beta 1024) to 0.3504, the structure that was simulated (evaluated_structure.npy, IoU 0.989 with the stored raster); specific values use 0.3504 (SI Table S3 footnote)",
+  "recorded_label": "slab_lv_binsup",
+  "unbinarized_recorded_label": "naive_slab",
+  "unbinarized_evaluation_beta": null,
+  "checks": [
+    "solid fractions match SI Table S3 (0.350 binary, 0.350 physical)",
+    "design == (physical density of unbinarized_variables at beta 64) > 0.01",
+    "evaluated_structure.npy == (filter + projection of design at beta 1024) > 0.5"
+  ],
+  "sha256": {
+    "design.npy": "e1046370e7d5a90a0c6086a9f42200a5722d27dbe2e0d2e3009b3c025c725f7c",
+    "evaluated_structure.npy": "6ff8e51ec253a0663d22cc455a478e0c05135cfab2d0e3a6bcd76601ff430d37",
+    "unbinarized_variables.npy": "c3af0c78b09cd6e72c18b539cf55c078df1c38a7944c0426e1d972da36e96b76"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "design": "crax_wu",
+  "paper_name": "CRAX-WU",
+  "problem": {
+    "type": "periodic_cell",
+    "nelx": 100,
+    "nely": 100,
+    "cell_width": 1.0,
+    "volume_fraction": 0.35,
+    "boundary": "torus (periodic), macroscopic strain control"
+  },
+  "material": {
+    "E0": 210.0,
+    "nu": 0.3,
+    "G0": 0.0008,
+    "f0": 0.32,
+    "plane": "strain",
+    "characteristic_length_over_L": 1.6406,
+    "note": "l_ch = E0 G0 / f0^2 (code units, cell width L = 1)"
+  },
+  "phase_field": {
+    "model": "PF-CZM",
+    "softening": "linear",
+    "phase_field_length": 0.025,
+    "phase_field_length_units": "cell widths L",
+    "phase_field_length_over_h": 2.5,
+    "residual_stiffness": 1e-09
+  },
+  "interpolation": {
+    "penal_E": 3.0,
+    "penal_Gc": 3.0,
+    "penal_ft": 3.0,
+    "E_min_ratio": 1e-09,
+    "Gc_min_ratio": 0.05,
+    "ft_min_ratio": 0.02
+  },
+  "loading": {
+    "max_strain": 0.02,
+    "direction": "uniaxial strain along x",
+    "load_mode": "fixed",
+    "steps": 20,
+    "sweeps": 2,
+    "rematerialized_load_steps": false
+  },
+  "disorder": {
+    "model": "kl_lognormal_periodic",
+    "strength_cov": 0.25,
+    "toughness_cov": 0.25,
+    "cross_correlation": 0.75,
+    "correlation_length": 0.15,
+    "correlation_length_units": "cell widths L",
+    "kl_energy": 0.99,
+    "kl_max_modes": 256
+  },
+  "objective": {
+    "quantity": "work",
+    "risk_measure": "cvar",
+    "cvar_tail_fraction": 0.5,
+    "batch_size": 4,
+    "fresh_realizations_every_iteration": true,
+    "optimization_seed": 12345,
+    "monitor_seed": 7,
+    "monitor_realizations": 4,
+    "normalization": "batch losses -W_s / W_ref, W_ref = work of a fixed monitor realization at the initial design",
+    "gray_penalty_weight": 0.04
+  },
+  "constraints": {
+    "volume": {
+      "kind": "physical volume fraction, equality (MMA constraint + exact shift projection after every step)",
+      "value": 0.35
+    },
+    "local_volume": null,
+    "stiffness_floor": null,
+    "connectivity": null,
+    "robust_projection": false
+  },
+  "filter_projection": {
+    "filter": "periodic linear hat",
+    "rmin": 2.5,
+    "rmin_units": "elements",
+    "sensitivity_filter": "linear",
+    "eta": 0.5,
+    "beta_schedule": {
+      "type": "gated",
+      "beta_start": 1.0,
+      "factor": 1.5,
+      "beta_max": 1024.0,
+      "min_iterations": 8,
+      "max_iterations": 20,
+      "design_change_tol": 0.005,
+      "volume_tol": 0.005,
+      "slope_cap": 0.5,
+      "slope_cap_note": "beta is not raised when more than this fraction of elements would sit where the projection slope vanishes"
+    }
+  },
+  "optimizer": {
+    "type": "mma",
+    "move_limit": 0.012,
+    "asymptote_init": 0.35,
+    "asymptote_expand": 1.2,
+    "asymptote_contract": 0.7,
+    "dual_iterations": 80,
+    "max_iterations": 1000,
+    "convergence_stop": {
+      "enabled": true,
+      "density_change_tol": 0.015,
+      "patience": 8,
+      "min_iterations": 150,
+      "gray_tol": 0.03
+    }
+  },
+  "start": {
+    "type": "uniform_with_centered_dip",
+    "density": 0.35,
+    "dip_depth_fraction": 0.5,
+    "dip_width": 0.15,
+    "dip_width_units": "cell widths L",
+    "then": "volume projection"
+  },
+  "differentiation": {
+    "damage_solve": "projected",
+    "newton_iterations": 4,
+    "gradient": "straight-through",
+    "ste_temperature": 0.001,
+    "linear_solve_ad": "implicit",
+    "soft_rules": {
+      "history": true,
+      "drive": true,
+      "irreversibility": true,
+      "clip": true
+    }
+  },
+  "precision": "float64",
+  "outcome": {
+    "iterations_completed": 1000,
+    "final_beta": 194.6195068359375,
+    "gray_fraction": 0.0036000000000000003,
+    "termination": "maxit"
+  },
+  "source": "run summary.json + suite_config.txt; optimization seed and MMA move limit from the run log; SI Tables S1-S2",
+  "crax": {
+    "problem": {
+      "nelx": 100,
+      "nely": 100,
+      "width": 1.0,
+      "specimen": "periodic_cell",
+      "material": {
+        "E": 210.0,
+        "nu": 0.3,
+        "Gc": 0.0008,
+        "ft": 0.32,
+        "E_min_ratio": 1e-09,
+        "Gc_min_ratio": 0.05,
+        "ft_min_ratio": 0.02,
+        "simp_exponent": 3.0
+      },
+      "phase_field_length": 0.025,
+      "residual_stiffness": 1e-09,
+      "damage_newton_iterations": 4,
+      "differentiation": "straight-through",
+      "ste_temperature": 0.001,
+      "adjoint_polish_sweeps": 4,
+      "filter_radius": 2.5,
+      "projection_threshold": 0.5,
+      "local_volume_radius": 6.0,
+      "grip_elements": 2,
+      "remat_load_steps": false,
+      "cg_maxiter": 5000
+    },
+    "loading": {
+      "amplitude": 0.02,
+      "steps": 20,
+      "sweeps": 2,
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "disorder": {
+      "correlation_length": 0.15,
+      "strength_cov": 0.25,
+      "toughness_cov": 0.25,
+      "cross_correlation": 0.75,
+      "energy_fraction": 0.99,
+      "max_modes": 256,
+      "periodic": true
+    },
+    "objective": "work",
+    "volume_fraction": 0.35,
+    "load_mode": "fixed",
+    "load_cases": null,
+    "batch_size": 4,
+    "cvar_fraction": 0.5,
+    "resample": true,
+    "optimization_seed": 12345,
+    "monitor_samples": 4,
+    "monitor_seed": 7,
+    "scale_samples": 1,
+    "validation_every": 10,
+    "max_iterations": 1000,
+    "move_limit": 0.012,
+    "gray_weight": 0.04,
+    "local_volume_min": 0.0,
+    "local_volume_weight": 0.0,
+    "local_volume_pnorm": 16.0,
+    "connectivity_weight": 0.0,
+    "connectivity_target": 0.8,
+    "connectivity_iterations": 24,
+    "connectivity_power": 4.0,
+    "stiffness_target": 0.0,
+    "stiffness_reference": null,
+    "stiffness_tolerance": 0.0001,
+    "objective_smoothing": "straight-through",
+    "peak_temperature": 0.05,
+    "onset_threshold": 0.02,
+    "onset_temperature": 0.005,
+    "beta_schedule": "gated",
+    "beta_interval": 15,
+    "beta_start": 1.0,
+    "beta_factor": 1.5,
+    "beta_max": 1024.0,
+    "gate_min_iterations": 8,
+    "gate_max_iterations": 20,
+    "gate_change_tol": 0.005,
+    "gate_volume_tol": 0.005,
+    "gate_gray_target": 0.0,
+    "gate_require_stiffness": true,
+    "slope_cap": 0.5,
+    "local_volume_preview_tol": 0.001,
+    "final_projection_beta": 64.0,
+    "convergence_stop": true,
+    "convergence_change_tol": 0.015,
+    "convergence_patience": 8,
+    "convergence_min_iterations": 150,
+    "convergence_gray_tol": 0.03,
+    "convergence_require_beta_max": false,
+    "asymptote_width": 0.35,
+    "asymptote_increase": 1.2,
+    "asymptote_decrease": 0.7,
+    "dual_iterations": 80,
+    "dual_step": 5.0,
+    "dual_max": 1000000.0,
+    "initial_dip_amplitude": 0.5,
+    "initial_design": null
+  }
+}

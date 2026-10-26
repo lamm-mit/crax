@@ -1,0 +1,192 @@
+{
+ "segments": [
+  {
+   "n": 1,
+   "start": "2026-10-07T09:42:43-04:00",
+   "host": "gpu node",
+   "slurm_job_id": "25156168",
+   "devices": [
+    {
+     "id": 0,
+     "platform": "gpu",
+     "kind": "NVIDIA A100-SXM4-80GB"
+    }
+   ],
+   "gpu_model": "NVIDIA A100-SXM4-80GB",
+   "jax": "0.6.2",
+   "jaxlib": "0.6.2",
+   "XLA_FLAGS": "",
+   "cli": {
+    "stop_after_evals": null,
+    "stop_after_iters": null,
+    "selftest": null,
+    "resume": null
+   }
+  },
+  {
+   "n": 2,
+   "start": "2026-10-07T17:44:54-04:00",
+   "host": "gpu node",
+   "slurm_job_id": "25156168",
+   "devices": [
+    {
+     "id": 0,
+     "platform": "gpu",
+     "kind": "NVIDIA A100-SXM4-80GB"
+    }
+   ],
+   "gpu_model": "NVIDIA A100-SXM4-80GB",
+   "jax": "0.6.2",
+   "jaxlib": "0.6.2",
+   "XLA_FLAGS": "",
+   "cli": {
+    "stop_after_evals": null,
+    "stop_after_iters": null,
+    "selftest": null,
+    "resume": null
+   }
+  }
+ ],
+ "name": "L1S_cert4_valley_r100s68",
+ "mode": "invert",
+ "level": "L1",
+ "protocol_class": "P68",
+ "cfg_sha": "409611c56d66fee64cbd8bd1e39a9cc8d5c7d093d079adc9834e218e183a7c43",
+ "protocol_sha": "b427e305d5f11faf08814009a71525dc7a1be7d34e2ac40e7ce90629f13392fb",
+ "protocol": {
+  "macro_strain": "uniaxial_x",
+  "steps": 68,
+  "stagger_iters": 6,
+  "max_strain": 0.02,
+  "res": 100,
+  "l_frac": 0.025,
+  "damage_solve_mode": "projected_adjoint"
+ },
+ "physics_source": "configs/optimization/crax_wu_lv.json",
+ "design": {
+  "label": "solid",
+  "path": null,
+  "npy_md5": null,
+  "beta": null,
+  "mean_rho": 1.0,
+  "rho_md5": "1c7918509946aad07ae8beb9b533c26d",
+  "filter_rmin_cfg": null,
+  "filter_rmin_used": NaN
+ },
+ "kl_model": {
+  "model": "cert_fields",
+  "correlation_length": 0.15,
+  "energy": 0.99,
+  "max_modes": 256,
+  "strength_cov": 0.25,
+  "toughness_cov": 0.25,
+  "cross_correlation": 0.75
+ },
+ "jax": "0.6.2",
+ "jaxlib": "0.6.2",
+ "devices": [
+  {
+   "id": 0,
+   "platform": "gpu",
+   "kind": "NVIDIA A100-SXM4-80GB"
+  }
+ ],
+ "XLA_FLAGS": "",
+ "xla_flags_from_config": "",
+ "material_env_at_start": {},
+ "crax_data_root_env": null,
+ "hostname": "redacted",
+ "slurm_job_id": "25156168",
+ "data_root": "crax-fem-runs",
+ "updated": "2026-10-07T17:45:05-04:00",
+ "problem": {
+  "class": "PeriodicCellTopOpt",
+  "nelx": 100,
+  "nely": 100,
+  "h": 0.01,
+  "l": 0.025,
+  "E0": 210.0,
+  "Gc0": 0.0008,
+  "strength0": 0.32,
+  "nu": 0.3,
+  "Emin": 2.1e-07,
+  "Gcmin": 4e-05,
+  "strength_min": 0.0064,
+  "kres": 1e-09,
+  "penal_E": 3.0,
+  "penal_Gc": 3.0,
+  "penal_strength": 3.0,
+  "damage_solve_mode": "projected_adjoint",
+  "damage_gradient_mode": "hard",
+  "soft_history": false,
+  "soft_drive": false,
+  "soft_irreversibility": false,
+  "soft_clip": false,
+  "linear_solve_ad_mode": "implicit",
+  "remat_load_steps": false,
+  "steps": 68,
+  "stagger_iters": 6,
+  "max_uy": 0.02,
+  "rmin": 2.5,
+  "pfczm_softening": "linear",
+  "pfczm_damage_newton_iters": 4,
+  "damage_ste_tau": 0.001,
+  "u_preconditioner": "jacobi",
+  "d_preconditioner": "jacobi",
+  "macro_strain_spec": "uniaxial_x",
+  "macro_strain_voigt": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "l_ch": 1.640625
+ },
+ "param_space": {
+  "active": [
+   "E",
+   "Gc",
+   "ft"
+  ]
+ },
+ "cross_program_check": [
+  {
+   "id": 0,
+   "pre_peak": 6.832062624413588e-14,
+   "post_peak": 7.028842095669753e-12
+  },
+  {
+   "id": 1,
+   "pre_peak": 1.2999828738697482e-14,
+   "post_peak": 1.536084937613179e-11
+  },
+  {
+   "id": 2,
+   "pre_peak": 2.944492939921257e-13,
+   "post_peak": 4.834703014462469e-13
+  },
+  {
+   "id": 3,
+   "pre_peak": 6.4891784238938574e-15,
+   "post_peak": 3.596977371190137e-12
+  }
+ ],
+ "observations": {
+  "source": "generate",
+  "seed": 424242,
+  "fit_ids": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "heldout_ids": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "noise_rel": 0.0,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "obs_sha": "b81f05ad8be9f39e3c788aaedbea93b0d69ded6ba44a9df1324b30e17485e9c6"
+ }
+}

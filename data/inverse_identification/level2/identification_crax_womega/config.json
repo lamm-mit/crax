@@ -1,0 +1,160 @@
+{
+ "name": "L2W_ftcov_r100s68_g1",
+ "mode": "invert",
+ "level": "L2",
+ "protocol_class": "P68",
+ "design": {
+  "label": "crax_womega",
+  "source_label": "mload2b_bin_support",
+  "npy": "designs/crax_womega/design.npy",
+  "native": 100,
+  "beta": 1024.0
+ },
+ "physics_source": "configs/optimization/crax_wu_lv.json",
+ "physics": {
+  "res": 100,
+  "steps": 68,
+  "stagger_iters": 6,
+  "max_strain": 0.02,
+  "macro_strain": "uniaxial_x",
+  "l_frac": 0.025,
+  "rmin": 2.5,
+  "penal_e": 3.0,
+  "penal_gc": 3.0,
+  "penal_strength": 3.0,
+  "e_min_ratio": 1e-09,
+  "strength_min_ratio": 0.02,
+  "damage_kres": 1e-09,
+  "pfczm_softening": "linear",
+  "pfczm_damage_newton_iters": 4,
+  "damage_solve_mode": "projected_adjoint",
+  "damage_gradient_mode": "hard",
+  "damage_ste_tau": 0.001,
+  "soft_history": null,
+  "soft_drive": null,
+  "soft_irreversibility": null,
+  "soft_clip": null,
+  "linear_solve_ad_mode": "implicit",
+  "u_preconditioner": "jacobi",
+  "d_preconditioner": "jacobi",
+  "remat_load_steps": false
+ },
+ "material_reference": {
+  "E": 210.0,
+  "Gc": 0.0008,
+  "ft": 0.32,
+  "nu": 0.3
+ },
+ "truth": {
+  "E": 210.0,
+  "Gc": 0.0008,
+  "ft": 0.32,
+  "cov": 0.25,
+  "ell": 0.15,
+  "rho": 0.75
+ },
+ "kl": {
+  "model": "full",
+  "correlation_length": 0.15,
+  "energy": 0.99,
+  "max_modes": 256,
+  "strength_cov": 0.25,
+  "toughness_cov": 0.25,
+  "cross_correlation": 0.75
+ },
+ "batching": {
+  "fwd_batch": 4
+ },
+ "devices": {
+  "n": 1
+ },
+ "runtime": {
+  "xla_flags": ""
+ },
+ "budget": {
+  "segment_wall_hours": 11.6,
+  "deadline_iso": null,
+  "on_exhaust": "yield"
+ },
+ "prior": null,
+ "notes": "R7 (CRAX-WOmega, level 2): Adam 48 + Newton polish (<= 12 evals); reads the noise bank of the solid observations; one GPU",
+ "params": {
+  "ft": {
+   "start": 0.384,
+   "lo": 0.15,
+   "hi": 0.6
+  },
+  "cov": {
+   "start": 0.15,
+   "lo": 0.04,
+   "hi": 0.55
+  }
+ },
+ "observations": {
+  "source": "file",
+  "path": "data/inverse_identification/level2/observations_crax_womega/curves/obs.npz"
+ },
+ "noise_bank": {
+  "path": "data/inverse_identification/level2/observations_solid/curves/noise_bank.npz",
+  "create_if_missing": false
+ },
+ "model_pool": {
+  "seeds": [
+   525252,
+   525253
+  ],
+  "per_seed": 16,
+  "batch": 8,
+  "perm_seed": 1,
+  "validation_seeds": [
+   626262,
+   626263
+  ],
+  "validation_per_seed": 16
+ },
+ "loss": {
+  "type": "L2_EDV_OSWR",
+  "features": [
+   "log_peak",
+   "log_work"
+  ],
+  "w_ed": 1.0,
+  "w_osx": 1.0,
+  "osx_half": 4
+ },
+ "optimizer": {
+  "name": "adam",
+  "max_iters": 48,
+  "lr0": 0.1,
+  "lr_min": 0.01,
+  "beta1": 0.9,
+  "beta2": 0.99,
+  "eps": 1e-10,
+  "max_dz": 0.15,
+  "avg_last": 16,
+  "polish": {
+   "max_evals": 12,
+   "max_dz": 0.1,
+   "c1": 0.0001,
+   "max_backtracks": 3,
+   "backtrack_clip": [
+    0.1,
+    0.5
+   ]
+  }
+ },
+ "final_eval": {
+  "pools": [
+   "full@estimate",
+   "validation@estimate",
+   "full@start"
+  ],
+  "perm_B": 9999,
+  "perm_seed": 3
+ },
+ "source_labels": {
+  "crax_womega": [
+   "mload2b_bin_support"
+  ]
+ }
+}
