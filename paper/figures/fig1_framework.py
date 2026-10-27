@@ -34,7 +34,7 @@ GREY_D, GREY_M, GREY_L = st.GREY_D, st.GREY_M, st.GREY_L
 DESIGN, DAMAGE, GREYD = st.DESIGN, st.DAMAGE, st.GREYD
 LIP = ccm.lipari                                  # strength multiplier fields
 WORST, REST = GREY_D, "#a6a6a6"                   # the worst 2 of 4 realizations (set the objective) / the other two
-FILL = "#e4e4e4"                                  # area under the load curve (W)
+FILL = "#e4e4e4"                                  # area under the stress-strain curve (W)
 B8, B7, TT = st.BODY, st.SMALL, st.TITLE
 BOLD = "bold"
 
@@ -49,7 +49,7 @@ D_LEG2, D_TOP = 0.31, 1.02                        # (d) offset of the 2nd legend
 
 # ------------------------------------------------------------------ data
 def load_batch():
-    """the CRAX-WΩ batch at iteration 200: grey density, damage and strength grids, load curves, work, directions"""
+    """the CRAX-WΩ batch at iteration 200: grey density, damage and strength grids, stress-strain curves, work, directions"""
     b = np.load(st.DATA / "optimization" / "crax_womega_batch_iteration200.npz")
     rho = np.asarray(b["rho"], float)                                   # (nely, nelx)
     el = lambda a: np.asarray(a, float).reshape(-1, 100, 100).transpose(0, 2, 1)   # element order -> grid
@@ -153,7 +153,7 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
     CARDS = (2.1, 1.4, 0.7)
     titles = ["design", "disorder", "fracture", "response", "objective"]
     subs = [r"grey density $\rho(\mathbf{x})$" + "\nmid-optimization", "correlated strength\nand toughness fields",
-            "phase-field cohesive\ndamage (arrow: load)", r"work $W$ = area under" + "\nthe load curve",
+            "phase-field cohesive\ndamage (arrow: load)", r"work $W$ = area under" + "\nthe stress–strain curve",
             r"CVaR$_{0.5}$: mean of the" + "\nworst 2 of 4 realizations"]
     axs = []
     for k, x in enumerate(xs):
@@ -173,7 +173,11 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
     axs[2].imshow(**st.hi(axs[2], np.clip(dmg[0], 0, 1)), cmap=DAMAGE, origin="lower", vmin=0, vmax=1)
     st.tile_axes(axs[2])
     dir_glyph(axs[2], ang[0], xy=(0.84, 0.82), L=0.12, color=NAVY, lw=1.4, halo="white")
+    # response card: the curve sits inset on a framed card so that its axis labels (stress, strain) fit on the card face
+    ax0.add_patch(Rectangle((xs[3], y0), w, hgt, fc="white", ec=RULE, lw=0.8, zorder=2))
     a = axs[3]
+    a.set_position([(xs[3] + 2.4) / 100, (y0 + 2.2) / YM, (w - 3.2) / 100, (hgt - 3.0) / YM])
+    a.patch.set_alpha(0)
     u, f = curves[0]
     a.fill_between(u, 0, f, color=FILL, lw=0)
     a.plot(u, f, color=NAVY, lw=1.2)
@@ -181,8 +185,8 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
     a.set_ylim(0, f.max() * 1.12)
     a.set_xticks([])
     a.set_yticks([])
-    a.text(0.97, 0.05, "strain", transform=a.transAxes, fontsize=B8, color=TXT, ha="right")
-    a.text(0.97, 0.95, "load", transform=a.transAxes, fontsize=B8, color=TXT, va="top", ha="right")
+    a.set_xlabel("strain", fontsize=B8, color=TXT, labelpad=2)
+    a.set_ylabel("stress", fontsize=B8, color=TXT, labelpad=2)
     a.text(0.30, 0.22, "W", transform=a.transAxes, fontsize=11, color=NAVY, fontweight=BOLD)
     a = axs[4]
     wm = worst_mask(W)
@@ -319,7 +323,7 @@ def panel_c(W, curves):
     a.set_xticks([0, 0.5, 1.0, 1.5, 2.0])
     a.set_xticklabels(["0", "0.5", "1", "1.5", "2"])
     a.set_xlabel("macroscopic strain (%)", fontsize=B8, labelpad=1)
-    a.set_ylabel("load", fontsize=B8, labelpad=2)
+    a.set_ylabel("macroscopic stress", fontsize=B8, labelpad=2)
     a.set_yticks([])
     a.tick_params(labelsize=B8, pad=1.5)
     b = st.ax_in(fig, x0, 0.37, aw, 0.40)
