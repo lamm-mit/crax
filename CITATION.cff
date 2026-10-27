@@ -27,7 +27,8 @@ keywords:
   - random fields
   - automatic differentiation
   - JAX
-# version and date-released are set at the first tagged release; the archived software DOI is added then.
+version: "1.0.0"
+# date-released and the archived software DOI (identifiers) are added at the tagged release.
 preferred-citation:
   type: article
   title: "Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization Converges on and Rivals Bioinspired Architected Materials"

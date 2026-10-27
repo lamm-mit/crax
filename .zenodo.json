@@ -1,0 +1,38 @@
+{
+  "title": "CRAX: differentiable fracture simulation and stochastic fracture topology optimization of periodic cellular solids",
+  "upload_type": "software",
+  "description": "<p>CRAX is a differentiable fracture simulator and topology optimizer for two-dimensional periodic cells of quasi-brittle architected materials, written in JAX. It couples a phase-field cohesive-zone model of fracture with periodic homogenization, spatially correlated random fields of strength and fracture energy, and automatic differentiation through the history-dependent softening response (exact adjoint or straight-through gradients).</p><p>This archive is the code and processed data of the paper \"Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization Converges on and Rivals Bioinspired Architected Materials\" (J. A. Berkovich and M. J. Buehler). It regenerates every figure and table of the paper; the larger data (printed tensile tests and simulation outputs) are in the Zenodo record https://doi.org/10.5281/zenodo.23674660.</p>",
+  "creators": [
+    {
+      "name": "Berkovich, Jaime A.",
+      "affiliation": "Massachusetts Institute of Technology",
+      "orcid": "0000-0003-3379-7231"
+    },
+    {
+      "name": "Buehler, Markus J.",
+      "affiliation": "Massachusetts Institute of Technology",
+      "orcid": "0000-0002-4173-9659"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "topology optimization",
+    "phase-field fracture",
+    "architected materials",
+    "mechanical metamaterials",
+    "conditional value-at-risk",
+    "random fields",
+    "automatic differentiation",
+    "JAX"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23674660",
+      "relation": "isSupplementedBy",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    }
+  ],
+  "version": "1.0.0",
+  "language": "eng"
+}
