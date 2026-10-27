@@ -60,7 +60,7 @@ python analysis/morphology/check_paper_numbers.py   # the morphology numbers (af
 
 | Paper | Figure script (`paper/figures/`) | Data |
 |---|---|---|
-| Fig. 1 | `fig1_framework.py` | `data/optimization/`, `data/gradient_checks/exact_adjoint/` |
+| Fig. 1 | `fig1_framework.py` | `data/optimization/` (batch, its gradients, continuation), `data/gradient_checks/exact_adjoint/` |
 | Fig. 2 | `fig2_certification.py` | `data/standard_problems/`, `data/certification/`, `designs/` |
 | Fig. 3 | `fig3_direction.py` | `data/directional/`, `data/cracked_specimens/` |
 | Fig. 4 | `fig4_experiments.py` | `experiments/printed/results/`, `data/printed/` |
@@ -99,7 +99,8 @@ those of the original runs (V100/V100S unless stated; SI Table S26 and the run l
 | Supercell roses (SI Fig. S7b) | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | `data/scale_transfer/supercell_rose_per_angle.csv` | about 350 | - |
 | Single-member knockouts (SI S10.2, Table S20) | `python reproduce/knockouts.py` | `data/knockouts/knockout_rows.csv` | about 30 | a few GB |
 | Standard fracture problems and twins (Fig. 2a,b; SI S7.2) | `python reproduce/standard_problems.py` | `data/standard_problems/twin_rows.csv` | about 6 (L40S) | a few GB |
-| Exact adjoint against finite differences (Fig. 1d; SI S7.3) | `python reproduce/gradient_check.py [--no-polish]` | `data/gradient_checks/exact_adjoint/S*.json` | under 2 | about 10 GB |
+| Exact adjoint against finite differences (Fig. 1d inset; SI S7.3) | `python reproduce/gradient_check.py [--no-polish]` | `data/gradient_checks/exact_adjoint/S*.json` | under 2 | about 10 GB |
+| CVaR gradient on the batch of Fig. 1a-c (Fig. 1d map) | `python reproduce/batch_sensitivity.py` | `data/optimization/crax_womega_batch_iteration200_sensitivity.npz` | under 0.1 (RTX 4000 Ada) | about 3 GB |
 | Discretization bias of the evaluation protocol (SI S5) | `python reproduce/discretization_ladder.py [--panel advantage]` | `data/protocol/factorial_rows.csv`, `paired_advantage.csv` | 3 + 12 | a few GB |
 | Inverse identification (SI S14) | `python reproduce/inverse_identification.py --level 1` (2, 3) | `data/inverse_identification/` | 1; 3-8 per design; about 40 (H100) | - |
 

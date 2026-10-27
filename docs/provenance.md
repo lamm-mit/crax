@@ -121,6 +121,7 @@ Source paths are relative to the development tree (`runs/` = run archive).
 | Public path (under `data/`) | Source | Feeds |
 |---|---|---|
 | `optimization/crax_womega_batch_iteration200.npz` | paper_figs/data/wq_batch_it200.npz | Fig. 1a-c |
+| `optimization/crax_womega_batch_iteration200_sensitivity.npz` | computed in this repository by reproduce/batch_sensitivity.py (2026-10-27; development copy paper_figs/data/wq_batch_it200_sensitivity.npz) | Fig. 1d |
 | `optimization/continuation_frames.npz` | paper_figs/pnas/data/fig1e_frames.npz (keys relabelled) | Fig. 1e |
 | `optimization/traces/` | paper_figs/data/si/traces/ | SI continuation figure; Table S2 |
 | `gradient_checks/` | grad_fidelity/S1-S5.json, grad_fidelity_nopolish/S1-S5.json | Fig. 1d; SI gradient-check and straight-through-fidelity tables |

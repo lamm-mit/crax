@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Exact adjoint against finite differences, and the fidelity of the straight-through gradient of the optimization.
 
-Produces: main-text Fig. 1d and SI Tables S10 (discrepancy of the exact adjoint from central finite differences, with
-and without the complementarity polish) and S11 (straight-through gradient against the exact adjoint).
+Produces: the inset of main-text Fig. 1d and SI Tables S10 (discrepancy of the exact adjoint from central finite
+differences, with and without the complementarity polish) and S11 (straight-through gradient against the exact
+adjoint).
 
 Method (SI Section S7.3): J(x) is the batch-mean absorbed work of the design variables x over four periodic
 realizations (seed 424242) under the run's optimization protocol (resolution 100, l = 0.025, 20 load steps x 2
 sweeps to 2 %), at five states: S1 CRAX-WU-LV final (raw variables at beta 129.7, load along x), S2 / S3 CRAX-WΩ final
-(beta 194.6, along x / y), S4 the CRAX-WΩ variables projected at beta 16 (grey proxy), S5 uniform density 0.35 plus
-noise of standard deviation 0.02 (``default_rng(7)``) at beta 1 (early proxy). g_ex: exact adjoint
+(beta 194.6, along x / y), S4 the CRAX-WΩ variables projected at beta 16 (non-binary stand-in), S5 uniform density
+0.35 plus noise of standard deviation 0.02 (``default_rng(7)``) at beta 1 (early stand-in). g_ex: exact adjoint
 (``Problem(differentiation="exact-adjoint")``: projected damage update, complementarity polish with 4 sweeps, implicit
 adjoint on the frozen active set; ``--no-polish``: 0 sweeps); g_st: the straight-through gradient used in
 optimization (``differentiation="straight-through"``). Along a unit direction v (g_ex, g_st normalized, and a random
@@ -53,8 +54,8 @@ STATES = {
     "S1": ("CRAX-WU-LV final, x load", "crax_wu_lv", None, (1.0, 0.0, 0.0)),
     "S2": ("CRAX-WΩ final, x load", "crax_womega", None, (1.0, 0.0, 0.0)),
     "S3": ("CRAX-WΩ final, y load", "crax_womega", None, (0.0, 1.0, 0.0)),
-    "S4": ("grey proxy (CRAX-WΩ final variables at beta 16), x load", "crax_womega", 16.0, (1.0, 0.0, 0.0)),
-    "S5": ("early proxy (0.35 + 0.02 noise, beta 1), x load", None, 1.0, (1.0, 0.0, 0.0)),
+    "S4": ("non-binary stand-in (CRAX-WΩ final variables at beta 16), x load", "crax_womega", 16.0, (1.0, 0.0, 0.0)),
+    "S5": ("early stand-in (0.35 + 0.02 noise, beta 1), x load", None, 1.0, (1.0, 0.0, 0.0)),
 }
 STEPS_H = (1e-2, 1e-3, 1e-4)
 

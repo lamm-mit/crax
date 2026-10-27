@@ -43,7 +43,8 @@ logs). Memory is GPU memory of the original runs.
 | Supercell scale ladder (Fig. 6g, Fig. S5; Fig. 6a,b) | `supercells.py`, `analyze_supercells.py` | `python reproduce/supercells.py` | 16 x 16: about 16 h per job (V100; 3 h on H200, about 40 GB), ladder about 170 GPU-h |
 | Supercell roses (Fig. S7b) | `supercells.py --angles` | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | about 350 GPU-h |
 | Single-member knockouts (Table S20, Fig. S10) | `knockouts.py`, `analyze_knockouts.py` | `python reproduce/knockouts.py` | about 4 GPU-h per design, 30 GPU-h |
-| Exact adjoint vs finite differences (Fig. 1d; Tables S10, S11) | `gradient_check.py` | `python reproduce/gradient_check.py [--no-polish]` | about 15 min per state, under 2 GPU-h; about 10 GB |
+| Exact adjoint vs finite differences (Fig. 1d inset; Tables S10, S11) | `gradient_check.py` | `python reproduce/gradient_check.py [--no-polish]` | about 15 min per state, under 2 GPU-h; about 10 GB |
+| CVaR gradient on the batch of Fig. 1a-c (Fig. 1d map) | `batch_sensitivity.py` | `python reproduce/batch_sensitivity.py` | about 2 min (RTX 4000 Ada); about 3 GB |
 | Discretization bias (Fig. S2; SI S5) | `discretization_ladder.py`, `analyze_discretization_ladder.py` | `python reproduce/discretization_ladder.py [--panel advantage]` | 3 GPU-h (factorial), 12 GPU-h (advantage) |
 | Inverse identification, Levels 1-3 (SI S14; Tables S23-S25; Figs. S12-S14) | `inverse_identification.py` | `python reproduce/inverse_identification.py --level 1` (2, 3) | Level 1 about 1 GPU-h; Level 2 3-8 GPU-h per design; Level 3 about 40 GPU-h (H100) |
 

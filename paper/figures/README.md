@@ -36,7 +36,7 @@ layout do not change.
 
 | Paper | Script | Data |
 |---|---|---|
-| Fig. 1 framework | `fig1_framework.py` | `data/optimization/crax_womega_batch_iteration200.npz`, `data/gradient_checks/exact_adjoint/S1-S5.json`, `data/optimization/continuation_frames.npz` |
+| Fig. 1 framework | `fig1_framework.py` | `data/optimization/crax_womega_batch_iteration200.npz`, `data/optimization/crax_womega_batch_iteration200_sensitivity.npz`, `data/gradient_checks/exact_adjoint/S1-S5.json`, `data/optimization/continuation_frames.npz` |
 | Fig. 2 standard problems, certification | `fig2_certification.py` | `data/standard_problems/{twin_rows.csv, fields/}`, `designs/<key>/`, `data/certification/{certification_rows.csv, statistics_anchor_crax_wu.json, statistics_anchor_crax_wu_lv.json}` |
 | Fig. 3 direction dependence | `fig3_direction.py` | `data/directional/{rose_rows.csv, rose_statistics.json, direction_dependence*.json}`, `data/cracked_specimens/{kq_rose_statistics.json, kq_rose_crax_mwomega.json}`, `designs/<key>/design.npy` |
 | Fig. 4 printed lattices | `fig4_experiments.py` | `experiments/printed/results/{values.csv, statistics.json, gauge_strain_curves.npz, direction_dependence.json}`, `data/printed/{specimen_masks.npz, video_final_frame_crops*.npz, crack_paths.csv, crack_paths_summary.json}`, simulated D as Fig. 3 |
@@ -78,3 +78,8 @@ above 0.5, as in Fig. 2c) instead of the 0.5 cut of its raw design variables, an
 with leaders (y axis to 1.20). Fig. 4b, c add CRAX-WΩ at φ = 0 beside CRAX-MWΩ (open mean markers in c: optimized over
 random directions); row 2 of Fig. 4 is 0.30 in taller, panel d unchanged. All changes are in the development scripts of
 the paper's figures as well.
+
+**Changes after the comparison (2026-10-27, author).** Fig. 1a and c plot stress instead of load (a: stress and strain
+as axis labels on a framed card). Fig. 1d shows the exact-adjoint gradient of CVaR_0.5 on the batch of Fig. 1a-c
+(`reproduce/batch_sensitivity.py`) with the gradient check as an inset of predicted against finite-difference slopes,
+instead of the discrepancy dot plot. Text identical to the paper figure; pixel differences 0.5 %.

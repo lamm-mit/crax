@@ -42,6 +42,7 @@ if [[ "$MODE" != "--analysis" ]]; then
   run reproduce/standard_problems.py $Q
   run reproduce/gradient_check.py $Q
   run reproduce/gradient_check.py --no-polish $Q
+  run reproduce/batch_sensitivity.py $Q
   run reproduce/discretization_ladder.py $Q
   run reproduce/discretization_ladder.py --panel advantage $Q
   run reproduce/inverse_identification.py --level 1 $Q

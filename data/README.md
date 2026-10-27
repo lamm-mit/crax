@@ -59,7 +59,7 @@ Main text (figure numbers of the paper).
 | Result | Files (under `data/` unless stated) |
 |---|---|
 | Fig. 1a-c, one optimization batch | `optimization/crax_womega_batch_iteration200.npz` (recomputable from `optimization/crax_womega_design_variables_iteration200.npy`) |
-| Fig. 1d, gradient check | `gradient_checks/exact_adjoint/S1.json` ... `S5.json` |
+| Fig. 1d, CVaR gradient and gradient check | `optimization/crax_womega_batch_iteration200_sensitivity.npz` (exact-adjoint gradients of the batch of Fig. 1a-c; `../reproduce/batch_sensitivity.py`); inset: `gradient_checks/exact_adjoint/S1.json` ... `S5.json` |
 | Fig. 1e, continuation | `optimization/continuation_frames.npz` (density frames and beta / grey traces of CRAX-WΩ, CRAX-WU, CRAX-WU-LV, CRAX-MWΩ) |
 | Fig. 2a,b, standard problems | `standard_problems/twin_rows.csv`, `standard_problems/fields/` (design, final damage and boundary nodes of the deterministic field), `standard_problems/curves.csv`, `standard_problems/evaluation_runs.json`; designs in `../designs/standard_problems/` |
 | Fig. 2c, design gallery | `../designs/<key>/design.npy` (CRAX-MWΩ: `unbinarized_physical_density.npy` > 0.5), `reference_numbers/fig2_twin_ratios.csv` |
@@ -125,7 +125,7 @@ and the earlier cross-check files (`crosscheck_*.json`); regenerated figures sho
 
 | Folder | Contents |
 |---|---|
-| `optimization/` | one optimization batch of CRAX-WΩ, continuation frames, MMA traces |
+| `optimization/` | one optimization batch of CRAX-WΩ and its exact-adjoint gradients, continuation frames, MMA traces |
 | `gradient_checks/` | exact adjoint vs straight-through gradient and finite differences, states S1-S5, with and without the complementarity polish |
 | `standard_problems/` | twin evaluations of the eight standard problems (canonical boundary conditions only) |
 | `certification/` | uniaxial certification rows (48 realizations, resolution 200, 136 x 6) and statistics; unbinarized-design rows |
