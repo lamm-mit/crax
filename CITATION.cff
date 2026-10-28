@@ -27,7 +27,7 @@ keywords:
   - random fields
   - automatic differentiation
   - JAX
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-10-27"
 preferred-citation:
   type: article

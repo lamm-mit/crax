@@ -176,7 +176,7 @@ Small data (final designs, run configurations, processed tables for every figure
 simulation histories, optimization checkpoints and the processed tensile-test videos are archived on Zenodo
 ([10.5281/zenodo.23674660](https://doi.org/10.5281/zenodo.23674660); it resolves once the record is published). Download
 instructions are in [data/README.md](data/README.md), and `python scripts/download_data.py` fetches the bundle. The code
-is archived here only: the version used for the paper is the tagged release v1.0.0.
+is archived here only: the version used for the paper is the tagged release v1.0.1.
 
 ## License
 
