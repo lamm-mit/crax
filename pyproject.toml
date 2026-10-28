@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crax"
-version = "1.0.0"
+version = "1.0.1"
 description = "Forward fracture simulation and risk-averse fracture topology optimization of periodic cells (phase-field cohesive zone model in JAX)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
