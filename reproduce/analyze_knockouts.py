@@ -3,8 +3,9 @@
 
 Produces, per design: the robustness r of each of the 12 sites (peak of the defected cell / peak of the intact cell on
 the same realization, averaged over the 16 realizations), the mean and the worst site r, the fraction of fragile sites
-(r < 0.8) and the between-site standard deviation (population, ddof 0); and the pairwise Welch t tests of the designs' 12 site
-means (SI Section S10.2).
+(r < 0.8) and the between-site standard deviation (population, ddof 0); the pairwise Welch t tests of the designs'
+12 site means; and, for CRAX-WU-LV against CRAX-WU, the difference of mean site r with a percentile bootstrap interval
+over sites (20 000 resamples, seed 20261009) (SI Section S10.2).
 
 Inputs: rows of ``knockouts.py`` (default ``data/knockouts/knockout_rows.csv``). Outputs:
 ``reproduce/results/knockouts/knockout_statistics.json``, ``tables.md``. Cost: seconds.
@@ -60,6 +61,17 @@ def main():
             if len(ra) > 1 and len(rb) > 1:
                 t, pv = ss.ttest_ind(ra, rb, equal_var=False)
                 res["welch"][f"{a}|{b}"] = {"t": float(t), "p": float(pv)}
+    # CRAX-WU-LV against CRAX-WU (main text, SI S10.2): difference of mean site r with a percentile bootstrap over
+    # sites, the 12 sites of each design resampled independently
+    if {"crax_wu_lv", "crax_wu"} <= set(keys):
+        ra = np.array(list(res["designs"]["crax_wu_lv"]["per_site_r"].values()))
+        rb = np.array(list(res["designs"]["crax_wu"]["per_site_r"].values()))
+        rng = np.random.default_rng(20261009)
+        ia, ib = rng.integers(0, ra.size, (20000, ra.size)), rng.integers(0, rb.size, (20000, rb.size))
+        diff = ra[ia].mean(axis=1) - rb[ib].mean(axis=1)
+        res["crax_wu_lv_minus_crax_wu"] = {"difference": float(ra.mean() - rb.mean()),
+                                           "ci95_bootstrap_sites": [float(v) for v in np.percentile(diff, [2.5, 97.5])],
+                                           "resamples": 20000, "seed": 20261009}
     common.write_json(out / "knockout_statistics.json", res)
     lines = ["Design | mean r | worst r | fragile sites | site s.d.", "---|---|---|---|---"]
     for k, d in sorted(res["designs"].items(), key=lambda kv: -kv[1]["r_mean_site"]):
