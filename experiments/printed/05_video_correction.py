@@ -6,7 +6,7 @@ specimen 50 mm apart in the straight 13 mm section, tracked in the video-extenso
 strain eps_g of the 57 tests with video.
 
 Per test with a track (time base = the load-record clock):
-  E_g      gauge modulus: Theil-Sen slope of F / A0 on eps_g between 10 and 40 % of the peak load P
+  E_g      elastic modulus: Theil-Sen slope of F / A0 on eps_g between 10 and 40 % of the peak load P
   eps_g,p  gauge strain at the peak
   w_g      work per unit gauge volume: integral of F / A0 d eps_g up to the peak, times W_fail / W_peak of the crosshead
            record (a crack crossing a window ends the track, so the post-peak share comes from the crosshead)
@@ -15,7 +15,7 @@ eps_g,p / eps_c,p lies in (0.25, 1.6), eps_c = u / 115 mm, (iii) fewer than 5 % 
 than 0.1 % strain below the running maximum beyond the elastic unloading implied by any force drop since that maximum
 (the backward-step check), and (iv) eps_g,p >= 0.9 sigma_p / E_g (a track that lags the specimen falls below it).
 Late video start: where the first frame is above 5 % of P (three tests), the strain reached before it is added by
-linear extrapolation from the preload with the test's own gauge modulus, eps0 = (F0 - F_pre) / (A0 E_g); the track is
+linear extrapolation from the preload with the test's own elastic modulus, eps0 = (F0 - F_pre) / (A0 E_g); the track is
 shifted by eps0 and the prefix work (F0^2 - F_pre^2) / (2 A0^2 E_g) is added. E_g is unchanged.
 Capture gap at the peak: the extensometer saved frames in bursts; where the true peak of the load record falls after the
 last frame before it (13 tests), the gauge strain is continued from that frame to the peak with crosshead increments

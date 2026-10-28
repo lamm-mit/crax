@@ -354,7 +354,7 @@ def draw_3d(fig, rect, mode, zoom=0.94, iso_off=(-10, -14), iso_txt="isotropic i
         ax.set_xlabel("$D$, specific stiffness", fontsize=FS_BODY, labelpad=3)
         ax.set_ylabel("$D$, specific strength", fontsize=FS_BODY, labelpad=3)
     else:
-        ax.set_xlabel("$D$, specific\ngauge modulus", fontsize=FS_BODY, labelpad=6, linespacing=1.0)
+        ax.set_xlabel("$D$, specific\nelastic modulus", fontsize=FS_BODY, labelpad=6, linespacing=1.0)
         ax.set_ylabel("$D$, specific\nstrength", fontsize=FS_BODY, labelpad=6, linespacing=1.0)
     ax.set_zlabel("$D$, specific work", fontsize=FS_BODY, labelpad=zpad)
     c = cube or CUBE

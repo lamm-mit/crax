@@ -7,7 +7,7 @@ Index:      D^2 = sum_phi w_phi (mu_phi - mubar_w)^2 over the rose directions, m
 Estimator:  D2u = m'Am - s^2 tr(A C_dd) (unbiased), A = diag(w) - ww', m the cell coefficients of the test-day model
             (log y on design-direction cells + a common day-2 term, all lattice tests) and C its (X'X)^-1 block; the
             reported D = sqrt(max(D2u, 0)); inference uses D2u.
-Quantities: specific peak stress (all tests of record), specific work (tests used for work), and stiffness = gauge
+Quantities: specific peak stress (all tests of record), specific work (tests used for work), and stiffness = elastic
             modulus per designed solid fraction (k_20_60 / rho_bar), fitted on the three rose designs only (in the
             all-lattice model the three CRAX-WU tests carry an opposite day effect that inflates the pooled s); the
             two records reloaded after an early grip slip keep their stiffness (the 20-60 N window precedes the slip,
@@ -54,7 +54,7 @@ REFS = [HC, HEX]
 QUANT = OrderedDict([
     ("spec_sigma", dict(sel="use_peak", cons="sens_peak", label="specific peak stress sigma_peak/(rho_bar rho_s) [kN m/kg]")),
     ("spec_W", dict(sel="use_work", cons="sens_work", label="specific work w_g/(rho_s rho_bar) [J/kg]")),
-    ("spec_k", dict(sel="use_peak", cons="sens_peak", label="specific stiffness k_20_60/rho_bar (gauge modulus per solid fraction)")),
+    ("spec_k", dict(sel="use_peak", cons="sens_peak", label="specific stiffness k_20_60/rho_bar (elastic modulus per solid fraction)")),
     ("k_20_60", dict(sel="use_peak", cons="sens_peak", label="gauge stiffness k_20_60 (= specific stiffness with one rho_bar per design)")),
 ])
 SS = np.random.SeedSequence(SEED)

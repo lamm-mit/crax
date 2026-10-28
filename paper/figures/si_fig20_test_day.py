@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """SI Fig. S20, the test-day effect: (a) day 2 / day 1 ratio of the CRAX-WΩ direction means (dots) and of the lattice
-day model (diamond, 95 % CI, P) for specific peak, gauge modulus, failure strain and specific work; (b) CRAX-WΩ gauge
+day model (diamond, 95 % CI, P) for specific peak, elastic modulus, failure strain and specific work; (b) CRAX-WΩ elastic
 modulus by test session; (c) tests per design and day.
 
 Data: experiments/printed/results/statistics.json (test_day) and values.csv.
@@ -25,7 +25,7 @@ def draw():
     pa, pb, pc = [0.075, 0.2, 0.322, 0.7], [0.474, 0.2, 0.218, 0.7], [0.858, 0.2, 0.127, 0.7]
     TD = E.STATS["test_day"]
     LR, LM = TD["crax_womega_direction_day2_over_day1"], TD["lattice_model"]
-    mets = [("spec_sigma", "specific\npeak"), ("k_20_60", "gauge\nmodulus"), ("eps_fail_pct", "fail.\nstrain"),
+    mets = [("spec_sigma", "specific\npeak"), ("k_20_60", "elastic\nmodulus"), ("eps_fail_pct", "fail.\nstrain"),
             ("spec_W", "specific\nwork")]
     rng = np.random.default_rng(7)
     a = fig.add_axes(pa)
@@ -74,7 +74,7 @@ def draw():
     b.set_ylim(0, max(t["E_app_MPa"] for t in E.TESTS if t["design"] == "crax_womega" and t["use_work"]) * 1.15)
     b.set_xlim(-0.6, len(sess) - 0.4)
     b.axvline(1.5, color=RULE, lw=0.8)
-    b.set_ylabel(f"{st.label('crax_womega')} gauge modulus (MPa)")
+    b.set_ylabel(f"{st.label('crax_womega')} elastic modulus (MPa)")
     st.ax_letter(b, "b", dx=-0.32, dy=1.02)
     c = fig.add_axes(pc)
     TB = TD["tests_by_design_day"]

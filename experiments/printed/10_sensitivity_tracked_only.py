@@ -1,7 +1,7 @@
 """Step 10: sensitivity of the direction dependence to the 23 imputed tests (SI Section S18.3, "Sensitivity to the
 imputed tests").
 
-The direction-dependence size D (step 9) of specific work and of the gauge modulus is re-estimated on the 54 tests with
+The direction-dependence size D (step 9) of specific work and of the elastic modulus is re-estimated on the 54 tests with
 a valid video track alone (50 lattice tests with work), with the primary estimator of step 9: log y on design-direction
 cells plus a common test-day term, D^2 = m'Am - s^2 tr(A C), over the directions that keep at least one tracked test
 (weights renormalized if a direction is empty; every rose direction keeps at least one). Intervals: parametric

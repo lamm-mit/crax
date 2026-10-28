@@ -6,7 +6,7 @@ Definitions (SI Section S18.2):
   spec_sigma   = sigma / (rho_bar rho_s) [kN m/kg], rho_s = 1.195 g/cm^3 (listed resin density), rho_bar = designed
                  gauge solid fraction (step 2)
   spec_W       = W / (rho_s rho_bar V_g) [J/kg], V_g = 50 x 13 x 3.2 = 2080 mm^3, W = w_g V_g the gauge work (step 5)
-  eps          = u / 115 mm with u = eps_g x 115 mm: the gauge strain; E_app = k_20_60 x 115 / A0 = E_g, the gauge modulus
+  eps          = u / 115 mm with u = eps_g x 115 mm: the gauge strain; E_app = k_20_60 x 115 / A0 = E_g, the elastic modulus
 Statistics (SI Section S18.4):
   test-day model   log y = beta_(design, direction) + delta [day 2] + error, least squares over all lattice tests;
                    day-adjusted values are its predictions for day 2 (the day of every solid test)

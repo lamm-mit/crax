@@ -14,12 +14,12 @@ position.
 The paper's tracks (data/printed/gauge_tracks/, used by step 5) were made on the raw frames. The deposited videos are
 processed (one fixed linear grey map per recording; a 1 px Gaussian for the nine low-light recordings), so re-tracking
 reproduces the tracks closely but not bit for bit: in the deposit check, strain differences up to the force maximum
-stayed below 0.0015 in 53 of 54 tests and the gauge modulus within 2 % in 51 of 54.
+stayed below 0.0015 in 53 of 54 tests and the elastic modulus within 2 % in 51 of 54.
 
 Input : the Zenodo deposit (lossless videos <test>.mkv and frame_times/<test>.csv; path from --zenodo or
         CRAX_ZENODO), data/printed/{tests.csv, load_records/, gauge_tracker_settings.csv}; ffmpeg on the PATH
 Output: results/gauge_tracks_from_video/<test>.csv (same columns as data/printed/gauge_tracks) and
-        results/gauge_tracks_from_video/comparison.json (strain at peak, gauge modulus and largest strain difference
+        results/gauge_tracks_from_video/comparison.json (strain at peak, elastic modulus and largest strain difference
         up to the peak against the paper's tracks)
 usage: python 04_track_gauge.py --zenodo DIR [test ...]
 """

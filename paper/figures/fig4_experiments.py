@@ -671,7 +671,7 @@ def panel_f(W_F):
 
 # ================================================================== g: 3D printed direction dependence
 def panel_g():
-    """printed D (gauge modulus, peak stress, work) of the three printed roses, simulated positions as references;
+    """printed D (elastic modulus, peak stress, work) of the three printed roses, simulated positions as references;
     drawn in the style of Fig. 3b"""
     st.apply()
     w, h = G3D_SIZE
