@@ -220,7 +220,7 @@ def polish_projected_damage(solver, d_star, H, d_old, Gce, strength_e, Ee):
     nonzero stationarity residual. This polish reruns the active-set Newton iteration with the polynomial residual
     (consistent with the adjoint), tight CG tolerances and complementarity-based liftoff, which drives the KKT
     residual to machine level as the implicit adjoint requires. ``solver.adjoint_polish_sweeps`` sweeps (paper: 4;
-    0 disables the polish, as in the "no polish" columns of SI Table S8).
+    0 disables the polish, as in the "no polish" columns of SI Table S10).
     """
     lower = _damage_lower_bound(solver, d_old)
     free_mask = jnp.ones((solver.nnode,), dtype=bool).at[solver.d_fixed].set(False)
