@@ -35,7 +35,7 @@ MS = 5.0
 ANCHOR = "crax_womega"
 ANG = np.array(ds.ROSE_ANGLES, float)
 T975 = float(stats.t.ppf(0.975, 15))
-PHI = "φ"
+PHI = "$\\phi$"
 W12 = np.full(12, 1 / 12)
 NUM = {}
 

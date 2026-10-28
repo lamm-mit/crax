@@ -255,7 +255,7 @@ def panel_b(rho, Sf, ang):
     ka.set_ylim(0, 1)
     ka.annotate("", xy=(1.0, 0.5), xytext=(0.0, 0.5), arrowprops=dict(arrowstyle="<|-|>", color=TXT, lw=1.0,
                 mutation_scale=5.5, shrinkA=0, shrinkB=0))
-    st.text_in(fig, 0.21, yh - 0.215, "load direction $\\theta$, random", fontsize=B8, va="center")
+    st.text_in(fig, 0.21, yh - 0.215, "load direction $\\phi$, random", fontsize=B8, va="center")
     st.text_in(fig, FW, yh - 0.215, "strength", fontsize=B8, ha="right", va="center")
     cbw = 0.43                                                      # colour-bar column (bar + ticks)
     g = 0.035
