@@ -6,7 +6,7 @@ and specific peak stress, with intervals and tests, under the paper's certificat
 ## The certification protocol (fixed)
 
 Binarize the design (support rule: solid where the physical density exceeds 0.01), project at $\beta = 1024$ on the
-native grid, block-replicate to resolution 200, use the optimization floors and $\ell = 0.025\,L$ for every design, and
+native grid, block-replicate to resolution 200, use the optimization floors and $`\ell = 0.025\,L`$ for every design, and
 load to 2 % strain in 136 load steps × 6 staggered sweeps. Realizations: 48 held-out ones along the load direction
 (uniaxial mode) or 16 at each of 12 directions (rose mode), the same for every square-cell design.
 [../../docs/physics.md §13](../../docs/physics.md#13-certification-protocol-and-statistics) gives the details.

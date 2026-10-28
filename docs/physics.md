@@ -46,7 +46,7 @@ CRAX works in consistent code units:
 | Quantity | Unit |
 |---|---|
 | length | cell width $L$ ($L = 1$) |
-| stress, modulus, strength | an arbitrary stress unit $S$ (the production material has $E_0 = 210\,S$) |
+| stress, modulus, strength | an arbitrary stress unit $S$ (the production material has $`E_0 = 210\,S`$) |
 | fracture energy $G_c$ | $S \cdot L$ |
 | strain | dimensionless |
 | absorbed work $W$, a stress integrated over strain | $S$, an energy per unit cell volume (plane strain: per unit area and unit thickness) |
@@ -85,9 +85,9 @@ The response of a cell is set by dimensionless groups, not by the code values th
 
 Choose a physical cell width $L$ (m) and a physical Young's modulus $E$ (Pa). The stress unit is then $S = E/210$, and
 
-- tensile strength $f_t = 0.32\,S$, fracture energy $G_c = 8.0\times10^{-4}\,S\,L$, $\ell_{ch} = 1.64\,L$;
+- tensile strength $`f_t = 0.32\,S`$, fracture energy $`G_c = 8.0\times10^{-4}\,S\,L`$, $`\ell_{ch} = 1.64\,L`$;
 - a stress or a work returned by CRAX is multiplied by $S$ (Pa, or J/m³ for work), an apparent toughness $K_Q$ by
-  $S\sqrt{L}$ (Pa m$^{1/2}$);
+  $S\sqrt{L}$ (Pa m$`^{1/2}`$);
 - strains and specific (per solid volume) ratios are unchanged.
 
 Example: $E = 210$ GPa and $L = 1$ mm give $S = 1$ GPa, $f_t = 320$ MPa, $G_c = 800$ J/m² and $\ell_{ch} = 1.64$ mm.
@@ -95,7 +95,7 @@ Example: $E = 210$ GPa and $L = 1$ mm give $S = 1$ GPa, $f_t = 320$ MPa, $G_c = 
 To represent a given material at a given cell size, match $\ell_{ch}/L = E G_c/(f_t^2 L)$. With a measured fracture
 toughness $K_{IC}$, $\ell_{ch} = (K_{IC}/f_t)^2$ in plane stress and $(1-\nu^2)(K_{IC}/f_t)^2$ in plane strain, since
 then $G_c = (1-\nu^2) K_{IC}^2/E$. SI S8.1 works this out for the printed resin: $E \approx 1.9$ GPa,
-$f_t = 47.6$ MPa and a literature range $K_{IC} \approx 0.4$–0.8 MPa m$^{1/2}$ give $\ell_{ch} \approx 0.07$–0.28 mm, or
+$f_t = 47.6$ MPa and a literature range $K_{IC} \approx 0.4$–0.8 MPa m$`^{1/2}`$ give $\ell_{ch} \approx 0.07$–0.28 mm, or
 $\ell_{ch}/L \approx 0.04$ (0.02–0.07) at the printed cell width of 4.33 mm, about 40 times more brittle relative to the
 cell than the production material; the plane-strain factor $1-\nu^2$ changes these values by about 10 %, well within
 the range.
@@ -137,13 +137,13 @@ u(X) = e\,\hat\varepsilon\,X + \tilde u(X), \qquad \tilde u \ \text{periodic},
 
 where $X$ are reference coordinates, $e$ is the scalar strain amplitude and $\hat\varepsilon$ the unit load direction.
 The affine part cannot live on the torus; it enters equilibrium through the consistent load
-$f = \sum_k K_k(d)\,u_k^{\mathrm{aff}}$, assembled element by element with the damaged element stiffness $K_k(d)$ and the
-affine nodal displacements $u_k^{\mathrm{aff}}$. The fluctuation solves $K(d)\,\tilde u = -f$. On the torus only the two
+$`f = \sum_k K_k(d)\,u_k^{\mathrm{aff}}`$, assembled element by element with the damaged element stiffness $K_k(d)$ and the
+affine nodal displacements $u_k^{\mathrm{aff}}$. The fluctuation solves $`K(d)\,\tilde u = -f`$. On the torus only the two
 rigid translations are zero modes; one node is pinned to remove them. The fluctuation carries zero mean strain by
 construction.
 
-**Load direction.** The load is a rotated uniaxial strain, in Voigt notation $(\varepsilon_{xx}, \varepsilon_{yy},
-\gamma_{xy})$:
+**Load direction.** The load is a rotated uniaxial strain, in Voigt notation
+$(\varepsilon_{xx}, \varepsilon_{yy}, \gamma_{xy})$:
 
 ```math
 \hat\varepsilon(\phi) = (\cos^2\phi,\ \sin^2\phi,\ 2\sin\phi\cos\phi).
@@ -152,16 +152,17 @@ construction.
 Its trace is 1 at every angle, so an isotropic solid responds identically in all directions and any dependence on $\phi$
 comes from the architecture or from the discretization. This is uniaxial *strain* (zero strain transverse to the load),
 not the uniaxial *stress* of a tensile test. The applied strain is rotated, not the cell. Because $\phi$ and
-$\phi + 180°$ are the same load, a full *rose* is covered by $0°$–$165°$ in $15°$ steps.
+$\phi + 180°$ are the same load, a full *rose* is covered by $0°$–$`165°`$ in $15°$ steps.
 
-**Macroscopic stress.** The reaction conjugate to the amplitude is $R = \partial\Psi/\partial e = |\Omega|\,\bar\sigma :
-\hat\varepsilon$, where $\Psi$ is the degraded elastic energy of the cell and $\bar\sigma$ the homogenized stress.
+**Macroscopic stress.** The reaction conjugate to the amplitude is
+$`R = \partial\Psi/\partial e = |\Omega|\,\bar\sigma : \hat\varepsilon`$, where $\Psi$ is the degraded elastic energy of
+the cell and $\bar\sigma$ the homogenized stress.
 Because $\partial\Psi/\partial\tilde u = 0$ at equilibrium, this partial derivative equals the total derivative
 (Hill–Mandel condition, Hill 1963), and CRAX computes it by automatic differentiation. For the unit cell, $R$ is the
 homogenized normal stress along the load direction ($\bar\sigma_{xx}$ at $\phi = 0$).
 
 **Strain control.** A softening cell has no equilibrium past its peak under stress control, so every simulation
-prescribes the strain, $e_n = n\,e_{\max}/N_s$ for $n = 0, \dots, N_s$ load steps with $e_{\max} = 0.02$, and follows the
+prescribes the strain, $`e_n = n\,e_{\max}/N_s`$ for $n = 0, \dots, N_s$ load steps with $e_{\max} = 0.02$, and follows the
 response through and past the peak.
 
 ## 5. Material interpolation
@@ -175,8 +176,8 @@ G_e = \big[G_{\min} + (G_0 - G_{\min})\hat\rho_e^{\,p}\big]\,m^G_e, \quad
 f_e = \big[f_{\min} + (f_0 - f_{\min})\hat\rho_e^{\,p}\big]\,m^f_e ,
 ```
 
-with $p = 3$ for all three properties and fixed floors $E_{\min} = 10^{-9}E_0$, $G_{\min} = 0.05\,G_0$ and
-$f_{\min} = 0.02\,f_0$. The multipliers $m^G_e$ and $m^f_e$ are the disorder fields (Section 8); the modulus carries no
+with $p = 3$ for all three properties and fixed floors $E_{\min} = 10^{-9}E_0$, $`G_{\min} = 0.05\,G_0`$ and
+$`f_{\min} = 0.02\,f_0`$. The multipliers $m^G_e$ and $m^f_e$ are the disorder fields (Section 8); the modulus carries no
 disorder. Void elements are therefore not empty but a very compliant "ersatz" material. Every comparison must use the
 same floors, because the ersatz material is the only load path across a cut strut.
 
@@ -193,10 +194,10 @@ The damage field $d \in [0, 1]$ (0 intact, 1 fully broken) minimizes, together w
 
 where
 
-- $\psi_1 = \tfrac12\lambda_0(\operatorname{tr}\varepsilon)^2 + \mu_0\,\varepsilon:\varepsilon$ is the plane-strain elastic
+- $`\psi_1 = \tfrac12\lambda_0(\mathop{\mathrm{tr}}\varepsilon)^2 + \mu_0\,\varepsilon:\varepsilon`$ is the plane-strain elastic
   energy density at unit modulus, with $\lambda_0 = \nu/[(1+\nu)(1-2\nu)]$ and $\mu_0 = 1/[2(1+\nu)]$;
 - $\alpha(d) = 2d - d^2$ is the crack geometric function and $c_\alpha = \pi$ its normalization;
-- $\omega(d) = (1-d)^2 / \big[(1-d)^2 + a_1 d\,(1 - d/2)\big]$ is the energetic degradation function for linear
+- $`\omega(d) = (1-d)^2 / \big[(1-d)^2 + a_1 d\,(1 - d/2)\big]`$ is the energetic degradation function for linear
   softening, with $a_1 = 4\ell_{ch}/(\pi\ell)$ ($a_1 = 83.6$ in production);
 - $\ell_{ch} = E_e G_e / f_e^2$ is evaluated element by element, so the disorder enters $\omega$;
 - $k_{\mathrm{res}} = 10^{-9}$ is a residual stiffness.
@@ -213,12 +214,12 @@ which stops the gradient term from healing the edges of a damage band.
 
 **Length-scale insensitivity, and its limit.** The traction–separation law of the PF-CZM does not depend on $\ell$, so
 structural responses converge as $\ell \to 0$ when $\ell$ is small compared with the structure. In CRAX cells the damage
-band (about $\pi\ell \approx 0.079\,L$ wide) is as wide as the walls (median wall thickness 0.04–0.10 $L$), and absolute
+band (about $`\pi\ell \approx 0.079\,L`$ wide) is as wide as the walls (median wall thickness 0.04–0.10 $L$), and absolute
 work still depends on $\ell$: halving $\ell$ raised the work of square grids by 9–16 % at every wall thickness, and that
 of the reference cells by 3–12 % (SI S5, S7.5). Mesh refinement at fixed $\ell$ changed it by at most 4 %. Thin members
 are resolved; the $\ell$ dependence is a property of the regularized model. Designs must be compared at the same $\ell$.
 
-**Regime.** With $\ell_{ch} = 1.64\,L$ and walls 0.04–0.10 $L$ thick, $\ell_{ch}/t \approx 16$–41. No crack-tip field fits
+**Regime.** With $`\ell_{ch} = 1.64\,L`$ and walls 0.04–0.10 $L$ thick, $\ell_{ch}/t \approx 16$–41. No crack-tip field fits
 inside a wall, and walls fail in the strength-controlled, flaw-insensitive regime (Gao et al. 2003): within a wall the
 model acts as a cohesive strength-and-softening law rather than resolving a crack tip. Crack propagation appears at the
 lattice scale, where elastic–brittle lattice theory also sets toughness by the rupture strength of the struts (Fleck and
@@ -243,7 +244,7 @@ discretization. Protocols used in the paper:
 | certification | 200 | 136 × 6 | 2 % |
 | supercells (SI S8) | 100 per cell | 68 × 6 | 2 % |
 
-All computations are in double precision: active-set thresholds of $10^{-10}$–$10^{-12}$ and a stiffness contrast of
+All computations are in double precision: active-set thresholds of $10^{-10}$–$`10^{-12}`$ and a stiffness contrast of
 $10^9$ are not resolvable in single precision.
 
 ## 8. Disorder fields
@@ -258,9 +259,9 @@ $\mathrm{CoV} = 0.25$ for both, $\sigma_g = 0.246$.
 C(r) = \exp\!\left(-\frac{\pi r^2}{4\ell_c^2}\right),
 ```
 
-periodized on the torus, where $r$ is the distance between two points and $\ell_c = 0.15\,L$ is the integral length
-($\int_0^\infty C\,dr = \ell_c$). The two fields share this autocorrelation and are cross-correlated: the
-fracture-energy field is $z_G = \rho_g z_f + \sqrt{1-\rho_g^2}\,z'$ with an independent field $z'$, and $\rho_g = 0.756$ is
+periodized on the torus, where $r$ is the distance between two points and $`\ell_c = 0.15\,L`$ is the integral length
+($`\int_0^\infty C\,dr = \ell_c`$). The two fields share this autocorrelation and are cross-correlated: the
+fracture-energy field is $`z_G = \rho_g z_f + \sqrt{1-\rho_g^2}\,z'`$ with an independent field $z'$, and $\rho_g = 0.756$ is
 chosen so that the multipliers themselves have correlation 0.75, using
 $\rho_m = (e^{\rho_g\sigma_f\sigma_G} - 1)/\sqrt{(e^{\sigma_f^2}-1)(e^{\sigma_G^2}-1)}$.
 
@@ -294,7 +295,7 @@ All responses derive from the reaction history $R_n = R(e_n)$, $n = 0, \dots, N_
 
 | Response | Definition |
 |---|---|
-| absorbed work $W$ | trapezoidal integral $\sum_n \tfrac12(\lvert R_n\rvert + \lvert R_{n-1}\rvert)\,\Delta e$ up to $e_{\max} = 2\,\%$ |
+| absorbed work $W$ | trapezoidal integral $`\sum_n \tfrac12(\lvert R_n\rvert + \lvert R_{n-1}\rvert)\,\Delta e`$ up to $`e_{\max} = 2\,\%`$ |
 | peak stress $\sigma_{\mathrm{pk}}$ | $\max_n \lvert R_n\rvert$ |
 | stiffness $K$ | pre-damage modulus $\lvert R(e_1)\rvert/e_1$ of the undamaged cell at $e_1 = 10^{-3}$, usually relative to the solid cell |
 | Young's modulus rose $E(\phi)$ | from the homogenized stiffness matrix $C$: $E(\phi) = 1/(u^\top C^{-1} u)$, $u = (\cos^2\phi, \sin^2\phi, \sin\phi\cos\phi)$ (uniaxial stress) |
@@ -305,10 +306,10 @@ $W$ is the work to the end of the 2 % window, not the work to complete separatio
 
 ## 10. Risk measure
 
-$\mathrm{CVaR}_\alpha$ of the work (Rockafellar and Uryasev 2000; Kouri and Surowiec 2016) is the mean of the worst
-fraction $\alpha$ of the realizations. In evaluation, $\mathrm{CVaR}_\alpha$ of $n$ values is the mean of the
-$\lceil\alpha n\rceil$ smallest; the paper reports $\mathrm{CVaR}_{0.5}$, the mean of the worse half. In optimization,
-$\mathrm{CVaR}_{0.5}$ over a batch of four is the mean of the worst two, a small-sample estimator of a moderate (not
+$`\mathrm{CVaR}_\alpha`$ of the work (Rockafellar and Uryasev 2000; Kouri and Surowiec 2016) is the mean of the worst
+fraction $\alpha$ of the realizations. In evaluation, $`\mathrm{CVaR}_\alpha`$ of $n$ values is the mean of the
+$\lceil\alpha n\rceil$ smallest; the paper reports $`\mathrm{CVaR}_{0.5}`$, the mean of the worse half. In optimization,
+$`\mathrm{CVaR}_{0.5}`$ over a batch of four is the mean of the worst two, a small-sample estimator of a moderate (not
 extreme) tail.
 
 ## 11. Optimization
@@ -319,7 +320,7 @@ extreme) tail.
 L_{\mathrm{CVaR}} = \frac{1}{k}\sum_{s \in \text{worst-}k} L_s, \qquad L_s = -\frac{W_s}{W_{\mathrm{ref}}}, \qquad k = 2,
 ```
 
-plus a grey penalty $0.04 \cdot 4\,\overline{\hat\rho(1-\hat\rho)}$ (element mean, density projected at $\eta = 0.5$).
+plus a grey penalty $`0.04 \cdot 4\,\overline{\hat\rho(1-\hat\rho)}`$ (element mean, density projected at $\eta = 0.5$).
 $W_s$ is the work of realization $s$ and $W_{\mathrm{ref}}$ the work of a fixed monitor realization at the initial
 design.
 
@@ -395,10 +396,10 @@ Optimization and evaluation are deliberately decoupled: designs are *discovered*
    hexagon).
 2. Block-replicate the physical density to $200\times200$ elements ($200\times346$ for the hexagon); $\ell/h = 5$.
 3. Use the floors of the optimization runs ($E_{\min}$, $G_{\min}$, $f_{\min}$, $k_{\mathrm{res}}$), passed explicitly.
-4. Use the phase-field length $\ell = 0.025\,L$ for **every** design.
+4. Use the phase-field length $`\ell = 0.025\,L`$ for **every** design.
 5. Load to 2 % strain in 136 load steps of 6 staggered sweeps each.
 6. Evaluate on held-out realizations: 48 under uniaxial strain along $x$, and 16 at each of 12 directions
-   ($0°$–$165°$ in $15°$ steps) for roses.
+   ($0°$–$`165°`$ in $15°$ steps) for roses.
 
 **Accuracy.** Relative to 272 × 6, the 136 × 6 protocol overstates absolute work by 1.9–2.4 % and changes a design ratio by
 0.5 %; refining the mesh from 200 to 300 changes work by −1 to −2 % (SI S5).
@@ -420,7 +421,7 @@ $D^2 = \sum_a w_a(\tau_a - \bar\tau_w)^2$. $D$ approximates the fractional varia
 directions differ no more than realizations do. It is estimated without bias as
 
 ```math
-\hat D^2 = \sum_a w_a (m_a - \bar m_w)^2 - \frac{1}{n}\operatorname{tr}\!\big[(\operatorname{diag}(w) - w w^{\top})\,\Sigma\big],
+\hat D^2 = \sum_a w_a (m_a - \bar m_w)^2 - \frac{1}{n}\mathop{\mathrm{tr}}\!\big[(\mathop{\mathrm{diag}}(w) - w w^{\top})\,\Sigma\big],
 \qquad D = \sqrt{\max(\hat D^2, 0)} ,
 ```
 
@@ -480,8 +481,8 @@ The single periodic cell is the design unit. The paper also evaluates designs in
    Never rank designs under the optimization protocol. Certify them.
 2. **Phase-field length must match.** Absolute work depends on $\ell$ (Section 6), so compared designs must use the same
    $\ell$. In the development code, an evaluation that read a design without its run settings fell back to $\ell = 2.5h$,
-   which is $0.0125\,L$ at resolution 200, half the paper's value. In this package $\ell$ is an explicit field of every
-   problem and protocol (default $0.025\,L$) and is never derived from the mesh. Check the $\ell$ echoed in every output.
+   which is $`0.0125\,L`$ at resolution 200, half the paper's value. In this package $\ell$ is an explicit field of every
+   problem and protocol (default $`0.025\,L`$) and is never derived from the mesh. Check the $\ell$ echoed in every output.
 3. **Grid-aligned walls.** On the structured square grid, walls aligned with the grid are favoured and walls at $\pm30°$
    are staircased. The regular hexagon's symmetry-equivalent directions differ by up to a factor of 1.76 in work, nearly
    its whole swing, so most of its simulated work anisotropy is a discretization effect. A design's rose must respect the

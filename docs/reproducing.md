@@ -77,7 +77,7 @@ was recorded (SI Tables S5, S6, S14-S16 and both simulated blocks of S38) and to
 
 All evaluations use the certification protocol of [physics.md](physics.md#13-certification-protocol-and-statistics):
 binarized design at $\beta = 1024$, resolution 200, 136 load steps × 6 staggered sweeps to 2 % strain, phase-field
-length $0.025\,L$ for every design, and the held-out realizations shared by all square-cell designs. Every script reads
+length $`0.025\,L`$ for every design, and the held-out realizations shared by all square-cell designs. Every script reads
 its protocol from `configs/evaluation/` and writes rows in the schema of the matching file in `data/` to
 `reproduce/results/<name>/`; the `analyze_*.py` script of a result then takes `--rows` to turn the new rows into the
 paper's table. Scripts are resumable (rows already written are skipped).

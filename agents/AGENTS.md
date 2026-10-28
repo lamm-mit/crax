@@ -44,13 +44,13 @@ the GPU memory. The `*_smoke.json` examples only check that the install works; t
   fields are rejected. Field names inside `model`, `model.material` and `disorder` are those of `crax.Problem`,
   `crax.Material` and `crax.Disorder`.
 - **Units.** Code units: lengths in cell widths $L$; stresses in a code stress unit $S$ (the production material has
-  $E = 210\,S$, $f_t = 0.32\,S$); fracture energy in $S \cdot L$; work in $S$ (energy per unit cell volume); strain
+  $`E = 210\,S`$, $`f_t = 0.32\,S`$); fracture energy in $S \cdot L$; work in $S$ (energy per unit cell volume); strain
   dimensionless; angles in degrees from the cell $x$ axis, in $[0, 180)$. Work and peak stress are per unit cell area
   (the same as per cell for the square cell); "specific" values are further divided by the design's solid fraction. Every
   output repeats its units. Pass `physical_scale` (`cell_width_m`, `youngs_modulus_pa`) to also get SI values
   ([physics.md §2](../docs/physics.md#2-units-and-dimensionless-groups)).
 - **Phase-field length.** `model.phase_field_length` is required in every input that has a `model` block (the paper uses
-  0.025 $L$). It is never derived from the mesh. `certify` without a `model` uses the paper's model, $\ell = 0.025\,L$.
+  0.025 $L$). It is never derived from the mesh. `certify` without a `model` uses the paper's model, $`\ell = 0.025\,L`$.
 - **Protocols.** `protocol.name` is `certification` (refinement 2 to resolution 200, $\beta = 1024$, 136 load steps × 6
   sweeps to 2 %) or `optimization` (native resolution, the design's own $\beta$, 20 × 2). Overriding any field makes the
   protocol `custom`.
@@ -87,7 +87,7 @@ final damage fields. Cost: about 5.5 min per realization on a V100-class GPU und
 
 ### `crax evaluate`: one design, many directions
 
-Runs a design over `directions_deg` (default: the 12-direction rose, $0°$–$165°$ in $15°$ steps) and returns
+Runs a design over `directions_deg` (default: the 12-direction rose, $0°$–$`165°`$ in $15°$ steps) and returns
 `directions[]` (direction means with intervals, directional Young's modulus) and `rose` (`specific_work` and
 `specific_peak_stress`: `D`, `D_ci95`, `swing`, `cv` with `cv_ci95` (noise-corrected coefficient of variation over
 directions), `worst_direction_deg`, `worst_direction_mean`, `omnidirectional_mean`, `omnidirectional_cvar50`;
@@ -161,7 +161,7 @@ Follow these rules. Each prevents a mistake that changes conclusions.
    sweeps × batch; the paper recipe requests about 38 GB (about 15 GB with `gradient.sequential_batch`), and optimizing
    at the certification discretization would need about 181 GB. Test a new setting at small size first. Keep double precision. Do not turn on
    `gradient.rematerialize` for gradients you rely on without checking them: it can produce order-one gradient errors.
-10. **Keep $\ell/h \ge 2.5$** for results you interpret (resolution ≥ 100 at $\ell = 0.025\,L$); the commands warn below
+10. **Keep $\ell/h \ge 2.5$** for results you interpret (resolution ≥ 100 at $`\ell = 0.025\,L`$); the commands warn below
     that.
 11. **Do not overwrite.** Write every run to a new `output.directory`; never modify files in `designs/` or `data/`.
 

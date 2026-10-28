@@ -5,7 +5,7 @@ dependence $D$ of each, with intervals, as in Fig. 3 of the paper.
 
 ## Background
 
-A uniaxial load along $\phi$ is the same as along $\phi + 180°$, so 12 directions, $0°$–$165°$ in $15°$ steps, cover
+A uniaxial load along $\phi$ is the same as along $\phi + 180°$, so 12 directions, $0°$–$`165°`$ in $15°$ steps, cover
 the rose with equal weights. The paper uses 16 realizations per direction (`certification_rose`), the **same** 16 at every
 direction and for every square-cell design, so the rose is paired across directions and designs.
 
@@ -13,7 +13,7 @@ $D$ is the noise-corrected standard deviation of the log direction means. With $
 the $n$ realizations in direction $a$, weights $w_a = 1/12$ and $\Sigma$ the $12\times12$ covariance of the realization
 vectors across directions,
 
-$$\hat D^2 = \sum_a w_a (m_a - \bar m_w)^2 - \tfrac{1}{n}\operatorname{tr}\big[(\operatorname{diag}(w) - w w^\top)\Sigma\big], \qquad D = \sqrt{\max(\hat D^2, 0)}.$$
+$$\hat D^2 = \sum_a w_a (m_a - \bar m_w)^2 - \tfrac{1}{n}\mathop{\mathrm{tr}}\big[(\mathop{\mathrm{diag}}(w) - w w^\top)\Sigma\big], \qquad D = \sqrt{\max(\hat D^2, 0)}.$$
 
 $D \approx$ the fractional variation between directions; $D = 0$ when directions differ no more than realizations do.
 The swing is the maximum over the minimum of the 12 direction means. See
