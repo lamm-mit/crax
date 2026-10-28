@@ -11,8 +11,8 @@ Two schemes are implemented (paper, SI Section S1, *Differentiation used in opti
 ``exact-adjoint``
     The implicit-function-theorem gradient of the bound-constrained damage problem: the projected damage update is
     followed by an active-set Newton polish that drives the stationarity residual to machine level, and its VJP
-    solves one adjoint system on the frozen active set (:func:`damage_solve_exact_adjoint`). Used for the gradient
-    checks, the exact-adjoint re-optimization and inverse identification.
+    solves one adjoint system on the frozen active set (:func:`damage_solve_exact_adjoint`; written out in SI
+    Section S1.9). Used for the gradient checks, the exact-adjoint re-optimization and inverse identification.
 
 The primitives below take a ``mode`` argument: ``"hard"`` (plain JAX derivatives) or ``"straight-through"``.
 """
@@ -258,7 +258,7 @@ def damage_solve_exact_adjoint(solver, H, d_old, Gce, strength_e, Ee):
         theta_bar  = -(dr_A/dtheta)^T lam_A
         d_old_bar  = g_B - (K lam)_B     on nodes B held at the lower bound,
 
-    the implicit-function-theorem gradient of the bound-constrained stationarity system.
+    the implicit-function-theorem gradient of the bound-constrained stationarity system (SI Section S1.9).
     """
     d_star = solver.d_solve_projected(H, d_old, Gce, strength_e, Ee)
     return polish_projected_damage(solver, d_star, H, d_old, Gce, strength_e, Ee)

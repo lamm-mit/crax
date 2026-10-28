@@ -363,10 +363,11 @@ where $\bar u$ is the incoming gradient with respect to $u$, $\lambda$ the adjoi
 accumulated gradient with respect to the parameters $\theta$ (design or material). The conjugate-gradient iterations are
 never unrolled.
 
-**Exact adjoint of the damage solve.** For the bound-constrained damage solve, the exact adjoint freezes the converged
-active set, differentiates the stationarity conditions of the unclipped damage energy on the inactive set (implicit
-function theorem), and is preceded by a complementarity polish of the forward iterate. Against central finite
-differences it agrees to 0.04–1.8 % over five design states; without the polish the error rises to 4 % (SI S7.3).
+**Exact adjoint of the damage solve.** For the bound-constrained damage solve, the exact adjoint (written out in SI
+S1.9) freezes the converged active set, differentiates the stationarity conditions of the unclipped damage energy on
+the inactive set (implicit function theorem), and is preceded by a complementarity polish of the forward iterate.
+Against central finite differences it agrees to 0.04–1.8 % over five design states; without the polish the error rises
+to 4 % (SI S7.3).
 
 **Straight-through estimator.** The paper designs were optimized with straight-through estimators instead: the forward
 pass is exact, the four projected Newton iterations of each damage solve are unrolled, and in the backward pass the
