@@ -28,7 +28,7 @@ keywords:
   - automatic differentiation
   - JAX
 version: "1.0.0"
-# date-released and the archived software DOI (identifiers) are added at the tagged release.
+date-released: "2026-10-27"
 preferred-citation:
   type: article
   title: "Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization Converges on and Rivals Bioinspired Architected Materials"
