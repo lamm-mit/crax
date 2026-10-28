@@ -210,8 +210,8 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
                                       arrowstyle="-|>,head_length=0.45,head_width=0.22", mutation_scale=10,
                                       color=NAVY, lw=1.1, shrinkA=0, shrinkB=0, zorder=4, capstyle="butt",
                                       joinstyle="miter"))
-    ax0.text(50, YM - 0.3, "forward pass: every load step, every realization", ha="center", va="top", fontsize=B8,
-             color=NAVY)
+    ax0.text(50, YM - 0.3, "forward pass: linear elastic finite element method coupled with a phase-field damage model",
+             ha="center", va="top", fontsize=B8, color=NAVY)
     ytop, yb = 4.1, 1.45
     xo, xd = xs[4] + w / 2, xs[0] + w / 2
     ax0.add_patch(FancyArrowPatch(path=rounded_path([(xo, ytop), (xo, yb), (xd, yb), (xd, ytop)], 1.1),
