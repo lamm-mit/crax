@@ -1,4 +1,4 @@
-"""Geometry of the printed specimens (SI Section S18.1, Table S30): ASTM D638-14 Type I dogbones whose gauge and tapers
+"""Geometry of the printed specimens (SI Section S18.1, Table S31): ASTM D638-14 Type I dogbones whose gauge and tapers
 are filled with a periodic cell, the bottom-up print simulation of the vertical build, meshing, supports and rafts.
 
 This is the geometry code used to make the printed specimens, reduced to what the two build plates of the paper used

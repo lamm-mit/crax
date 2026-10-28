@@ -1,6 +1,6 @@
 # Fabrication and test record of the printed specimens
 
-The record behind SI Section S18.1 (Tables S30 and S31, Fig. S26). Machine settings of the slicer are in
+The record behind SI Section S18.1 (Tables S31 and S32, Fig. S17). Machine settings of the slicer are in
 `print_settings.json`; specimen geometry and the build plates are made by `01_build_plates.py` (`specimens.py`).
 
 ## Specimens
@@ -42,4 +42,4 @@ The record behind SI Section S18.1 (Tables S30 and S31, Fig. S26). Machine setti
 | Strain | Instron Advanced Video Extensometer; frames saved for 57 of the 77 tests (none in the first session, 8 October, 20 tests); gauge strain from two windows 50 mm apart in the straight section (steps 4-5) |
 | Control and acquisition | 1 N preload, then crosshead displacement at 5 mm/min (measured 4.999-5.000 mm/min); data at 50 Hz and at every 12.5 N change of force; end when the force had fallen to 5 % of its peak |
 | Test days | 8 October 2026: 27 tests; 9 October 2026: 50 tests, including every solid; climate-controlled room at about 21 C (70 F), humidity not recorded |
-| Specimens | 82 planned (78 vertical dogbones, 4 flat solids); 77 tested (76 enter the work statistics), 5 not tested (Table S31; `data/printed/tests.csv`) |
+| Specimens | 82 planned (78 vertical dogbones, 4 flat solids); 77 tested (76 enter the work statistics), 5 not tested (Table S32; `data/printed/tests.csv`) |

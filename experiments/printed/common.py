@@ -26,7 +26,7 @@ REPO = HERE.parents[1]
 DATA = Path(os.environ.get("CRAX_PRINTED_DATA", REPO / "data" / "printed"))
 RESULTS = Path(os.environ.get("CRAX_PRINTED_RESULTS", HERE / "results"))
 
-# ---------------------------------------------------------------- specimen and material constants (SI Table S30)
+# ---------------------------------------------------------------- specimen and material constants (SI Table S31)
 GAUGE_WIDTH_MM = 13.0                  # ASTM D638-14 Type I narrow section
 THICKNESS_MM = 3.2
 GAUGE_LENGTH_MM = 50.0                 # video gauge length and the length over which the solid fraction is measured

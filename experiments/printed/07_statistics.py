@@ -1,4 +1,4 @@
-"""Step 7: specific values and statistics of the printed tests (SI Sections S18.2, S18.4, S18.5; Tables S32, S34-S36,
+"""Step 7: specific values and statistics of the printed tests (SI Sections S18.2, S18.4, S18.5; Tables S32, S34-S37,
 S40, S41; main Fig. 4).
 
 Definitions (SI Section S18.2):

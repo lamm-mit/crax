@@ -1,5 +1,5 @@
 """Step 9: size of the direction effect D in the printed dogbones, CRAX-WΩ against the full-rose reference lattices
-(SI Section S18.4 "Size of the direction effect", Table S37 (printed rows), Table S36 stiffness rows, main Fig. 4g).
+(SI Sections S18.4 and S18.5 "Size of the direction effect", Table S38 printed rows with stiffness, main Fig. 4g).
 
 Index:      D^2 = sum_phi w_phi (mu_phi - mubar_w)^2 over the rose directions, mu_phi the true mean of log y in direction
             phi, weights covering the full rose (CRAX-WΩ 12 x 1/12; honeycomb raster angles 0/30/60/90 = 1:2:2:1;
@@ -850,7 +850,7 @@ OUTJ["stiffness_diagnostics"] = OrderedDict(
     crax_womega_only_day_model=dict(day_ratio=math.exp(M_womega["b_day"]["D2"]), s=M_womega["s"], nu=M_womega["nu"], D=math.sqrt(max(D2_womega_only, 0)), D2u=D2_womega_only),
     crax_womega_leave_one_out=dict(min=loo_k[0], max=loo_k[-1], range_D=[loo_k[0]["D"], loo_k[-1]["D"]],
                           range_p_isotropy=[min(x["p_isotropy"] for x in loo_k), max(x["p_isotropy"] for x in loo_k)], all=loo_k),
-    simulated_elastic_reference="directional Young's modulus of the homogenized cells (SI Table S37): D_E = CRAX-WΩ 0.075, squashed honeycomb 0.150, regular hexagon 0.0035")
+    simulated_elastic_reference="directional Young's modulus of the homogenized cells (SI Table S38): D_E = CRAX-WΩ 0.075, squashed honeycomb 0.150, regular hexagon 0.0035")
 log("stiffness LOO D range", OUTJ["stiffness_diagnostics"]["crax_womega_leave_one_out"]["range_D"], "p_iso range",
     OUTJ["stiffness_diagnostics"]["crax_womega_leave_one_out"]["range_p_isotropy"], "CRAX-WΩ only", OUTJ["stiffness_diagnostics"]["crax_womega_only_day_model"])
 
@@ -934,7 +934,7 @@ log("power spec_k", {k: (v.get("D_at_80pct") or v.get("D_ref_at_80pct")) for k, 
 
 
 # detectability of the strength and work tests (power of the isotropy test, e.g. 80 % power for specific work only at
-# D = 0.18, SI Table S37 note a): same engine and primary models; this block reproduces the stream of the original
+# D = 0.18, SI Table S38 note a): same engine and primary models; this block reproduces the stream of the original
 # analysis of these two quantities, the tenth child of SeedSequence(SEED), consumed for specific peak stress first
 rng_pow_sw = np.random.default_rng(np.random.SeedSequence(SEED, spawn_key=(9,)))
 DET_SW = OrderedDict()

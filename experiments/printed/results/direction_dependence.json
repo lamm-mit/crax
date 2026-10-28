@@ -8801,7 +8801,7 @@
     }
    ]
   },
-  "simulated_elastic_reference": "directional Young's modulus of the homogenized cells (SI Table S37): D_E = CRAX-WΩ 0.075, squashed honeycomb 0.150, regular hexagon 0.0035"
+  "simulated_elastic_reference": "directional Young's modulus of the homogenized cells (SI Table S38): D_E = CRAX-WΩ 0.075, squashed honeycomb 0.150, regular hexagon 0.0035"
  },
  "leave_one_out_contrasts": {
   "spec_sigma": {

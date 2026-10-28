@@ -13,8 +13,8 @@ printed standing (vertical) and lying flat. 82 specimens were planned and 77 tes
 
 ## Pipeline
 
-Run from this folder, in order (`run_all.sh` runs steps 2-11). Steps 1 and 4 need extra software or data (below);
-steps 2, 3 and 5-11 run on one CPU core in about 30 min in total, of which step 9 takes 28 min.
+Run from this folder, in order (`run_all.sh` runs steps 2-12). Steps 1 and 4 need extra software or data (below);
+steps 2, 3 and 5-12 run on one CPU core in about 30 min in total, of which step 9 takes 28 min.
 
 | Step | Script | What it does | Reads | Writes (`results/`) |
 |---|---|---|---|---|
@@ -29,6 +29,7 @@ steps 2, 3 and 5-11 run on one CPU core in about 30 min in total, of which step 
 | 9 | `09_direction_dependence.py` | size of the direction effect D with intervals, sup-Z contrasts, Holm, calibration, power, upper-bound and leave-one-out checks, model sensitivities | step 7 | `direction_dependence.json` |
 | 10 | `10_sensitivity_tracked_only.py` | D, rose-mean and weakest-direction work ratios on the 54 tracked tests alone | steps 5, 7 | `sensitivity_tracked_only.json` |
 | 11 | `11_model_predictions.py` | periodic-cell peak and work ratios at l_ch/L = 0.103 (every cell at l = 0.025 L); load step of the finite-dogbone peaks | `data/printed/periodic_cell_predictions.csv`, `simulated_dogbones.csv`, `predictions/simulated_dogbone_curves.npz` | `model_predictions.json` |
+| 12 | `12_matched_four_directions.py` | D over the four printed directions of CRAX-MWΩ (phi = 0, 30, 90, 150) for the four lattices with a direction effect, against the full-rose D and the simulated 12-direction D | steps 7, 9, `data/directional/rose_rows.csv` | `matched_four_directions.json` |
 
 Shared code: `common.py` (paths, constants, design names, readers), `specimens.py` (specimen geometry, print
 simulation, meshing). `slicer_settings.py` extracts `print_settings.json` from the slicer projects.
@@ -66,6 +67,7 @@ simulation, meshing). `slicer_settings.py` extracts `print_settings.json` from t
 | SI Table "Direction means", Fig. "CRAX-WΩ by load direction" | `statistics.json`, `direction_means.csv` | `primary.profiles.<metric>.<design>.{raw,day_adjusted}` |
 | SI Table "Direction dependence of the printed designs" | `statistics.json` | `profiles`: `cv_corrected`, `swing_max_over_min`, `swing_null_median`, `swing_perm_p`, `p_F`; `direction_given_day` |
 | SI Table "Size of the direction effect" (printed rows), main Fig. 4g | `direction_dependence.json` | `primary_summary`, `multiplicity.supZ.holm_over_6`, `crax_womega_ub95_under_true_isotropy`, `detectability_strength_work`, `analyses.spec_k.*` (stiffness range across models) |
+| SI Table "Direction dependence over the four printed directions of CRAX-MWΩ" (Section S18.5 "Four printed directions") | `matched_four_directions.json` | `printed.<quantity>.<design>.{four_directions,full_rose}`, `simulated_l_ch_1p64` |
 | SI Fig. "Test-day effect" | `statistics.json` | `test_day` |
 | SI Table "Solid dogbones" | `statistics.json`, `tests_corrected.csv` | `primary.vertical_vs_flat` |
 | SI Fig. "Every tensile test" | `gauge_strain_curves.npz` | one array per test |

@@ -1,4 +1,4 @@
-"""Step 2: designed gauge solid fraction rho_bar of every printed design and direction (SI Section S18.1, Table S31).
+"""Step 2: designed gauge solid fraction rho_bar of every printed design and direction (SI Section S18.1, Table S32).
 
 Each specimen mask is rebuilt exactly as for printing (specimens.dogbone: D638 Type I outline, lattice rotated inside
 the fixed outline, floating islands removed, tab slots on the lattice dogbones, labels engraved rather than cut), then
