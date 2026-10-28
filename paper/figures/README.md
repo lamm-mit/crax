@@ -81,5 +81,6 @@ the paper's figures as well.
 
 **Changes after the comparison (2026-10-27, author).** Fig. 1a and c plot stress instead of load (a: stress and strain
 as axis labels on a framed card). Fig. 1d shows the exact-adjoint gradient of CVaR_0.5 on the batch of Fig. 1a-c
-(`reproduce/batch_sensitivity.py`) with the gradient check as an inset of predicted against finite-difference slopes,
+(`reproduce/batch_sensitivity.py`), drawn as an isometric relief over the design plane (height: the gradient; green,
+add material; purple, remove), with the gradient check as an inset of predicted against finite-difference slopes,
 instead of the discrepancy dot plot. Text identical to the paper figure; pixel differences 0.5 %.

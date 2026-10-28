@@ -10,19 +10,20 @@ Data (no simulation is run here):
        load histories, work per realization
   d    data/optimization/crax_womega_batch_iteration200_sensitivity.npz (reproduce/batch_sensitivity.py): the
        exact-adjoint gradient of each realization's work with respect to the physical density on the batch of a-c,
-       and that of CVaR_0.5 (the mean over the worst two); inset: data/gradient_checks/exact_adjoint/S1.json ...
-       S5.json, the slope of the batch work along three directions at five design states, predicted by the exact
-       adjoint and by the straight-through gradient, against central finite differences
+       and that of CVaR_0.5 (the mean over the worst two), drawn as an isometric relief over the design; inset:
+       data/gradient_checks/exact_adjoint/S1.json ... S5.json, the slope of the batch work along three directions at
+       five design states, predicted by the exact adjoint and by the straight-through gradient, against central
+       finite differences
   e    data/optimization/continuation_frames.npz: density frames and the beta trace of each optimization
 
 Output: out/fig1_framework.pdf / .png (panels in out/panels/fig1_framework/).
 """
 import json
 
-import matplotlib as mpl
 import numpy as np
 from cmcrameri import cm as ccm
-from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.colors import LightSource, LinearSegmentedColormap, to_rgb
+from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Rectangle
 
 import style as st
@@ -346,8 +347,9 @@ def panel_c(W, curves):
 
 
 # ------------------------------------------------------------------ (d) where the gradient adds material
-OCHRE = "#b8792a"
-ADDREMOVE = LinearSegmentedColormap.from_list("addremove", [OCHRE, "#ffffff", NAVY])   # remove <- 0 -> add material
+# gradient sign: green / purple, both clear of the white -> navy design plane and of the damage reds
+GRAD_ADD, GRAD_REMOVE = "#4dac26", "#9b4fc8"
+RELIEF_H = 0.30                                   # height of the largest |gradient|, in cell sides
 
 
 def slope_rows():
@@ -385,23 +387,35 @@ def panel_d(rho, dmg):
                 sp.set_color(GREY_D)
                 sp.set_linewidth(1.6)
         a.text(0.08, 0.93, f"{k + 1}", transform=a.transAxes, fontsize=B8, color=TXT, va="top", fontweight=BOLD)
-    # the CVaR gradient over a light underlay of the design; opacity grows with |gradient| (98th percentile = full)
-    mw, my = 1.15, 0.47
-    a = st.ax_in(fig, IND, my, mw, mw)
-    vc = float(np.percentile(np.abs(gc), 98))
-    rgba = ADDREMOVE(np.clip(0.5 + 0.5 * gc / vc, 0, 1))
-    rgba[..., 3] = np.clip(np.abs(gc) / vc, 0, 1) ** 0.5
-    a.imshow(**st.hi(a, rho), cmap=GREYD, origin="lower", vmin=0, vmax=1)
-    a.imshow(**st.hi(a, rgba), origin="lower")
-    st.tile_axes(a)
-    st.text_in(fig, IND, my + mw + 0.04, r"∂CVaR$_{0.5}$/∂ρ", fontsize=B8, va="bottom")
-    ca = st.ax_in(fig, IND + 0.15, my - 0.13, mw - 0.30, 0.05)
-    cb = mpl.colorbar.ColorbarBase(ca, cmap=ADDREMOVE, norm=mpl.colors.Normalize(-1, 1), ticks=[-1, 0, 1],
-                                   orientation="horizontal")
-    cb.outline.set_visible(False)
-    cb.ax.set_xticklabels(["remove", "", "add"])
-    cb.ax.tick_params(labelsize=B7, length=2, pad=1)
-    st.text_in(fig, IND + mw / 2, my - 0.33, "material to raise CVaR", fontsize=B7, ha="center", va="top")
+    # the CVaR gradient as an isometric relief (height) over the flat design plane (white -> navy); the hue of a face
+    # blends from the design to green (add) / purple (remove) with |gradient| (98th percentile = full hue)
+    a = st.ax_in(fig, 0.0, 0.0, 1.62, 1.50, projection="3d", computed_zorder=False)
+    n = rho.shape[0]
+    c = (np.arange(n) + 0.5) / n
+    X, Y = np.meshgrid(c, c)
+    Z = gc / np.abs(gc).max() * RELIEF_H
+    w = np.clip(np.abs(gc) / np.percentile(np.abs(gc), 98), 0, 1)[..., None]
+    hue = np.where(gc[..., None] > 0, to_rgb(GRAD_ADD), to_rgb(GRAD_REMOVE))
+    fc = np.concatenate([DESIGN(np.clip(rho, 0, 1))[..., :3] * (1 - w) + hue * w, np.ones((n, n, 1))], axis=-1)
+    fc[:-1, :-1] = 0.25 * (fc[:-1, :-1] + fc[1:, :-1] + fc[:-1, 1:] + fc[1:, 1:])  # face = mean of its 4 corners
+    a.set_proj_type("ortho")
+    a.view_init(elev=np.degrees(np.arctan(1 / np.sqrt(2))), azim=-45)          # isometric; x to the lower right
+    edge = dict(color=GREY_L, lw=0.6)
+    a.plot([0, 0, 1], [0, 1, 1], [0, 0, 0], zorder=1, **edge)                    # back edges, behind the relief
+    a.plot_surface(X, Y, Z, facecolors=fc, rstride=1, cstride=1, linewidth=0, antialiased=False, shade=True,
+                   lightsource=LightSource(azdeg=315, altdeg=50), rasterized=True, zorder=2)
+    a.plot([0, 1, 1], [0, 0, 1], [0, 0, 0], zorder=3, **edge)                    # front edges
+    a.set_xlim(0, 1)
+    a.set_ylim(0, 1)
+    a.set_zlim(-RELIEF_H, RELIEF_H)
+    a.set_box_aspect((1, 1, 2 * RELIEF_H))
+    a.set_axis_off()
+    st.text_in(fig, IND, 1.74, r"height: ∂CVaR$_{0.5}$/∂ρ" + "\nplane: the design ρ", fontsize=B8, va="top",
+               linespacing=1.15)
+    for k, (mk, col, lab) in enumerate((("^", GRAD_ADD, "add material"), ("v", GRAD_REMOVE, "remove material"))):
+        y = 0.20 - 0.15 * k                         # markers, not glyphs: all text stays black
+        fig.add_artist(Line2D([(IND + 0.05) / FW], [y / FH], marker=mk, ms=5.5, color=col, mew=0, ls="none"))
+        st.text_in(fig, IND + 0.13, y, lab, fontsize=B7, va="center")
     # inset: slope along each probe direction, predicted by the two gradients, against finite differences
     ix, iy = 1.80, 0.80
     iw = FW - ix - 0.05
@@ -431,7 +445,7 @@ def panel_d(rho, dmg):
     st.text_in(fig, ix - 0.27, iy - 0.27, "● exact adjoint\n○ optimization gradient\n×  wrong sign", fontsize=B7,
                va="top", linespacing=1.15)
     st.check_bounds(fig, "d")
-    return st.save_panel(fig, NAME, "d"), sens
+    return st.save_panel(fig, NAME, "d", pdf_dpi=600), sens         # the relief is rasterized
 
 
 # ------------------------------------------------------------------ (e) density histories
