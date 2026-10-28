@@ -12,7 +12,7 @@ Data (no simulation is run here):
        exact-adjoint gradient of each realization's work with respect to the physical density on the batch of a-c,
        and that of CVaR_0.5 (the mean over the worst two), drawn as an isometric relief over the design; inset:
        data/gradient_checks/exact_adjoint/S1.json ... S5.json, the slope of the batch work along three directions at
-       five design states, predicted by the exact adjoint and by the straight-through gradient, against central
+       five design states, computed with the exact adjoint and with the straight-through gradient, against central
        finite differences
   e    data/optimization/continuation_frames.npz: density frames and the beta trace of each optimization
 
@@ -353,18 +353,31 @@ GRAD_ADD, GRAD_REMOVE = "#4dac26", "#9b4fc8"
 RELIEF_H = 0.30                                   # height of the largest |gradient|, in cell sides
 
 
+# design states of the gradient check (SI S7.3) -> inset marker and key label
+STATE_MARK = {"S1": ("o", "WU-LV"), "S2": ("s", "WΩ, x"), "S3": ("D", "WΩ, y"), "S4": ("^", "non-binary"),
+              "S5": ("v", "early")}
+
+
 def slope_rows():
-    """(finite-difference slope, exact-adjoint slope, straight-through slope) per state and probe direction: the
-    median central difference over the three steps and the two gradients projected on the direction (SI S7.3)"""
+    """(state, probe direction, finite-difference slope, exact-adjoint slope, straight-through slope) per state and
+    probe direction: the median central difference over the three steps and the two gradients projected on the
+    direction (SI S7.3)"""
     out = []
-    for s in ("S1", "S2", "S3", "S4", "S5"):
+    for s in STATE_MARK:
         by = {}
         for r in json.loads((st.DATA / "gradient_checks" / "exact_adjoint" / f"{s}.json").read_text())["fd"]:
             by.setdefault(r["direction"], []).append(r)
-        for rows in by.values():
+        for direction, rows in by.items():
             v = sorted(r["fd_exact_forward"] for r in rows)
-            out.append((v[len(v) // 2], rows[0]["pred_exact_grad"], rows[0]["pred_straight_through_grad"]))
+            out.append((s, direction, v[len(v) // 2], rows[0]["pred_exact_grad"],
+                        rows[0]["pred_straight_through_grad"]))
     return out
+
+
+def mark(fig, x, y, marker, **kw):
+    """one legend marker at (x, y) inches of the figure"""
+    W, H = fig.get_size_inches()
+    fig.add_artist(Line2D([x / W], [y / H], marker=marker, ls="none", **kw))
 
 
 def panel_d(rho, dmg):
@@ -390,7 +403,7 @@ def panel_d(rho, dmg):
         a.text(0.08, 0.93, f"{k + 1}", transform=a.transAxes, fontsize=B8, color=TXT, va="top", fontweight=BOLD)
     # the CVaR gradient as an isometric relief (height) over the flat design plane (white -> navy); the hue of a face
     # blends from the design to green (add) / purple (remove) with |gradient| (98th percentile = full hue)
-    a = st.ax_in(fig, 0.0, 0.0, 1.62, 1.50, projection="3d", computed_zorder=False)
+    a = st.ax_in(fig, 0.0, -0.06, 1.62, 1.50, projection="3d", computed_zorder=False)
     n = rho.shape[0]
     c = (np.arange(n) + 0.5) / n
     X, Y = np.meshgrid(c, c)
@@ -413,26 +426,26 @@ def panel_d(rho, dmg):
     a.set_axis_off()
     st.text_in(fig, IND, 1.74, r"height: ∂CVaR$_{0.5}$/∂ρ" + "\nplane: the design ρ", fontsize=B8, va="top",
                linespacing=1.15)
-    for k, (mk, col, lab) in enumerate((("^", GRAD_ADD, "add material"), ("v", GRAD_REMOVE, "remove material"))):
-        y = 0.20 - 0.15 * k                         # markers, not glyphs: all text stays black
-        fig.add_artist(Line2D([(IND + 0.05) / FW], [y / FH], marker=mk, ms=5.5, color=col, mew=0, ls="none"))
-        st.text_in(fig, IND + 0.13, y, lab, fontsize=B7, va="center")
-    # inset: slope along each probe direction, predicted by the two gradients, against finite differences
-    ix, iy = 1.80, 0.80
-    iw = FW - ix - 0.05
+    for x, mk, col, lab in ((IND, "^", GRAD_ADD, "add"), (IND + 0.40, "v", GRAD_REMOVE, "remove material")):
+        mark(fig, x + 0.05, 1.43, mk, ms=5.5, color=col, mew=0)   # markers, not glyphs: all text stays black
+        st.text_in(fig, x + 0.13, 1.43, lab, fontsize=B7, va="center")
+    # inset: slope along each probe direction computed by the two gradients against finite differences; colour = the
+    # gradient, filled = along one of the two gradients, open = a random direction, shape = design state
+    iw = 0.74
+    ix, iy = FW - iw - 0.05, 0.95
     a = st.ax_in(fig, ix, iy, iw, iw)
     lo, hi = 1e-7, 4e-3
     a.plot([lo, hi], [lo, hi], color="#bbbbbb", lw=0.7, zorder=1)
-    for fd, p_ex, p_st in slope_rows():
-        for p, exact in ((p_ex, True), (p_st, False)):
+    for state, direction, fd, p_ex, p_st in slope_rows():
+        mk = STATE_MARK[state][0]
+        for p, col in ((p_ex, NAVY), (p_st, GREY_M)):
             x_, y_ = abs(fd), float(np.clip(abs(p), lo * 1.1, hi))
-            col = NAVY if exact else GREY_M
-            if np.sign(p) != np.sign(fd):
-                a.plot(x_, y_, "x", ms=3.0, mew=0.9, color=col, zorder=4)
-            elif exact:
-                a.plot(x_, y_, "o", ms=3.0, color=col, mec="white", mew=0.4, zorder=3)
+            if direction == "random":
+                a.plot(x_, y_, mk, ms=3.4, mfc="white", mec=col, mew=0.8, zorder=3)
             else:
-                a.plot(x_, y_, "o", ms=3.0, mfc="white", mec=col, mew=0.8, zorder=3)
+                a.plot(x_, y_, mk, ms=3.4, color=col, mec="white", mew=0.4, zorder=3)
+            if np.sign(p) != np.sign(fd):
+                a.plot(x_, y_, "x", ms=6.5, mew=0.6, color=TXT, zorder=2)      # behind: arms stick out of the marker
     a.set_xscale("log")
     a.set_yscale("log")
     a.set_xlim(lo, hi)
@@ -442,9 +455,20 @@ def panel_d(rho, dmg):
     a.minorticks_off()
     a.tick_params(labelsize=B7, length=2, pad=1)
     a.set_xlabel("finite difference", fontsize=B7, labelpad=1)
-    st.text_in(fig, ix - 0.27, iy + iw + 0.05, "predicted slope", fontsize=B7, va="bottom")
-    st.text_in(fig, ix - 0.27, iy - 0.27, "● exact adjoint\n○ optimization gradient\n×  wrong sign", fontsize=B7,
-               va="top", linespacing=1.15)
+    st.text_in(fig, ix - 0.27, iy + iw + 0.05, "computed slope", fontsize=B7, va="bottom")
+    kx = ix - 0.33
+    for k, (kw, lab) in enumerate(((dict(marker="o", color=NAVY, mec="white", mew=0.4), "exact adjoint"),
+                                   (dict(marker="o", color=GREY_M, mec="white", mew=0.4), "optimization gradient"),
+                                   (dict(marker="o", mfc="white", mec=TXT, mew=0.8), "random direction"),
+                                   (dict(marker="x", color=TXT, mew=0.6, ms=5.5), "wrong sign"))):
+        y = 0.62 - 0.12 * k
+        mark(fig, kx + 0.05, y, **{"ms": 3.4, **kw})
+        st.text_in(fig, kx + 0.13, y, lab, fontsize=B7, va="center")
+    # key of the design states (shapes of the inset)
+    for k, (mk, lab) in enumerate(STATE_MARK.values()):
+        x, y = IND + (0.00, 0.49, 0.98, 0.00, 0.67)[k], (0.16, 0.16, 0.16, 0.05, 0.05)[k]
+        mark(fig, x + 0.05, y, marker=mk, ms=3.4, color=TXT, mew=0)
+        st.text_in(fig, x + 0.13, y, lab, fontsize=B7, va="center")
     st.check_bounds(fig, "d")
     return st.save_panel(fig, NAME, "d", pdf_dpi=600), sens         # the relief is rasterized
 
