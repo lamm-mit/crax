@@ -42,8 +42,8 @@ paper's 12-angle roses used directions rounded to 6 decimals (`decimals=6`; `cer
 **Differentiation.** `Problem.differentiation` is `"straight-through"` (the optimization of the paper designs: the
 projected damage update is unrolled and only the backward passes of the max, positive-part and clip operations are
 smoothed with temperature `ste_temperature = 1e-3`) or `"exact-adjoint"` (complementarity polish of the damage solution,
-`adjoint_polish_sweeps = 4`, and the implicit adjoint on the frozen active set). The polish changes forward work by
-about 0.1 %; certification uses the straight-through (unpolished) forward solve.
+`adjoint_polish_sweeps = 4`, and the implicit adjoint on the inactive set, with the active set frozen). The polish
+changes forward work by about 0.1 %; certification uses the straight-through (unpolished) forward solve.
 
 ### Recipes
 

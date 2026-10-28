@@ -11,7 +11,7 @@ sweeps to 2 %), at five states: S1 CRAX-WU-LV final (raw variables at beta 129.7
 (beta 194.6, along x / y), S4 the CRAX-WΩ variables projected at beta 16 (non-binary stand-in), S5 uniform density
 0.35 plus noise of standard deviation 0.02 (``default_rng(7)``) at beta 1 (early stand-in). g_ex: exact adjoint
 (``Problem(differentiation="exact-adjoint")``: projected damage update, complementarity polish with 4 sweeps, implicit
-adjoint on the frozen active set; ``--no-polish``: 0 sweeps); g_st: the straight-through gradient used in
+adjoint on the inactive set, active set frozen; ``--no-polish``: 0 sweeps); g_st: the straight-through gradient used in
 optimization (``differentiation="straight-through"``). Along a unit direction v (g_ex, g_st normalized, and a random
 direction from ``default_rng(11)``), Delta(v) = median over h in {1e-2, 1e-3, 1e-4} of the central difference of the
 exact forward map, and delta(v) = |g_ex . v - Delta(v)| / |Delta(g_ex / |g_ex|)|. Table S11: cosine and relative l2

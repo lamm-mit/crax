@@ -59,7 +59,7 @@ def test_against_original_code(case, original):
 
 
 def test_gradient_check_finite_differences():
-    """The exact adjoint agrees with central finite differences of the forward map (SI Section S6 protocol)."""
+    """The exact adjoint agrees with central finite differences of the forward map (SI Section S7.3 protocol)."""
     out = run_new("gradient_check")
     for name in ("exact_grad", "random"):
         fd = np.median(out[f"fd_{name}"])

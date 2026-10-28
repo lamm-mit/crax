@@ -11,8 +11,9 @@ Two schemes are implemented (paper, SI Section S1, *Differentiation used in opti
 ``exact-adjoint``
     The implicit-function-theorem gradient of the bound-constrained damage problem: the projected damage update is
     followed by an active-set Newton polish that drives the stationarity residual to machine level, and its VJP
-    solves one adjoint system on the frozen active set (:func:`damage_solve_exact_adjoint`; written out in SI
-    Section S1.9). Used for the gradient checks, the exact-adjoint re-optimization and inverse identification.
+    freezes the active set (nodes at a bound) and solves one adjoint system on the inactive set
+    (:func:`damage_solve_exact_adjoint`; written out in SI Section S1.9). Used for the gradient checks, the
+    exact-adjoint re-optimization and inverse identification.
 
 The primitives below take a ``mode`` argument: ``"hard"`` (plain JAX derivatives) or ``"straight-through"``.
 """
@@ -206,11 +207,13 @@ def _damage_lower_bound(solver, d_old):
 
 
 def _damage_active_partition(solver, d, lower):
+    """Nodes not held by a seeded crack, those at the lower bound, and the inactive set (strictly between the
+    bounds); the active set, at a bound, is the rest of the free nodes."""
     free_mask = jnp.ones((solver.nnode,), dtype=bool).at[solver.d_fixed].set(False)
     at_lower = d <= lower + _ADJOINT_BOUND_TOL
     at_upper = d >= 1.0 - _ADJOINT_BOUND_TOL
-    active = free_mask & (~at_lower) & (~at_upper)
-    return free_mask, at_lower, active
+    inactive = free_mask & (~at_lower) & (~at_upper)
+    return free_mask, at_lower, inactive
 
 
 def polish_projected_damage(solver, d_star, H, d_old, Gce, strength_e, Ee):
@@ -229,20 +232,21 @@ def polish_projected_damage(solver, d_star, H, d_old, Gce, strength_e, Ee):
         residual = damage_residual(solver, d_current, H, Gce, strength_e, Ee)
         Kv, diag = damage_operator(solver, d_current, H, Gce, strength_e, Ee)
         reg = 1e-10 + 1e-8 * jnp.mean(jnp.abs(diag))
-        active = (
+        # nodes updated by this sweep: off the bounds, or at the lower bound with a residual that lifts them off
+        free_set = (
             free_mask
             & ((d_current - lower > _ADJOINT_BOUND_TOL) | (residual < -1e-14))
             & (d_current < 1.0 - _ADJOINT_BOUND_TOL)
         )
 
-        def K_active(v):
-            masked = jnp.where(active, v, 0.0)
-            return jnp.where(active, Kv(masked) + reg * masked, v)
+        def K_free(v):
+            masked = jnp.where(free_set, v, 0.0)
+            return jnp.where(free_set, Kv(masked) + reg * masked, v)
 
-        rhs = jnp.where(active, -residual, 0.0)
-        diag_solve = jnp.where(active, jnp.abs(diag) + reg, 1.0)
-        delta = cg_solve(K_active, rhs, diag_solve, tol=1e-12, maxiter=solver.cg_maxiter, ad_mode="unrolled")
-        return jnp.clip(d_current + jnp.where(active, delta, 0.0), lower, 1.0)
+        rhs = jnp.where(free_set, -residual, 0.0)
+        diag_solve = jnp.where(free_set, jnp.abs(diag) + reg, 1.0)
+        delta = cg_solve(K_free, rhs, diag_solve, tol=1e-12, maxiter=solver.cg_maxiter, ad_mode="unrolled")
+        return jnp.clip(d_current + jnp.where(free_set, delta, 0.0), lower, 1.0)
 
     return jax.lax.fori_loop(0, int(solver.adjoint_polish_sweeps), sweep, d_star)
 
@@ -252,11 +256,12 @@ def damage_solve_exact_adjoint(solver, H, d_old, Gce, strength_e, Ee):
     """Projected active-set damage solve with a semi-smooth implicit adjoint.
 
     Forward: the projected damage update followed by :func:`polish_projected_damage`.
-    Backward: one adjoint system on the frozen active set ``A`` of the converged solution,
+    Backward: with the active set of the converged solution frozen (nodes at a bound), one adjoint system on the
+    inactive set ``I`` (nodes strictly between the bounds),
 
-        K_AA lam_A = g_A                 (K = Hessian of the damage energy at d*)
-        theta_bar  = -(dr_A/dtheta)^T lam_A
-        d_old_bar  = g_B - (K lam)_B     on nodes B held at the lower bound,
+        K_II lam_I = g_I                 (K = Hessian of the damage energy at d*)
+        theta_bar  = -(dr_I/dtheta)^T lam_I
+        d_old_bar  = g_L - (K lam)_L     on nodes L held at the lower bound,
 
     the implicit-function-theorem gradient of the bound-constrained stationarity system (SI Section S1.9).
     """
@@ -272,19 +277,19 @@ def _damage_solve_exact_adjoint_fwd(solver, H, d_old, Gce, strength_e, Ee):
 def _damage_solve_exact_adjoint_bwd(solver, residuals, g):
     H, d_old, Gce, strength_e, Ee, d_star = residuals
     lower = _damage_lower_bound(solver, d_old)
-    free_mask, at_lower, active = _damage_active_partition(solver, d_star, lower)
+    free_mask, at_lower, inactive = _damage_active_partition(solver, d_star, lower)
 
     Kv, diag = damage_operator(solver, d_star, H, Gce, strength_e, Ee)
     reg = 1e-10 + 1e-8 * jnp.mean(jnp.abs(diag))
 
-    def K_active(v):
-        masked = jnp.where(active, v, 0.0)
-        return jnp.where(active, Kv(masked) + reg * masked, v)
+    def K_inactive(v):
+        masked = jnp.where(inactive, v, 0.0)
+        return jnp.where(inactive, Kv(masked) + reg * masked, v)
 
-    rhs = jnp.where(active, g, 0.0)
-    diag_solve = jnp.where(active, jnp.abs(diag) + reg, 1.0)
-    lam = cg_solve(K_active, rhs, diag_solve, tol=1e-12, maxiter=solver.cg_maxiter, ad_mode="unrolled")
-    lam = jnp.where(active, lam, 0.0)
+    rhs = jnp.where(inactive, g, 0.0)
+    diag_solve = jnp.where(inactive, jnp.abs(diag) + reg, 1.0)
+    lam = cg_solve(K_inactive, rhs, diag_solve, tol=1e-12, maxiter=solver.cg_maxiter, ad_mode="unrolled")
+    lam = jnp.where(inactive, lam, 0.0)
 
     _, vjp_theta = jax.vjp(
         lambda H_in, Gc_in, ft_in, E_in: damage_residual(solver, d_star, H_in, Gc_in, ft_in, E_in),
@@ -296,7 +301,7 @@ def _damage_solve_exact_adjoint_bwd(solver, residuals, g):
     H_bar, Gc_bar, ft_bar, E_bar = vjp_theta(-lam)
 
     # Nodes held at the lower bound track d_old directly; their cotangent is the direct term plus the coupling
-    # through the active-set solution.
+    # through the inactive-set solution.
     bound_from_old = free_mask & at_lower & (d_old >= solver.d0)
     d_old_bar = jnp.where(bound_from_old, g - Kv(lam), 0.0)
     return (H_bar, d_old_bar, Gc_bar, ft_bar, E_bar)
