@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SI Fig. S19, the printed CRAX-WΩ by load direction: (a, b) specific peak stress and specific work of every replicate
+"""SI Fig. S22, the printed CRAX-WΩ by load direction: (a, b) specific peak stress and specific work of every replicate
 on a half rose, direction means (band: pooled-t 95 % CI) and the simulated rose shape rescaled to the measured mean;
 (c, d) the same normalized by the rose mean, raw and day-adjusted, with the direction-dependence statistics.
 
 Data: experiments/printed/results/statistics.json (profiles, rose shape of the simulation) and values.csv.
-Output: out/si_fig19_crax_womega_directions.pdf / .png.
+Output: out/si_fig22_crax_womega_directions.pdf / .png.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -13,7 +13,7 @@ from matplotlib.lines import Line2D
 import printed_tests as E
 import style as st
 
-NAME = "si_fig19_crax_womega_directions"
+NAME = "si_fig22_crax_womega_directions"
 
 
 def draw():

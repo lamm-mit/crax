@@ -39,6 +39,7 @@ python analysis/morphology/06_blind_raters.py prepare   # re-create the rater im
 python analysis/morphology/06_blind_raters.py           # parse, unblind, Fleiss kappa
 python analysis/morphology/07_vlm_naming.py             # tabulate the stored VLM answers
 python analysis/morphology/08_joint_space.py --compare analysis/morphology/provenance/single_rater_naming/joint_space_original.json   # optional (torch)
+python analysis/morphology/09_brittleness_geometry.py   # SI "Geometry and brittleness"
 python analysis/morphology/check_paper_numbers.py       # every number the paper quotes from this study
 ```
 
@@ -52,6 +53,7 @@ python analysis/morphology/check_paper_numbers.py       # every number the paper
 | `06_blind_raters.py` | SI "Blind raters" (prompt, Fleiss kappa 0.70 / 0.61); SI table "Blind-rater answers for the SIMP baselines and the motifs"; Fig. 5c | `provenance/blind_raters/`, `library.npz` | `rater_answers.csv`, `rater_summary.json`, `rater_table.csv`; `prepare`: `rater_images/`, `rater_key.json` |
 | `07_vlm_naming.py` | SI "Vision-language naming study"; Fig. 5d | `data/morphology/vlm_answers.json` (`run`: `renders/`, GPU) | `vlm_table.csv`, `vlm_summary.json` (`run`: `vlm_answers.json`) |
 | `08_joint_space.py` (optional) | SI "Joint image-text space" and its figure | `provenance/single_rater_naming/`, `renders/` | `joint_space.json` (not versioned) |
+| `09_brittleness_geometry.py` | SI paragraph "Geometry and brittleness" (pores, pore size, wall thickness at l_ch/L = 1.64 and 0.10); main-text Discussion | `results/library.npz`, `designs/crax_womega_seed200{1,2,3}/` | `results/brittleness_geometry.csv` |
 | `check_paper_numbers.py` | all of the above | `results/` | pass/fail per quoted number |
 
 `study.py` holds what the scripts share: paths, public identifiers and names, the random families, the render used by

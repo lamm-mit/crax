@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SI Fig. S13, inverse identification, level 2 (strength f_t and its CoV with unknown disorder fields): optimizer
+"""SI Fig. S15, inverse identification, level 2 (strength f_t and its CoV with unknown disorder fields): optimizer
 paths in the (f_t, CoV) plane for the solid cell (a, over the scan of the pool objective) and for CRAX-WΩ (b, with the
 softest direction of the final Hessian), and (c) the fit at the estimate in the (peak stress, work) plane.
 
 Data: data/inverse_identification/level2/ (observations, identifications, solid-cell scan); see
 inverse_identification.py.
-Output: out/si_fig13_inverse_level2.pdf / .png (natural size).
+Output: out/si_fig15_inverse_level2.pdf / .png (natural size).
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,7 +15,7 @@ from matplotlib.ticker import FixedFormatter
 import inverse_identification as II
 import style as st
 
-NAME = "si_fig13_inverse_level2"
+NAME = "si_fig15_inverse_level2"
 KEY = II.K                                         # role-only legend keys: black
 
 

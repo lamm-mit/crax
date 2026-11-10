@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""SI Fig. S15, structures of the morphology study: the seven canonical motifs and four of the 40 random structures of
+"""SI Fig. S18, structures of the morphology study: the seven canonical motifs and four of the 40 random structures of
 each family (solid fraction 0.350), spanning each family's generator parameter; 2 x 2 tiles.
 
 Data: analysis/morphology/results/library.csv and library.npz.
-Output: out/si_fig15_structure_library.pdf / .png.
+Output: out/si_fig18_structure_library.pdf / .png.
 """
 import json
 
@@ -15,7 +15,7 @@ from matplotlib.lines import Line2D
 import morphology as M
 import style as st
 
-NAME = "si_fig15_structure_library"
+NAME = "si_fig18_structure_library"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 BOARD_INK = "#0b1626"                              # cell ink of the library sheet
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SI Fig. S5, scale transfer: (a) specific work per cell and (b) specific peak stress per cell against the size of the
+"""SI Fig. S6, scale transfer: (a) specific work per cell and (b) specific peak stress per cell against the size of the
 periodic supercell (1 x 1 to 16 x 16 cells), mean +- s.e. over 4 realizations, uniaxial strain along x.
 
 Data: data/scale_transfer/scale_ladder.csv (per-realization rows in supercell_rows.csv). The two designs re-optimized at
 the certification discretization are not drawn.
-Output: out/si_fig05_scale_transfer.pdf / .png (drawn at the SI text width).
+Output: out/si_fig06_scale_transfer.pdf / .png (drawn at the SI text width).
 """
 import csv
 import math
@@ -14,7 +14,7 @@ from matplotlib.lines import Line2D
 
 import style as st
 
-NAME = "si_fig05_scale_transfer"
+NAME = "si_fig06_scale_transfer"
 RC = {"axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.4,
       "ytick.major.size": 2.4, "xtick.major.pad": 2.0, "ytick.major.pad": 2.0, "lines.solid_capstyle": "butt"}
 ORDER = ["crax_womega", "crax_wu", "crax_wu_lv", "running_bond", "squashed_honeycomb", "regular_hexagon",

@@ -1,4 +1,5 @@
-"""Readers and checks of the morphology study (analysis/morphology) shared by Fig. 5 and SI Figs. S15 and S16.
+"""Readers and checks of the morphology study (analysis/morphology), shared by the motif panels (fig5_motifs.py:
+main-text Fig. 5a-c, SI Fig. S17) and by si_fig18_structure_library.py and si_fig19_joint_space.py.
 
 Nothing is re-embedded, re-rated or re-simulated: the stored library, descriptors, embeddings, rater answers and
 vision-language answers are read, the scores the figures plot are recomputed from them and checked against the study's

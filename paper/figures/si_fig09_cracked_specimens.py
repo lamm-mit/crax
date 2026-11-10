@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SI Fig. S8, virtual cracked specimens: (a) the SENT specimen (CRAX-WΩ at phi = 0) with its seeded crack, boundary
+"""SI Fig. S9, virtual cracked specimens: (a) the SENT specimen (CRAX-WΩ at phi = 0) with its seeded crack, boundary
 conditions and dimensions, and the definition of the lattice angle phi; (b) the compact-tension specimen (solid frame,
 lattice ligament, pin holes, bearing arcs, elastic bearing rings, notch to a/W = 0.50); (c) CT pin force against pin
 displacement at phi = 0 at l_ch/L = 1.64 and 0.103 (realization 0, dots at the peak load); (d) CT crack paths at
@@ -8,7 +8,7 @@ phi = 0 and 90 deg (damage of realization 0 on the last stored frame, traced mai
 Data: data/cracked_specimens/specimen_figure_cache.npz and specimen_figure_numbers.json, extracted from the specimen
 runs with the production code (geometry and node sets of the solver's own mesh, stored densities and damage frames,
 traced cracks); the raw fields are in the Zenodo record (compact_tension_fields).
-Output: out/si_fig08_cracked_specimens.pdf / .png (drawn at the SI text width).
+Output: out/si_fig09_cracked_specimens.pdf / .png (drawn at the SI text width).
 """
 import json
 
@@ -21,7 +21,7 @@ from scipy import ndimage as ndi
 
 import style as st
 
-NAME = "si_fig08_cracked_specimens"
+NAME = "si_fig09_cracked_specimens"
 KEYS_PRODUCTION = ["crax_womega", "crax_wu", "crax_wu_lv", "running_bond", "squashed_honeycomb", "regular_hexagon"]
 KEYS_PRINTED = KEYS_PRODUCTION + ["crax_mwomega"]
 DMG_SETS = [(k, "production") for k in KEYS_PRODUCTION] + [("crax_mwomega", "printed")]   # CRAX-MWΩ only simulated at 0.103

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""SI Fig. S18, every tensile test of record: nominal stress against video gauge strain, one panel per design and
+"""SI Fig. S21, every tensile test of record: nominal stress against video gauge strain, one panel per design and
 direction group, (a) CRAX-WΩ in 12 directions, (b) the other lattices, (c) the vertical and flat solids.
 
 Data: experiments/printed/results/values.csv and gauge_strain_curves.npz, data/printed/tests.csv; see printed_tests.py.
-Output: out/si_fig18_tensile_curves.pdf / .png.
+Output: out/si_fig21_tensile_curves.pdf / .png.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -12,7 +12,7 @@ from matplotlib.lines import Line2D
 import printed_tests as E
 import style as st
 
-NAME = "si_fig18_tensile_curves"
+NAME = "si_fig21_tensile_curves"
 
 
 def tints(c, n, top=0.62):

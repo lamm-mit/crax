@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statistics of the virtual compact-tension specimens: SI Table S18 and the numbers of SI Figs. S8-S9.
+"""Statistics of the virtual compact-tension specimens: SI Table S18 and the numbers of SI Figs. S9-S10.
 
 Produces, per regime (l_ch/L = 1.64 and 0.103) and design: the area-weighted mean pore diameter d of the cell (cells),
 the mean of the six direction means of K_Q / sqrt(d) with a 95 % t interval over the 4 realization-level means,

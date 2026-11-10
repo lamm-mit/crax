@@ -32,6 +32,8 @@ Examples::
     python reproduce/certify.py                                   # Tables S5-S6, all nine designs
     python reproduce/certify.py --designs crax_wu running_bond --samples 0
     python reproduce/certify.py --unbinarized                     # Table S7
+    python reproduce/certify.py --designs running_bond --angle 90 # running bond along its bricks (Fig. 2d,e)
+    python reproduce/certify.py --designs running_bond --angle 90 --samples 0 1 2   # one shard of 3 samples
 """
 
 from __future__ import annotations
@@ -61,6 +63,9 @@ def main():
     ap.add_argument("--designs", nargs="+", default=None, help="design keys (default: the designs of the table)")
     ap.add_argument("--samples", nargs="+", type=int, default=None, help="subset of sample indices (default all 16)")
     ap.add_argument("--unbinarized", action="store_true", help="SI Table S7: unbinarized designs at their final beta")
+    ap.add_argument("--angle", type=float, default=0.0,
+                    help="load direction phi in degrees from the cell x axis (default 0); rows of phi != 0 are written "
+                         "under <design>_phi<angle>, e.g. running_bond_phi90 (Fig. 2d,e, Tables S5-S6)")
     args = ap.parse_args()
 
     cfg = common.load_config("certification")
@@ -91,15 +96,19 @@ def main():
     writer = common.RowWriter(out / name, FIELDS, ("design", "seed", "sample"))
     samples = args.samples if args.samples is not None else list(range(protocol.samples))
     for key, design in designs.items():
-        todo = [s for s in samples if not all(writer.has(design=key, seed=seed, sample=s) for seed in protocol.seeds)]
+        rk = key if args.angle == 0 else f"{key}_phi{args.angle:g}"
+        todo = [s for s in samples if not all(writer.has(design=rk, seed=seed, sample=s) for seed in protocol.seeds)]
         if not todo:
             common.log(f"{key}: all rows present")
             continue
 
-        def progress(row, key=key):
+        row_key = key if args.angle == 0 else f"{key}_phi{args.angle:g}"
+
+        def progress(row, key=row_key):
             if writer.has(design=key, seed=row["seed"], sample=row["sample"]):
                 return
-            writer.write({"design": key, "protocol": "unbinarized" if args.unbinarized else "certification",
+            writer.write({"design": key, "protocol": "unbinarized" if args.unbinarized else
+                          ("certification" if args.angle == 0 else f"certification, phi = {args.angle:g} deg"),
                           "res": row["nx"], "seed": row["seed"], "sample": row["sample"], "work": row["work"],
                           "peak_load": row["peak_stress"], "final_max_damage": row["final_max_damage"],
                           "damage_onset_displacement": row["damage_onset_strain"], "nx": row["nx"], "ny": row["ny"],
@@ -108,7 +117,7 @@ def main():
             common.log(f"{key} seed {row['seed']} sample {row['sample']}: work {row['work']:.6e} "
                        f"peak {row['peak_stress']:.6e}")
 
-        crax.certify({key: design}, protocol, angles=(0,), samples=todo, progress=progress)
+        crax.certify({key: design}, protocol, angles=(args.angle,), samples=todo, progress=progress)
     writer.close()
     common.log(f"wrote {out / name}")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crack paths of the virtual compact-tension specimens: main-text Fig. 6e,f and SI Section S10.4 (Fig. S8d).
+"""Crack paths of the virtual compact-tension specimens: main-text Fig. 6e,f and SI Section S10.4 (Fig. S9d).
 
 Produces, per simulation, the main crack traced on the last stored damage frame (and the crack extension at the frame
 of peak load), and per design and regime: the mean absolute deflection |theta| of the crack from the notch plane, its

@@ -2,7 +2,7 @@
 """Periodic supercells: the scale ladder 1 x 1 to 16 x 16 and the 12-direction supercell roses.
 
 Produces: the rows behind main-text Fig. 6g (scale ladder), Fig. 6a,b (4 x 4 damage fields, single-cell curves) and
-SI Fig. S5 (specific work and peak stress per cell against supercell size) and, with ``--angles``, SI Fig. S7b
+SI Fig. S6 (specific work and peak stress per cell against supercell size) and, with ``--angles``, SI Fig. S8b
 (worst-direction against angle-mean work of 4 x 4 and 8 x 8 supercells). ``analyze_supercells.py`` makes the tables.
 
 Protocol (``configs/evaluation/supercell.json``; ``crax.make_specimen("supercell", ...)``): the design variables tiled

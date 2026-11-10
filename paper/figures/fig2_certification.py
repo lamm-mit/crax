@@ -10,7 +10,11 @@ Data:
   c     designs/<key>/ (CRAX-MWΩ: the 0.5 level set of its physical density; SIMP-KU-LV: the evaluated structure)
   d, e  data/certification/certification_rows.csv (48 realizations per design) and
         data/certification/statistics_anchor_crax_wu{,_lv}.json (work statistics, read, not recomputed); the
-        peak-stress intervals and the design-mean intervals are computed here with the certification estimators
+        peak-stress intervals and the design-mean intervals are computed here with the certification estimators.
+        The references include running bond at phi = 90 deg (bricks along the load; design running_bond_phi90 in
+        the rows, running bond's divisor): a row of d below running bond at phi = 0 deg, and the running-bond point
+        of e. Its statistics are drawn after all the others (own generator, seed 20261011), so the other intervals
+        keep their draws; Holm over the eight references in every column of d.
 
 Twin selection (one CRAX twin per problem, the same one in a and b): the fracture-optimized twin with the highest
 4-field geometric-mean work ratio. The stiffness reference of each twin is the SIMP twin of its own evaluation run
@@ -47,7 +51,7 @@ GAP = 0.11                                      # horizontal gap between panels 
 IND = st.LETTER_W
 WBR = 2.45                                      # twin-ratio width
 WA = st.FULL_W - WBR - GAP                      # twins width
-HC = 1.31                                       # gallery height
+HC = 1.14                                       # gallery height
 HR3 = 3.15                                      # row 3 height (d | e)
 WD = 3.97                                       # forest width
 WE = st.FULL_W - WD - GAP                       # scatter width
@@ -262,9 +266,6 @@ def panel_a(R):
             a.set_aspect("equal")
             a.axis("off")
             if obj is not None:
-                start = t["recipe"].split(", ")[1]
-                st.text_in(fig, x, yb[i] - 0.03, f"{start}\nW ×{t['work']['gm']:.2f}\nP ×{t['peak_load']['gm']:.2f}",
-                           fontsize=B7, va="top", linespacing=1.1)
                 NUM["a"][lab][obj] = {"recipe": t["recipe"], "W_gm": round(t["work"]["gm"], 2),
                                       "P_gm": round(t["peak_load"]["gm"], 2)}
         st.text_in(fig, x, FH - 0.005, A_TITLES[lab], fontsize=TT, va="top", linespacing=1.05)
@@ -346,12 +347,9 @@ def panel_b(R, FH):
             NUM["b"].setdefault(r["label"], {"recipe": r["recipe"]})[k] = {
                 "gm": round(q["gm"], 2), "wins": q["wins"], "det": round(q["det"], 4),
                 "fields": [round(float(v), 4) for v in q["fields"]]}
-    for i, r in enumerate(R):                       # name line of each row: problem (8 pt) + recipe (7 pt)
+    for i, r in enumerate(R):                       # name line of each row: the problem
         yn = y1 - i * pitch - 0.24 * pitch
-        t1 = st.text_in(fig, 0.03, yn, r["label"], fontsize=B8, va="center")
-        fig.canvas.draw()
-        xe = t1.get_window_extent().x1 / fig.dpi
-        st.text_in(fig, xe + 0.07, yn, r["recipe"], fontsize=B7, va="center")
+        st.text_in(fig, 0.03, yn, r["label"], fontsize=B8, va="center")
     st.text_in(fig, FW / 2, 0.0, "CRAX twin ÷ SIMP twin  (log scale)", fontsize=B8, ha="center", va="bottom")
     hs = [Line2D([], [], ls="none", marker="o", ms=5.6, color=CRAX, mec="white", mew=0.8),
           Line2D([], [], ls="none", marker="D", ms=3.4, mfc="white", mec=CRAX, mew=0.9),
@@ -394,7 +392,7 @@ def panel_c():
     ntile = sum(len(k) for _, k in GALLERY)
     gap, ggap, x0 = 0.065, 0.10, 0.26
     t = (FW - x0 - (ntile - 1) * gap - 2 * ggap - 0.02) / ntile
-    y0 = 0.50
+    y0 = 0.33
     ya = y0 + t / 2
     fig.add_artist(FancyArrowPatch((0.03 / FW, ya / FH), (0.22 / FW, ya / FH), transform=fig.transFigure,
                                    arrowstyle="<|-|>,head_length=2.6,head_width=1.4", color=TXT, lw=0.7, shrinkA=0,
@@ -422,11 +420,6 @@ def panel_c():
             st.tile_axes(ax, lw=0.6)
             B.text(x + t / 2, y0 - 0.035, nm, fontsize=7.5, color=st.color(k), ha="center", va="top",
                    linespacing=1.0)                                     # dense row of eleven names: 7.5 pt
-            yv = y0 - 0.30
-            B.marker(x + t / 2 - 0.25, yv - 0.05, marker=MK_DESIGN, ms=MS_DESIGN * 0.85, mfc=st.color(k),
-                     mec="white", mew=0.4)
-            B.text(x + t / 2 - 0.20, yv, f"$\\bar{{\\rho}}$ = {vol:.3f}", fontsize=7.5, color=TXT, ha="left",
-                   va="top")
             if k in LCH:
                 lch_x.setdefault(LCH[k], []).append(x)
             NUM["c"][st.label(k)] = {"solid_fraction": vol, "cell": path,
@@ -451,8 +444,17 @@ def panel_c():
 
 
 # ------------------------------------------------------------------ (d) paired uniaxial forest
-SUB = {"simp_ku": "stiffness twin, no local volume", "simp_ku_lv": "stiffness twin, local volume",
-       "simp_komega": "stiffness-optimal, 4 load cases", "regular_hexagon": "own realizations (unpaired)"}
+RB90 = ds.RB90
+
+
+def dkey(lab):
+    """palette key of a reference (running bond at phi = 90 deg takes running bond's colour and name)"""
+    return ds.RB90_DESIGN if lab == RB90 else lab
+
+
+def dname(lab):
+    names = {RB90: "running bond, phi = 90 deg", "running_bond": "running bond, phi = 0 deg"}
+    return names[lab] if lab in names else st.label(lab)
 
 
 def pct_tick(v, _=None):
@@ -467,9 +469,9 @@ def panel_d(D):
     st.letter(fig, "d")
     B = st.Box(fig)
     WU, LV = "crax_wu", "crax_wu_lv"
-    REFS = ds.REFS
+    REFS = ds.REFS8                                       # running bond at phi = 0 and 90 deg
     JW, JL = D["J"][WU], D["J"][LV]
-    PK = ds.peak_statistics(WU, D)
+    PK = ds.peak_statistics(WU, D, refs=REFS)
     keys = sorted(D["uni"][WU]["w"])
     aw = np.array([D["uni"][WU]["w"][q] for q in keys])
     ap = np.array([D["uni"][WU]["p"][q] for q in keys])
@@ -483,7 +485,7 @@ def panel_d(D):
             "peak": ((0.42, 2.9), [0.5, 1, 2], [1.5])}
     acol, ocol = st.color(WU), st.color(LV)
     jit = np.random.default_rng(7).uniform(-0.17, 0.17, size=48)
-    ylo, yhi = -6.55, 1.25
+    ylo, yhi = -len(REFS) + 0.45, 1.25
     for c, (m, title) in enumerate(cols):
         x = lab_w + c * (ax_w + cgap)
         a = B.ax(x, yb, ax_w, yt - yb)
@@ -533,21 +535,18 @@ def panel_d(D):
                        path_effects=[pe.Stroke(linewidth=2.2, foreground="white"), pe.Normal()])
             a.plot([1 + rel], [y - 0.06], "o", ms=3.3, color=col, mec="white", mew=0.6, zorder=4)
             a.plot([1 + dia], [y + 0.30], "D", ms=3.4, mfc="white", mec=ocol, mew=0.9, zorder=4)
-            NUM["d"].setdefault(st.label(lab), {})[m] = {
+            NUM["d"].setdefault(dname(lab), {})[m] = {
                 "rel": float(rel), "ci95": list(map(float, ci)), "p_holm": float(p), "resolved": bool(res),
                 "crax_wu_lv_rel": float(dia)}
         a.tick_params(axis="x", pad=1.5)
     for lab in REFS:                                                    # row labels
         y = ys[lab]
         yy = yb + (y - ylo) / (yhi - ylo) * (yt - yb)
-        nm = st.label(lab) + ("‡" if lab == "regular_hexagon" else "")
-        sub = SUB.get(lab)
-        dy = 0.055 if sub else 0.0
-        B.marker(0.05, yy + dy - 0.012, marker=MK_DESIGN, ms=MS_DESIGN * 0.95, mfc=st.color(lab), mec="white",
+        nm = st.label(dkey(lab)) + ("‡" if lab == "regular_hexagon" else "") + \
+            {RB90: ", $\\phi$ = 90°", "running_bond": ", $\\phi$ = 0°"}.get(lab, "")
+        B.marker(0.05, yy - 0.012, marker=MK_DESIGN, ms=MS_DESIGN * 0.95, mfc=st.color(dkey(lab)), mec="white",
                  mew=0.4)
-        B.text(0.14, yy + dy, nm, fontsize=B8, color=st.color(lab), ha="left", va="center")
-        if sub:
-            B.text(0.14, yy - 0.06, sub, fontsize=B7, color=TXT, ha="left", va="center")
+        B.text(0.14, yy, nm, fontsize=B8, color=st.color(dkey(lab)), ha="left", va="center")
     B.text(lab_w + 1.5 * ax_w + cgap, 0.13, "CRAX advantage over reference (%, log scale)", fontsize=B8, color=TXT,
            ha="center", va="bottom")
     B.text(lab_w + 1.5 * ax_w + cgap, 0.0, "← reference better · CRAX better →", fontsize=B7, color=TXT,
@@ -572,9 +571,9 @@ def panel_d(D):
 
 # ------------------------------------------------------------------ (e) uniaxial scatter
 # label anchors in data units (work x 1e-3, stress): (x, y, ha, leader?)
-LBL_E = {"crax_wu": (0.800, 0.1690, "center", False), "crax_wu_lv": (0.845, 0.0995, "center", True),
-         "squashed_honeycomb": (0.800, 0.1415, "center", True), "regular_hexagon": (0.625, 0.1000, "center", True),
-         "simp_komega": (0.553, 0.1335, "center", False), "running_bond": (0.705, 0.0755, "right", False),
+LBL_E = {"crax_wu": (0.788, 0.1500, "right", False), "crax_wu_lv": (0.845, 0.0995, "center", True),
+         "squashed_honeycomb": (0.800, 0.1385, "center", True), "regular_hexagon": (0.625, 0.1000, "center", True),
+         "simp_komega": (0.553, 0.1335, "center", False), "running_bond": (0.700, 0.1840, "right", False),
          "voronoi_foam": (0.430, 0.1015, "center", False), "simp_ku": (0.722, 0.2570, "center", False),
          "simp_ku_lv": (0.630, 0.2140, "center", False)}
 
@@ -583,30 +582,32 @@ def panel_e(D):
     FW, FH = WE, HR3
     fig = st.new_fig(FW, FH)
     st.letter(fig, "e")
-    st.text_in(fig, IND, FH, "uniaxial strain along $x$", fontsize=TT, va="top")
-    st.text_in(fig, IND, FH - 0.165, "mean of 48 realizations, 95 % CI", fontsize=B8, va="top")
     x0, y0 = 0.47, 0.38
-    a = st.ax_in(fig, x0, y0, FW - x0 - 0.04, FH - 0.42 - y0)
+    a = st.ax_in(fig, x0, y0, FW - x0 - 0.04, FH - 0.12 - y0)
     a.set_xlabel("specific work ($\\times 10^{-3}$)", fontsize=B8, labelpad=2)
     a.set_ylabel("specific peak stress", fontsize=B8, labelpad=3)
     a.grid(True, color=RULE, lw=0.5, zorder=0)
     a.set_axisbelow(True)
+    U = dict(D["uni"])
+    U["running_bond"] = dict(D["uni"][RB90], phi=90)        # the running-bond point: phi = 90 deg (along the load)
     for k in ds.UNI:
-        u, col = D["uni"][k], st.color(k)
+        u, col = U[k], st.color(k)
         behind = k == "squashed_honeycomb"
         a.errorbar([1e3 * u["mw"]], [u["mp"]], xerr=[[1e3 * (u["mw"] - u["ciw"][0])], [1e3 * (u["ciw"][1] - u["mw"])]],
                    yerr=[[u["mp"] - u["cip"][0]], [u["cip"][1] - u["mp"]]], fmt=MK_DESIGN, ms=MS_DESIGN, color=col,
                    ecolor=col, elinewidth=0.6 if behind else 0.9, capsize=1.6, capthick=0.6 if behind else 0.9,
                    mec="white", mew=0.5, zorder=2 if behind else 3)
         tx, ty, ha, lead = LBL_E[k]
-        a.annotate(st.label(k), (1e3 * u["mw"], u["mp"]), xytext=(tx, ty), textcoords="data", ha=ha,
+        name = st.label(k) + ("\n$\\phi$ = 90°" if u.get("phi") == 90 else "")
+        a.annotate(name, (1e3 * u["mw"], u["mp"]), xytext=(tx, ty), textcoords="data", ha=ha,
                    va="center", fontsize=B8, color=col,
                    arrowprops=dict(arrowstyle="-", color=MUTE, lw=0.5, shrinkA=1.5, shrinkB=3.5) if lead else None,
                    zorder=5)
         NUM["e"][st.label(k)] = {"mean_specific_work": u["mw"], "ci95_work": list(map(float, u["ciw"])),
-                                 "mean_specific_peak_stress": u["mp"], "ci95_peak": list(map(float, u["cip"]))}
+                                 "mean_specific_peak_stress": u["mp"], "ci95_peak": list(map(float, u["cip"])),
+                                 "n": 48, "phi_deg": int(u.get("phi", 0))}
     # Pareto front of the plotted means (non-dominated set), behind the points
-    pts = {k: (1e3 * D["uni"][k]["mw"], D["uni"][k]["mp"]) for k in ds.UNI}
+    pts = {k: (1e3 * U[k]["mw"], U[k]["mp"]) for k in ds.UNI}
     front = sorted((k for k, (w_, p_) in pts.items()
                     if not any((w2 >= w_ and p2 >= p_) and (w2 > w_ or p2 > p_) for w2, p2 in pts.values())),
                    key=lambda k: pts[k][0])

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SI Fig. S9, virtual compact-tension roses: K_Q / sqrt(d) (a, b; d = area-weighted mean pore diameter) and K_Q (c, d)
+"""SI Fig. S10, virtual compact-tension roses: K_Q / sqrt(d) (a, b; d = area-weighted mean pore diameter) and K_Q (c, d)
 against the load direction at l_ch/L = 1.64 (a, c) and 0.103 (b, d), mean of 4 realizations; band = 95 % t interval of
 CRAX-WΩ. Directions 0-150 deg were simulated; 180-330 deg mirror them.
 
 Data: data/cracked_specimens/compact_tension_summary.csv.
-Output: out/si_fig09_compact_tension_roses.pdf / .png.
+Output: out/si_fig10_compact_tension_roses.pdf / .png.
 """
 import csv
 
@@ -15,7 +15,7 @@ from scipy import stats
 
 import style as st
 
-NAME = "si_fig09_compact_tension_roses"
+NAME = "si_fig10_compact_tension_roses"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 ORDER = ["crax_womega", "crax_wu", "crax_wu_lv", "running_bond", "squashed_honeycomb", "regular_hexagon",
          "crax_mwomega"]

@@ -1,4 +1,4 @@
-"""Readers, the pool objective and drawing helpers of the inverse-identification figures (SI Figs. S13 and S14).
+"""Readers, the pool objective and drawing helpers of the inverse-identification figures (SI Figs. S15 and S16).
 
 Data: data/inverse_identification/level2/ (observations, identifications and the solid-cell scan of level 2) and
 data/inverse_identification/blind/ (observations, the two blind six-parameter runs, identifiability).

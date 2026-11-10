@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SI Fig. S6, CRAX-WΩ against every design over all 12 directions x 16 realizations: ratio CRAX-WΩ / design of the
+"""SI Fig. S7, CRAX-WΩ against every design over all 12 directions x 16 realizations: ratio CRAX-WΩ / design of the
 omnidirectional mean, of the worst-direction mean and of CVaR_0.5 over all simulations, with paired 95 % bootstrap
 intervals (mean, CVaR) or Holm-adjusted sign-flip P values (worst direction), and their values.
 
 Data: data/directional/rose_statistics.json (designs.<key>.vs_womega), read, not recomputed.
-Output: out/si_fig06_direction_forest.pdf / .png (drawn at the SI text width, printed 1:1).
+Output: out/si_fig07_direction_forest.pdf / .png (drawn at the SI text width, printed 1:1).
 """
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
@@ -12,7 +12,7 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 import datasets as ds
 import style as st
 
-NAME = "si_fig06_direction_forest"
+NAME = "si_fig07_direction_forest"
 ANCHOR = "crax_womega"
 GROUPS = [["squashed_honeycomb", "running_bond", "regular_hexagon", "voronoi_foam"],
           ["simp_komega", "simp_ku", "simp_ku_lv"], ["crax_wu", "crax_wu_lv"]]

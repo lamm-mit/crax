@@ -60,13 +60,12 @@ python analysis/morphology/check_paper_numbers.py   # the morphology numbers (af
 
 | Paper | Figure script (`paper/figures/`) | Data |
 |---|---|---|
-| Fig. 1 | `fig1_framework.py` | `data/optimization/` (batch, its gradients, continuation), `data/gradient_checks/exact_adjoint/` |
+| Fig. 1 | `fig1_framework.py` | `data/optimization/` (batch, its gradients, continuation) |
 | Fig. 2 | `fig2_certification.py` | `data/standard_problems/`, `data/certification/`, `designs/` |
 | Fig. 3 | `fig3_direction.py` | `data/directional/`, `data/cracked_specimens/` |
 | Fig. 4 | `fig4_experiments.py` | `experiments/printed/results/`, `data/printed/` |
-| Fig. 5 | `fig5_motifs.py` | `analysis/morphology/results/`, `data/morphology/` |
-| Fig. 6 | `fig6_mechanisms.py` | `data/scale_transfer/`, `data/cracked_specimens/`, `data/printed/crack_paths.csv` |
-| Figs. S1-S21 | `si_fig01_continuation.py` ... `si_fig21_predictions.py` | see paper/figures/README.md |
+| Fig. 5 | `fig5_motifs_failure.py` | `analysis/morphology/results/`, `data/morphology/`, `data/scale_transfer/`, `data/cracked_specimens/`, `data/printed/crack_paths.csv` |
+| Figs. S1-S24 | `si_fig01_continuation.py` ... `si_fig24_predictions.py` | see paper/figures/README.md |
 
 The figures match the published files: same size and text, pixel differences below 0.1 % (paper/figures/README.md,
 Verification). The analysis scripts reproduce the published statistics bit for bit where the original random stream
@@ -93,10 +92,10 @@ those of the original runs (V100/V100S unless stated; SI Table S26 and the run l
 | Roses at $\ell_{ch}/L = 0.103$ (SI Table S38) | `python reproduce/roses.py --regime printed` | `data/directional/rose_rows_printed_regime.csv` | about 70 | a few GB |
 | Young's-modulus roses (SI Table S38) | `python reproduce/roses.py --stiffness` | (`direction_dependence_with_stiffness.json`) | minutes on a CPU | - |
 | Virtual SENT specimens (Fig. 3a, Fig. 6c,d; SI Table S17) | `python reproduce/sent.py` | `data/cracked_specimens/sent_rows.csv` | about 360 (40 per design) | about 10 GB |
-| Virtual compact tension (SI Figs. S8, S9; Table S18) | `python reproduce/compact_tension.py [--regime printed]` | `data/cracked_specimens/compact_tension_rows.csv` | about 65 | about 10 GB (15 GB host) |
+| Virtual compact tension (SI Figs. S9, S10; Table S18) | `python reproduce/compact_tension.py [--regime printed]` | `data/cracked_specimens/compact_tension_rows.csv` | about 65 | about 10 GB (15 GB host) |
 | Crack paths (Fig. 6e,f) | `python reproduce/crack_paths.py --fields reproduce/results/compact_tension/fields` | `data/cracked_specimens/compact_tension_crack_paths.csv` | CPU, 10 s per specimen | - |
 | Supercells (Fig. 6a,b,g; SI S8) | `python reproduce/supercells.py` | `data/scale_transfer/supercell_rows.csv` | about 170 (16 × 16: 16 h per job) | up to about 40 GB (16 × 16) |
-| Supercell roses (SI Fig. S7b) | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | `data/scale_transfer/supercell_rose_per_angle.csv` | about 350 | - |
+| Supercell roses (SI Fig. S8b) | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | `data/scale_transfer/supercell_rose_per_angle.csv` | about 350 | - |
 | Single-member knockouts (SI S10.2, Table S20) | `python reproduce/knockouts.py` | `data/knockouts/knockout_rows.csv` | about 30 | a few GB |
 | Standard fracture problems and twins (Fig. 2a,b; SI S7.2) | `python reproduce/standard_problems.py` | `data/standard_problems/twin_rows.csv` | about 6 (L40S) | a few GB |
 | Exact adjoint against finite differences (Fig. 1d inset; SI S7.3) | `python reproduce/gradient_check.py [--no-polish]` | `data/gradient_checks/exact_adjoint/S*.json` | under 2 | about 10 GB |

@@ -114,7 +114,7 @@ configs/                 run recipes of every paper design and the evaluation pr
 data/                    small processed data behind each figure and table; data/README.md, MANIFEST
 scripts/download_data.py fetches the Zenodo bundle (raw histories, videos, checkpoints)
 reproduce/               one script per paper result
-paper/figures/           scripts of main Figs. 1-6 and the SI figures, reading data/
+paper/figures/           scripts of main Figs. 1-5 and the SI figures, reading data/
 experiments/printed/     printed specimens: STL and mask generation, build tray, video gauge strain, statistics
 analysis/morphology/     morphometric descriptors, image embeddings, blind-rater protocols (SI S17)
 agents/                  instructions, recipes, JSON schemas and examples for AI agents
@@ -143,17 +143,16 @@ script ([reproduce/README.md](reproduce/README.md), [paper/figures/README.md](pa
 
 | Result | Figure script (`paper/figures/`) | Data | Regenerate the data | Compute |
 |---|---|---|---|---|
-| Fig. 1 Framework, gradient check (SI S7.3) | `fig1_framework.py` | `data/optimization/`, `data/gradient_checks/` | `reproduce/gradient_check.py` | < 2 GPU-h |
+| Fig. 1 Framework; SI Fig. S4 gradient check (SI S7.3) | `fig1_framework.py`, `si_fig04_gradient_check.py` | `data/optimization/`, `data/gradient_checks/` | `reproduce/gradient_check.py` | < 2 GPU-h |
 | Fig. 2a,b Standard fracture problems (SI S7.2) | `fig2_certification.py` | `data/standard_problems/`, `designs/standard_problems/` | `reproduce/standard_problems.py`, `analyze_standard_problems.py` (twins: `optimize.py`) | about 6 GPU-h (twins 1.4-1.7 h each) |
 | Fig. 2c Designs (SI Tables S1-S3) | `fig2_certification.py` | `designs/`, `configs/optimization/` | `reproduce/optimize.py --design <key>` | 30-35 h per CRAX design (A100) |
-| Fig. 2d,e Uniaxial certification (SI Tables S5, S6) | `fig2_certification.py` | `data/certification/` | `reproduce/certify.py`, `analyze_certification.py` | about 40 GPU-h |
+| Fig. 2d,e Uniaxial certification (SI Tables S5, S6), running bond also at phi = 90 deg | `fig2_certification.py` | `data/certification/` | `reproduce/certify.py` (`--designs running_bond --angle 90`), `analyze_certification.py` | about 40 + 4.4 GPU-h |
 | Fig. 3 12-direction roses, $D$, SENT and CT toughness (SI S9) | `fig3_direction.py` | `data/directional/`, `data/cracked_specimens/` | `reproduce/roses.py`, `sent.py`, `compact_tension.py` and their `analyze_*.py` | about 220 + 360 + 65 GPU-h |
 | Fig. 4 Printed lattices in tension (SI S18) | `fig4_experiments.py` | `data/printed/` (inputs), `experiments/printed/results/` | [`experiments/printed/`](experiments/printed/) | CPU, about 30 min |
-| Fig. 5 Morphology and blind ratings (SI S17) | `fig5_motifs.py` | `analysis/morphology/results/`, `data/morphology/` | [`analysis/morphology/`](analysis/morphology/) | CPU, minutes |
-| Fig. 6 Failure mechanisms, supercells, knockouts (SI S8, S10) | `fig6_mechanisms.py` | `data/scale_transfer/`, `data/cracked_specimens/`, `data/knockouts/` | `reproduce/supercells.py`, `crack_paths.py`, `knockouts.py` and their `analyze_*.py` | about 170 + 30 GPU-h |
+| Fig. 5 Motif classes and how the designs fail; SI Figs. S11, S17 (SI S10, S17) | `fig5_motifs_failure.py`, `si_fig11_mechanisms.py`, `si_fig17_motifs.py` | `analysis/morphology/results/`, `data/morphology/`, `data/scale_transfer/`, `data/cracked_specimens/`, `data/knockouts/` | [`analysis/morphology/`](analysis/morphology/), `reproduce/supercells.py`, `crack_paths.py`, `knockouts.py` and their `analyze_*.py` | about 170 + 30 GPU-h |
 | SI S5 Discretization bias of the evaluation protocol | `si_fig02_ladder.py` | `data/protocol/` | `reproduce/discretization_ladder.py`, `analyze_discretization_ladder.py` | about 15 GPU-h |
-| SI S11, S13 Repeated runs, exact-adjoint re-optimization | `si_fig06_direction_forest.py`, `si_fig07_roses.py`, `si_fig11_exact_adjoint.py` | `data/reproducibility/`, `data/directional/`, `designs/crax_womega_*` | `reproduce/optimize.py`, `roses.py` | 30-35 h per run |
-| SI S14 Inverse identification | `si_fig12_inverse_level1.py` to `si_fig14_inverse_blind.py` | `data/inverse_identification/` | `reproduce/inverse_identification.py --level 1` (2, 3) | about 1 to 40 GPU-h per level |
+| SI S11, S13 Repeated runs, exact-adjoint re-optimization | `si_fig07_direction_forest.py`, `si_fig08_roses.py`, `si_fig13_exact_adjoint.py` | `data/reproducibility/`, `data/directional/`, `designs/crax_womega_*` | `reproduce/optimize.py`, `roses.py` | 30-35 h per run |
+| SI S14 Inverse identification | `si_fig14_inverse_level1.py` to `si_fig16_inverse_blind.py` | `data/inverse_identification/` | `reproduce/inverse_identification.py --level 1` (2, 3) | about 1 to 40 GPU-h per level |
 
 `python paper/figures/make_all.py` redraws every figure from the repository data on a CPU in about two minutes; the
 analysis scripts (`bash reproduce/run_all.sh --analysis`) recompute the paper's tables from the stored rows in minutes.
@@ -176,7 +175,7 @@ Small data (final designs, run configurations, processed tables for every figure
 simulation histories, optimization checkpoints and the processed tensile-test videos are archived on Zenodo
 ([10.5281/zenodo.23674660](https://doi.org/10.5281/zenodo.23674660); it resolves once the record is published). Download
 instructions are in [data/README.md](data/README.md), and `python scripts/download_data.py` fetches the bundle. The code
-is archived here only: the version used for the paper is the tagged release v1.0.1.
+is archived here only: the version used for the paper is the tagged release v1.0.2.
 
 ## License
 

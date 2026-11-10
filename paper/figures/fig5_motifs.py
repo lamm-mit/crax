@@ -1,36 +1,46 @@
 #!/usr/bin/env python3
-"""Fig. 5, the CRAX designs arrive at the closed-cell foam class without a template: (a) each main-text design beside
-its nearest random structure, the DINOv2 image embedding and the distance to the nearest canonical motif against 240
-random structures, (b) pore-size polydispersity against topological disorder and the strut-thickness fingerprint,
-(c) blind-rater answers, (d) answers of an open-weight vision-language model.
+"""Panel functions of the motif study, and the page composer of the merged figures. The former Fig. 5 (motifs) was
+merged with the former Fig. 6 (mechanisms) into the main-text Fig. 5 on 2026-11-09; this module draws no figure of its
+own (run as a script it renders the main-text Fig. 5 through fig5_motifs_failure.py, so make_all.py keeps working).
+Its panels are used by
 
-Data: analysis/morphology/results/ (library, descriptors, descriptor classes and fingerprints, motif distances, rater
-answers, vision-language table) and data/morphology/embeddings.npz, read through morphology.py. Nothing is
-re-embedded or re-rated.
+  fig5_motifs_failure.py   main-text Fig. 5a (key: every cell of the figure as a 2 x 2 tile above its name / marker),
+                           5b (CRAX designs beside their nearest random structure; DINOv2 image embedding), 5c (cell
+                           topology mu2 against pore-size polydispersity)
+  si_fig17_motifs.py         SI Fig. S17a (DINOv2 distance to the nearest motif), S17b (strut-thickness fingerprint),
+                           S17c (blind raters), S17d (open-weight vision-language model)
 
-Output: out/fig5_motifs.pdf / .png; quoted numbers in out/fig5_motifs_claims.csv.
+Data: analysis/morphology/results/ (library.csv / library.npz: ids, families and binary cell images; descriptors.csv,
+descriptor_classes.csv, descriptor_fingerprints.csv; motif_distance_table.csv / motif_distance_summary.json; rater
+answers and summary; vlm_table.csv) and data/morphology/embeddings.npz (stored DINOv2 / CLIP embeddings), read and
+checked through morphology.py. Nothing is re-embedded or re-rated; every quoted number goes to morphology.CLAIMS.
 """
 import csv
 
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
-from matplotlib.lines import Line2D
 
 import morphology as M
 import style as st
 
-NAME = "fig5_motifs"
 FS_BODY, FS_SMALL, FS_TICK, FS_TITLE = st.BODY, st.SMALL, st.BODY, st.TITLE
 FULL_W, MUTE, NAVY, SOFT, TEXT = st.FULL_W, st.MUTE, st.NAVY, st.SOFT, st.TEXT
+PT = 1 / 72                                                           # in per pt
 FS_ANN = 7.5                                                          # dense in-plot annotations
 BOX = dict(boxstyle="square,pad=0.06", fc="white", ec="none", alpha=0.75)   # legibility over the point clouds
-XSTRIP, WSTRIP = 4.98, 1.90                                           # strip axes (both panels)
+XSTRIP, WSTRIP = 4.98, 1.90                                           # strip axes (x, width; in, page coordinates)
 FAM_COL, FAM_OPEN, TRIO = M.FAM_COL, M.FAM_OPEN, M.TRIO
 OTHER_CRAX = MUTE                                                     # CRAX SI designs without a palette colour
 OTHER_MOTIF = SOFT                                                    # motifs without a palette colour (open)
+NAV = LinearSegmentedColormap.from_list("nav", ["#ffffff", NAVY])
+SOFT_MAP = LinearSegmentedColormap.from_list("soft", ["#ffffff", SOFT])
+# the eight other CRAX designs of the SI (grey dots in 5b, 5c, S17a, S17b), in the order of the key's 3 x 3 grid
+OTHER_CRAX_IDS = ["crax_womega_certification_steps", "crax_wu_certification_steps", "crax_mpomega", "crax_mwomega_0p6",
+                  "crax_mpomega_0p6", "warm_start_beta16", "warm_start_beta8", "warm_start_beta4"]
 
 
+# ------------------------------------------------------------------ markers
 def fam_scatter(ax, x, y, f, s=7, z=2, lw=0.55):
     col = FAM_COL[f]
     if FAM_OPEN[f]:
@@ -62,7 +72,8 @@ def design_points(ax, xs, ys, ids_, big=46, mid=24):
             ax.scatter([x], [y], s=12, facecolor=OTHER_CRAX, edgecolor="white", lw=0.4, zorder=8)
 
 
-def strip_rows(fig, ax, rows, xlab, xlim, width_in, ref_line=None):
+# ------------------------------------------------------------------ strips (one row per population)
+def strip_rows(ax, rows, xlab, xlim, ref_line=None):
     rng = np.random.default_rng(3)
     n = len(rows)
     for r, (lab, kind, vals, rid) in enumerate(rows):
@@ -95,32 +106,36 @@ def strip_data(meta, ids, values):
     return rows + [(M.FAM_NAME[f], f, values[fam == f], None) for f in M.FAMS]
 
 
-def legend_row(B, y, h):
-    lg = B.ax(0.17, y, FULL_W - 0.17, h)
-    lg.axis("off")
-    hs, labs = [], []
-    for f in M.FAMS:                                                  # columns 1-2: random families
-        hs.append(Line2D([], [], ls="", marker="o", ms=4.4, mfc="white" if FAM_OPEN[f] else FAM_COL[f],
-                         mec=FAM_COL[f], mew=0.8))
-        labs.append(M.FAM_NAME[f])
-    dot = lambda c, ms=4.6: Line2D([], [], ls="", marker="o", ms=ms, mfc=c, mec="white", mew=0.5)
-    for i in TRIO:                                                    # column 3
-        hs.append(dot(st.color(i), 5.4))
-        labs.append(st.label(i))
-    hs += [dot(st.color("crax_mwomega")), dot(OTHER_CRAX, 3.6), dot(st.color("simp_komega"))]
-    labs += [st.label("crax_mwomega"), "other CRAX (SI)", st.label("simp_komega")]
-    hs += [dot(st.color("simp_ku")), dot(st.color("running_bond")), dot(st.color("squashed_honeycomb"))]
-    labs += [st.label("simp_ku"), st.label("running_bond"), st.label("squashed_honeycomb")]
-    hs += [dot(st.color("regular_hexagon")), dot(st.color("voronoi_foam")),
-           Line2D([], [], ls="", marker="o", ms=4.2, mfc="white", mec=OTHER_MOTIF, mew=0.9)]
-    labs += [st.label("regular_hexagon"), st.label("voronoi_foam"), "other motifs"]
-    leg = lg.legend(hs, labs, ncol=6, loc="center left", bbox_to_anchor=(0.0, 0.5), frameon=False, fontsize=FS_BODY,
-                    handletextpad=0.15, columnspacing=0.55, borderaxespad=0, labelspacing=0.22, handlelength=0.9)
-    for t, lab in zip(leg.get_texts(), labs):
-        t.set_color(st.color(lab) if in_palette(lab) else TEXT)
-    return leg
+def panel_motif_distance(fig_name, meta, ids, emb, size_pt=(230.57, 164.0), origin_pt=(274.0, -1.12)):
+    """SI Fig. S17a: DINOv2 distance to the nearest canonical motif (1 = median spacing of the motifs) for the CRAX
+    designs, the motifs and the 240 random structures. The strip axes keep the page position of the former two-panel
+    layout (XSTRIP); origin_pt = page position (pt, from the left and from the bottom of the former panel) of this
+    panel's lower-left corner."""
+    fig = plt.figure(figsize=(size_pt[0] * PT, size_pt[1] * PT))
+    B = st.Box(fig, -origin_pt[0] * PT, -origin_pt[1] * PT)
+    ya0, ya1 = 0.30, 2.74 - 0.74
+    ax = B.ax(XSTRIP, ya0, WSTRIP, ya1 - ya0)
+    strip_rows(ax, strip_data(meta, ids, emb["dino"]["score"]), "distance to nearest motif (1 = motif spacing)",
+               (0, 3.5), ref_line=1.0)
+    st.text_in(fig, 8 * PT, (size_pt[1] - 17) * PT, "DINOv2 distance to the nearest motif", fontsize=FS_BODY,
+               va="baseline", ha="left")
+    return st.save_panel(fig, fig_name, "motif_distance")
 
 
+def panel_strut_thickness(fig_name, meta, ids, cols, size_pt=(231.77, 131.0), origin_pt=(272.8, 2.28)):
+    """SI Fig. S17b: strut-thickness CV (between struts) of the CRAX designs, the motifs and the random families"""
+    fig = plt.figure(figsize=(size_pt[0] * PT, size_pt[1] * PT))
+    B = st.Box(fig, -origin_pt[0] * PT, -origin_pt[1] * PT)
+    H = 1.88
+    ya0, ya1 = 0.36, H - 0.24
+    ax = B.ax(XSTRIP, ya0, WSTRIP, ya1 - ya0)
+    strip_rows(ax, strip_data(meta, ids, cols["strut"]), "strut-thickness CV (between struts)", (0, 0.8))
+    ax.set_title("strut-thickness fingerprint", fontsize=FS_TITLE, color=TEXT, loc="left", pad=3,
+                 x=-(XSTRIP - 3.80) / WSTRIP)
+    return st.save_panel(fig, fig_name, "strut_thickness")
+
+
+# ------------------------------------------------------------------ cell thumbnails
 THUMB_UP = 3                                                          # integer pixel replication of the thumbnails
 
 
@@ -135,14 +150,18 @@ def thumb(ax, img, cmap, label, color=TEXT):
         s.set_visible(True)
         s.set_color(M.RULE)
         s.set_linewidth(0.6)
-    ax.text(0.5, -0.04, label, transform=ax.transAxes, ha="center", va="top", fontsize=FS_ANN, color=color)
+    if label:
+        ax.text(0.5, -0.04, label, transform=ax.transAxes, ha="center", va="top", fontsize=FS_ANN, color=color)
 
 
-EX_H = 0.80                                                           # height of the example-thumbnail row (in)
 EX_NAMES = {"lloyd_voronoi": "random\nVoronoi foams", "bimodal_foam": "random\nbimodal foams",
             "jittered_running_bond": "jittered\nrunning bond", "labyrinth": "random\nlabyrinths",
             "stretched_labyrinth": "stretched\nlabyrinths", "strut_network": "random strut\nnetworks"}
-EX_MOTIFS = [("glass_sponge", "glass sponge"), ("hierarchical", "hierarchical"), ("triangulated", "triangulated")]
+EX_MOTIFS = [("glass_sponge", "glass\nsponge"), ("hierarchical", "hierarchical"), ("triangulated", "triangulated")]
+KEY_ROW1 = ["crax_womega", "crax_wu", "crax_wu_lv", "crax_mwomega", "simp_ku", "simp_komega", "running_bond",
+            "squashed_honeycomb", "regular_hexagon", "voronoi_foam"]
+KEY_NAME = {"running_bond": "running\nbond", "squashed_honeycomb": "squashed\nhoneycomb",
+            "regular_hexagon": "regular\nhexagon", "voronoi_foam": "Voronoi\nfoam"}
 
 
 def representatives(meta, ids, E):
@@ -157,45 +176,82 @@ def representatives(meta, ids, E):
         mvec = mvec / np.linalg.norm(mvec)
         j = k[int(np.argmax(X[k] @ mvec))]
         out[f] = ids[j]
-        M.claim(f"example_{f}", f"example thumbnail for '{M.FAM_NAME[f]}' (panel a, top row)",
+        M.claim(f"example_{f}", f"example thumbnail for '{M.FAM_NAME[f]}' (key, Fig. 5a, second row)",
                 f"{ids[j]} (params {meta[j]['params']})", "data/morphology/embeddings.npz + library.csv")
     return out
 
 
-def example_row(B, lib, rep_ids, ytop):
-    nav_map = LinearSegmentedColormap.from_list("nav", ["#ffffff", NAVY])
-    items = [(rep_ids[f], EX_NAMES[f], f) for f in M.FAMS] + [(i, nm, "motif") for i, nm in EX_MOTIFS]
-    te, x0 = 0.46, 0.17
-    pitch = (FULL_W - x0 - te - 0.20) / (len(items) - 1)
-    rend = B.fig.canvas.get_renderer()
-    for c, (i, nm, f) in enumerate(items):
-        x = x0 + c * pitch
-        a = B.ax(x, ytop - te, te, te)
-        thumb(a, lib["img__" + i], nav_map, "")
-        B.text(x + te / 2 + 0.05, ytop - te - 0.03, nm, fontsize=FS_ANN, color=TEXT, ha="center", va="top",
-               linespacing=1.0)
-        w1 = B.text(0, 0, nm.split("\n")[0], fontsize=FS_ANN)
-        ww = w1.get_window_extent(rend).width / B.fig.dpi
-        w1.remove()
-        xm, ym = x + te / 2 + 0.05 - ww / 2 - 0.07, ytop - te - 0.03 - 0.055
-        if f == "motif":
-            B.marker(xm, ym, marker="o", ms=4.0, mfc="white", mec=OTHER_MOTIF, mew=0.9)
-        else:
-            B.marker(xm, ym, marker="o", ms=4.2, mfc="white" if FAM_OPEN[f] else FAM_COL[f], mec=FAM_COL[f], mew=0.8)
+def panel_key(fig_name, meta, ids, E, lib):
+    """main-text Fig. 5a, the key of the whole figure: every cell that Fig. 5 plots as a 2 x 2 tile (navy on white,
+    native grid) above its name and marker. Row 1: the CRAX designs and SIMP baselines, the canonical cells (coloured
+    names, no marker). Row 2: one example of each random family (the member closest to its family's mean DINOv2
+    embedding; family marker), the other motifs (open ring) and the eight other CRAX designs of the SI as a 3 x 3 grid
+    of single cells with the grey dot in the free slot."""
+    rep = representatives(meta, ids, E)
+    row1 = [(i, KEY_NAME.get(i, st.label(i)), "design") for i in KEY_ROW1]
+    row2 = [(rep[f], EX_NAMES[f], f) for f in M.FAMS] + [(i, nm, "motif") for i, nm in EX_MOTIFS]
+    te, x0, rh = 0.42, 0.13, 0.80
+    H = rh + te + 0.03 + 0.26
+    fig = plt.figure(figsize=(FULL_W, H))
+    B = st.Box(fig)
+    pitch = (FULL_W - x0 - te - 0.04) / (len(row1) - 1)
+    rend = fig.canvas.get_renderer()
+    for r, items in enumerate((row1, row2)):
+        ytop = H - 0.02 - r * rh
+        for c, (i, nm, kind) in enumerate(items):
+            x = x0 + c * pitch
+            img = lib["img__" + i]
+            if img.shape != (100, 100):                               # regular hexagon (100 x 173): square window
+                img = img[:100, :100]
+            thumb(B.ax(x, ytop - te, te, te), img, NAV, "")
+            col = st.color(i) if kind == "design" else TEXT
+            bold = "bold" if i in TRIO else "normal"
+            xc = x + te / 2 + (0.0 if kind == "design" else 0.05)     # designs: coloured name, no marker
+            B.text(xc, ytop - te - 0.03, nm, fontsize=FS_ANN, color=col, ha="center", va="top", linespacing=1.0,
+                   fontweight=bold)
+            w1 = B.text(0, 0, nm.split("\n")[0], fontsize=FS_ANN, fontweight=bold)
+            ww = w1.get_window_extent(rend).width / fig.dpi
+            w1.remove()
+            xm, ym = x + te / 2 + 0.05 - ww / 2 - 0.07, ytop - te - 0.03 - 0.055
+            if kind == "design":
+                continue
+            if kind == "motif":
+                B.marker(xm, ym, marker="o", ms=4.0, mfc="white", mec=OTHER_MOTIF, mew=0.9)
+            else:
+                B.marker(xm, ym, marker="o", ms=4.2, mfc="white" if FAM_OPEN[kind] else FAM_COL[kind],
+                         mec=FAM_COL[kind], mew=0.8)
+    x, ytop = x0 + len(row2) * pitch, H - 0.02 - rh                  # other CRAX (SI): 3 x 3 grid of single cells
+    gs = 0.02
+    ts = (te - 2 * gs) / 3
+    for n, i in enumerate(OTHER_CRAX_IDS):
+        r_, c_ = divmod(n, 3)
+        a = B.ax(x + c_ * (ts + gs), ytop - (r_ + 1) * ts - r_ * gs, ts, ts)
+        a.imshow(np.kron(lib["img__" + i].astype(float), np.ones((2, 2))), cmap=NAV, vmin=0, vmax=1,
+                 interpolation="none", resample=False)
+        a.set_xticks([])
+        a.set_yticks([])
+        for sp in a.spines.values():
+            sp.set_visible(True)
+            sp.set_color(M.RULE)
+            sp.set_linewidth(0.4)
+    B.text(min(x + te, FULL_W - 0.02), ytop - te - 0.03, "other CRAX\n(SI)", fontsize=FS_ANN, color=TEXT, ha="right",
+           va="top", linespacing=1.0, multialignment="center")
+    B.marker(x + 2 * (ts + gs) + ts / 2, ytop - 2 * (ts + gs) - ts / 2, marker="o", ms=4.2, mfc=OTHER_CRAX,
+             mec="white", mew=0.4)
+    return st.save_panel(fig, fig_name, "key")
 
 
-def panel_a(meta, ids, E, emb, lib):
+# ------------------------------------------------------------------ nearest random structure + DINOv2 map
+def panel_nearest_pca(fig_name, meta, ids, E, emb, lib, size_pt=(271.0, 154.0), origin_pt=(0.0, 8.88)):
+    """main-text Fig. 5b: the three main-text CRAX designs beside their nearest random structure (DINOv2 cosine), and
+    the DINOv2 image embedding (PCA fitted on the 240 random structures + the motifs). Drawn in the coordinates of the
+    former motif panel (2.74 in tall); origin_pt = position (pt, from its left and bottom) of this panel's lower-left
+    corner. The composer prints it at 95 %."""
     grp = np.array([m["group"] for m in meta])
     fam = np.array([m["family"] for m in meta])
     Hb = 2.74
-    H = Hb + EX_H
-    fig = plt.figure(figsize=(FULL_W, H))
-    B = st.Box(fig)
-    legend_row(B, H - 0.46, 0.46)
-    fig.canvas.draw()
-    example_row(B, lib, representatives(meta, ids, E), H - 0.52)
-    soft_map = LinearSegmentedColormap.from_list("soft", ["#ffffff", SOFT])
-    nav_map = LinearSegmentedColormap.from_list("nav", ["#ffffff", NAVY])
+    fig = plt.figure(figsize=(size_pt[0] * PT, size_pt[1] * PT))
+    B = st.Box(fig, -origin_pt[0] * PT, -origin_pt[1] * PT)
     ts, gap, x0 = 0.40, 0.30, 0.13
     ytop = Hb - 0.70 - ts
     B.text(x0 + ts / 2, Hb - 0.60, "CRAX", fontsize=FS_BODY, color=TEXT, ha="center", va="center")
@@ -205,9 +261,8 @@ def panel_a(meta, ids, E, emb, lib):
         y = ytop - r * 0.65
         a1, a2 = B.ax(x0, y, ts, ts), B.ax(x0 + ts + gap, y, ts, ts)
         nn = emb["dino"]["nearest_random"][i]
-        thumb(a1, lib["img__" + i], nav_map, st.label(i), color=st.color(i))
-        thumb(a2, lib["img__" + nn], soft_map, short[fam[ids.index(nn)]])
-    # DINOv2 map: PCA fitted on the random structures + motifs
+        thumb(a1, lib["img__" + i], NAV, st.label(i), color=st.color(i))
+        thumb(a2, lib["img__" + nn], SOFT_MAP, short[fam[ids.index(nn)]])
     X = E["dino"]
     fit = np.isin(grp, ["random", "motif"])
     mu = X[fit].mean(0)
@@ -249,23 +304,18 @@ def panel_a(meta, ids, E, emb, lib):
     ax.set_xlabel(f"PC 1 ({ev[0] * 100:.0f} %)", fontsize=FS_BODY, labelpad=2)
     ax.set_ylabel(f"PC 2 ({ev[1] * 100:.0f} %)", fontsize=FS_BODY, labelpad=2)
     ax.set_title("DINOv2 image embedding", fontsize=FS_TITLE, color=TEXT, loc="left", pad=3)
-    ax2 = B.ax(XSTRIP, ya0, WSTRIP, ya1 - ya0)
-    strip_rows(fig, ax2, strip_data(meta, ids, emb["dino"]["score"]),
-               "distance to nearest motif (1 = motif spacing)", (0, 3.5), WSTRIP, ref_line=1.0)
-    ax2.set_title("same score for 240 random structures", fontsize=FS_TITLE, color=TEXT, loc="left", pad=3,
-                  x=-(XSTRIP - 3.80) / WSTRIP)
-    B.letter("a")
-    st.check_bounds(fig, "a")
-    return st.save_panel(fig, NAME, "a")
+    return st.save_panel(fig, fig_name, "nearest_pca")
 
 
-def panel_b(meta, ids, cols):
+# ------------------------------------------------------------------ cell topology
+def panel_topology(fig_name, meta, ids, cols, size=(3.20, 2.03)):
+    """main-text Fig. 5c: topological disorder mu2 against pore-size polydispersity for the random structures, the
+    CRAX designs and the motifs"""
+    w, h = size
     fam = np.array([m["family"] for m in meta])
-    H = 1.88
-    fig = plt.figure(figsize=(FULL_W, H))
+    fig = plt.figure(figsize=size)
     B = st.Box(fig)
-    ya0, ya1 = 0.36, H - 0.24
-    ax = B.ax(0.52, ya0, 3.30, ya1 - ya0)
+    ax = B.ax(0.46, 0.34, w - 0.46 - 0.04, h - 0.34 - 0.20)
     x, y = cols["porecv"], cols["mu2"]
     for f in M.FAMS:
         m = fam == f
@@ -303,16 +353,10 @@ def panel_b(meta, ids, cols):
     ax.tick_params(labelsize=FS_TICK, length=2.5, pad=1.5)
     ax.grid(True, color=M.RULE, lw=0.5, zorder=0)
     ax.set_title("cell topology", fontsize=FS_TITLE, color=TEXT, loc="left", pad=3)
-    ax2 = B.ax(XSTRIP, ya0, WSTRIP, ya1 - ya0)
-    strip_rows(fig, ax2, strip_data(meta, ids, cols["strut"]), "strut-thickness CV (between struts)", (0, 0.8),
-               WSTRIP)
-    ax2.set_title("strut-thickness fingerprint", fontsize=FS_TITLE, color=TEXT, loc="left", pad=3,
-                  x=-(XSTRIP - 3.80) / WSTRIP)
-    B.letter("b")
-    st.check_bounds(fig, "b")
-    return st.save_panel(fig, NAME, "b")
+    return st.save_panel(fig, fig_name, "topology")
 
 
+# ------------------------------------------------------------------ blind raters and vision-language model
 SEQ = LinearSegmentedColormap.from_list("seq_navy", ["#ffffff", NAVY])   # shade = share of the row
 EMPTY = "#f5f3ef"
 
@@ -345,8 +389,10 @@ def qwen_rows():
     return rows
 
 
-def panel_c(L, by):
-    """blind raters (c) and the vision-language model (d): answer counts per population; shade = share of the row"""
+def panel_raters(fig_name, L, by):
+    """SI Fig. S17c (blind raters) and S17d (vision-language model) as one table: answer counts per population,
+    shade = share of the row. No panel letters (the composer places them). Returns (pdf, depth in pt below the
+    top of the band above the vision-language block, total height in pt): the composer splits the table there."""
     fam_rows = lambda f: [r for r in L if r["family"] == f]
     wo, wu, wulv = "crax_womega", "crax_wu", "crax_wu_lv"
     rows = [(st.label(wo), by[wo], "crax", st.color(wo)), (st.label(wu), by[wu], "crax", st.color(wu)),
@@ -363,7 +409,7 @@ def panel_c(L, by):
     W, rh, gap = FULL_W, 0.122, 0.055
     x0, cw, og = 2.10, 0.322, 0.24
     nrow = len(rows)
-    QH = 0.33                                                         # band above panel d: rule, letter + title
+    QH = 0.33                                                         # band above the model block: rule + title
     GAPS_AT = {3: gap, 6: gap, 12: gap, NR: QH, NR + 1: gap, NR + 7: gap}
     hrows = nrow * rh + sum(GAPS_AT.values())
     y_rows0 = 0.06
@@ -383,14 +429,15 @@ def panel_c(L, by):
            color=TEXT)
     y = ytop
     counts = {}
+    y_split = None
     for r, (lab, rs, kind, tc) in enumerate(rows):
         y -= rh + GAPS_AT.get(r, 0)
-        if r == NR:                                                   # panel d header
+        if r == NR:                                                   # vision-language block header
             yb = y + rh + QH
             B.hline(0.0, W, yb - 0.06, color=M.RULE, lw=0.7)
             B.text(0.26, yb - 0.125, "Qwen2-VL-7B (open-weight vision–language model): one answer per image, "
                    "majority of three option orders", ha="left", va="top", fontsize=FS_TITLE, color=TEXT)
-            B.letter("d", ytop=yb - 0.09)
+            y_split = yb                                              # from the bottom (in)
         n = len(rs)
         B.text(x0 - 0.10, y + rh / 2, lab, ha="right", va="center", fontsize=FS_BODY, color=tc,
                fontweight="bold" if kind == "crax" else "normal")
@@ -419,39 +466,83 @@ def panel_c(L, by):
     for lab, cnt in counts.items():
         M.claim(f"panel_c_{lab}", f"answer counts for '{lab}' (biological match / origin; n answers)",
                 "; ".join(f"{k} {v}" for k, v in cnt.items() if v), "rater_answers.csv / vlm_table.csv")
-    B.letter("c", ytop=H - 0.06)
-    st.check_bounds(fig, "c")
-    return st.save_panel(fig, NAME, "c")
+    st.check_bounds(fig, "raters")
+    return st.save_panel(fig, fig_name, "raters"), (H - y_split) * 72, H * 72
 
 
-def check_claims():
-    """panel-c counts against data/reference_numbers/fig5_motifs_claims.csv"""
+# ------------------------------------------------------------------ claims
+def check_claims(prefixes):
+    """quoted numbers against data/reference_numbers/fig5_motifs_claims.csv (ids with these prefixes)"""
     ref = {r["id"]: r["value"] for r in M.read_csv(st.DATA / "reference_numbers" / "fig5_motifs_claims.csv")}
     mine = {c["id"]: c["value"] for c in M.CLAIMS}
-    ids = [k for k in mine if k.startswith(("panel_c_", "kappa", "pca_dino", "qwen_grid", "emb_CRAX", "clip_CRAX"))]
+    ids = [k for k in mine if k.startswith(prefixes)]
     diff = [k for k in ids if k in ref and ref[k] != mine[k]]
     missing = [k for k in ids if k not in ref]
     print(f"claims vs data/reference_numbers/fig5_motifs_claims.csv: {len(ids) - len(diff) - len(missing)} equal, "
           f"differ {diff}, not in the reference {missing}")
 
 
-def main():
-    st.apply()
-    meta, ids, E, desc, lib = M.load()
-    emb = M.embedding_numbers(meta, ids, E)
-    cols = M.morpho_numbers(meta, ids, desc)
-    L, by = M.rater_numbers()
-    pa = panel_a(meta, ids, E, emb, lib)
-    pb = panel_b(meta, ids, cols)
-    pc = panel_c(L, by)
-    st.stack(NAME, [[(pa, 0)], [(pb, 0)], [(pc, 0)]], gaps=[0.07, 0.17])
-    check_claims()
+def write_claims(name):
     st.OUT.mkdir(parents=True, exist_ok=True)
-    with open(st.OUT / f"{NAME}_claims.csv", "w", newline="") as f:
+    with open(st.OUT / f"{name}_claims.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["id", "claim", "value", "source", "check"])
         w.writeheader()
         w.writerows(M.CLAIMS)
 
 
-if __name__ == "__main__":
-    main()
+# ------------------------------------------------------------------ page composer (pt, top-left origin)
+def compose_pt(name, items, size_pt, letters=(), png_dpi=300):
+    """place panel PDFs on one page (vector) and their PNGs on one png_dpi image.
+
+    items: [(panel_pdf, x, y, clip, scale)]: (x, y) = page position (pt, from the top-left corner of the page) of the
+    top-left corner of the placed region; clip = (x0, y0, x1, y1) region of the panel (pt, from its top-left corner),
+    None = the whole panel; scale = print scale of the panel (1 = native size).
+    letters: [(ch, x, y)]: bold panel letters (style.LETTER) with their baseline at y (pt from the top)."""
+    from pypdf import PdfReader, PdfWriter, PageObject, Transformation
+    from pypdf.generic import RectangleObject
+    from PIL import Image
+    Wp, Hp = size_pt
+    page = PageObject.create_blank_page(width=Wp, height=Hp)
+    k = png_dpi / 72
+    canvas = Image.new("RGB", (int(round(Wp * k)), int(round(Hp * k))), "white")
+    for pdf, x, y, clip, s in items:
+        src = PdfReader(str(pdf)).pages[0]
+        w, h = float(src.mediabox.width), float(src.mediabox.height)
+        x0, y0, x1, y1 = clip or (0.0, 0.0, w, h)
+        src.cropbox = RectangleObject((x0, h - y1, x1, h - y0))
+        page.merge_transformed_page(src, Transformation().scale(s, s).translate(x - x0 * s, Hp - y - (h - y0) * s))
+        im = Image.open(str(pdf).replace(".pdf", ".png")).convert("RGB")
+        kx, ky = im.width / w, im.height / h                           # px per pt of the panel png
+        im = im.crop((round(x0 * kx), round(y0 * ky), round(x1 * kx), round(y1 * ky)))
+        if abs(s * k / kx - 1) > 1e-6:
+            im = im.resize((round(im.width * s * k / kx), round(im.height * s * k / ky)), Image.LANCZOS)
+        canvas.paste(im, (int(round(x * k)), int(round(y * k))))
+    if letters:
+        fig = plt.figure(figsize=(Wp * PT, Hp * PT))
+        fig.patch.set_alpha(0)
+        for ch, x, y in letters:
+            fig.text(x / Wp, 1 - y / Hp, ch, fontsize=st.LETTER, fontweight="bold", color=TEXT, va="baseline",
+                     ha="left")
+        tmp = st.PANELS / name
+        tmp.mkdir(parents=True, exist_ok=True)
+        fig.savefig(tmp / "letters.pdf", transparent=True)
+        fig.savefig(tmp / "letters.png", dpi=png_dpi, transparent=True)
+        plt.close(fig)
+        page.merge_page(PdfReader(str(tmp / "letters.pdf")).pages[0])
+        ov = Image.open(tmp / "letters.png").convert("RGBA")
+        canvas.paste(ov, (0, 0), ov)
+    st.OUT.mkdir(parents=True, exist_ok=True)
+    wr = PdfWriter()
+    wr.add_page(page)
+    wr.compress_identical_objects()
+    with open(st.OUT / f"{name}.pdf", "wb") as fh:
+        wr.write(fh)
+    canvas.save(st.OUT / f"{name}.png", dpi=(png_dpi, png_dpi))
+    print("wrote", (st.OUT / name).relative_to(st.REPO), f"({Wp / 72 / st.CM:.2f} x {Hp / 72 / st.CM:.2f} cm)",
+          flush=True)
+    return st.OUT / f"{name}.pdf"
+
+
+if __name__ == "__main__":                                            # make_all.py lists this name: draw main Fig. 5
+    import fig5_motifs_failure
+    fig5_motifs_failure.main()

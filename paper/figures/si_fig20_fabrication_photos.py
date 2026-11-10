@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""SI Fig. S17, fabrication and broken solids: (a) a printed build plate, (b) fan drying, (c) UV post-cure, (d) finished
+"""SI Fig. S20, fabrication and broken solids: (a) a printed build plate, (b) fan drying, (c) UV post-cure, (d) finished
 specimens, (e) broken flat solids, (f) a broken vertical solid beside five lattices.
 
 Data: data/printed/photos/ (1600-px previews; the full-resolution TIFFs used for the published figure are in the Zenodo
-record, fabrication_photos). Output: out/si_fig17_fabrication_photos.jpg / .png / .pdf at 300 dpi, 17.8 cm wide.
+record, fabrication_photos). Output: out/si_fig20_fabrication_photos.jpg / .png / .pdf at 300 dpi, 17.8 cm wide.
 """
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 import style as st
 
-NAME = "si_fig17_fabrication_photos"
+NAME = "si_fig20_fabrication_photos"
 PH = st.DATA / "printed" / "photos"
 DPI = 300
 W_CM, GAP = 17.8, 18                     # page width; gap between panels (px)

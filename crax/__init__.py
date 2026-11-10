@@ -40,7 +40,7 @@ from .optimizer import OptimizationResult, run_optimization  # noqa: E402
 from .specimens import SPECIMENS, Specimen, design_masks, make_solver, make_specimen  # noqa: E402
 from .statistics import direction_dependence, holm, paired_comparison, unpaired_comparison  # noqa: E402
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "CERTIFICATION_LOADING", "CERTIFICATION_PROTOCOL", "OPTIMIZATION_LOADING", "ROSE_ANGLES", "ROSE_PROTOCOL",

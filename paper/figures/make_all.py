@@ -15,8 +15,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = (["fig1_framework", "fig2_certification", "fig3_direction", "fig4_experiments", "fig5_motifs",
-            "fig6_mechanisms"] + sorted(p.stem for p in HERE.glob("si_fig*.py")))
+SCRIPTS = (["fig1_framework", "fig2_certification", "fig3_direction", "fig4_experiments", "fig5_motifs_failure"]
+           + sorted(p.stem for p in HERE.glob("si_fig*.py")))
 
 
 def main(argv):

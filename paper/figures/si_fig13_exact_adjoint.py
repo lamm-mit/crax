@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""SI Fig. S11, CRAX-WΩ re-optimized with the exact adjoint: (a) the two cells (2 x 2 tiles) and their overlap,
+"""SI Fig. S13, CRAX-WΩ re-optimized with the exact adjoint: (a) the two cells (2 x 2 tiles) and their overlap,
 (b) specific work against load direction (12 directions x 16 shared realizations, 95 % t band, weakest direction),
 (c) CVaR_alpha of specific work over all 192 simulations against the tail fraction.
 
 Data: designs/crax_womega/unbinarized_physical_density.npy, designs/crax_womega_exact_adjoint/
 unbinarized_physical_density.npy (final physical densities, cut at 0.5), data/directional/rose_rows.csv and
 rose_statistics.json.
-Output: out/si_fig11_exact_adjoint.pdf / .png.
+Output: out/si_fig13_exact_adjoint.pdf / .png.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,7 +15,7 @@ from scipy import stats as sst
 import datasets as ds
 import style as st
 
-NAME = "si_fig11_exact_adjoint"
+NAME = "si_fig13_exact_adjoint"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 OTHER = st.MUTE                                    # designs without a palette colour
 

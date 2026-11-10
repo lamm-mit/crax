@@ -64,14 +64,18 @@ def load_rows(path: Path) -> dict:
     return data
 
 
-def anchor_table(anchor: str, data: dict, vol: dict, rng, n_resamples: int) -> dict:
+def anchor_table(anchor: str, data: dict, vol: dict, rng, n_resamples: int, refs=None, res=None) -> dict:
+    """refs=None: the seven references and the other anchor; refs=EXTRA with res: add those references to an existing
+    table and redo Holm over all eight references."""
     keys = sorted(data[anchor])
     a = np.array([data[anchor][k][0] for k in keys]) / vol[anchor]
     pa = np.array([data[anchor][k][1] for k in keys]) / vol[anchor]
-    res = {"anchor_label": anchor, "anchor_name": common.paper_name(anchor), "volumes": vol,
-           "anchor": {"mean": float(a.mean()), "cvar50": float(S.cvar50(a)), "n": len(a)}, "refs": {}}
-    other = [k for k in common.CERTIFICATION_ANCHORS if k != anchor]
-    for ref in list(common.CERTIFICATION_REFERENCES) + other:
+    extend = res is not None
+    if not extend:
+        res = {"anchor_label": anchor, "anchor_name": common.paper_name(anchor), "volumes": vol,
+               "anchor": {"mean": float(a.mean()), "cvar50": float(S.cvar50(a)), "n": len(a)}, "refs": {}}
+    other = [] if extend else [k for k in common.CERTIFICATION_ANCHORS if k != anchor]
+    for ref in list(refs or common.CERTIFICATION_REFERENCES) + other:
         if ref not in data:
             common.log(f"{ref}: no rows, skipped")
             continue
@@ -89,7 +93,8 @@ def anchor_table(anchor: str, data: dict, vol: dict, rng, n_resamples: int) -> d
             rec["won_peak"] = int(np.sum(pa > np.array([data[ref][k][1] for k in keys]) / vol[ref]))
         rec["peak_rel"] = float(pa.mean() / pb.mean() - 1)
         res["refs"][ref] = rec
-    family = [r for r in common.CERTIFICATION_REFERENCES if r in res["refs"]]
+    family = [r for r in common.CERTIFICATION_REFERENCES + (common.CERTIFICATION_EXTRA if extend else ())
+              if r in res["refs"]]
     for stat in ("mean", "cvar50"):
         for ref, p in zip(family, S.holm([res["refs"][r]["vs_anchor"][stat]["p"] for r in family])):
             res["refs"][ref]["vs_anchor"][stat]["p_holm"] = float(p)
@@ -158,11 +163,17 @@ def main():
                          f"{100 * r['peak_rel']:+.1f} % ({r['won_peak']}/48)")
     else:
         vol = divisors()
+        vol["running_bond_phi90"] = vol["running_bond"]          # same cell, loaded along its bricks
+        tables = {}
         for anchor in common.CERTIFICATION_ANCHORS:          # CRAX-WU first: the shared stream runs in table order
             if anchor not in data:
                 common.log(f"anchor {anchor} has no rows, skipped")
                 continue
-            res = anchor_table(anchor, data, vol, rng, n_res)
+            tables[anchor] = anchor_table(anchor, data, vol, rng, n_res)
+        for anchor, res in tables.items():                    # then the extra reference(s), Holm over all eight
+            if any(r in data for r in common.CERTIFICATION_EXTRA):
+                anchor_table(anchor, data, vol, rng, n_res, refs=common.CERTIFICATION_EXTRA, res=res)
+        for anchor, res in tables.items():
             res["rows"] = str(rows.relative_to(common.REPO)) if rows.is_relative_to(common.REPO) else str(rows)
             common.write_json(out / f"statistics_anchor_{anchor}.json", res)
             lines += [f"\n{res['anchor_name']} (specific work, mean {1e3 * res['anchor']['mean']:.4f}e-3, "

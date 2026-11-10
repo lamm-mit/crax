@@ -31,6 +31,7 @@ CANONICAL = ("running_bond", "squashed_honeycomb", "voronoi_foam", "simp_ku_lv",
 
 
 def divisor(key: str) -> float:
+    key = {"running_bond_phi90": "running_bond"}.get(key, key)    # same cell, loaded along its bricks
     meta = json.loads((REPO / "designs" / key / "metadata.json").read_text(encoding="utf-8"))
     return float(meta["specific_value_divisor"])
 
@@ -130,6 +131,14 @@ def test_uniaxial_statistics_equal_paper(tmp_path):
     pairing = [(k, k != "regular_hexagon") for k in preset]
     designs, comparisons = cli.certify_statistics(rows, "crax_wu", pairing, "uniaxial", [0.0], {})
     assert same(designs["crax_wu"]["specific_work"]["mean"], paper["anchor"]["mean"])
+    # The paper's Holm family has eight references since 2026-11-09 (running bond also at phi = 90 deg); the preset keeps
+    # the seven of the command line, so its Holm values are compared with Holm over the same seven paper p values.
+    from crax import statistics as S
+    seven = {stat: dict(zip(preset, S.holm([paper["refs"][k]["vs_anchor"][stat]["p"] for k in preset])))
+             for stat in ("mean", "cvar50")}
+    for k in preset:
+        for stat in ("mean", "cvar50"):
+            paper["refs"][k]["vs_anchor"][stat]["p_holm"] = seven[stat][k]
     for c in comparisons:
         ref = paper["refs"][c["reference"]]["vs_anchor"]
         for stat, key in (("mean", "mean_specific_work"), ("cvar50", "cvar50_specific_work")):

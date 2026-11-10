@@ -14,7 +14,7 @@ Data:
   data/cracked_specimens/kq_rose_crax_mwomega.json             K_Q roses of the virtual SENT specimens
   designs/<key>/design.npy                                     cell thumbnails
 
-The 3D drawing (`draw_3d`) and the data accessors are shared with Fig. 4 (printed roses) and SI Fig. S6.
+The 3D drawing (`draw_3d`) and the data accessors are shared with Fig. 4 (printed roses) and SI Fig. S7.
 Output: out/fig3_direction.pdf / .png; numbers in out/fig3_direction_numbers.json.
 """
 import numpy as np
@@ -184,17 +184,17 @@ def legend_texts_black(lg):
 
 
 # ====================================================================================================== panel a
-A_KEYS = ["crax_womega", "crax_mwomega", "squashed_honeycomb", "regular_hexagon", "running_bond", "simp_komega",
-          "crax_wu", "crax_wu_lv"]
+A_KEYS = ["crax_womega", "crax_mwomega", "squashed_honeycomb", "regular_hexagon", "running_bond", "voronoi_foam",
+          "simp_komega", "crax_wu", "crax_wu_lv"]
 A_ROWS = [("E", 0.38), ("peak", 0.32), ("work", 0.54), ("KQ", 0.38)]
 
 
 def panel_a(D):
     nc = len(A_KEYS)
-    xl, xr, gp = 0.64, 0.06, 0.13
+    xl, xr, gp = 0.60, 0.04, 0.10
     wp = (FULL_W - xl - xr - (nc - 1) * gp) / nc
-    leg_h, th, hd = 0.21, 0.21, 0.08
-    stat, rgap, xlab = 0.145, 0.07, 0.38
+    leg_h, th, hd = 0.21, 0.18, 0.08
+    stat, rgap, xlab = 0.03, 0.07, 0.38
     H = leg_h + th + hd + sum(stat + h for _, h in A_ROWS) + rgap * (len(A_ROWS) - 1) + xlab
     fig = plt.figure(figsize=(FULL_W, H))
     B = st.Box(fig)
@@ -230,10 +230,13 @@ def panel_a(D):
         x0 = xl + j * (wp + gp)
         thumb(B, k, x0, ytop_th - th, th)
         nm = st.label(k).replace(" ", "\n")
-        t_ = B.text(x0 + th + 0.03, ytop_th - th / 2, nm, fontsize=FS_SMALL + 0.5, va="center", ha="left",
+        t_ = B.text(x0 + th + 0.03, ytop_th - th / 2, nm, fontsize=FS_SMALL, va="center", ha="left",
                     linespacing=1.0, color=st.color(k), fontweight="bold" if k == ANCHOR else "normal")
         if x0 + th + 0.03 + t_.get_window_extent(rend).width / fig.dpi > x0 + wp + gp - 0.03:   # break at hyphen
-            t_.set_text(nm.split("-", 1)[0] + "-\n" + nm.split("-", 1)[1])
+            if "-" in nm:
+                t_.set_text(nm.split("-", 1)[0] + "-\n" + nm.split("-", 1)[1])
+            else:                                                     # no hyphen: smaller name
+                t_.set_fontsize(FS_SMALL)
         num[k] = {}
         y = ytop_th - th - hd
         for r, (q, h) in enumerate(A_ROWS):
@@ -263,7 +266,7 @@ def panel_a(D):
             ax.set_xlim(-8, 188)
             ax.set_ylim(*sp["yl"])
             ax.xaxis.set_major_locator(FixedLocator([0, 30, 60, 90, 120, 150, 180]))
-            ax.set_xticklabels(["0", "", "60", "", "120", "", "180"] if r == len(A_ROWS) - 1 else [])
+            ax.set_xticklabels(["0", "", "", "90", "", "", "180"] if r == len(A_ROWS) - 1 else [])
             ax.yaxis.set_major_locator(FixedLocator(sp["ticks"]))
             ax.yaxis.set_major_formatter(FuncFormatter(
                 lambda v, _, sh=tuple(sp["show"]): f"{v:g}" if any(abs(v - u) < 1e-9 for u in sh) else ""))
@@ -272,7 +275,6 @@ def panel_a(D):
                 ax.set_ylabel(sp["lab"], labelpad=3, linespacing=1.0, fontsize=FS_BODY)
             else:
                 ax.set_yticklabels([])
-            B.text(x0, yax + h + 0.03, f"×{sw:.2f} · $D$ {dval:.2f}", fontsize=FS_SMALL, color=TEXT, va="bottom")
             num[k][q] = dict(values=[float(v) for v in yv], max_over_min=float(sw), D=dval)
             y = yax - rgap
         num[k]["worst_direction_work"] = dict(deg=int(ANG[int(np.argmin(D[k]["w_mean"]))]),
@@ -312,7 +314,6 @@ TICK3 = dict(x=[0, 0.2, 0.4, 0.6, 0.8, 1.0], y=[0, 0.2, 0.4, 0.6], z=[0, 0.2, 0.
 LIM3_PRINTED = dict(x=(0, 0.3), y=(0, 0.3), z=(0, 0.6))
 CAP3 = 0.009                                   # half-length of the printed CI end caps (units of D)
 TICK3_PRINTED = dict(x=[0, 0.1, 0.2, 0.3], y=[0.1, 0.2, 0.3], z=[0, 0.2, 0.4, 0.6])
-CUBE = 0.03                                    # side of the origin marker cube (D units)
 LBL3 = {"crax_wu_lv": (-9, 4, "right", False), "crax_mwomega": (9, 4, "left", False),
         "crax_womega": (18, -10, "left", True), "squashed_honeycomb": (-4, 25, "center", True),
         "regular_hexagon": (-12, -3, "right", True), "running_bond": (-4, -15, "right", True),
@@ -323,12 +324,11 @@ LBL3_PRINTED = {"crax_womega": (14, 12, "left", True), "squashed_honeycomb": (-2
 SIM_REGIME, PRINT_REGIME = "$\\ell_{ch}/L$ = 1.64", "$\\ell_{ch}/L$ ≈ 0.04"
 
 
-def draw_3d(fig, rect, mode, zoom=0.94, iso_off=(-10, -14), iso_txt="isotropic in\nall three ($D$ = 0)", lims=None,
+def draw_3d(fig, rect, mode, zoom=0.94, iso_off=(-10, -14), iso_txt="$D$ = 0, isotropic\nin all three", lims=None,
             ticks=None, cube=None, zpad=1, iso_va="top"):
     """3D direction-dependence plot: mode "sim" (every design, simulated) or "printed" (the three printed roses,
     open markers, with the simulated positions as small translucent references joined by dotted lines)"""
     from mpl_toolkits.mplot3d import proj3d
-    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
     ax = fig.add_axes(rect, projection="3d")
     ax.set_proj_type("ortho")
     lims = lims or LIM3                                               # equal scale per unit D on all three axes
@@ -357,11 +357,7 @@ def draw_3d(fig, rect, mode, zoom=0.94, iso_off=(-10, -14), iso_txt="isotropic i
         ax.set_xlabel("$D$, specific\nelastic modulus", fontsize=FS_BODY, labelpad=6, linespacing=1.0)
         ax.set_ylabel("$D$, specific\nstrength", fontsize=FS_BODY, labelpad=6, linespacing=1.0)
     ax.set_zlabel("$D$, specific work", fontsize=FS_BODY, labelpad=zpad)
-    c = cube or CUBE
-    V = np.array([[0, 0, 0], [c, 0, 0], [c, c, 0], [0, c, 0], [0, 0, c], [c, 0, c], [c, c, c], [0, c, c]])
-    faces = [[V[i] for i in f] for f in ([0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6],
-                                         [3, 0, 4, 7])]
-    ax.add_collection3d(Poly3DCollection(faces, facecolor=(0.55, 0.56, 0.6, 0.35), edgecolor=MUTE, lw=0.4))
+    # no origin cube (`cube` is kept in the signature for callers); the leader of the D = 0 label marks the origin
     pts, rec = {}, {}
     keys = D_KEYS if mode == "sim" else [k for k in D_KEYS if k in PDKEY]
     for k in keys:
@@ -425,16 +421,7 @@ def panel_3d(Wp, Hp):
             v, lo, hi, kind = d_sim(k, q)
             num.setdefault(st.label(k), {})[q] = dict(D=v, lo=lo, hi=hi, interval=kind)
     draw_3d(fig, [R3D[0] / Wp, R3D[1] / Hp, (Wp - R3D[0] - R3D[2]) / Wp, (Hp - R3D[1] - R3D[3]) / Hp], "sim",
-            zoom=ZOOM3D, zpad=-3)
-    yl0 = Hp - 0.10
-    B.vline(0.30, yl0 - 0.06, yl0 + 0.06, color=SOFT, lw=1.4)
-    B.marker(0.30, yl0, marker="o", ms=5.0, mfc=SOFT, mec="white", mew=0.5)
-    B.text(0.40, yl0, f"simulated ({SIM_REGIME}), 95 % CI", fontsize=FS_BODY, color=TEXT, va="center")
-    t_ = B.text(0.40, yl0 - 0.17, st.label("crax_mwomega"), fontsize=FS_BODY, color=st.color("crax_mwomega"),
-                va="center")
-    fig.canvas.draw()
-    B.text(0.40 + t_.get_window_extent(fig.canvas.get_renderer()).width / fig.dpi, yl0 - 0.17,
-           ": optimized at $\\ell_{ch}/L$ = 0.10", fontsize=FS_BODY, color=TEXT, va="center")
+            zoom=ZOOM3D, zpad=-3, iso_off=(-12, -18), iso_va="top")
     B.letter("b")
     NUM["b_3d"] = num
     st.check_bounds(fig, "b")
@@ -534,7 +521,7 @@ def panel_dots(Hp):
     fig = plt.figure(figsize=(FULL_W, Hp))
     B = st.Box(fig)
     xa0, xa1 = 0.62, FULL_W - 0.03
-    ya0, ya1 = 0.30, Hp - 0.05
+    ya0, ya1 = 0.30, Hp - 0.47                                         # key above the axes
     a = B.ax(xa0, ya0, xa1 - xa0, ya1 - ya0)
     YL = (-0.09, 1.04)
     a.set_xlim(-0.5, len(D_QL) - 0.5)
@@ -545,8 +532,6 @@ def panel_dots(Hp):
     for v in (0.2, 0.4, 0.6, 0.8, 1.0):
         a.axhline(v, color=RULE, lw=0.5, zorder=0.5)
     a.axhline(0, color=SOFT, lw=1.1, zorder=1)
-    a.text(len(D_QL) - 0.52, -0.012, "$D$ = 0: isotropic", fontsize=FS_BODY, color=TEXT, ha="right", va="top",
-           zorder=6)
     a.set_xticks(range(len(D_QL)))
     a.set_xticklabels([lab for _, lab in D_QL], fontsize=FS_TITLE, color=TEXT)
     a.tick_params(axis="x", length=0, pad=3)
@@ -570,20 +555,20 @@ def panel_dots(Hp):
                 for yv in (lo, hi):
                     a.plot([x - 0.022, x + 0.022], [yv, yv], color=st.color(k), lw=0.9, zorder=3)
             a.plot([x], [v], "o", ms=MS, color=st.color(k), mec="white", mew=0.5, zorder=5)
-    rend = fig.canvas.get_renderer()
-    upi = len(D_QL) / (xa1 - xa0)
-    dpu = (YL[1] - YL[0]) / (ya1 - ya0)
+    # key above the axes, three rows (inside the plot the key dots would read as data)
     rows = [D_KEYS[:3], D_KEYS[3:6], D_KEYS[6:]]
-    a.plot([-0.47, -0.35], [0.665, 0.665], color=st.color(ANCHOR), lw=0.8, ls=(0, (1.2, 1.4)), zorder=6)
-    a.text(-0.31, 0.665, "CRAX-WΩ level", fontsize=FS_BODY, color=TEXT, va="center", zorder=6)
+    rend = fig.canvas.get_renderer()
     for r, keys in enumerate(rows):
-        x, yk = 0.58, 0.965 - r * 0.125
+        x, yk = xa0 + 0.05, Hp - 0.07 - r * 0.135
         for k in keys:
-            a.plot([x, x], [yk - 0.05 * dpu, yk + 0.05 * dpu], color=st.color(k), lw=1.2, zorder=6)
-            a.plot([x], [yk], "o", ms=MS, color=st.color(k), mec="white", mew=0.5, zorder=7)
-            t = a.text(x + 0.06, yk, st.label(k), fontsize=FS_BODY, color=st.color(k), va="center", zorder=7,
+            B.vline(x, yk - 0.05, yk + 0.05, color=st.color(k), lw=1.2)
+            B.marker(x, yk, marker="o", ms=MS, mfc=st.color(k), mec="white", mew=0.5)
+            t = B.text(x + 0.07, yk, st.label(k), fontsize=FS_BODY, color=st.color(k), va="center",
                        fontweight="bold" if k == ANCHOR else "normal")
-            x += 0.06 + t.get_window_extent(rend).width / fig.dpi * upi + 0.16
+            x += 0.07 + t.get_window_extent(rend).width / fig.dpi + 0.22
+    xl_ = xa0 + 4.75
+    B.hline(xl_, xl_ + 0.20, Hp - 0.07, color=st.color(ANCHOR), lw=0.8, ls=(0, (1.2, 1.4)))
+    B.text(xl_ + 0.26, Hp - 0.07, "CRAX-WΩ level", fontsize=FS_BODY, color=TEXT, va="center")
     B.letter("d")
     st.check_bounds(fig, "d")
     return st.save_panel(fig, NAME, "d")

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SI Fig. S4, thin members: (a) square-grid cells of n x n walls at solid fraction 0.35 (wall thickness t in units of
+"""SI Fig. S5, thin members: (a) square-grid cells of n x n walls at solid fraction 0.35 (wall thickness t in units of
 the phase-field length l), (b) ratios of CVaR_0.5 specific work under mesh refinement (B/A) and under halving l
 (C/B) against t / l, for the work at 2 % strain (W_2) and to failure (W_f).
 
 Data: data/verification/thin_wall_sweep.json; the grid cells are generated here (walls where x mod p < t, t chosen
 by bisection for solid fraction 0.35).
-Output: out/si_fig04_thin_members.pdf / .png.
+Output: out/si_fig05_thin_members.pdf / .png.
 """
 import json
 
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 
 import style as st
 
-NAME = "si_fig04_thin_members"
+NAME = "si_fig05_thin_members"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 NAVY, CORAL = st.NAVY, st.CORAL                     # the two refinements (not designs)
 

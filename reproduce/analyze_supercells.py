@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Statistics of the supercells: the scale ladder (main-text Fig. 6g, SI Fig. S5) and the supercell roses (SI Fig. S7b).
+"""Statistics of the supercells: the scale ladder (main-text Fig. 6g, SI Fig. S6) and the supercell roses (SI Fig. S8b).
 
 Produces, per design and supercell size: the specific absorbed work per cell (x 1e-3) and the specific peak stress per
 cell, mean and standard error over the 4 realizations, specific values divided by the mean physical density of the

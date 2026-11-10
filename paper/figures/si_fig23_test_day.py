@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SI Fig. S20, the test-day effect: (a) day 2 / day 1 ratio of the CRAX-WΩ direction means (dots) and of the lattice
+"""SI Fig. S23, the test-day effect: (a) day 2 / day 1 ratio of the CRAX-WΩ direction means (dots) and of the lattice
 day model (diamond, 95 % CI, P) for specific peak, elastic modulus, failure strain and specific work; (b) CRAX-WΩ elastic
 modulus by test session; (c) tests per design and day.
 
 Data: experiments/printed/results/statistics.json (test_day) and values.csv.
-Output: out/si_fig20_test_day.pdf / .png.
+Output: out/si_fig23_test_day.pdf / .png.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,7 +14,7 @@ from matplotlib.transforms import blended_transform_factory
 import printed_tests as E
 import style as st
 
-NAME = "si_fig20_test_day"
+NAME = "si_fig23_test_day"
 ORDER = ["crax_womega", "squashed_honeycomb", "regular_hexagon", "crax_mwomega", "crax_wu", "running_bond",
          "solid_vertical", "solid_flat"]
 

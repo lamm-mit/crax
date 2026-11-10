@@ -40,6 +40,9 @@ RESULTS = Path(os.environ.get("CRAX_REPRODUCE_RESULTS", REPO / "reproduce" / "re
 CERTIFICATION_ANCHORS = ("crax_wu", "crax_wu_lv")
 CERTIFICATION_REFERENCES = ("running_bond", "squashed_honeycomb", "voronoi_foam", "simp_ku_lv", "simp_ku",
                             "simp_komega", "regular_hexagon")
+#: Running bond loaded along its bricks (phi = 90 deg), 48 realizations (2026-11-09). Compared after both anchors'
+#: CERTIFICATION_REFERENCES so every earlier estimate keeps its random draws; Holm is over the eight references.
+CERTIFICATION_EXTRA = ("running_bond_phi90",)
 #: Designs of the 12-direction roses (SI Tables S14-S16), in the order of the paper's statistics.
 ROSE_DESIGNS = ("crax_womega", "crax_wu", "crax_wu_lv", "crax_womega_exact_adjoint", "running_bond",
                 "squashed_honeycomb", "voronoi_foam", "simp_ku_lv", "simp_ku", "simp_komega", "regular_hexagon")
@@ -61,6 +64,8 @@ def log(*parts) -> None:
 
 def paper_name(key: str) -> str:
     """Paper name of a design key (``designs/index.json``), else the key."""
+    if key == "running_bond_phi90":
+        return "running bond, phi = 90 deg"
     index = getattr(paper_name, "_index", None)
     if index is None:
         index = {}

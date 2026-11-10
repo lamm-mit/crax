@@ -1,0 +1,11 @@
+design,lch_over_L,solid_fraction,pores_per_cell,pore_diameter_pct,strut_thickness_pct,strut_thickness_over_lch
+crax_womega,1.64,0.3543,18.0,17.1,5.67,0.035
+crax_wu,1.64,0.3519,16.0,19.93,5.25,0.032
+crax_wu_lv,1.64,0.3657,23.0,18.1,3.55,0.022
+crax_mwomega,0.1,0.3501,4.0,33.35,12.55,1.255
+crax_mwomega_0p6,0.1,0.3501,4.0,35.46,11.46,1.146
+crax_mpomega,0.1,0.3502,3.0,50.12,12.57,1.257
+crax_mpomega_0p6,0.1,0.3501,2.0,62.69,15.21,1.521
+crax_womega_seed2001,1.64,0.3537,19.0,15.32,5.79,0.035
+crax_womega_seed2002,1.64,0.3519,20.0,17.71,5.0,0.031
+crax_womega_seed2003,1.64,0.355,16.0,17.92,5.88,0.036

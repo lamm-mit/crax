@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""SI Fig. S21, measured against predicted response of the printed specimens: (a) specific peak and (b) specific work,
+"""SI Fig. S24, measured against predicted response of the printed specimens: (a) specific peak and (b) specific work,
 measured / geometric mean of the lattices against the finite-dogbone prediction (printed-resin regime) normalized the
 same way, with Spearman correlations; (c) normalized load-displacement curves, measured replicates and simulated
 realizations.
 
 Data: experiments/printed/results/statistics.json (measured_vs_predicted), values.csv and gauge_strain_curves.npz;
 data/printed/simulated_dogbones.csv and data/printed/predictions/simulated_dogbone_curves.npz.
-Output: out/si_fig21_predictions.pdf / .png.
+Output: out/si_fig24_predictions.pdf / .png.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -16,7 +16,7 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter, NullLo
 import printed_tests as E
 import style as st
 
-NAME = "si_fig21_predictions"
+NAME = "si_fig24_predictions"
 
 
 def draw():

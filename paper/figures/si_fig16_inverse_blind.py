@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SI Fig. S14, blind identification of all six parameters (E, G_c, f_t, CoV, l_c, rho): (a) the method, (b) relative
+"""SI Fig. S16, blind identification of all six parameters (E, G_c, f_t, CoV, l_c, rho): (a) the method, (b) relative
 error of each parameter along Adam and the Newton polish, with and without the 2 x 2 supercell, (c) observed and fresh
 model pools at the estimate, (d) identifiability: eigenvalues of the summed Gauss-Newton curvature of every specimen
 combination and the components of its weakest direction.
 
 Data: data/inverse_identification/blind/ and designs/crax_womega/design.npy (schematic); see inverse_identification.py.
-Output: out/si_fig14_inverse_blind.pdf / .png (natural size).
+Output: out/si_fig16_inverse_blind.pdf / .png (natural size).
 """
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
@@ -15,7 +15,7 @@ from matplotlib.ticker import FixedFormatter, FixedLocator, NullLocator
 import inverse_identification as II
 import style as st
 
-NAME = "si_fig14_inverse_blind"
+NAME = "si_fig16_inverse_blind"
 K = II.K
 C_SSW = II.NAVY                                    # run with the supercell
 C_SW = "#000000"                                   # run without the supercell: black, dashed

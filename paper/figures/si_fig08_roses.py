@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SI Fig. S7, directional response: (a) 12-direction roses of the specific work (mean of 16 realizations +- s.e.,
+"""SI Fig. S8, directional response: (a) 12-direction roses of the specific work (mean of 16 realizations +- s.e.,
 mirrored to the full circle) of eight designs, (b) worst-direction against direction-mean work on the single cell and
 on 4 x 4 and 8 x 8 supercells.
 
 Data: data/directional/rose_rows.csv and rose_statistics.json (a and the single-cell points of b),
 data/scale_transfer/supercell_rose_summary.csv (supercell points of b).
-Output: out/si_fig07_roses.pdf / .png.
+Output: out/si_fig08_roses.pdf / .png.
 """
 import csv
 
@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import datasets as ds
 import style as st
 
-NAME = "si_fig07_roses"
+NAME = "si_fig08_roses"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 ROSE_ORDER = ["crax_womega", "crax_wu", "crax_wu_lv", "simp_komega", "running_bond", "squashed_honeycomb",
               "regular_hexagon", "voronoi_foam"]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Defect tolerance from the single-member knockouts: SI Table S20 and SI Fig. S10.
+"""Defect tolerance from the single-member knockouts: SI Table S20 and SI Fig. S12.
 
 Produces, per design: the robustness r of each of the 12 sites (peak of the defected cell / peak of the intact cell on
 the same realization, averaged over the 16 realizations), the mean and the worst site r, the fraction of fragile sites

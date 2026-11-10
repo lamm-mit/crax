@@ -27,8 +27,8 @@ keywords:
   - random fields
   - automatic differentiation
   - JAX
-version: "1.0.1"
-date-released: "2026-10-27"
+version: "1.0.2"
+date-released: "2026-11-09"
 preferred-citation:
   type: article
   title: "Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization Rediscovers and Rivals Bioinspired Architected Materials"

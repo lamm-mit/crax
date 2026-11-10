@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Single-member knockouts: peak load of each design with one void disc carved at each of 12 medial-axis sites.
 
-Produces: the rows behind SI Table S20 (defect tolerance) and SI Fig. S10 (knockout sites and robustness r);
+Produces: the rows behind SI Table S20 (defect tolerance) and SI Fig. S12 (knockout sites and robustness r);
 ``analyze_knockouts.py`` makes the table.
 
 Protocol (``configs/evaluation/knockout.json``): physical density of the binary design at beta 1024 on the native

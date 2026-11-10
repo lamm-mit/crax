@@ -22,6 +22,10 @@ UNI = ["crax_wu", "crax_wu_lv", "simp_ku", "simp_ku_lv", "simp_komega", "running
 REFS = ["simp_ku", "simp_ku_lv", "simp_komega", "running_bond", "squashed_honeycomb", "regular_hexagon",
         "voronoi_foam"]
 ROSE = ["crax_womega"] + UNI
+# running bond at phi = 90 deg (bricks along the load): certified on the same 48 realizations, specific values with
+# running bond's divisor; its statistics are drawn after all the others, so the published draws are unchanged
+RB90, RB90_DESIGN = "running_bond_phi90", "running_bond"
+REFS8 = REFS[:REFS.index("running_bond") + 1] + [RB90] + REFS[REFS.index("running_bond") + 1:]
 
 
 def read_csv(path):
@@ -96,6 +100,10 @@ def certification_summary():
         w, p = certification_values(k, "work"), certification_values(k, "peak_load")
         assert len(w) == 48 and set(w) == set(p), k
         D["uni"][k] = {"w": {q: x / v for q, x in w.items()}, "p": {q: x / v for q, x in p.items()}}
+    v = st.specific_divisor(RB90_DESIGN)
+    w, p = certification_values(RB90, "work"), certification_values(RB90, "peak_load")
+    assert len(w) == 48 and set(w) == set(D["uni"]["running_bond"]["w"]) == set(p)
+    D["uni"][RB90] = {"w": {q: x / v for q, x in w.items()}, "p": {q: x / v for q, x in p.items()}}
     keys = sorted(D["uni"]["crax_wu_lv"]["w"])
     for an in J:
         assert np.isclose(J[an]["volumes"][an], st.specific_divisor(an))
@@ -130,18 +138,25 @@ def certification_summary():
         D["rose"][k] = dict(mw=W.mean(), mp=Ps.mean(), ciw=np.percentile(bw, [2.5, 97.5]),
                             cip=np.percentile(bp, [2.5, 97.5]), ww=W.mean(1).min(), wdeg=rj["worst_deg"],
                             wp=pm.min(), wpdeg=ROSE_ANGLES[int(pm.argmin())], n=n)
+    kk = sorted(D["uni"][RB90]["w"])                       # running bond, phi = 90 deg: own generator, drawn last
+    w = np.array([D["uni"][RB90]["w"][q] for q in kk])
+    p = np.array([D["uni"][RB90]["p"][q] for q in kk])
+    idx = np.random.default_rng(SEED).integers(0, 48, size=(BOOT, 48))
+    D["uni"][RB90].update(mw=w.mean(), mp=p.mean(), ciw=np.percentile(w[idx].mean(1), [2.5, 97.5]),
+                          cip=np.percentile(p[idx].mean(1), [2.5, 97.5]))
     return D
 
 
-def peak_statistics(anchor, D=None):
-    """mean specific peak stress of `anchor` against each reference: ratio, 95 % CI and Holm-adjusted P with the
-    certification estimators (paired; the regular hexagon unpaired), seed 20261011, references in REFS order"""
+def peak_statistics(anchor, D=None, refs=REFS):
+    """mean specific peak stress of `anchor` against each reference: ratio, 95 % CI and Holm-adjusted P (Holm over
+    `refs`) with the certification estimators (paired; the regular hexagon unpaired), seed 20261011, references in
+    REFS order with running bond at phi = 90 deg (refs=REFS8) drawn last"""
     D = D or certification_summary()
     keys = sorted(D["uni"][anchor]["w"])
     pa = np.array([D["uni"][anchor]["p"][q] for q in keys])
     rng = np.random.default_rng(SEED)
     out = {}
-    for lab in REFS:
+    for lab in [l for l in refs if l != RB90] + [l for l in refs if l == RB90]:
         if lab == "regular_hexagon":
             pb = np.array([D["uni"][lab]["p"][q] for q in sorted(D["uni"][lab]["p"])])
             s = E.unpaired(pa, pb, rng)["mean"]
@@ -149,6 +164,6 @@ def peak_statistics(anchor, D=None):
             s = E.paired(pa, np.array([D["uni"][lab]["p"][q] for q in keys]), rng)["mean"]
         assert np.isclose(s["rel"], D["J"][anchor]["refs"][lab]["peak_rel"], rtol=1e-10), lab
         out[lab] = dict(s)
-    for lab, ph in zip(REFS, E.holm([out[l]["p"] for l in REFS])):
+    for lab, ph in zip(refs, E.holm([out[l]["p"] for l in refs])):
         out[lab]["p_holm"] = float(ph)
     return out

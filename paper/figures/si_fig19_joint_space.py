@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SI Fig. S16, joint image-text space: for each of the twelve structures of the single-rater naming study, its own
+"""SI Fig. S19, joint image-text space: for each of the twelve structures of the single-rater naming study, its own
 blind description (motif; biological analogue), the phrase nearest to its image in the gap-corrected CLIP space (full
 512 dimensions) and the owner of that phrase.
 
 Data: analysis/morphology/provenance/single_rater_naming/joint_space_original.json (the stored result of the original
 run) and descriptions_reconstructed.json; cell images from analysis/morphology/results/library.npz.
-Output: out/si_fig16_joint_space.pdf / .png.
+Output: out/si_fig19_joint_space.pdf / .png.
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -15,7 +15,7 @@ from matplotlib.lines import Line2D
 import morphology as M
 import style as st
 
-NAME = "si_fig16_joint_space"
+NAME = "si_fig19_joint_space"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 ORDER = ["crax_womega", "crax_wu", "crax_wu_lv", "simp_komega", "simp_ku", "voronoi_foam", "running_bond",
          "regular_hexagon", "squashed_honeycomb", "glass_sponge", "triangulated", "hierarchical"]

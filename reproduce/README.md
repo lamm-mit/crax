@@ -33,20 +33,21 @@ logs). Memory is GPU memory of the original runs.
 | Standard-problem twins: optimization (Fig. 2a,b) | `optimize.py` | `python reproduce/optimize.py --design standard_problems/vnotch_bending/warm_peak` | 1.4-1.7 h per twin (L40S) |
 | Standard-problem twins: evaluation (Fig. 2a,b; Table S9) | `standard_problems.py`, `analyze_standard_problems.py` | `python reproduce/standard_problems.py` | 0.1-0.15 h per twin, about 6 GPU-h for 13 runs |
 | Uniaxial certification along x (Fig. 2d,e; Tables S5, S6) | `certify.py`, `analyze_certification.py` | `python reproduce/certify.py` | 5.5 min per realization, 4.4 GPU-h per design, about 40 GPU-h; a few GB |
+| Running bond along its bricks, phi = 90 deg (Fig. 2d,e; Tables S5, S6) | `certify.py --angle 90`, `analyze_certification.py` | `python reproduce/certify.py --designs running_bond --angle 90` (shard with `--samples`) | 4.4 GPU-h; about 16 min on 17 GPUs with 2-3 samples each |
 | Unbinarized designs (Table S7) | `certify.py --unbinarized`, `analyze_certification.py --unbinarized` | `python reproduce/certify.py --unbinarized` | about 22 GPU-h |
 | 12-direction roses, D (Fig. 3, Fig. 2e; Tables S14, S15, S16, S38) | `roses.py`, `analyze_roses.py` | `python reproduce/roses.py` | 18 GPU-h per design, about 220 GPU-h for 12 designs |
 | Roses at l_ch/L = 0.103 (Table S38, last block) | `roses.py --regime printed`, `analyze_roses.py --regime printed` | `python reproduce/roses.py --regime printed` | about 70 GPU-h (4 designs) |
 | Young's-modulus roses (Table S38) | `roses.py --stiffness` | `python reproduce/roses.py --stiffness` | minutes (CPU) |
 | Virtual SENT, K_Q (Fig. 3a, Fig. 6c,d; Table S17) | `sent.py`, `analyze_sent.py` | `python reproduce/sent.py` | 50 min per specimen, about 40 GPU-h per design, 360 GPU-h; about 10 GB |
-| Virtual compact tension (Figs. S8, S9; Table S18) | `compact_tension.py`, `analyze_compact_tension.py` | `python reproduce/compact_tension.py [--regime printed]` | about 50 min per 4-realization job, 78 jobs, about 65 GPU-h; 15 GB host memory |
-| Crack paths (Fig. 6e,f; Fig. S8d; SI S10.4) | `crack_paths.py` | `python reproduce/crack_paths.py --fields reproduce/results/compact_tension/fields` | about 10 s per specimen on a CPU |
-| Supercell scale ladder (Fig. 6g, Fig. S5; Fig. 6a,b) | `supercells.py`, `analyze_supercells.py` | `python reproduce/supercells.py` | 16 x 16: about 16 h per job (V100; 3 h on H200, about 40 GB), ladder about 170 GPU-h |
-| Supercell roses (Fig. S7b) | `supercells.py --angles` | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | about 350 GPU-h |
-| Single-member knockouts (Table S20, Fig. S10) | `knockouts.py`, `analyze_knockouts.py` | `python reproduce/knockouts.py` | about 4 GPU-h per design, 30 GPU-h |
+| Virtual compact tension (Figs. S9, S10; Table S18) | `compact_tension.py`, `analyze_compact_tension.py` | `python reproduce/compact_tension.py [--regime printed]` | about 50 min per 4-realization job, 78 jobs, about 65 GPU-h; 15 GB host memory |
+| Crack paths (Fig. 6e,f; Fig. S9d; SI S10.4) | `crack_paths.py` | `python reproduce/crack_paths.py --fields reproduce/results/compact_tension/fields` | about 10 s per specimen on a CPU |
+| Supercell scale ladder (Fig. 6g, Fig. S6; Fig. 6a,b) | `supercells.py`, `analyze_supercells.py` | `python reproduce/supercells.py` | 16 x 16: about 16 h per job (V100; 3 h on H200, about 40 GB), ladder about 170 GPU-h |
+| Supercell roses (Fig. S8b) | `supercells.py --angles` | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | about 350 GPU-h |
+| Single-member knockouts (Table S20, Fig. S12) | `knockouts.py`, `analyze_knockouts.py` | `python reproduce/knockouts.py` | about 4 GPU-h per design, 30 GPU-h |
 | Exact adjoint vs finite differences (Fig. 1d inset; Tables S10, S11) | `gradient_check.py` | `python reproduce/gradient_check.py [--no-polish]` | about 15 min per state, under 2 GPU-h; about 10 GB |
 | CVaR gradient on the batch of Fig. 1a-c (Fig. 1d map) | `batch_sensitivity.py` | `python reproduce/batch_sensitivity.py` | about 2 min (RTX 4000 Ada); about 3 GB |
 | Discretization bias (Fig. S2; SI S5) | `discretization_ladder.py`, `analyze_discretization_ladder.py` | `python reproduce/discretization_ladder.py [--panel advantage]` | 3 GPU-h (factorial), 12 GPU-h (advantage) |
-| Inverse identification, Levels 1-3 (SI S14; Tables S23-S25; Figs. S12-S14) | `inverse_identification.py` | `python reproduce/inverse_identification.py --level 1` (2, 3) | Level 1 about 1 GPU-h; Level 2 3-8 GPU-h per design; Level 3 about 40 GPU-h (H100) |
+| Inverse identification, Levels 1-3 (SI S14; Tables S23-S25; Figs. S14-S16) | `inverse_identification.py` | `python reproduce/inverse_identification.py --level 1` (2, 3) | Level 1 about 1 GPU-h; Level 2 3-8 GPU-h per design; Level 3 about 40 GPU-h (H100) |
 
 The printed specimens (Fig. 4, SI S18) and the morphology study (Fig. 5, SI S17) have their own pipelines in
 `experiments/printed/` and `analysis/morphology/`.

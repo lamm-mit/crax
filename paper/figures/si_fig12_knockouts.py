@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""SI Fig. S10, single-member knockouts: (a) the twelve knockout sites of each design colored by the site
+"""SI Fig. S12, single-member knockouts: (a) the twelve knockout sites of each design colored by the site
 robustness r = peak (defected) / peak (intact), (b) mean against between-site s.d. of r, (c) every site's r.
 
 Data: designs/<key>/design.npy, data/knockouts/knockout_sites.csv, data/knockouts/knockout_summary.json.
-Output: out/si_fig10_knockouts.pdf / .png.
+Output: out/si_fig12_knockouts.pdf / .png.
 """
 import csv
 import json
@@ -14,7 +14,7 @@ from matplotlib.colors import Normalize
 
 import style as st
 
-NAME = "si_fig10_knockouts"
+NAME = "si_fig12_knockouts"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 ORDER = ["simp_ku", "crax_wu_lv", "simp_komega", "voronoi_foam", "crax_wu", "squashed_honeycomb", "running_bond"]
 # CRAX-WΩ is not drawn: its knockouts were loaded along x only (it is compared on the 12-direction rose only)

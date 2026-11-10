@@ -11,7 +11,7 @@ Data (outputs of experiments/printed, inputs from data/printed):
   experiments/printed/results/direction_dependence.json  printed D (panel g), via fig3_direction.d_print
   data/printed/specimen_masks.npz                     as-printed dogbone mask (a)
   data/printed/video_final_frame_crops*.npz           last video frames with the two fragment faces (a)
-  data/printed/crack_paths.csv, crack_paths_summary.json  crack angles and verdicts (a, d)
+  data/printed/crack_paths.csv, crack_paths_summary.json  crack angles and verdicts (a, d); harmonic test (numbers only)
   data/directional/... (via fig3_direction)           simulated D (panel g)
 
 Output: out/fig4_experiments.pdf / .png; numbers in out/fig4_experiments_numbers.json.
@@ -209,17 +209,18 @@ def panel_a_dogbone():
     a.add_patch(FancyArrowPatch((0, -1), (0, -19), clip_on=False, **kw))
     a.text(4.0, 179, "F", fontsize=FS, color=TEXT, style="italic", va="center", clip_on=False)
 
-    def dim(y0, y1, txt, xo, xt, rot=0, ha="left"):
-        a.add_patch(FancyArrowPatch((xo, y0), (xo, y1), arrowstyle="<|-|>,head_length=2.2,head_width=1.1", color=SOFT,
-                                    lw=0.5, shrinkA=0, shrinkB=0, clip_on=False))
+    def dim(y0, y1, txt, xo, xe, xt, rot=0, ha="left"):
+        """engineering-drawing dimension: extension lines from the part (xe) past the dimension line (xo), a dimension
+        line with closed arrowheads at both ends, and the value set clear of the line"""
+        sgn = 1 if xo > xe else -1
         for yy in (y0, y1):
-            a.plot([xo - 1.6, xo + 1.6], [yy, yy], color=SOFT, lw=0.5, clip_on=False)
+            a.plot([xe + sgn * 0.8, xo + sgn * 1.6], [yy, yy], color=SOFT, lw=0.45, clip_on=False)   # extension lines
+        a.add_patch(FancyArrowPatch((xo, y0), (xo, y1), arrowstyle="<|-|>,head_length=2.4,head_width=1.0", color=TEXT,
+                                    lw=0.55, shrinkA=0, shrinkB=0, clip_on=False))
         a.text(xt, (y0 + y1) / 2, txt, fontsize=FS, color=TEXT, va="center", ha=ha, rotation=rot, clip_on=False,
-               linespacing=1.0)
-    dim(57.5, 107.5, "gauge\n50 mm", 13.0, 16.0)
-    dim(140, 165, "clamp\n25 mm", 13.0, 16.0)
-    dim(0, 25, "clamp\n25 mm", 13.0, 16.0)
-    dim(0, 165, "165 mm", -13.5, -18.0, rot=90, ha="center")
+               linespacing=1.0, bbox=dict(fc="white", ec="none", pad=0.6))
+    dim(57.5, 107.5, "50 mm\ngauge", 13.5, 6.5, 18.0)
+    dim(0, 165, "165 mm", -14.0, -9.5, -20.5, rot=90, ha="center")
     return save(fig, "a_dogbone")
 
 
@@ -285,7 +286,7 @@ def panel_a_frames():
         phi = int(float(row["phi_deg"]))
         B.text(x, y + fh + 0.145, st.label(d), color=tcol(d), va="bottom",
                fontweight=BOLD if d in ("crax_womega", "crax_wu", "crax_mwomega") else "normal")
-        sub = f"{PHI} = {phi}°" + ("" if frag else f",  $\\theta$ = {ang:+.0f}°".replace("-", "−"))
+        sub = f"{PHI} = {phi}°"
         B.text(x, y + fh + 0.025, sub, color=TEXT, va="bottom")
         rec.append(dict(key=key, display=row["display"], design=d, phi=phi, verdict=row["verdict"], angle=ang))
     NUM["a_frames"] = rec
@@ -294,10 +295,11 @@ def panel_a_frames():
 
 # ================================================================== b: stress -- gauge strain
 # (design, raster angle L); L = 90 is phi = 0. CRAX-WΩ and CRAX-MWΩ were optimized over random directions, so phi = 0
-# is one of their directions; CRAX-WU was optimized along phi = 0 (author 2026-10-22: show the trade-off)
-UNI_B = [("crax_wu", 90), ("crax_womega", 90), ("running_bond", 0), ("squashed_honeycomb", 90)]
+# is one of their directions; CRAX-WU was optimized along phi = 0 (author 2026-10-22: show the trade-off). The regular
+# hexagon enters at raster angle 30 (phi = 120°, symmetry-equivalent to 0°), so every design in b and c is at phi = 0
+UNI_B = [("crax_wu", 90), ("crax_womega", 90), ("running_bond", 0), ("squashed_honeycomb", 90), ("regular_hexagon", 30)]
 UNI_C = [("crax_wu", 90), ("crax_womega", 90), ("crax_mwomega", 90), ("running_bond", 0), ("squashed_honeycomb", 90),
-         ("solid_vertical", 0)]
+         ("regular_hexagon", 30), ("solid_vertical", 0)]
 RANDOM_DIRECTIONS = ("crax_womega", "crax_mwomega")      # open mean markers in c
 
 
@@ -319,19 +321,20 @@ def panel_b():
                    zorder=4 if t is rep else 3)
         rep_ids[code] = rep["specimen_id"]
     a.set_xlim(0, 7.0)
-    a.set_ylim(0, 34.0)
+    a.set_ylim(0, 42.0)                                                 # room for the stacked labels
     a.set_xticks([0, 1, 2, 3, 4, 5, 6])
     a.set_yticks([0, 10, 20, 30])
     a.set_xlabel("gauge strain (%)", labelpad=1.5)
     a.set_ylabel("specific stress (kN m kg$^{-1}$)", labelpad=2)
-    lab = {"running_bond": (31.2, f"{st.label('running_bond')}\n{PHI} = 90°"), "crax_wu": (26.9, st.label("crax_wu")),
-           "squashed_honeycomb": (22.6, name2("squashed_honeycomb")),
-           "crax_womega": (18.1, f"{st.label('crax_womega')}\n{PHI} = 0°")}
+    lab = {"running_bond": (39.3, f"{st.label('running_bond')}\n{PHI} = 90°"), "crax_wu": (35.6, st.label("crax_wu")),
+           "squashed_honeycomb": (31.8, name2("squashed_honeycomb")),
+           "crax_womega": (27.6, f"{st.label('crax_womega')}\n{PHI} = 0°"),
+           "regular_hexagon": (23.3, name2("regular_hexagon"))}                  # above every curve top
     for code, _L in UNI_B:
         ly, txt = lab[code]
-        a.text(3.66, ly, txt, fontsize=FS, color=tcol(code), ha="left", va="center", linespacing=1.0,
+        a.text(3.70, ly, txt, fontsize=FS, color=tcol(code), ha="left", va="center", linespacing=1.0,
                fontweight=BOLD if code in ("crax_wu", "crax_womega") else "normal")
-    ins = a.inset_axes([0.11, 0.66, 0.24, 0.22])
+    ins = a.inset_axes([0.13, 0.75, 0.25, 0.19])                        # clear of the running-bond peak
     for t in group("solid_vertical", 0):
         u, F = trim(*curve(t["test"]))
         ins.plot(100 * u / L_GRIP, F / A0 / RHO, color=st.color("solid_vertical"), lw=0.85, zorder=3)
@@ -395,11 +398,11 @@ def panel_c():
                    color=TEXT if code == "solid_vertical" else tcol(code), ha="right", va="center",
                    fontweight=BOLD if code in ("crax_wu", "crax_womega", "crax_mwomega") else "normal")
             num.setdefault(m, {})[code] = dict(mean=mu, ci95_raw=list(ci), n=n)
-    fig.legend(handles=marker_handles([("mean", "mean, 95 % CI"), ("rep", "replicate")]), loc="upper left",
-               bbox_to_anchor=(0.13 / W_C, 1.0), ncol=2, frameon=False, fontsize=FS, handlelength=1.1,
-               handletextpad=0.25, columnspacing=0.6, borderpad=0.05, borderaxespad=0.0)
-    B.marker(0.21, H_2 - 0.255, marker="o", ms=4.6, mfc="white", mec=SOFT, mew=1.0)
-    B.text(0.30, H_2 - 0.255, "open: optimized over random directions", fontsize=FS_S, color=TEXT, va="center")
+    mh = marker_handles([("mean", "mean, 95 % CI"), ("rep", "replicate")])        # column-major: mean | replicate / open
+    fig.legend(handles=[mh[0], Line2D([], [], ls="none", marker="o", ms=4.6, mfc="white", mec=SOFT, mew=1.0,
+                                      label="random-direction design"), mh[1]],
+               loc="upper left", bbox_to_anchor=(0.22 / W_C, 1.0), ncol=2, frameon=False, fontsize=FS_S,
+               handlelength=1.0, handletextpad=0.2, columnspacing=0.5, borderpad=0.05, borderaxespad=0.0)
     NUM["c"] = num
     return save(fig, "c_uniaxial")
 
@@ -459,8 +462,6 @@ def panel_d():
                      fontweight=BOLD if d in ("crax_womega", "crax_mwomega") else "normal")
         if d == "crax_womega":
             hv = PS["designs"]["crax_womega"]["angle_vs_phi_harmonic"]
-            ax.text(0.99, 0.99, f"no dependence\non {PHI} (p = {hv['p']:.2f})", transform=ax.transAxes,
-                    fontsize=FS_S, color=TEXT, ha="right", va="top", linespacing=1.0)
             num["crax_womega_harmonic"] = hv
         num[d] = rec
         x += widths[d] + gx
@@ -483,13 +484,13 @@ def panel_e():
     xl, gp, gg = 0.52, 0.05, 0.14
     nd = len(E_DES)
     wp = (W_E - 2 * xl - 2 * (nd - 1) * gp - gg - 0.02) / (2 * nd)
-    leg_h, xlab, top = 0.20, 0.33, 0.48
+    leg_h, xlab, top = 0.28, 0.33, 0.48
     rh = H_3 - leg_h - xlab - top
     GX = [0.0, xl + nd * wp + (nd - 1) * gp + gg]
     y0 = leg_h + xlab
     REP_DX, REP_SP = 7.5, 1.3
     num = {}
-    ylab = {"spec_sigma": "specific peak stress\n÷ rose mean", "spec_W": "specific work\n÷ rose mean"}
+    ylab = {"spec_sigma": "specific peak stress\n÷ mean", "spec_W": "specific work\n÷ mean"}
     for k, R in enumerate(ROWS):
         m = R["m"]
         lo, hi = [], []
@@ -513,28 +514,17 @@ def panel_e():
             ys = [means[p[1]] / rm for p in pts] + [means[pts[0][1]] / rm]
             ax.plot(xs, ys, color=st.color(d), lw=1.0 if d != "crax_mwomega" else 0.8, zorder=2,
                     ls="-" if d != "crax_mwomega" else (0, (3, 2)))      # CRAX-MWΩ: dashed across unprinted directions
-            ytxt = ylim[1] - 0.06 * (ylim[1] - ylim[0])
-            low = sorted(ph for ph, L, act in pts if ns[L] < 3)
-            nx, i_ = {}, 0
-            while i_ < len(low):
-                if i_ + 1 < len(low) and low[i_ + 1] - low[i_] < 25:
-                    mid_ = (low[i_] + low[i_ + 1]) / 2
-                    nx[low[i_]], nx[low[i_ + 1]] = mid_ - 17, mid_ + 17
-                    i_ += 2
-                else:
-                    nx[low[i_]] = low[i_]
-                    i_ += 1
             for ph, L, act in sorted(pts):
                 c0, c1 = cis[L][0] / rm, cis[L][1] / rm
                 ax.plot([ph, ph], [c0, c1], color=st.color(d), lw=0.9, alpha=1.0 if act else 0.4, zorder=3,
                         solid_capstyle="butt")
+                mk_ = "s" if ns[L] < 3 else "o"                   # square: direction with two specimens
                 if act:
-                    ax.scatter(ph, means[L] / rm, s=15, color=st.color(d), edgecolor="white", lw=0.5, zorder=5)
+                    ax.scatter(ph, means[L] / rm, s=15, marker=mk_, color=st.color(d), edgecolor="white", lw=0.5,
+                               zorder=5)
                 else:
-                    ax.scatter(ph, means[L] / rm, s=12, facecolor="white", edgecolor=st.color(d), lw=0.8, zorder=5)
-                if ns[L] < 3:
-                    ax.text(max(nx[ph], 12), ytxt, f"n={ns[L]}", fontsize=FS_S, color=TEXT, ha="center",
-                            va="center", zorder=6)
+                    ax.scatter(ph, means[L] / rm, s=12, marker=mk_, facecolor="white", edgecolor=st.color(d), lw=0.8,
+                               zorder=5)
             for L in pr["raster_angles"]:
                 ph0 = phi_of(d, L)
                 reps = sorted(group(d, L), key=lambda t: t[m])
@@ -569,8 +559,10 @@ def panel_e():
                  label="replotted at a symmetry-equivalent direction"),
           Line2D([], [], ls="", marker="o", ms=2.8, mfc=TEXT, mec="none", label="replicate"),
           Line2D([], [], ls="", marker="^", ms=3.8, mfc=TEXT, mec="white", mew=0.3,
-                 label="reloaded after an early grip slip")]
-    fig.legend(handles=hs, loc="lower left", bbox_to_anchor=(0.02 / W_E, 0.0), ncol=4, frameon=False, fontsize=FS,
+                 label="reloaded after an early grip slip"),
+          Line2D([], [], ls="", marker="s", ms=4.2, mfc=TEXT, mec="white", mew=0.5, label="n = 2"),
+          Line2D([], [], ls=(0, (3, 2)), lw=0.9, color=TEXT, label="CRAX-MWΩ, untested directions")]
+    fig.legend(handles=hs, loc="lower left", bbox_to_anchor=(0.02 / W_E, 0.0), ncol=3, frameon=False, fontsize=FS_S,
                handlelength=1.5, handletextpad=0.35, columnspacing=1.1, borderpad=0.0, borderaxespad=0.0)
     NUM["e"] = num
     return save(fig, "e_profiles")
@@ -581,8 +573,7 @@ def panel_f(W_F):
     fig = plt.figure(figsize=(W_F, H_4))
     B = st.Box(fig)
     xs0 = 1.14
-    ws = min(1.10, W_F - xs0 - 0.06 - 1.14)
-    xt = xs0 + ws + 0.06
+    ws = W_F - xs0 - 0.12                             # the ratios are recorded in the numbers file only
     leg_top, xlab, g1 = 0.20, 0.34, 0.12
     sh = (H_4 - leg_top - 2 * xlab - g1) / 2
     SY = [H_4 - leg_top - sh, H_4 - leg_top - sh - xlab - g1 - sh]
@@ -630,7 +621,7 @@ def panel_f(W_F):
         spn = max(vals) - min(vals)
         lo_, hi_ = min(vals) - 0.16 * spn, max(vals) + 0.06 * spn
         sx.set_xlim(lo_, hi_)
-        tk = {"spec_sigma": [8, 10, 12, 14, 16], "spec_W": [100, 200]}[m]
+        tk = {"spec_sigma": [8, 10, 12, 14, 16], "spec_W": [100, 200, 300]}[m]
         sx.xaxis.set_major_locator(FixedLocator([v for v in tk if lo_ <= v <= hi_]))
         sx.set_xlabel(("specific peak stress (" if k == 0 else "specific work (") + R["unit"] + ")", labelpad=1.5,
                       ha="right", x=1.0)
@@ -638,30 +629,12 @@ def panel_f(W_F):
             sx.legend(handles=marker_handles([("mean", "rose mean"), ("worst", "weakest direction")]),
                       loc="lower left", bbox_to_anchor=((0.22 - xs0) / ws, 1.0), ncol=2, frameon=False, fontsize=FS,
                       handlelength=1.5, handletextpad=0.35, columnspacing=1.0, borderpad=0.1, borderaxespad=0.15)
-        yrow = lambda r: sy0 + (r - SYL[0]) / (SYL[1] - SYL[0]) * sh
-        B.text(xt, yrow(2) + 0.03, "CRAX-WΩ ÷ design below", fontsize=FS_S, color=TEXT, va="center")
-        for i, d in enumerate(("squashed_honeycomb", "regular_hexagon")):
+        for d in ("squashed_honeycomb", "regular_hexagon"):         # ratios recorded for the caption checks only
             r = P["crax_womega_rose_over"][m][d]
-            yt = yrow(1 - i)
-            B.text(xt, yt + 0.055,
-                   f"mean ×{r['raw']['ratio']:.2f} [{r['raw']['ci95'][0]:.2f}, {r['raw']['ci95'][1]:.2f}]",
-                   fontsize=FS_S, color=TEXT, va="center")
-            B.text(xt, yt - 0.055, f"weakest ×{r['weakest_direction_ratio']:.2f} "
-                   f"(null {r['weakest_ratio_expected_under_equal_isotropy']:.2f})", fontsize=FS_S, color=TEXT,
-                   va="center")
             num[m].setdefault("crax_womega_over", {})[d] = dict(
                 rose_raw=r["raw"], weakest_ratio=r["weakest_direction_ratio"],
                 weakest_null=r["weakest_ratio_expected_under_equal_isotropy"])
         hh = P["regular_hexagon_rose_over_squashed_honeycomb"][m]
-        yh = yrow(0) - 0.30
-        B.text(xt, yh + 0.11, "regular hexagon ÷", fontsize=FS_S, color=TEXT, va="center")
-        B.text(xt, yh, "squashed honeycomb", fontsize=FS_S, color=TEXT, va="center")
-        B.text(xt, yh - 0.11,
-               f"mean ×{hh['raw']['ratio']:.2f} [{hh['raw']['ci95'][0]:.2f}, {hh['raw']['ci95'][1]:.2f}]",
-               fontsize=FS_S, color=TEXT, va="center")
-        B.text(xt, yh - 0.22, f"weakest ×{hh['weakest_direction_ratio']:.2f} "
-               f"(null {hh['weakest_ratio_expected_under_equal_isotropy']:.2f})", fontsize=FS_S, color=TEXT,
-               va="center")
         num[m]["regular_hexagon_over_squashed_honeycomb"] = dict(
             rose_raw=hh["raw"], weakest_ratio=hh["weakest_direction_ratio"],
             weakest_null=hh["weakest_ratio_expected_under_equal_isotropy"])
@@ -679,12 +652,12 @@ def panel_g():
     B = st.Box(fig)
     _, rec = F3.draw_3d(fig, [0.16 / w, 0.165, (w - 0.20) / w, 0.77], "printed", zoom=0.80,
                         lims=F3.LIM3_PRINTED, ticks=F3.TICK3_PRINTED, cube=0.012,
-                        iso_off=(-7, 15), iso_txt="isotropic\nin all three\n($D$ = 0)", iso_va="center")
+                        iso_off=(-7, 15), iso_txt="$D$ = 0, isotropic\nin all three", iso_va="center")
     yl0 = h - 0.12
     B.marker(0.10, yl0, marker="o", ms=5.0, mfc="white", mec=TEXT, mew=1.1)
-    B.text(0.19, yl0, f"open: printed, {F3.PRINT_REGIME}", fontsize=FS, color=TEXT, va="center")
+    B.text(0.19, yl0, "open: printed", fontsize=FS, color=TEXT, va="center")
     B.marker(0.10, yl0 - 0.16, marker="o", ms=3.4, mfc=TEXT, mec="none", alpha=0.45)
-    B.text(0.19, yl0 - 0.16, f"small: simulated, {F3.SIM_REGIME}", fontsize=FS, color=TEXT, va="center")
+    B.text(0.19, yl0 - 0.16, "small: simulated", fontsize=FS, color=TEXT, va="center")
     B.vline(0.10, yl0 - 0.38, yl0 - 0.26, color=TEXT, lw=1.2)
     for yc in (yl0 - 0.38, yl0 - 0.26):
         B.hline(0.075, 0.125, yc, color=TEXT, lw=1.0)

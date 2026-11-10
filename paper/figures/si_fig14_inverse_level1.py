@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""SI Fig. S12, inverse identification, level 1: E, G_c and f_t identified from four archived CRAX-WΩ histories by
+"""SI Fig. S14, inverse identification, level 1: E, G_c and f_t identified from four archived CRAX-WΩ histories by
 Adam from a start at E -7 %, G_c -7 %, f_t +15 %, then an L-BFGS polish from Adam's best iterate: (a) |relative error|
 of the three parameters, (b) misfit, against the forward + adjoint evaluation.
 
 Data: data/inverse_identification/level1_archived_histories/{adam,lbfgs_polish}/history.csv.
-Output: out/si_fig12_inverse_level1.pdf / .png.
+Output: out/si_fig14_inverse_level1.pdf / .png.
 """
 import csv
 
@@ -14,7 +14,7 @@ from matplotlib.lines import Line2D
 
 import style as st
 
-NAME = "si_fig12_inverse_level1"
+NAME = "si_fig14_inverse_level1"
 SI_RC = {"lines.solid_capstyle": "butt", "legend.frameon": False}
 NAVY, CORAL, SOFT = st.NAVY, st.CORAL, st.SOFT      # the two stages (not designs)
 

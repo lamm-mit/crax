@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fig. 1, the framework: (a) the optimization pipeline on one batch, (b) the periodic cell and the batch's four
-disorder realizations, (c) the objective on that batch, (d) where the gradient adds material, with the gradient check,
-(e) density histories of the CRAX designs during optimization.
+disorder realizations, (c) the objective on that batch, (d) where the gradient adds material, (e) density histories of the CRAX designs
+during optimization. The gradient check that was once an inset of (d) is SI Fig. S4 (si_fig04_gradient_check.py).
 
 Data (no simulation is run here):
   a-c  data/optimization/crax_womega_batch_iteration200.npz: the physical density of the CRAX-WΩ optimization at
@@ -10,16 +10,11 @@ Data (no simulation is run here):
        load histories, work per realization
   d    data/optimization/crax_womega_batch_iteration200_sensitivity.npz (reproduce/batch_sensitivity.py): the
        exact-adjoint gradient of each realization's work with respect to the physical density on the batch of a-c,
-       and that of CVaR_0.5 (the mean over the worst two), drawn as an isometric relief over the design; inset:
-       data/gradient_checks/exact_adjoint/S1.json ... S5.json, the slope of the batch work along three directions at
-       five design states, computed with the exact adjoint and with the straight-through gradient, against central
-       finite differences
+       and that of CVaR_0.5 (the mean over the worst two), drawn as an isometric relief over the design
   e    data/optimization/continuation_frames.npz: density frames and the beta trace of each optimization
 
 Output: out/fig1_framework.pdf / .png (panels in out/panels/fig1_framework/).
 """
-import json
-
 import numpy as np
 from cmcrameri import cm as ccm
 from matplotlib.colors import LightSource, LinearSegmentedColormap, to_rgb
@@ -40,7 +35,7 @@ B8, B7, TT = st.BODY, st.SMALL, st.TITLE
 BOLD = "bold"
 
 GAP = 0.11                                        # in, between the row-2 panels
-HA = 2.38                                         # row 1 height
+HA = 2.04                                         # row 1 height
 H2 = 2.95                                         # row 2 height
 WB, WC = 2.15, 2.00
 WD = st.FULL_W - WB - WC - 2 * GAP
@@ -149,12 +144,9 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
     w = hgt = 14.5
     step = 20.5
     xs = [0.75 + k * step for k in range(5)]
-    y0 = 11.2
+    y0 = 6.4
     CARDS = (2.1, 1.4, 0.7)
     titles = ["design", "disorder", "fracture", "response", "objective"]
-    subs = [r"grey density $\rho(\mathbf{x})$" + "\nmid-optimization", "correlated strength\nand toughness fields",
-            "phase-field cohesive\ndamage (arrow: load)", r"work $W$ = area under" + "\nthe stress–strain curve",
-            r"CVaR$_{0.5}$: mean of the" + "\nworst 2 of 4 realizations"]
     axs = []
     for k, x in enumerate(xs):
         if k in (1, 2, 3):
@@ -164,7 +156,6 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
         axs.append(a)
         ax0.text(x, y0 + hgt + CARDS[0] * 1.3 + 0.8, titles[k].upper(), fontsize=TT, color=NAVY, fontweight=BOLD,
                  va="bottom")
-        ax0.text(x, y0 - 2.5, subs[k], fontsize=B8, color=TXT, va="top", linespacing=1.2)
     axs[0].imshow(**st.hi(axs[0], rho), cmap=DESIGN, origin="lower", vmin=0, vmax=1)
     st.tile_axes(axs[0])
     axs[1].imshow(**st.hi(axs[1], Sf[0]), cmap=LIP, origin="lower", vmin=0.5, vmax=2.0)
@@ -210,10 +201,7 @@ def panel_a(rho, dmg, curves, Sf, W, ang):
                                       arrowstyle="-|>,head_length=0.45,head_width=0.22", mutation_scale=10,
                                       color=NAVY, lw=1.1, shrinkA=0, shrinkB=0, zorder=4, capstyle="butt",
                                       joinstyle="miter"))
-    ax0.text(50, YM - 0.3, "forward pass: linear elastic finite element method coupled with a phase-field cohesive "
-             "damage model",
-             ha="center", va="top", fontsize=B8, color=NAVY)
-    ytop, yb = 4.1, 1.45
+    ytop, yb = 5.6, 1.85
     xo, xd = xs[4] + w / 2, xs[0] + w / 2
     ax0.add_patch(FancyArrowPatch(path=rounded_path([(xo, ytop), (xo, yb), (xd, yb), (xd, ytop)], 1.1),
                                   arrowstyle="-|>,head_length=0.45,head_width=0.22", mutation_scale=10, color=TXT,
@@ -245,8 +233,6 @@ def panel_b(rho, Sf, ang):
     th = tw / 1.175
     a = st.ax_in(fig, t + 0.04, yt + t - th, tw, th)
     torus(a, rho, lambda D: DESIGN(np.clip(D, 0, 1)))
-    st.text_in(fig, t + 0.04 + tw / 2, yt + t - th - 0.02, "torus: no constraint\nequations", ha="center", va="top",
-               fontsize=B8, linespacing=1.15)
     yh = yt - 0.07                                                  # the batch
     st.text_in(fig, 0.0, yh, "the batch: 4 disorder realizations", fontsize=B8, va="top")
     ka = st.ax_in(fig, 0.0, yh - 0.255, 0.17, 0.08)
@@ -273,8 +259,6 @@ def panel_b(rho, Sf, ang):
     cb.outline.set_visible(False)
     cb.ax.set_yticklabels(["0.5", "1", "1.5", "2"])
     cb.ax.tick_params(labelsize=B8, length=2, pad=1.5)
-    st.text_in(fig, 0.0, ys - 0.23, "lognormal, Gaussian correlation length $0.15L$,\nCoV 0.25; toughness "
-               "correlated (0.75)", fontsize=B7, va="top", linespacing=1.2)
     st.check_bounds(fig, "b")
     return st.save_panel(fig, NAME, "b")
 
@@ -287,8 +271,7 @@ def panel_c(W, curves):
     wm = worst_mask(W)
     cv, mu = float(W[wm].mean()), float(W.mean())
     st.text_in(fig, IND, FH, "one optimization batch", fontsize=TT, va="top")
-    st.text_in(fig, IND, FH - 0.185, "4 realizations, 4 random load\ndirections; shaded area = W", fontsize=B8,
-               va="top", linespacing=1.15)
+    st.text_in(fig, IND, FH - 0.185, "4 realizations, 4 directions", fontsize=B8, va="top")
     x0, aw = 0.20, FW - 0.20 - 0.04
     a = st.ax_in(fig, x0, 1.17, aw, 1.21)
     for k in np.argsort(-W):
@@ -317,7 +300,7 @@ def panel_c(W, curves):
             xb = min(float(np.interp(ylab[k], g[:int(np.argmax(g)) + 1], v[:int(np.argmax(g)) + 1]))
                      for v, g in curves if g.max() >= ylab[k]) * 100       # leftmost rising branch at that height
             a.text(xb - 0.05, ylab[k], f"{k + 1}", va="center", ha="right", **kw)
-    a.text(0.99, 0.98, "dark: worst 2 of 4,\nthey set the objective", transform=a.transAxes, fontsize=B8, color=TXT,
+    a.text(0.99, 0.98, "dark: worst 2 of 4", transform=a.transAxes, fontsize=B8, color=TXT,
            ha="right", va="top", linespacing=1.15)
     a.set_xlim(0, 2.0)
     a.set_ylim(0, top * 1.15)
@@ -353,27 +336,6 @@ GRAD_ADD, GRAD_REMOVE = "#4dac26", "#9b4fc8"
 RELIEF_H = 0.30                                   # height of the largest |gradient|, in cell sides
 
 
-# design states of the gradient check (SI S7.3) -> inset marker and key label
-STATE_MARK = {"S1": ("o", "WU-LV"), "S2": ("s", "WΩ, x"), "S3": ("D", "WΩ, y"), "S4": ("^", "non-binary"),
-              "S5": ("v", "early")}
-
-
-def slope_rows():
-    """(state, probe direction, finite-difference slope, exact-adjoint slope, straight-through slope) per state and
-    probe direction: the median central difference over the three steps and the two gradients projected on the
-    direction (SI S7.3)"""
-    out = []
-    for s in STATE_MARK:
-        by = {}
-        for r in json.loads((st.DATA / "gradient_checks" / "exact_adjoint" / f"{s}.json").read_text())["fd"]:
-            by.setdefault(r["direction"], []).append(r)
-        for direction, rows in by.items():
-            v = sorted(r["fd_exact_forward"] for r in rows)
-            out.append((s, direction, v[len(v) // 2], rows[0]["pred_exact_grad"],
-                        rows[0]["pred_straight_through_grad"]))
-    return out
-
-
 def mark(fig, x, y, marker, **kw):
     """one legend marker at (x, y) inches of the figure"""
     W, H = fig.get_size_inches()
@@ -387,10 +349,7 @@ def panel_d(rho, dmg):
     fig = st.new_fig(FW, FH)
     st.letter(fig, "d")
     st.text_in(fig, IND, FH, "where the gradient adds material", fontsize=TT, va="top")
-    st.text_in(fig, IND, FH - 0.185,
-               "the batch of (a–c): final damage of each\nrealization (dark frames: the worst two)",
-               fontsize=B8, va="top", linespacing=1.15)
-    tw, tg, ty = 0.48, 0.10, 1.86
+    tw, tg, ty = 0.48, 0.10, 2.06
     for k in range(4):
         a = st.ax_in(fig, IND + k * (tw + tg), ty, tw, tw)
         a.imshow(**st.hi(a, rho), cmap=GREYD, origin="lower", vmin=0, vmax=1)
@@ -403,7 +362,7 @@ def panel_d(rho, dmg):
         a.text(0.08, 0.93, f"{k + 1}", transform=a.transAxes, fontsize=B8, color=TXT, va="top", fontweight=BOLD)
     # the CVaR gradient as an isometric relief (height) over the flat design plane (white -> navy); the hue of a face
     # blends from the design to green (add) / purple (remove) with |gradient| (98th percentile = full hue)
-    a = st.ax_in(fig, 0.0, -0.06, 1.62, 1.50, projection="3d", computed_zorder=False)
+    a = st.ax_in(fig, 0.30, -0.10, 1.90, 1.80, projection="3d", computed_zorder=False)
     n = rho.shape[0]
     c = (np.arange(n) + 0.5) / n
     X, Y = np.meshgrid(c, c)
@@ -422,53 +381,12 @@ def panel_d(rho, dmg):
     a.set_xlim(0, 1)
     a.set_ylim(0, 1)
     a.set_zlim(-RELIEF_H, RELIEF_H)
-    a.set_box_aspect((1, 1, 2 * RELIEF_H))
+    a.set_box_aspect((1, 1, 2 * RELIEF_H), zoom=1.0)
     a.set_axis_off()
-    st.text_in(fig, IND, 1.74, r"height: ∂CVaR$_{0.5}$/∂ρ" + "\nplane: the design ρ", fontsize=B8, va="top",
-               linespacing=1.15)
+    st.text_in(fig, IND, 1.86, r"∂CVaR$_{0.5}$/∂ρ on the design", fontsize=B8, va="top")
     for x, mk, col, lab in ((IND, "^", GRAD_ADD, "add"), (IND + 0.40, "v", GRAD_REMOVE, "remove material")):
-        mark(fig, x + 0.05, 1.43, mk, ms=5.5, color=col, mew=0)   # markers, not glyphs: all text stays black
-        st.text_in(fig, x + 0.13, 1.43, lab, fontsize=B7, va="center")
-    # inset: slope along each probe direction computed by the two gradients against finite differences; colour = the
-    # gradient, filled = along one of the two gradients, open = a random direction, shape = design state
-    iw = 0.74
-    ix, iy = FW - iw - 0.05, 0.95
-    a = st.ax_in(fig, ix, iy, iw, iw)
-    lo, hi = 1e-7, 4e-3
-    a.plot([lo, hi], [lo, hi], color="#bbbbbb", lw=0.7, zorder=1)
-    for state, direction, fd, p_ex, p_st in slope_rows():
-        mk = STATE_MARK[state][0]
-        for p, col in ((p_ex, NAVY), (p_st, GREY_M)):
-            x_, y_ = abs(fd), float(np.clip(abs(p), lo * 1.1, hi))
-            if direction == "random":
-                a.plot(x_, y_, mk, ms=3.4, mfc="white", mec=col, mew=0.8, zorder=3)
-            else:
-                a.plot(x_, y_, mk, ms=3.4, color=col, mec="white", mew=0.4, zorder=3)
-            if np.sign(p) != np.sign(fd):
-                a.plot(x_, y_, "x", ms=6.5, mew=0.6, color=TXT, zorder=2)      # behind: arms stick out of the marker
-    a.set_xscale("log")
-    a.set_yscale("log")
-    a.set_xlim(lo, hi)
-    a.set_ylim(lo, hi)
-    a.set_xticks([1e-6, 1e-4])
-    a.set_yticks([1e-6, 1e-4])
-    a.minorticks_off()
-    a.tick_params(labelsize=B7, length=2, pad=1)
-    a.set_xlabel("finite difference", fontsize=B7, labelpad=1)
-    st.text_in(fig, ix - 0.27, iy + iw + 0.05, "computed slope", fontsize=B7, va="bottom")
-    kx = ix - 0.33
-    for k, (kw, lab) in enumerate(((dict(marker="o", color=NAVY, mec="white", mew=0.4), "exact adjoint"),
-                                   (dict(marker="o", color=GREY_M, mec="white", mew=0.4), "optimization gradient"),
-                                   (dict(marker="o", mfc="white", mec=TXT, mew=0.8), "random direction"),
-                                   (dict(marker="x", color=TXT, mew=0.6, ms=5.5), "wrong sign"))):
-        y = 0.62 - 0.12 * k
-        mark(fig, kx + 0.05, y, **{"ms": 3.4, **kw})
-        st.text_in(fig, kx + 0.13, y, lab, fontsize=B7, va="center")
-    # key of the design states (shapes of the inset)
-    for k, (mk, lab) in enumerate(STATE_MARK.values()):
-        x, y = IND + (0.00, 0.49, 0.98, 0.00, 0.67)[k], (0.16, 0.16, 0.16, 0.05, 0.05)[k]
-        mark(fig, x + 0.05, y, marker=mk, ms=3.4, color=TXT, mew=0)
-        st.text_in(fig, x + 0.13, y, lab, fontsize=B7, va="center")
+        mark(fig, x + 0.05, 1.63, mk, ms=5.5, color=col, mew=0)   # markers, not glyphs: all text stays black
+        st.text_in(fig, x + 0.13, 1.63, lab, fontsize=B7, va="center")
     st.check_bounds(fig, "d")
     return st.save_panel(fig, NAME, "d", pdf_dpi=600), sens         # the relief is rasterized
 
@@ -506,7 +424,7 @@ def panel_e():
         last = int(tit[-1])
         ytile = FH - head - r * pitch - t
         st.text_in(fig, 0.0, ytile + t + 0.01, st.label(k), fontsize=B8, color=st.color(k), va="top")
-        st.text_in(fig, 0.0, ytile + t - 0.15, f"$\\ell_{{\\mathrm{{ch}}}}/L$ = {lch:.2f}\n{last} iterations",
+        st.text_in(fig, 0.0, ytile + t - 0.15, f"$\\ell_{{\\mathrm{{ch}}}}/L$ = {lch:.2f}",
                    fontsize=B7, va="top", linespacing=1.15)
         for c, it in enumerate(E_ITERS):
             itv = last if it is None else it
