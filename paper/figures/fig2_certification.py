@@ -573,7 +573,8 @@ def panel_d(D):
 # label anchors in data units (work x 1e-3, stress): (x, y, ha, leader?)
 LBL_E = {"crax_wu": (0.788, 0.1500, "right", False), "crax_wu_lv": (0.845, 0.0995, "center", True),
          "squashed_honeycomb": (0.800, 0.1385, "center", True), "regular_hexagon": (0.625, 0.1000, "center", True),
-         "simp_komega": (0.553, 0.1335, "center", False), "running_bond": (0.700, 0.1840, "right", False),
+         "simp_komega": (0.553, 0.1335, "center", False), "running_bond": (0.700, 0.0790, "right", False),
+         RB90: (0.700, 0.1840, "right", False),
          "voronoi_foam": (0.430, 0.1015, "center", False), "simp_ku": (0.722, 0.2570, "center", False),
          "simp_ku_lv": (0.630, 0.2140, "center", False)}
 
@@ -589,25 +590,27 @@ def panel_e(D):
     a.grid(True, color=RULE, lw=0.5, zorder=0)
     a.set_axisbelow(True)
     U = dict(D["uni"])
-    U["running_bond"] = dict(D["uni"][RB90], phi=90)        # the running-bond point: phi = 90 deg (along the load)
-    for k in ds.UNI:
-        u, col = U[k], st.color(k)
+    U[RB90] = dict(D["uni"][RB90], phi=90)                  # running bond along its bricks
+    U["running_bond"] = dict(D["uni"]["running_bond"], phi=0)   # and across them: both shown (2026-11-10)
+    LABS = list(ds.UNI) + [RB90]
+    for k in LABS:
+        u, col = U[k], st.color(dkey(k))
         behind = k == "squashed_honeycomb"
         a.errorbar([1e3 * u["mw"]], [u["mp"]], xerr=[[1e3 * (u["mw"] - u["ciw"][0])], [1e3 * (u["ciw"][1] - u["mw"])]],
                    yerr=[[u["mp"] - u["cip"][0]], [u["cip"][1] - u["mp"]]], fmt=MK_DESIGN, ms=MS_DESIGN, color=col,
                    ecolor=col, elinewidth=0.6 if behind else 0.9, capsize=1.6, capthick=0.6 if behind else 0.9,
                    mec="white", mew=0.5, zorder=2 if behind else 3)
         tx, ty, ha, lead = LBL_E[k]
-        name = st.label(k) + ("\n$\\phi$ = 90°" if u.get("phi") == 90 else "")
+        name = st.label(dkey(k)) + f"\n$\\phi$ = {u['phi']}°" if "phi" in u else st.label(dkey(k))
         a.annotate(name, (1e3 * u["mw"], u["mp"]), xytext=(tx, ty), textcoords="data", ha=ha,
                    va="center", fontsize=B8, color=col,
                    arrowprops=dict(arrowstyle="-", color=MUTE, lw=0.5, shrinkA=1.5, shrinkB=3.5) if lead else None,
                    zorder=5)
-        NUM["e"][st.label(k)] = {"mean_specific_work": u["mw"], "ci95_work": list(map(float, u["ciw"])),
+        NUM["e"][st.label(dkey(k)) + (", phi = 90 deg" if k == RB90 else "")] = {"mean_specific_work": u["mw"], "ci95_work": list(map(float, u["ciw"])),
                                  "mean_specific_peak_stress": u["mp"], "ci95_peak": list(map(float, u["cip"])),
                                  "n": 48, "phi_deg": int(u.get("phi", 0))}
     # Pareto front of the plotted means (non-dominated set), behind the points
-    pts = {k: (1e3 * U[k]["mw"], U[k]["mp"]) for k in ds.UNI}
+    pts = {k: (1e3 * U[k]["mw"], U[k]["mp"]) for k in LABS}
     front = sorted((k for k, (w_, p_) in pts.items()
                     if not any((w2 >= w_ and p2 >= p_) and (w2 > w_ or p2 > p_) for w2, p2 in pts.values())),
                    key=lambda k: pts[k][0])
@@ -615,7 +618,7 @@ def panel_e(D):
     a.plot(fx, fy, color=TXT, lw=0.8, ls=(0, (3, 2)), zorder=1)
     xm, ym = fx[0] + 0.45 * (fx[1] - fx[0]), fy[0] + 0.45 * (fy[1] - fy[0])
     a.text(xm + 0.012, ym, "Pareto front", fontsize=B7, color=TXT, ha="left", va="center")
-    NUM["e_pareto_front"] = [st.label(k) for k in front]
+    NUM["e_pareto_front"] = [st.label(dkey(k)) + (", phi = 90 deg" if k == RB90 else "") for k in front]
     a.set_xlim(0.34, 0.935)
     a.set_ylim(0.06, 0.265)
     a.xaxis.set_major_locator(FixedLocator([0.4, 0.5, 0.6, 0.7, 0.8, 0.9]))

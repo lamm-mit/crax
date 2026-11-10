@@ -551,8 +551,11 @@ def panel_theta_vs_A(fig_name, size=(3.47, 2.45)):
     allp = list(pr_abs)
     sp = lambda ns, D: spearmanr([A[n] for n in ns], [np.mean(D[n]) for n in ns])
     r_c, r_p = sp(list(A), ct_abs), sp(allp, pr_abs)
-    ax.text(0.02, 0.995, f"$\\rho$ = {r_c.statistic:.2f}, virtual\n$\\rho$ = {r_p.statistic:.2f}, printed",
-            transform=ax.transAxes, fontsize=FS_S, color=TEXT, ha="left", va="top")   # n and p: caption
+    hk = [Line2D([], [], ls="none", marker="o", ms=4.2, mfc=MUTE, mec="white", mew=0.5),
+          Line2D([], [], ls="none", marker="o", ms=4.2, mfc="white", mec=MUTE, mew=1.0)]
+    ax.legend(hk, [f"virtual, $\\rho$ = {r_c.statistic:.2f}", f"printed, $\\rho$ = {r_p.statistic:.2f}"],
+              loc="upper left", bbox_to_anchor=(0.0, 1.0), fontsize=FS_S, frameon=False, handletextpad=0.25,
+              borderaxespad=0.1, labelspacing=0.25, handlelength=0.9)   # filled / open key; n and p: caption
     num["spearman"] = dict(virtual=dict(rho=float(r_c.statistic), p=float(r_c.pvalue), n=len(A)),
                            printed=dict(rho=float(r_p.statistic), p=float(r_p.pvalue), n=len(allp)))
     NUM["theta_vs_A"] = num
