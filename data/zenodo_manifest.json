@@ -6,7 +6,7 @@
   "code": "Apache-2.0 (printed_tensile_code.zip)"
  },
  "note": "One Zenodo record complements the repository. Every paper figure and table regenerates from data/ and designs/ without it; it holds the processed videos and records of the printed tests, full-resolution photographs, raw field histories, optimization histories and complete inverse-identification runs. Each archive is one or more zip files; scripts/download_data.py downloads them by archive name, checks their SHA-256 and extracts them to extract_to. Records inside the simulation archives keep the run labels recorded at simulation time (translate with data/design_labels.json); file and folder names use the public design keys.",
- "total_size_bytes": 24357366999,
+ "total_size_bytes": 24357365546,
  "total_size_human": "24.4 GB",
  "n_files": 20,
  "record_files": [
@@ -286,11 +286,11 @@
    "files": [
     {
      "name": "supplementary_movies.zip",
-     "size_bytes": 1765798,
-     "sha256": "0b049e4a21b3ecda689f437cd7d4ec760d1ba27e3fd158759ba43c53e7d00bd0"
+     "size_bytes": 1764345,
+     "sha256": "1c33cec740852246682212ed54b451c2713f8b32f48a707c8513cecec8cd7a4d"
     }
    ],
-   "size_bytes": 1765798,
+   "size_bytes": 1764345,
    "size_human": "1.8 MB",
    "n_files_inside": 13,
    "what": "Supplementary Movies S1 to S12 (damage field on the deforming design with the load-displacement curve: standard problems S1-S10, 4 x 4 and 8 x 8 supercells S11 and S12) and a README.md with the captions",
