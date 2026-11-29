@@ -126,6 +126,28 @@ def write_csv(path: Path, rows: list[dict], fieldnames=None) -> None:
         w.writerows(rows)
 
 
+def spearman_exact(x, y, max_exact: int = 9) -> tuple[float, float]:
+    """Spearman rank correlation and its two-sided p-value: exact up to ``max_exact`` points (the share of all n!
+    pairings whose |rho| is at least the observed one; ties get average ranks), the t approximation of
+    ``scipy.stats.spearmanr`` above. The same estimator as ``crax.spearman_exact``."""
+    import itertools
+
+    from scipy import stats
+
+    rx, ry = stats.rankdata(x), stats.rankdata(y)
+    n = len(rx)
+    if n > max_exact:
+        s = stats.spearmanr(x, y)
+        return float(s.statistic), float(s.pvalue)
+    cx, cy = rx - rx.mean(), ry - ry.mean()
+    den = math.sqrt(float(cx @ cx) * float(cy @ cy))
+    if den == 0.0:
+        return float("nan"), float("nan")
+    rho = float(cx @ cy) / den
+    perms = np.array(list(itertools.permutations(range(n))))
+    return rho, float(np.mean(np.abs((cy[perms] @ cx) / den) >= abs(rho) - 1e-12))
+
+
 def clean_json(o):
     """JSON-safe copy: numpy scalars to Python, NaN/inf to None, floats rounded to 6 decimals (as the paper's tables)."""
     if isinstance(o, dict):

@@ -35,7 +35,7 @@ from scipy import stats
 
 from common import (A0_MM2, COVERAGE, CRAX_WU_RASTER_ANGLE, DATA, DESIGN_ORDER, GRIP_SEPARATION_MM, LATTICES,
                     PAPER_NAME, RESULTS, RHO_RESIN_G_CM3, ROSE_WEIGHTS, V_GAUGE_MM3, fnum, load_direction, read_csv,
-                    truthy, tq, write_csv, write_json)
+                    spearman_exact, truthy, tq, write_csv, write_json)
 
 RNG = np.random.default_rng(20261011)
 NPERM = 10000
@@ -294,8 +294,8 @@ def meas_vs_pred(sel, dms):
     def sp(rr, a, b):
         if len(rr) < 3:
             return None
-        s = stats.spearmanr([r[a] for r in rr], [r[b] for r in rr])
-        return dict(rho=float(s.statistic), p=float(s.pvalue), n=len(rr))
+        rho, p = spearman_exact([r[a] for r in rr], [r[b] for r in rr])      # exact p up to nine points
+        return dict(rho=rho, p=p, n=len(rr))
     lat = [r for r in rows if r["design"] != "solid_vertical"]
     womega_rows = [r for r in rows if r["design"] == WOMEGA]; m3 = [r for r in rows if r["design"] == "crax_mwomega"]
     spear = OrderedDict()
