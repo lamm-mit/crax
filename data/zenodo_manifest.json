@@ -6,14 +6,14 @@
   "code": "Apache-2.0 (printed_tensile_code.zip)"
  },
  "note": "One Zenodo record complements the repository. Every paper figure and table regenerates from data/ and designs/ without it; it holds the processed videos and records of the printed tests, full-resolution photographs, raw field histories, optimization histories and complete inverse-identification runs. Each archive is one or more zip files; scripts/download_data.py downloads them by archive name, checks their SHA-256 and extracts them to extract_to. Records inside the simulation archives keep the run labels recorded at simulation time (translate with data/design_labels.json); file and folder names use the public design keys.",
- "total_size_bytes": 24355600608,
+ "total_size_bytes": 24355600757,
  "total_size_human": "24.4 GB",
  "n_files": 19,
  "record_files": [
   {
    "name": "README.md",
-   "size_bytes": 17311,
-   "sha256": "2490f22927a6bb6207efcbf16632a35690807792a327e826102a6688b754a263"
+   "size_bytes": 17461,
+   "sha256": "c8ceaaad88b3496b5143aa098fb5c5ed6acb9640105a77835a7e1f4c40a57c5b"
   },
   {
    "name": "LICENSE",
