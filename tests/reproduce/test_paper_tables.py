@@ -133,3 +133,4 @@ def test_crack_path_statistics(tmp_path):
     ref = json.loads((DATA / "cracked_specimens" / "compact_tension_crack_paths_summary.json").read_text())["statistics"]
     for reg, d in ref["anisotropy_vs_deflection"].items():
         assert res["anisotropy_vs_deflection"][reg]["spearman_rho"] == d["spearman_rho"]
+        assert res["anisotropy_vs_deflection"][reg]["p"] == d["p"]          # exact permutation p (6 or 7 designs)

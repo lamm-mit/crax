@@ -176,9 +176,9 @@
  },
  "d_spearman": {
   "ct_rho": 0.929,
-  "ct_p": 0.00252,
+  "ct_p": 0.00675,
   "printed_rho": 0.8857142857142858,
-  "printed_p": 0.01884548104956266,
+  "printed_p": 0.03333333333333333,
   "printed_designs": [
    "CRAX-W\u03a9",
    "CRAX-MW\u03a9",

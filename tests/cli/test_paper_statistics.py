@@ -147,3 +147,16 @@ def test_uniaxial_statistics_equal_paper(tmp_path):
             assert same(c[key]["p"], ref[stat]["p"]) and same(c[key]["p_holm"], ref[stat]["p_holm"]), where
         if c["paired"]:
             assert c["mean_specific_work"]["won"] == paper["refs"][c["reference"]]["won_work"]
+
+
+def test_spearman_exact_small_samples():
+    """Exact permutation p of the rank correlations over designs (main-text Fig. 5g; SI Sections S10.1 and S10.3)."""
+    r = crax.spearman_exact([1, 2, 3, 4, 5], [2, 1, 3, 4, 5])                 # one swapped neighbour pair of five
+    assert same(r["rho"], 0.9) and same(r["p"], 10 / 120) and r["method"] == "exact"
+    r = crax.spearman_exact(range(6), [1, 0, 3, 2, 4, 5])                      # six points, sum d^2 = 4
+    assert same(r["rho"], 1 - 4 / 35) and same(r["p"], 24 / 720)
+    r = crax.spearman_exact(range(7), [1, 0, 3, 2, 4, 5, 6])                   # seven points, sum d^2 = 4
+    assert same(r["rho"], 1 - 4 / 56) and same(r["p"], 34 / 5040)
+    r = crax.spearman_exact(range(8), [7, 6, 5, 4, 3, 2, 0, 1])                # eight points, rho < 0: two-sided
+    assert same(r["rho"], -(1 - 2 / 84)) and same(r["p"], 16 / 40320)
+    assert crax.spearman_exact(range(12), [1, 0, *range(2, 12)])["method"] == "t"

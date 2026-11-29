@@ -43,6 +43,7 @@ from scipy import ndimage as ndi
 from scipy import stats as ss
 
 import common
+import crax  # noqa: E402  (importable once common has set the path)
 
 LABELS = (0, 30, 60, 90, 120, 150)
 ORDER = ("crax_womega", "crax_mwomega", "crax_wu", "crax_wu_lv", "squashed_honeycomb", "regular_hexagon",
@@ -313,11 +314,11 @@ def statistics(rows: list) -> dict:
         if len(keys) >= 3:
             A = [np.mean([r["A_fabric"] for r in rows if r["regime"] == reg and r["key"] == k]) for k in keys]
             T = [np.nanmean([abs(r["theta_fit"]) for r in rows if r["regime"] == reg and r["key"] == k]) for k in keys]
-            rs = ss.spearmanr(A, T)
+            rs = crax.spearman_exact(A, T)                # exact permutation p (six or seven designs)
             out["anisotropy_vs_deflection"][reg] = dict(designs=keys, A_fabric=[round(float(x), 3) for x in A],
                                                         mean_abs_theta_fit=[round(float(x), 2) for x in T],
-                                                        spearman_rho=round(float(rs.statistic), 3),
-                                                        p=float(f"{rs.pvalue:.3g}"))
+                                                        spearman_rho=round(rs["rho"], 3),
+                                                        p=float(f"{rs['p']:.3g}"), p_method=rs["method"])
     return out
 
 

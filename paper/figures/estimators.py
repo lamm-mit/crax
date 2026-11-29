@@ -72,6 +72,31 @@ def holm(ps):
     return adj
 
 
+def spearman_exact(x, y, max_exact=9):
+    """Spearman rank correlation with a two-sided p-value that is exact for small samples.
+
+    Up to ``max_exact`` points, ``p`` is the share of all ``n!`` pairings of the two rankings whose ``|rho|`` is at
+    least the observed one (ties get average ranks). The t approximation understates it for so few points: five points
+    with ``rho = 0.9`` give 0.037 against the exact 1/12 = 0.083. Above ``max_exact`` points, ``p`` is that t
+    approximation (``scipy.stats.spearmanr``). Returns ``dict(rho, p, n, method)``, ``method`` "exact" or "t"."""
+    import itertools
+
+    from scipy.stats import rankdata, spearmanr
+
+    rx, ry = rankdata(x), rankdata(y)
+    n = len(rx)
+    cx, cy = rx - rx.mean(), ry - ry.mean()
+    den = float(np.sqrt(float(cx @ cx) * float(cy @ cy)))
+    if den == 0.0:
+        return dict(rho=float("nan"), p=float("nan"), n=n, method="exact" if n <= max_exact else "t")
+    rho = float(cx @ cy) / den
+    if n > max_exact:
+        return dict(rho=rho, p=float(spearmanr(x, y).pvalue), n=n, method="t")
+    perms = np.array(list(itertools.permutations(range(n))))
+    r = (cy[perms] @ cx) / den
+    return dict(rho=rho, p=float(np.mean(np.abs(r) >= abs(rho) - 1e-12)), n=n, method="exact")
+
+
 def cv_noise_corrected(X):
     """coefficient of variation across rows (directions) corrected for the within-row (realization) noise:
     sqrt(max(0, (MSB - MSW) / n)) / grand mean"""

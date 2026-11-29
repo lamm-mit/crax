@@ -37,9 +37,9 @@ import matplotlib
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from scipy.ndimage import gaussian_filter, maximum_filter
-from scipy.stats import spearmanr
 
 import style as st
+from estimators import spearman_exact
 
 RC = {"axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.4,
       "ytick.major.size": 2.4, "xtick.major.pad": 2.0, "ytick.major.pad": 2.0, "lines.solid_capstyle": "butt"}
@@ -358,8 +358,8 @@ def panel_spread_swing(fig_name, size=(4.55, 2.70)):
         num[k] = dict(row_share=float(rs.mean()), row_share_se=float(rs.std(ddof=1) / np.sqrt(len(rs))),
                       n_angles_deloc=len(angs), **sent_swings(k, rows))
     fin = [k for k in SENT_KEYS if np.isfinite(num[k]["kq_swing"]) and num[k]["kq_swing"] < 50]
-    rho = spearmanr([num[k]["row_share"] for k in fin], [num[k]["kq_swing"] for k in fin])
-    num["spearman_row_share_vs_kq_swing"] = dict(rho=float(rho.statistic), p=float(rho.pvalue), n=len(fin),
+    rho = spearman_exact([num[k]["row_share"] for k in fin], [num[k]["kq_swing"] for k in fin])   # exact p (n = 8)
+    num["spearman_row_share_vs_kq_swing"] = dict(rho=rho["rho"], p=rho["p"], n=len(fin), p_method=rho["method"],
                                                  omitted=[st.label(k) for k in SENT_KEYS if k not in fin])
     fig = plt.figure(figsize=size)
     a = st.ax_in(fig, *ax_box(size, top=0.08))
@@ -388,7 +388,7 @@ def panel_spread_swing(fig_name, size=(4.55, 2.70)):
     a.tick_params(length=2, pad=1.2)
     a.set_xlabel("dominant-row damage share (1, one band)", labelpad=1)
     a.set_ylabel("toughness swing\n(max/min $K_Q$)", labelpad=1.5, linespacing=1.05)
-    a.text(0.02, 0.06, f"Spearman $\\rho$ = {rho.statistic:.2f} (n = {len(fin)})".replace("-", "−"),
+    a.text(0.02, 0.06, f"Spearman $\\rho$ = {rho['rho']:.2f} (n = {len(fin)})".replace("-", "−"),
            transform=a.transAxes, fontsize=FS_S, color=TEXT, ha="left", va="bottom")
     NUM["spread_swing"] = num
     return save(fig, fig_name, "spread_swing")
@@ -403,8 +403,10 @@ def panel_isotropy(fig_name, size=(3.47, 2.45)):
         gap, _ = wall_normals(np.load(st.DESIGNS / k / "design.npy") > 0.5)
         num[k] = dict(coverage_gap=gap, symmetry=SYM[k], **sent_swings(k, rows))
     fin = [k for k in SENT_KEYS if np.isfinite(num[k]["kq_swing"]) and num[k]["kq_swing"] < 50]
-    rho_s = spearmanr([num[k]["coverage_gap"] for k in fin], [num[k]["kq_swing"] for k in fin])
-    num["spearman_gap_vs_kq_swing"] = dict(rho=float(rho_s.statistic), p=float(rho_s.pvalue), n=len(fin))
+    rho_s = spearman_exact([num[k]["coverage_gap"] for k in fin], [num[k]["kq_swing"] for k in fin])
+    rho_w = spearman_exact([num[k]["coverage_gap"] for k in fin], [num[k]["work_swing"] for k in fin])
+    num["spearman_gap_vs_kq_swing"] = dict(rho=rho_s["rho"], p=rho_s["p"], n=len(fin), p_method=rho_s["method"])
+    num["spearman_gap_vs_work_swing"] = dict(rho=rho_w["rho"], p=rho_w["p"], n=len(fin), p_method=rho_w["method"])
     fig = plt.figure(figsize=size)
     a = st.ax_in(fig, *ax_box(size, top=0.08))
     a.set_yscale("log")
@@ -435,7 +437,7 @@ def panel_isotropy(fig_name, size=(3.47, 2.45)):
     a.tick_params(length=2, pad=1.2)
     a.set_xlabel("wall-normal coverage gap", labelpad=1)
     a.set_ylabel("toughness swing\n(max/min $K_Q$)", labelpad=1.5, linespacing=1.05)
-    a.text(0.22, 7.4, f"Spearman $\\rho$ = {rho_s.statistic:.2f} (n = {len(fin)})", fontsize=FS_S, color=TEXT,
+    a.text(0.22, 7.4, f"Spearman $\\rho$ = {rho_s['rho']:.2f} (n = {len(fin)})", fontsize=FS_S, color=TEXT,
            va="center")
     hs = [Line2D([], [], ls="none", marker=SYMMK[s], ms=4.0, color=MUTE, mec="white", mew=0.5)
           for s in ("none", "2mm", "4mm", "p6m")]
@@ -549,15 +551,15 @@ def panel_theta_vs_A(fig_name, size=(3.47, 2.45)):
     ax.set_xlabel("fabric anisotropy $A$", labelpad=1.5)
     ax.set_ylabel("mean $|\\theta|$ (°)", labelpad=1.5)
     allp = list(pr_abs)
-    sp = lambda ns, D: spearmanr([A[n] for n in ns], [np.mean(D[n]) for n in ns])
+    sp = lambda ns, D: spearman_exact([A[n] for n in ns], [np.mean(D[n]) for n in ns])    # exact p (5 to 7 designs)
     r_c, r_p = sp(list(A), ct_abs), sp(allp, pr_abs)
+    r_p2 = sp([n for n in allp if len(pr_abs[n]) > 1], pr_abs)    # without designs with a single characterized specimen
     hk = [Line2D([], [], ls="none", marker="o", ms=4.2, mfc=MUTE, mec="white", mew=0.5),
           Line2D([], [], ls="none", marker="o", ms=4.2, mfc="white", mec=MUTE, mew=1.0)]
-    ax.legend(hk, [f"virtual, $\\rho$ = {r_c.statistic:.2f}", f"printed, $\\rho$ = {r_p.statistic:.2f}"],
+    ax.legend(hk, [f"virtual, $\\rho$ = {r_c['rho']:.2f}", f"printed, $\\rho$ = {r_p['rho']:.2f}"],
               loc="upper left", bbox_to_anchor=(0.0, 1.0), fontsize=FS_S, frameon=False, handletextpad=0.25,
               borderaxespad=0.1, labelspacing=0.25, handlelength=0.9)   # filled / open key; n and p: caption
-    num["spearman"] = dict(virtual=dict(rho=float(r_c.statistic), p=float(r_c.pvalue), n=len(A)),
-                           printed=dict(rho=float(r_p.statistic), p=float(r_p.pvalue), n=len(allp)))
+    num["spearman"] = dict(virtual=r_c, printed=r_p, printed_more_than_one_specimen=r_p2)
     NUM["theta_vs_A"] = num
     return save(fig, fig_name, "theta_vs_A")
 

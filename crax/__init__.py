@@ -38,7 +38,8 @@ from .evaluation import (CertificationResult, SimulationResult, certify, directi
 from .filters import binarize_support, upsample_block  # noqa: E402
 from .optimizer import OptimizationResult, run_optimization  # noqa: E402
 from .specimens import SPECIMENS, Specimen, design_masks, make_solver, make_specimen  # noqa: E402
-from .statistics import direction_dependence, holm, paired_comparison, unpaired_comparison  # noqa: E402
+from .statistics import (direction_dependence, holm, paired_comparison, spearman_exact,  # noqa: E402
+                         unpaired_comparison)
 
 __version__ = "1.0.3"
 
@@ -49,7 +50,8 @@ __all__ = [
     "certification_fields", "certify", "design_masks", "direction_dependence", "directional_modulus", "from_dict",
     "holm", "homogenized_stiffness", "load_design", "load_direction", "load_json", "load_protocol", "load_recipe",
     "make_solver", "make_specimen", "optimize", "paired_comparison",
-    "physical_density", "realizations", "save_design", "save_json", "simulate", "simulate_density", "stiffness",
+    "physical_density", "realizations", "save_design", "save_json", "simulate", "simulate_density",
+    "spearman_exact", "stiffness",
     "to_dict", "unpaired_comparison", "upsample_block", "__version__",
 ]
 
