@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/crax_logo.png" alt="CRAX logo" width="440">
+</p>
+
 # CRAX
 
 [![CI](https://github.com/lamm-mit/crax/actions/workflows/ci.yml/badge.svg)](https://github.com/lamm-mit/crax/actions/workflows/ci.yml)
