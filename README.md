@@ -4,7 +4,7 @@
 
 # CRAX
 
-[![CI](https://github.com/lamm-mit/crax/actions/workflows/ci.yml/badge.svg)](https://github.com/lamm-mit/crax/actions/workflows/ci.yml)
+<!-- [![CI](https://github.com/lamm-mit/crax/actions/workflows/ci.yml/badge.svg)](https://github.com/lamm-mit/crax/actions/workflows/ci.yml) -->
 
 CRAX (CRack-aware, JAX-based topology optimization) is a differentiable fracture simulator and topology optimizer for
 two-dimensional periodic cells of quasi-brittle architected materials. It couples a phase-field cohesive-zone model of
