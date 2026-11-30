@@ -1,4 +1,4 @@
-"""Step 6: stress-strain curves on the gauge strain, for the figures (SI Fig. S18, main Fig. 4).
+"""Step 6: stress-strain curves on the gauge strain, for the figures (SI Fig. S21, main Fig. 4).
 
 Output: results/gauge_strain_curves.npz, one array per test (key = test name) with the columns of the load record --
 time (s), displacement (mm), force (N) -- where the displacement is replaced by the gauge-equivalent displacement

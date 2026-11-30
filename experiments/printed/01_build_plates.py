@@ -1,5 +1,5 @@
 """Step 1: the two build plates of the printed specimens as printable STL meshes, with their manifests (SI Section
-S18.1, Table S31, Fig. S17a).
+S18.1, Table S31, Fig. S20a).
 
 vertical  the lattice and solid dogbones standing on end (load axis = build direction), 78 dogbones in four rows plus
           three z-overcure gauge coupons (print-accuracy checks, not tensile specimens): each part on 2 x 6 pillars

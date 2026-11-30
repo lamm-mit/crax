@@ -85,7 +85,7 @@ class Material:
 
     def plane_stress_equivalent(self) -> "Material":
         """Constants that make the plane-strain solver reproduce plane stress: ``E* = E (1 + 2 nu) / (1 + nu)^2``,
-        ``nu* = nu / (1 + nu)`` (used for the Wu and Nguyen reproductions, SI Section S6)."""
+        ``nu* = nu / (1 + nu)`` (used for the Wu and Nguyen reproductions, SI Section S7.1)."""
         nu = self.nu
         return dataclasses.replace(self, E=self.E * (1.0 + 2.0 * nu) / (1.0 + nu) ** 2, nu=nu / (1.0 + nu))
 
@@ -192,7 +192,7 @@ class Disorder:
     widths), sampled by a Karhunen-Loeve expansion truncated at ``energy_fraction`` of the field energy and at most
     ``max_modes`` modes. ``periodic=True`` uses the exact spectral expansion on the torus (all periodic cells and
     finite specimens of the paper); ``periodic=False`` the separable expansion on the open domain (the
-    fracture-optimized twins of SI Section S6).
+    fracture-optimized twins of SI Section S7.2).
     """
 
     correlation_length: float = 0.15

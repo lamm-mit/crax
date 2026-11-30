@@ -1,6 +1,6 @@
 # Fabrication and test record of the printed specimens
 
-The record behind SI Section S18.1 (Tables S31 and S32, Fig. S17). Machine settings of the slicer are in
+The record behind SI Section S18.1 (Tables S31 and S32, Fig. S20). Machine settings of the slicer are in
 `print_settings.json`; specimen geometry and the build plates are made by `01_build_plates.py` (`specimens.py`).
 
 ## Specimens

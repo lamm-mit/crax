@@ -41,7 +41,7 @@
   },
   "how_made": "CRAX optimization: absorbed work, CVaR_0.5, uniaxial strain along x, l_ch/L = 1.64, 1000 MMA iterations",
   "config": "configs/optimization/crax_wu.json",
-  "used_in": "Figs. 2, 3, 6; SI",
+  "used_in": "Figs. 2-5; SI",
   "notes": null,
   "recorded_label": "v7b_bin_support",
   "unbinarized_recorded_label": "v7b_nolv2pct",

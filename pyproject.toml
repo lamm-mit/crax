@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "crax"
-version = "1.0.3"
+version = "1.0.4"
 description = "Forward fracture simulation and risk-averse fracture topology optimization of periodic cells (phase-field cohesive zone model in JAX)"
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -31,7 +31,7 @@ dependencies = [
 [project.optional-dependencies]
 # NVIDIA GPUs (CUDA 12 wheels)
 cuda12 = ["jax[cuda12]>=0.6.2,<0.7"]
-# paper/figures: plotting, panel composition (pypdf), two color maps (cmcrameri), the photographs of Fig. S17 (Pillow)
+# paper/figures: plotting, panel composition (pypdf), two color maps (cmcrameri), the photographs of Fig. S20 (Pillow)
 figures = ["matplotlib>=3.7", "pypdf>=4", "cmcrameri>=1.7", "Pillow>=9.0"]
 # experiments/printed, analysis/morphology and reproduce/crack_paths.py (scikit-image). The optional image-embedding
 # and vision-language steps of analysis/morphology additionally need torch, open_clip_torch and transformers, which

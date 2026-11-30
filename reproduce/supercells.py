@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Periodic supercells: the scale ladder 1 x 1 to 16 x 16 and the 12-direction supercell roses.
 
-Produces: the rows behind main-text Fig. 6g (scale ladder), Fig. 6a,b (4 x 4 damage fields, single-cell curves) and
-SI Fig. S6 (specific work and peak stress per cell against supercell size) and, with ``--angles``, SI Fig. S8b
+Produces: the rows behind main-text Fig. 5d and SI Fig. S11a,b (4 x 4 damage fields, single-cell curves), SI Fig. S6
+(the scale ladder: specific work and peak stress per cell against supercell size) and, with ``--angles``, SI Fig. S8b
 (worst-direction against angle-mean work of 4 x 4 and 8 x 8 supercells). ``analyze_supercells.py`` makes the tables.
 
 Protocol (``configs/evaluation/supercell.json``; ``crax.make_specimen("supercell", ...)``): the design variables tiled
@@ -16,7 +16,7 @@ after the material-weighted mean damage has grown by 2 % (``crax.objectives.resp
 
 Inputs: ``designs/<key>/``, the protocol file. Outputs (``reproduce/results/supercells/``): ``supercell_rows.csv``
 (schema of ``data/scale_transfer/supercell_rows.csv`` plus ``angle_deg`` and ``physical_fraction``), ``curves/``,
-and with ``--fields`` the final damage of every simulation (``fields/``, Fig. 6a). Resumable.
+and with ``--fields`` the final damage of every simulation (``fields/``, Fig. 5d). Resumable.
 
 Cost (development log, V100): 1 x 1 about 2 min, 4 x 4 about 30 min, 8 x 8 about 4.2 h and 16 x 16 about 16 h per
 4-realization job (H200: 16 x 16 about 3 h); the ladder of 8 designs about 170 GPU-hours, dominated by 16 x 16; the

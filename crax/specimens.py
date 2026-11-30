@@ -18,7 +18,7 @@ loaded boundary in cell widths). Cracks are seeded as node rows held at ``d = 1`
     :func:`configure_compact_tension`.
 ``notched_bending``, ``vnotched_bending``, ``unnotched_bending``
     three-point bending on a pin and a roller (two elements wide each) under a central load patch, slot or V notch
-    of depth ``0.2 H`` cut out of the design domain (twins, SI Section S6; Wu and Nguyen 2018).
+    of depth ``0.2 H`` cut out of the design domain (twins, SI Section S7.2; Wu and Nguyen 2018).
 ``cantilever_top``, ``cantilever_mid``, ``cantilever_bottom``, ``cantilever_precracked``
     2:1 cantilever anchored by two corner patches of height ``0.1 H``, loaded downward at the top corner, mid-height
     or bottom corner of the free edge; the pre-cracked variant has an edge crack of depth ``0.2 H`` at mid-span.

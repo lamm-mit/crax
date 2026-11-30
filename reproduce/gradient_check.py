@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact adjoint against finite differences, and the fidelity of the straight-through gradient of the optimization.
 
-Produces: the inset of main-text Fig. 1d and SI Tables S10 (discrepancy of the exact adjoint from central finite
+Produces: SI Fig. S4 and SI Tables S10 (discrepancy of the exact adjoint from central finite
 differences, with and without the complementarity polish) and S11 (straight-through gradient against the exact
 adjoint).
 

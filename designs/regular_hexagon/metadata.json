@@ -41,7 +41,7 @@
   },
   "how_made": "Voronoi walls of a triangular lattice in a rectangular 100 x 173 cell (two columns, four rows), wall half-width bisected to the target solid fraction; support rule at beta 64",
   "config": null,
-  "used_in": "Figs. 2-6; SI",
+  "used_in": "Figs. 2-5; SI",
   "notes": "rectangular cell: evaluated on its own realizations; work per unit cell area (area 1.73)",
   "recorded_label": "hex_binsup",
   "unbinarized_recorded_label": "hex_regular_rect",

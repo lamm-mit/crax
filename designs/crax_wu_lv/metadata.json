@@ -41,7 +41,7 @@
   },
   "how_made": "CRAX optimization as CRAX-WU plus the local-volume constraint (disk radius 6 elements, minimum 0.15), 1000 MMA iterations",
   "config": "configs/optimization/crax_wu_lv.json",
-  "used_in": "Figs. 2, 3, 6; SI",
+  "used_in": "Figs. 2, 3, 5; SI",
   "notes": "eight small disconnected islands (3.0 % of the solid); load-bearing fraction 0.355",
   "recorded_label": "v6c_bin_support",
   "unbinarized_recorded_label": "v6c_2pct",

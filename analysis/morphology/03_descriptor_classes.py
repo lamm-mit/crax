@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 3: morphological class and fingerprints of each design in the standardized descriptor space
 (SI "Morphometric descriptors": kNN-7 class, fingerprints, Table "Morphometric descriptors of the three main-text designs
-against random foams"; main-text Fig. 5b).
+against random foams"; SI Fig. S17b).
 
 Distances are Euclidean over the 21 size-free descriptors after the log transforms and the robust standardization of
 study.load_descriptor_space() (median / IQR over the reference pool = 240 random structures + 7 motifs).

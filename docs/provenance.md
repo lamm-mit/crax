@@ -9,17 +9,17 @@ figures and tables it feeds. `data/design_labels.json` is the machine-readable l
 
 | Design key | Paper name | Recorded label (binarized) | Unbinarized label | Run folder | Feeds |
 |---|---|---|---|---|---|
-| `crax_womega` | CRAX-WΩ | `mload2b_bin_support` | `mload2b_randangle_nolv` | runs/mload2b_randangle_nolv_20260803/work | Figs. 1-6; SI Tables S2, S3, dirprofile, rosecert, roses, si_kq, si_ct, si_mech; SI roses, specimens, exact-adjoint re-optimization, inverse |
-| `crax_wu` | CRAX-WU | `v7b_bin_support` | `v7b_nolv2pct` | runs/cell_v7b_nolv_2pct_20260711_132459/work | Figs. 2, 3, 4, 6; SI Tables S2, S3, cert_wu, cert_wulv, dirprofile, roses, si_kq, si_ct, defects |
-| `crax_wu_lv` | CRAX-WU-LV | `v6c_bin_support` | `v6c_2pct` | runs/cell_v6c_cvar4_2pct_20260709_155103/work (copy: runs/canonical_vs_optimized/v6c_2pct) | Figs. 2, 3, 6; SI Tables S2, S3, cert_wulv, cert_wu, cert_grey, dirprofile, roses, si_kq, si_ct, defects, seeds; SI ladder |
+| `crax_womega` | CRAX-WΩ | `mload2b_bin_support` | `mload2b_randangle_nolv` | runs/mload2b_randangle_nolv_20260803/work | Figs. 1-5; SI Tables S2, S3, dirprofile, rosecert, roses, si_kq, si_ct, si_mech; SI roses, specimens, exact-adjoint re-optimization, inverse |
+| `crax_wu` | CRAX-WU | `v7b_bin_support` | `v7b_nolv2pct` | runs/cell_v7b_nolv_2pct_20260711_132459/work | Figs. 2-5; SI Tables S2, S3, cert_wu, cert_wulv, dirprofile, roses, si_kq, si_ct, defects |
+| `crax_wu_lv` | CRAX-WU-LV | `v6c_bin_support` | `v6c_2pct` | runs/cell_v6c_cvar4_2pct_20260709_155103/work (copy: runs/canonical_vs_optimized/v6c_2pct) | Figs. 2, 3, 5; SI Tables S2, S3, cert_wulv, cert_wu, cert_grey, dirprofile, roses, si_kq, si_ct, defects, seeds; SI ladder |
 | `crax_mwomega` | CRAX-MWΩ | `m3w_bin_support` | - | runs/CRAX_WQ_Macro_v3_20260911_053023/work | Figs. 2c, 3, 4, 5; SI Tables S2, si_kq, si_ct; SI CT roses, S17 |
-| `simp_ku` | SIMP-KU | `slab_nolv_binsup` | `naive_slab_nolv` | runs/uploads/naive_slab_nolv | Figs. 2, 3, 5, 6; SI Tables S2, S3, cert_*, cert_grey, dirprofile, rosecert, si_kq, defects |
+| `simp_ku` | SIMP-KU | `slab_nolv_binsup` | `naive_slab_nolv` | runs/uploads/naive_slab_nolv | Figs. 2, 3, 5; SI Tables S2, S3, cert_*, cert_grey, dirprofile, rosecert, si_kq, defects |
 | `simp_ku_lv` | SIMP-KU-LV | `slab_lv_binsup` | `naive_slab` | runs/canonical_vs_optimized/naive_slab | Figs. 2, 3; SI Tables S2, S3, cert_*, dirprofile, rosecert, seeds (LV slab, unbinarized); SI ladder |
-| `simp_komega` | SIMP-KΩ | `isostiff_binsup` | `isostiff_pw` | runs/isostiff_presetworst_v4_20260821_150025/stiffness | Figs. 2, 3, 5, 6; SI Tables S2, S3, cert_*, cert_grey, dirprofile, rosecert, si_kq, defects; SI scale |
-| `running_bond` | running bond | `rb_binsup` | `running_bond_rot90` | runs/canonical_vs_optimized/running_bond_rot90 | Figs. 2-6; SI Tables S3, cert_*, cert_grey, dirprofile, rosecert, roses, si_kq, si_ct, defects |
-| `squashed_honeycomb` | squashed honeycomb | `hc_binsup` | `honeycomb_rot90` | runs/canonical_vs_optimized/honeycomb_rot90 | Figs. 2-6; SI Tables S3, cert_*, cert_grey, dirprofile, rosecert, roses, si_kq, si_ct, defects |
-| `regular_hexagon` | regular hexagon | `hex_binsup` | `hex_regular_rect` | runs/canonical_vs_optimized/honeycomb_regular_rect (100 x 173) | Figs. 2-6; SI Tables S3, cert_*, dirprofile, rosecert, roses, si_kq, si_ct |
-| `voronoi_foam` | Voronoi foam | `voronoi_binsup` | `voronoi` | runs/canonical_vs_optimized/voronoi | Figs. 2, 3, 6; SI Tables S3, cert_*, dirprofile, rosecert, roses, si_kq, defects |
+| `simp_komega` | SIMP-KΩ | `isostiff_binsup` | `isostiff_pw` | runs/isostiff_presetworst_v4_20260821_150025/stiffness | Figs. 2, 3, 5; SI Tables S2, S3, cert_*, cert_grey, dirprofile, rosecert, si_kq, defects; SI scale |
+| `running_bond` | running bond | `rb_binsup` | `running_bond_rot90` | runs/canonical_vs_optimized/running_bond_rot90 | Figs. 2-5; SI Tables S3, cert_*, cert_grey, dirprofile, rosecert, roses, si_kq, si_ct, defects |
+| `squashed_honeycomb` | squashed honeycomb | `hc_binsup` | `honeycomb_rot90` | runs/canonical_vs_optimized/honeycomb_rot90 | Figs. 2-5; SI Tables S3, cert_*, cert_grey, dirprofile, rosecert, roses, si_kq, si_ct, defects |
+| `regular_hexagon` | regular hexagon | `hex_binsup` | `hex_regular_rect` | runs/canonical_vs_optimized/honeycomb_regular_rect (100 x 173) | Figs. 2-5; SI Tables S3, cert_*, dirprofile, rosecert, roses, si_kq, si_ct |
+| `voronoi_foam` | Voronoi foam | `voronoi_binsup` | `voronoi` | runs/canonical_vs_optimized/voronoi | Figs. 2, 3, 5; SI Tables S3, cert_*, dirprofile, rosecert, roses, si_kq, defects |
 | `crax_womega_exact_adjoint` | CRAX-WΩ, re-optimized with the exact adjoint | `padj_bin_support` | - | runs/mload2b_randangle_nolv_padj_20261007 | SI exact-adjoint section and figure; Tables dirprofile, rosecert ("CRAX-WΩ, re-optimized") |
 | `crax_womega_seed2001` | CRAX-WΩ, seed 2001 | `wq_seed2001_bin_support` | `wq_seed2001` | runs/wq_seed2001_20261008 | SI repeated runs; Tables dirprofile, rosecert |
 | `crax_womega_seed2002` | CRAX-WΩ, seed 2002 | `wq_seed2002_bin_support` | `wq_seed2002` | runs/wq_seed2002_20261008 | SI repeated runs; Tables dirprofile, rosecert |
@@ -124,7 +124,7 @@ Source paths are relative to the development tree (`runs/` = run archive).
 | `optimization/crax_womega_batch_iteration200_sensitivity.npz` | computed in this repository by reproduce/batch_sensitivity.py (2026-10-27; development copy paper_figs/data/wq_batch_it200_sensitivity.npz) | Fig. 1d |
 | `optimization/continuation_frames.npz` | paper_figs/pnas/data/fig1e_frames.npz (keys relabelled) | Fig. 1e |
 | `optimization/traces/` | paper_figs/data/si/traces/ | SI continuation figure; Table S2 |
-| `gradient_checks/` | grad_fidelity/S1-S5.json, grad_fidelity_nopolish/S1-S5.json | Fig. 1d; SI gradient-check and straight-through-fidelity tables |
+| `gradient_checks/` | grad_fidelity/S1-S5.json, grad_fidelity_nopolish/S1-S5.json | SI Fig. S4; SI gradient-check and straight-through-fidelity tables |
 | `standard_problems/` | benchmark_canon_20260912/bc_controls_*/{rows.csv, summary.json, histories/} (canonical boundary conditions; histories slimmed to curves + final damage) | Fig. 2a,b; SI V-notch figure; Table twins |
 | `certification/certification_rows.csv` | eval_l025/cert_s42424{2,3,4}/, cert_rect_s*/ (references, l = 0.025 L); runs/eval_fixed/partial_res200_{v6c,v7b}_bin_support.csv (CRAX) | Fig. 2d,e; Tables cert_wu, cert_wulv |
 | `certification/certification_rows.csv`, design `running_bond_phi90` | eval_l025/cert_s42424{2,3,4}/partial_res200_rb90_binsup_l025.csv: running bond loaded along its bricks (phi = 90 deg), certification protocol, 2026-11-09 (benchmark_fixed_fields.py + --sample-range; seed 424242 samples 0-1 on an RTX 4000 Ada, the rest on V100S node1228/1229; 12 rows reproduce the 90-deg rose rows to 1.6e-9) | Fig. 2d,e; Tables cert_wu, cert_wulv |
@@ -133,14 +133,14 @@ Source paths are relative to the development tree (`runs/` = run archive).
 | `directional/rose_rows.csv` | runs/eval_fixed/joint_angle_deg*/ (CRAX-WΩ, -WU, -WU-LV, -MWΩ); eval_l025/rose_deg*/, rose_rect_deg*/ (references, exact adjoint) | Fig. 3; Tables dirprofile, rosecert, roses |
 | `directional/rose_rows_printed_regime.csv` | conv_study/tier1/macro_cert/joint_angle_deg*/ (CRAX-WΩ `mload2b_bin_support`, CRAX-WU `v7b_bin_support`); macro_l025_20261022/ (squashed honeycomb `hc_binsup_l025`, running bond `rb_binsup_l025`: the matched-length re-run at l = 0.025 L of 2026-10-22, same designs; the earlier rows at the fallback l = 0.0125 L are not shipped) | Table direction_D (l_ch/L = 0.103 block); SI S18.5 periodic-cell predictions |
 | `printed/periodic_cell_predictions.csv` | the rows of `directional/rose_rows_printed_regime.csv` at 0 and 90 deg (CRAX-WU at 0 deg), every cell at l = 0.025 L | SI S18.5 periodic-cell predictions (step 11 of `experiments/printed/`) |
-| `directional/rose_statistics.json` | eval_l025/rose_l025_stats.json | Fig. 2e, 3; SI forest, roses, exact-adjoint re-optimization |
+| `directional/rose_statistics.json` | eval_l025/rose_l025_stats.json | Fig. 3; SI forest, roses, exact-adjoint re-optimization |
 | `directional/direction_dependence*.json` | eval_l025/direction_dependence{,_v2}.json, conv_study/tier1/direction_dependence_macro_v2.json superseded by macro_l025_20261022/direction_dependence_macro_v2_l025.json (printed regime: the same analysis after the matched-length re-run of the squashed honeycomb and running bond, 2026-10-22), paper_figs/out_pnas/direction_dependence_{m3w,v6c}.json | Fig. 3; Table direction_D |
-| `cracked_specimens/sent_rows.csv` | runs/eval_fixed/finite_sent/<label>[_degLLL]/, finite_sent_local/voronoi_binsup, paper_figs/out_pnas/data/finite_sent_m3w (seed 424242) | Fig. 3, 6d; Table si_kq |
+| `cracked_specimens/sent_rows.csv` | runs/eval_fixed/finite_sent/<label>[_degLLL]/, finite_sent_local/voronoi_binsup, paper_figs/out_pnas/data/finite_sent_m3w (seed 424242) | Fig. 3, 5e,f; Table si_kq |
 | `cracked_specimens/compact_tension_rows.csv` | runs/eval_fixed/finite_ct_{micro,macro}/<KEY>_degLLL/ (recorded regime labels micro / macro = `production` / `printed` in the data files) | Table si_ct; SI CT roses |
-| `cracked_specimens/kq_rose_*.json, compact_tension_*` | kq_rose/kq_rose_stats.json, paper_figs/out_pnas/kq_rose_m3w.json, ct_rose/ | Fig. 3, 6e,f; Tables si_kq, si_ct |
-| `cracked_specimens/sent_crack_geometry.json` | rescued copy of runs/eval_fixed/crack_geometry.json (locstudy) | Fig. 6c; Table si_mech |
+| `cracked_specimens/kq_rose_*.json, compact_tension_*` | kq_rose/kq_rose_stats.json, paper_figs/out_pnas/kq_rose_m3w.json, ct_rose/ | Fig. 3, 5g; SI Fig. S11c; Tables si_kq, si_ct |
+| `cracked_specimens/sent_crack_geometry.json` | rescued copy of runs/eval_fixed/crack_geometry.json (locstudy) | Fig. 5e; Table si_mech |
 | `cracked_specimens/specimen_figure_*` | paper_figs/si_specimens/data/ | SI specimens figure |
-| `scale_transfer/` | paper_figs/data/si/{f7_scale_ladder.csv, s3_summary.csv, s3_per_angle.csv}; runs/eval_fixed/supercell_*/, runs/supercell_rose/; supercell_histories/4x4 + locstudy/4x4 (slimmed); runs/eval_fixed/supercell_small/curves | Fig. 6a,b,g; SI scale, roses (b) |
+| `scale_transfer/` | paper_figs/data/si/{f7_scale_ladder.csv, s3_summary.csv, s3_per_angle.csv}; runs/eval_fixed/supercell_*/, runs/supercell_rose/; supercell_histories/4x4 + locstudy/4x4 (slimmed); runs/eval_fixed/supercell_small/curves | Fig. 5d; SI Figs. S6, S11a,b; SI scale, roses (b) |
 | `knockouts/` | paper_figs/data/si/defect/, runs/eval_fixed/defect_rebaseline/ | SI defects figure; Table defects |
 | `reproducibility/crax_womega_seed_*` | paper_figs/seed_cert/ (seed_cert_*.csv/json and the V100 outputs) | SI repeated runs; Tables dirprofile, rosecert |
 | `reproducibility/crax_wu_lv_seed_*` | runs/eval_rep_seeds/, runs/validation_v6_final/eval_paired_2pct_steps136x6/, runs/eval_v8_sharp/ | Table seeds |
@@ -171,9 +171,13 @@ Source paths are relative to the development tree (`runs/` = run archive).
 
 ## Figure numbering
 
-The paper's Fig. 5 (motifs) was built by the development script `pnas_fig6.py` and Fig. 6 (mechanisms) by
-`pnas_fig5.py`; data and reference numbers here use the paper's numbering (`reference_numbers/fig5_motifs_claims.csv`,
-`reference_numbers/fig6_mechanisms.json`).
+The main text has five figures. Fig. 5 merges two earlier figures (2026-11-09): the motif study (now Fig. 5a-c, with
+the remaining panels in SI Fig. S17; development script `pnas_fig6.py`) and the failure mechanisms, the former Fig. 6
+(now Fig. 5d-g, with the remaining panels in SI Fig. S11 and the size ladder in SI Fig. S6; development script
+`pnas_fig5.py`). Files written before the merge keep their names: `paper/figures/fig6_mechanisms.py` and
+`reference_numbers/fig6_mechanisms.json` hold the failure panels, `paper/figures/fig5_motifs.py` and
+`reference_numbers/fig5_motifs_claims.csv` the motif panels. Everywhere else the figure, table and section numbers
+are those of the paper.
 
 ## Morphology study identifiers
 

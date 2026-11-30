@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Step 6: the three blind raters (SI "Blind raters", Table "Blind-rater answers for the SIMP baselines and the motifs";
-main-text Fig. 5c).
+SI Fig. S17c).
 
 Three independent, context-free large-language-model raters (Claude Fable 5.1 subagents, 3 October 2026) each labeled 36
 anonymized 448 px renders: seven CRAX designs, the two SIMP baselines, the seven motifs and 20 random structures. The

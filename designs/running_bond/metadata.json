@@ -40,7 +40,7 @@
   },
   "how_made": "parametric distance-to-mortar field of 50 x 25-element bricks (two per row, four rows, alternate rows offset by half a brick), rotated by 90 deg, smoothed by a periodic Gaussian of width 1.2 elements, thresholded to physical volume 0.35, struts >= 2 l wide; binarized by the support rule at beta 64",
   "config": null,
-  "used_in": "Figs. 2-6; SI",
+  "used_in": "Figs. 2-5; SI",
   "notes": null,
   "recorded_label": "rb_binsup",
   "unbinarized_recorded_label": "running_bond_rot90",

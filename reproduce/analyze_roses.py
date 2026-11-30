@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Statistics of the 12-direction roses: SI Tables S14, S15, S16 and S38 (main-text Figs. 2e and 3).
+"""Statistics of the 12-direction roses: SI Tables S14, S15, S16 and S38 (main-text Fig. 3, SI Figs. S7 and S8).
 
 Produces:
-* ``rose_statistics.json`` (Tables S14-S16, Fig. 2e): per design, the direction means of specific work, their mean,
-  the worst direction, the swing (max/min direction mean), the noise-corrected coefficient of variation over directions
-  with a 95 % bootstrap interval (2000 resamples of realizations, jointly across directions) and CVaR_0.5 over all
-  12 x 16 simulations, the same swing and cv for peak stress; and CRAX-WΩ / design - 1 for the omnidirectional mean,
-  the worst-direction mean and CVaR_0.5 over all simulations, with paired bootstrap intervals and sign-flip p values
-  over whole realizations (10 000 each; unpaired for the regular hexagon), Holm-adjusted across the seven references.
+* ``rose_statistics.json`` (Tables S14-S16, Figs. S7 and S8): per design, the direction means of specific work, their
+  mean, the worst direction, the swing (max/min direction mean), the noise-corrected coefficient of variation over
+  directions with a 95 % bootstrap interval (2000 resamples of realizations, jointly across directions) and CVaR_0.5
+  over all 12 x 16 simulations, the same swing and cv for peak stress; and CRAX-WΩ / design - 1 for the omnidirectional
+  mean, the worst-direction mean and CVaR_0.5 over all simulations, with paired bootstrap intervals and sign-flip p
+  values over whole realizations (10 000 each; unpaired for the regular hexagon), Holm-adjusted across the seven
+  references.
 * ``direction_dependence.json`` (Table S38, simulated rows, and Fig. 3): D, the noise-corrected standard deviation of
   the mean-log direction means (``crax.direction_dependence``), with its bias-centred bootstrap interval (20 000
   resamples of realizations, one index matrix shared by the square cells, an independent one for the hexagon), and the

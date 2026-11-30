@@ -142,7 +142,7 @@
    "extract_to": "data/zenodo/printed_crack_path_crops",
    "needed_for": [
     "rebuilding data/printed/video_final_frame_crops*.npz (Fig. 4a)",
-    "Fig. 6f"
+    "Fig. 5g"
    ]
   },
   {
@@ -195,11 +195,11 @@
    "size_bytes": 571867037,
    "size_human": "571.9 MB",
    "n_files_inside": 116,
-   "what": "4 x 4 and 8 x 8 supercell damage, von Mises and driving-force histories (every 4th step) and final fields of the supercell roses (4 x 4 to 16 x 16); data/scale_transfer/supercell_4x4_damage keeps the frames Fig. 6a draws",
+   "what": "4 x 4 and 8 x 8 supercell damage, von Mises and driving-force histories (every 4th step) and final fields of the supercell roses (4 x 4 to 16 x 16); data/scale_transfer/supercell_4x4_damage keeps the frames Fig. 5d and SI Fig. S11a draw",
    "formats": "NPZ (float16 fields)",
    "extract_to": "data/zenodo/supercell_damage_histories",
    "needed_for": [
-    "Fig. 6a re-analysis; SI scale transfer"
+    "Fig. 5d re-analysis; SI scale transfer"
    ]
   },
   {
@@ -219,7 +219,7 @@
    "extract_to": "data/zenodo/compact_tension_fields",
    "needed_for": [
     "the extract stage of the SI specimens figure (data/cracked_specimens/specimen_figure_cache.npz)",
-    "Fig. 6e; SI CT roses"
+    "Fig. 5g; SI specimens, CT roses, crack paths"
    ]
   },
   {

@@ -65,8 +65,8 @@ SENT_KEYS = ["crax_womega", "crax_wu_lv", "crax_wu", "voronoi_foam", "running_bo
 # supercell rows: tile m, gap g, group separation sep, row gap rg, load-path axes at ax_x (width ax_w)
 A_GEOM = dict(m=0.64, g=0.042, sep=0.15, rg=0.085, ax_x=1.02, ax_w=1.20, bot=0.38, top_h=0.45)
 H_A = A_GEOM["bot"] + 3 * A_GEOM["m"] + 2 * A_GEOM["rg"] + A_GEOM["top_h"]
-H_2 = 2.00                                          # two routes (SI S11b)
-H_3 = 2.00                                          # CT deflection (SI S11c)
+H_2 = 2.00                                          # two routes (SI Fig. S11b)
+H_3 = 2.00                                          # CT deflection (SI Fig. S11c)
 W_BCD = 5.7 / 2.54
 W_E = 2.92
 A_ROWS = ["crax_wu", "running_bond", "squashed_honeycomb"]

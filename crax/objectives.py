@@ -1,6 +1,6 @@
 """Response metrics, risk measures and the optimization losses.
 
-Metrics (SI Section S4, Table S5) derive from the reaction history ``R_n`` at amplitudes ``e_n`` (``R_0 = 0``):
+Metrics (SI Section S4, Table S4) derive from the reaction history ``R_n`` at amplitudes ``e_n`` (``R_0 = 0``):
 absorbed work ``W = sum (|R_n| + |R_{n-1}|) / 2 * de``, peak ``max |R_n|``, and a smooth damage-onset measure on the
 material-weighted mean damage. The optimization loss of one realization is ``-objective / scale``; a batch of
 realizations is reduced by ``CVaR_alpha`` (mean of the ``ceil(alpha n)`` largest losses), and design regularizers

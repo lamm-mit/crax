@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Virtual single-edge-notched tension (SENT) specimens: apparent toughness K_Q of each design at 12 lattice angles.
 
-Produces: the rows behind main-text Fig. 3a (K_Q roses and their D), Fig. 6c,d (damage spread of the cracked
-specimens) and SI Table S17 (apparent toughness of virtual SENT specimens); ``analyze_sent.py`` makes the table.
+Produces: the rows behind main-text Fig. 3a (K_Q roses and their D), Fig. 5e,f (toughness swing and damage spread
+of the cracked specimens) and SI Table S17 (apparent toughness of virtual SENT specimens); ``analyze_sent.py`` makes
+the table.
 
 Protocol (``configs/evaluation/sent.json``; ``crax.make_specimen("sent", ...)``): the binary cell (beta 1024,
 filter r_min 2.5) tiled 8 x 9 cells (width W = 8, height 9; the regular hexagon 8 x 5 of its rectangular cells, height
@@ -18,7 +19,7 @@ Inputs: ``designs/<key>/`` (support-rule binaries; CRAX-MWΩ at the 0.5 level se
 protocol file. Outputs (``reproduce/results/sent/``): ``sent_rows.csv`` (schema of
 ``data/cracked_specimens/sent_rows.csv`` plus ``K_Q``), ``curves/<design>__L<LLL>__<seed>__<sample>.npy``
 (displacement, |reaction|), ``fields/<...>_final.npz`` (final damage on the node grid, for the damage-spread analysis
-of Fig. 6c). Resumable.
+of Fig. 5e). Resumable.
 
 Cost: about 50 min per specimen on a V100 (720 000 elements); 48 specimens per design, about 40 GPU-hours per design,
 about 360 GPU-hours for the nine designs of Table S17. Peak GPU memory about 10 GB (forward only).

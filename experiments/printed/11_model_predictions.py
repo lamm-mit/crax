@@ -8,7 +8,7 @@ predictions").
    cell-frame angle as phi.) Every cell at l = 0.025 L: running bond and the honeycomb are the rows of their
    matched-length re-run (also in data/directional/rose_rows_printed_regime.csv, angles 0 and 90).
 2. Finite-dogbone predictions: the load step of the selected (nucleation) peak in each simulated curve of the 14
-   printed design-directions ("a peak at step 5-14 of 160"). The predictions themselves (SI Table S41, Fig. S21) are
+   printed design-directions ("a peak at step 5-14 of 160"). The predictions themselves (SI Table S41, Fig. S24) are
    compared with the measurements in step 7.
 
 Specific values divide by the binary solid fraction of each cell, as in the original analysis (CRAX-WU 0.3539, running

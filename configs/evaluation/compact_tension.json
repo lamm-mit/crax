@@ -1,6 +1,6 @@
 {
   "protocol": "compact_tension",
-  "paper": "SI Table si_ct, SI CT roses figure, SI specimens figure (b-d); Fig. 6e,f",
+  "paper": "SI Table si_ct, SI CT roses figure, SI specimens figure (b-d); Fig. 5g; SI Fig. S11c",
   "material": {
     "production": {
       "E0": 210.0,

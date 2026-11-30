@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Virtual compact-tension (CT) specimens: K_Q of each design in six lattice directions at two brittleness levels.
 
-Produces: the rows behind SI Figs. S9 (specimen, load-displacement curves, crack paths) and S9 (CT roses), SI Table
+Produces: the rows behind SI Figs. S9 (specimen, load-displacement curves, crack paths) and S10 (CT roses), SI Table
 S18 (virtual compact-tension specimens, six directions) and, through the saved damage frames, the crack paths of
-main-text Fig. 6e,f (``crack_paths.py``). ``analyze_compact_tension.py`` makes Table S18.
+main-text Fig. 5g and SI Fig. S11c (``crack_paths.py``). ``analyze_compact_tension.py`` makes Table S18.
 
 Protocol (``configs/evaluation/compact_tension.json``; ``crax.make_specimen("ct", ...)``): ASTM E399 proportions
 built at the simulation pitch (100 elements per cell, h = 0.01 cell, l = 0.025 cell): W = 50.8 mm / 4.333 mm = 11.72

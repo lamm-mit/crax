@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 7: the vision-language naming study (SI "Vision-language naming study"; main-text Fig. 5d).
+"""Step 7: the vision-language naming study (SI "Vision-language naming study"; SI Fig. S17d).
 
 The open-weight model Qwen2-VL-7B-Instruct (bfloat16, greedy decoding, run locally) named 69 images: the 14 designs, the
 seven motifs and the first eight random structures of each family, each 224 px render upsampled to 448 px. After the

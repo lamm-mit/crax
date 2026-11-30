@@ -41,7 +41,7 @@
   },
   "how_made": "stiffness-optimal SIMP baseline: maximizes the worst of four load cases (uniaxial x, uniaxial y, shear, biaxial); 2000 iterations at beta 17.09, then projected at beta 64",
   "config": "configs/optimization/simp_komega.json",
-  "used_in": "Figs. 2, 3, 5, 6; SI",
+  "used_in": "Figs. 2, 3, 5; SI",
   "notes": null,
   "recorded_label": "isostiff_binsup",
   "unbinarized_recorded_label": "isostiff_pw",

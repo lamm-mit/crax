@@ -18,7 +18,7 @@ bold, all text black unless it names a design in its color). Install it (`apt in
 the TTF files of <https://ftp.gnu.org/gnu/freefont/> into `paper/figures/fonts/`, or point `CRAX_FONT_DIR` at them).
 Without it the figures are drawn in the default sans-serif font, with a warning.
 
-**Versions.** The published figures were drawn with matplotlib 3.10 (3.10.0 for Figs. 3, 5 and 6, 3.10.8 for the
+**Versions.** The published figures were drawn with matplotlib 3.10 (3.10.0 for Figs. 3 and 5, 3.10.8 for the
 others). Other patch versions shift multi-line text and the resampling of small cell images by a pixel; numbers and
 layout do not change.
 
@@ -28,9 +28,9 @@ layout do not change.
 |---|---|
 | `style.py` | typography, the design palette (one color and one full name per design), neutrals and color maps, inch-based layout helpers, native-grid cell images, saving, composition of panels into a page (`compose`, `stack`), SI scaling (`render`) |
 | `datasets.py`, `estimators.py` | certification and rose rows, statistics files; bootstrap intervals, paired / unpaired randomization tests, Holm adjustment, CVaR (the certification estimators, seeded as published) |
-| `morphology.py` | readers and checks of the morphology study (Fig. 5, S15, S16) |
-| `inverse_identification.py` | readers, pool objective and drawing helpers of the inverse identification (S13, S14) |
-| `printed_tests.py` | readers and helpers of the printed-test SI figures (S18-S21) |
+| `morphology.py` | readers and checks of the morphology study (Fig. 5, S17-S19) |
+| `inverse_identification.py` | readers, pool objective and drawing helpers of the inverse identification (S15, S16) |
+| `printed_tests.py` | readers and helpers of the printed-test SI figures (S21-S24) |
 
 ## Figure, script, data
 
@@ -71,7 +71,9 @@ layout do not change.
 **2026-11-09 update.** Figs. 1-5, SI Figs. S4, S11 and S17 were redrawn for the revised paper (text-reduction pass,
 merged Fig. 5, running bond at phi = 90 deg in Fig. 2d,e) and compared with the paper's figure files again: same page
 sizes and text, offsets below 0.4 pt (font metrics and image resampling only). The SI figure scripts were renumbered
-to the paper's SI order (S1-S24). The notes below describe the original verification.
+to the paper's SI order (S1-S24). The notes below describe the original verification; their figure numbers are those
+of the paper at that date (the former Fig. 6 is now Fig. 5d-g with SI Figs. S6 and S11, and the gradient-check inset
+of Fig. 1d is now SI Fig. S4).
 
 Every figure was rendered from the repository data and compared with the figure files of the paper (text of each PDF
 read back word by word; pages rasterized at 300 dpi and compared pixel by pixel). All 27 figure files have the paper's

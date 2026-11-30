@@ -40,7 +40,7 @@
   },
   "how_made": "stiffness-optimal SIMP baseline: maximizes the pre-damage modulus K = |R(e1)|/e1 at e1 = 1e-3 for uniaxial strain along x; stopped on convergence after 157 iterations at beta 17.09, then projected at beta 64",
   "config": "configs/optimization/simp_ku.json",
-  "used_in": "Figs. 2, 3, 5, 6; SI",
+  "used_in": "Figs. 2, 3, 5; SI",
   "notes": null,
   "recorded_label": "slab_nolv_binsup",
   "unbinarized_recorded_label": "naive_slab_nolv",

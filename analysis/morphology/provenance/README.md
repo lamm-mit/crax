@@ -4,7 +4,7 @@ This folder holds the records of the two rating rounds with large-language-model
 
 | Folder | Round | Used in the paper |
 |---|---|---|
-| `blind_raters/` | Three independent blind raters, 3 October 2026, 36 images each (7 CRAX designs, 2 SIMP baselines, 7 motifs, 20 random structures) | SI "Blind raters" (prompt quoted, Fleiss kappa, rater table); main-text Fig. 5c |
+| `blind_raters/` | Three independent blind raters, 3 October 2026, 36 images each (7 CRAX designs, 2 SIMP baselines, 7 motifs, 20 random structures) | SI "Blind raters" (prompt quoted, Fleiss kappa, rater table); SI Fig. S17c |
 | `single_rater_naming/` | One rater, 26 August 2026, 12 images (3 main-text designs, 2 SIMP baselines, 7 motifs), no random structures | SI "Joint image-text space" and its figure (corroboration only; not used by Fig. 5) |
 
 Every rater was a fresh Claude Code subagent (Anthropic; agent type `general-purpose`, model parameter `fable`) started

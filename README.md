@@ -147,7 +147,7 @@ script ([reproduce/README.md](reproduce/README.md), [paper/figures/README.md](pa
 | Fig. 2a,b Standard fracture problems (SI S7.2) | `fig2_certification.py` | `data/standard_problems/`, `designs/standard_problems/` | `reproduce/standard_problems.py`, `analyze_standard_problems.py` (twins: `optimize.py`) | about 6 GPU-h (twins 1.4-1.7 h each) |
 | Fig. 2c Designs (SI Tables S1-S3) | `fig2_certification.py` | `designs/`, `configs/optimization/` | `reproduce/optimize.py --design <key>` | 30-35 h per CRAX design (A100) |
 | Fig. 2d,e Uniaxial certification (SI Tables S5, S6), running bond also at phi = 90 deg | `fig2_certification.py` | `data/certification/` | `reproduce/certify.py` (`--designs running_bond --angle 90`), `analyze_certification.py` | about 40 + 4.4 GPU-h |
-| Fig. 3 12-direction roses, $D$, SENT and CT toughness (SI S9) | `fig3_direction.py` | `data/directional/`, `data/cracked_specimens/` | `reproduce/roses.py`, `sent.py`, `compact_tension.py` and their `analyze_*.py` | about 220 + 360 + 65 GPU-h |
+| Fig. 3 12-direction roses, $D$, SENT toughness; SI Figs. S9, S10 compact tension (SI S9) | `fig3_direction.py`, `si_fig09_cracked_specimens.py`, `si_fig10_compact_tension_roses.py` | `data/directional/`, `data/cracked_specimens/` | `reproduce/roses.py`, `sent.py`, `compact_tension.py` and their `analyze_*.py` | about 220 + 360 + 65 GPU-h |
 | Fig. 4 Printed lattices in tension (SI S18) | `fig4_experiments.py` | `data/printed/` (inputs), `experiments/printed/results/` | [`experiments/printed/`](experiments/printed/) | CPU, about 30 min |
 | Fig. 5 Motif classes and how the designs fail; SI Figs. S11, S17 (SI S10, S17) | `fig5_motifs_failure.py`, `si_fig11_mechanisms.py`, `si_fig17_motifs.py` | `analysis/morphology/results/`, `data/morphology/`, `data/scale_transfer/`, `data/cracked_specimens/`, `data/knockouts/` | [`analysis/morphology/`](analysis/morphology/), `reproduce/supercells.py`, `crack_paths.py`, `knockouts.py` and their `analyze_*.py` | about 170 + 30 GPU-h |
 | SI S5 Discretization bias of the evaluation protocol | `si_fig02_ladder.py` | `data/protocol/` | `reproduce/discretization_ladder.py`, `analyze_discretization_ladder.py` | about 15 GPU-h |
@@ -173,9 +173,9 @@ recipes.
 
 Small data (final designs, run configurations, processed tables for every figure) live in this repository. Raw
 simulation histories, optimization checkpoints and the processed tensile-test videos are archived on Zenodo
-([10.5281/zenodo.23674660](https://doi.org/10.5281/zenodo.23674660); it resolves once the record is published). Download
+([10.5281/zenodo.23674660](https://doi.org/10.5281/zenodo.23674660)). Download
 instructions are in [data/README.md](data/README.md), and `python scripts/download_data.py` fetches the bundle. The code
-is archived here only: the version used for the paper is the tagged release v1.0.3.
+is archived here only: the version used for the paper is the tagged release v1.0.4.
 
 ## License
 

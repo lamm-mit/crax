@@ -88,17 +88,17 @@ those of the original runs (V100/V100S unless stated; SI Table S26 and the run l
 |---|---|---|---|---|
 | Uniaxial certification (Fig. 2d,e; SI Tables S5, S6) | `python reproduce/certify.py` | `data/certification/certification_rows.csv` | about 40 (4.4 per design) | a few GB |
 | Unbinarized designs (SI Table S7) | `python reproduce/certify.py --unbinarized` | `data/certification/unbinarized_certification_rows.csv` | about 22 | a few GB |
-| 12-direction roses and $D$ (Fig. 3, Fig. 2e; SI Tables S14-S16, S38) | `python reproduce/roses.py` | `data/directional/rose_rows.csv` | about 220 (18 per design) | a few GB |
+| 12-direction roses and $D$ (Fig. 3; SI Figs. S7, S8; SI Tables S14-S16, S38) | `python reproduce/roses.py` | `data/directional/rose_rows.csv` | about 220 (18 per design) | a few GB |
 | Roses at $\ell_{ch}/L = 0.103$ (SI Table S38) | `python reproduce/roses.py --regime printed` | `data/directional/rose_rows_printed_regime.csv` | about 70 | a few GB |
 | Young's-modulus roses (SI Table S38) | `python reproduce/roses.py --stiffness` | (`direction_dependence_with_stiffness.json`) | minutes on a CPU | - |
-| Virtual SENT specimens (Fig. 3a, Fig. 6c,d; SI Table S17) | `python reproduce/sent.py` | `data/cracked_specimens/sent_rows.csv` | about 360 (40 per design) | about 10 GB |
+| Virtual SENT specimens (Fig. 3a, Fig. 5e,f; SI Table S17) | `python reproduce/sent.py` | `data/cracked_specimens/sent_rows.csv` | about 360 (40 per design) | about 10 GB |
 | Virtual compact tension (SI Figs. S9, S10; Table S18) | `python reproduce/compact_tension.py [--regime printed]` | `data/cracked_specimens/compact_tension_rows.csv` | about 65 | about 10 GB (15 GB host) |
-| Crack paths (Fig. 6e,f) | `python reproduce/crack_paths.py --fields reproduce/results/compact_tension/fields` | `data/cracked_specimens/compact_tension_crack_paths.csv` | CPU, 10 s per specimen | - |
-| Supercells (Fig. 6a,b,g; SI S8) | `python reproduce/supercells.py` | `data/scale_transfer/supercell_rows.csv` | about 170 (16 × 16: 16 h per job) | up to about 40 GB (16 × 16) |
+| Crack paths (Fig. 5g; SI Figs. S9d, S11c; SI S10.3) | `python reproduce/crack_paths.py --fields reproduce/results/compact_tension/fields` | `data/cracked_specimens/compact_tension_crack_paths.csv` | CPU, 10 s per specimen | - |
+| Supercells (Fig. 5d; SI Figs. S6, S11a,b; SI S8) | `python reproduce/supercells.py` | `data/scale_transfer/supercell_rows.csv` | about 170 (16 × 16: 16 h per job) | up to about 40 GB (16 × 16) |
 | Supercell roses (SI Fig. S8b) | `python reproduce/supercells.py --tilings 4x4 8x8 --angles 0 15 ... 165` | `data/scale_transfer/supercell_rose_per_angle.csv` | about 350 | - |
 | Single-member knockouts (SI S10.2, Table S20) | `python reproduce/knockouts.py` | `data/knockouts/knockout_rows.csv` | about 30 | a few GB |
 | Standard fracture problems and twins (Fig. 2a,b; SI S7.2) | `python reproduce/standard_problems.py` | `data/standard_problems/twin_rows.csv` | about 6 (L40S) | a few GB |
-| Exact adjoint against finite differences (Fig. 1d inset; SI S7.3) | `python reproduce/gradient_check.py [--no-polish]` | `data/gradient_checks/exact_adjoint/S*.json` | under 2 | about 10 GB |
+| Exact adjoint against finite differences (SI Fig. S4; SI S7.3) | `python reproduce/gradient_check.py [--no-polish]` | `data/gradient_checks/exact_adjoint/S*.json` | under 2 | about 10 GB |
 | CVaR gradient on the batch of Fig. 1a-c (Fig. 1d map) | `python reproduce/batch_sensitivity.py` | `data/optimization/crax_womega_batch_iteration200_sensitivity.npz` | under 0.1 (RTX 4000 Ada) | about 3 GB |
 | Discretization bias of the evaluation protocol (SI S5) | `python reproduce/discretization_ladder.py [--panel advantage]` | `data/protocol/factorial_rows.csv`, `paired_advantage.csv` | 3 + 12 | a few GB |
 | Inverse identification (SI S14) | `python reproduce/inverse_identification.py --level 1` (2, 3) | `data/inverse_identification/` | 1; 3-8 per design; about 40 (H100) | - |

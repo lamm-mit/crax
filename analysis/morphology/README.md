@@ -1,7 +1,7 @@
 # Morphology and blind-rating study
 
-Code and records behind main-text Fig. 5 ("CRAX designs arrive at the closed-cell foam class without a template") and
-SI Section "Morphology and blind-rating instruments". The study compares the CRAX designs with seven canonical motifs and
+Code and records behind main-text Fig. 5a-c ("Motif classes without a template"), SI Figs. S17-S19 and SI Section
+S17, "Morphology and blind-rating instruments". The study compares the CRAX designs with seven canonical motifs and
 with 240 random structures at the same solid fraction, using morphometric descriptors, two image embeddings, three
 blind raters and a vision-language model. Everything is computed from stored binary cells; there are no new simulations.
 
@@ -46,12 +46,12 @@ python analysis/morphology/check_paper_numbers.py       # every number the paper
 | Script | Paper | Inputs | Outputs (`results/`) |
 |---|---|---|---|
 | `01_build_library.py` | SI "Structures"; SI figure "Structures of the morphology study" | `designs/`, `additional_cells.npz`; random structures from `numpy.random.default_rng(20261003)` | `library.npz`, `library.csv`, `renders/` |
-| `02_descriptors.py` (functions in `descriptors.py`) | SI "Morphometric descriptors"; SI table "The 21 size-free morphometric descriptors" | `library.npz` | `descriptors.csv` |
-| `03_descriptor_classes.py` | SI "Morphometric descriptors" (class vote, fingerprints, nine of twelve designs); SI table "Morphometric descriptors of the three main-text designs against random foams"; Fig. 5b | `descriptors.csv` | `descriptor_classes.csv`, `descriptor_fingerprints.csv`, `descriptor_values_table.csv`, `descriptor_summary.json` |
+| `02_descriptors.py` (functions in `descriptors.py`) | SI "Morphometric descriptors"; SI table "The 21 size-free morphometric descriptors"; Fig. 5c | `library.npz` | `descriptors.csv` |
+| `03_descriptor_classes.py` | SI "Morphometric descriptors" (class vote, fingerprints, nine of twelve designs); SI table "Morphometric descriptors of the three main-text designs against random foams"; SI Fig. S17b | `descriptors.csv` | `descriptor_classes.csv`, `descriptor_fingerprints.csv`, `descriptor_values_table.csv`, `descriptor_summary.json` |
 | `04_embeddings.py` (optional) | SI "Image embeddings" | `renders/` | `embeddings.npz` (not versioned; the stored copy is `data/morphology/embeddings.npz`) |
-| `05_motif_distance.py` | SI "Image embeddings" (D_ref, twins, Mantel); SI table "Motif-distance scores with random controls"; Fig. 5a | `data/morphology/embeddings.npz`, `descriptors.csv` | `motif_distance_table.csv`, `motif_distance_summary.json` |
-| `06_blind_raters.py` | SI "Blind raters" (prompt, Fleiss kappa 0.70 / 0.61); SI table "Blind-rater answers for the SIMP baselines and the motifs"; Fig. 5c | `provenance/blind_raters/`, `library.npz` | `rater_answers.csv`, `rater_summary.json`, `rater_table.csv`; `prepare`: `rater_images/`, `rater_key.json` |
-| `07_vlm_naming.py` | SI "Vision-language naming study"; Fig. 5d | `data/morphology/vlm_answers.json` (`run`: `renders/`, GPU) | `vlm_table.csv`, `vlm_summary.json` (`run`: `vlm_answers.json`) |
+| `05_motif_distance.py` | SI "Image embeddings" (D_ref, twins, Mantel); SI table "Motif-distance scores with random controls"; SI Fig. S17a (Fig. 5b draws the same stored embeddings) | `data/morphology/embeddings.npz`, `descriptors.csv` | `motif_distance_table.csv`, `motif_distance_summary.json` |
+| `06_blind_raters.py` | SI "Blind raters" (prompt, Fleiss kappa 0.70 / 0.61); SI table "Blind-rater answers for the SIMP baselines and the motifs"; SI Fig. S17c | `provenance/blind_raters/`, `library.npz` | `rater_answers.csv`, `rater_summary.json`, `rater_table.csv`; `prepare`: `rater_images/`, `rater_key.json` |
+| `07_vlm_naming.py` | SI "Vision-language naming study"; SI Fig. S17d | `data/morphology/vlm_answers.json` (`run`: `renders/`, GPU) | `vlm_table.csv`, `vlm_summary.json` (`run`: `vlm_answers.json`) |
 | `08_joint_space.py` (optional) | SI "Joint image-text space" and its figure | `provenance/single_rater_naming/`, `renders/` | `joint_space.json` (not versioned) |
 | `09_brittleness_geometry.py` | SI paragraph "Geometry and brittleness" (pores, pore size, wall thickness at l_ch/L = 1.64 and 0.10); main-text Discussion | `results/library.npz`, `designs/crax_womega_seed200{1,2,3}/` | `results/brittleness_geometry.csv` |
 | `check_paper_numbers.py` | all of the above | `results/` | pass/fail per quoted number |
@@ -60,8 +60,8 @@ python analysis/morphology/check_paper_numbers.py       # every number the paper
 every image instrument (2 x 2 cells, dark = solid, 224 px) and the standardized descriptor space (21 size-free
 descriptors, log transforms, median / IQR standardization over the 240 random structures and the 7 motifs).
 
-The figure scripts of Fig. 5 and of the SI figures "Structures of the morphology study" and "Joint image-text space"
-(in `paper/figures/`) read `library.csv`, `library.npz`, `descriptors.csv`, `descriptor_classes.csv`,
+The figure scripts of Fig. 5, of SI Fig. S17 and of the SI figures "Structures of the morphology study" and "Joint
+image-text space" (in `paper/figures/`) read `library.csv`, `library.npz`, `descriptors.csv`, `descriptor_classes.csv`,
 `descriptor_fingerprints.csv`, `motif_distance_table.csv`, `motif_distance_summary.json`, `rater_answers.csv`,
 `rater_summary.json`, `vlm_table.csv`, `data/morphology/embeddings.npz` and, for the joint-space figure,
 `provenance/single_rater_naming/joint_space_original.json` and `descriptions_reconstructed.json`.

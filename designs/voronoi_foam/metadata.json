@@ -40,7 +40,7 @@
   },
   "how_made": "Voronoi walls of five uniformly random seeds on the torus (generator seed 3), smoothed and thresholded as running bond; support rule at beta 64",
   "config": null,
-  "used_in": "Figs. 2, 3, 6; SI",
+  "used_in": "Figs. 2, 3, 5; SI",
   "notes": null,
   "recorded_label": "voronoi_binsup",
   "unbinarized_recorded_label": "voronoi",

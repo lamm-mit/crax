@@ -40,7 +40,7 @@
   },
   "how_made": "Voronoi walls of a staggered 2 x 2 seed lattice of period 50 elements, rotated by 90 deg (walls at 90 and +-26.6 deg), smoothed and thresholded as running bond; support rule at beta 64",
   "config": null,
-  "used_in": "Figs. 2-6; SI",
+  "used_in": "Figs. 2-5; SI",
   "notes": null,
   "recorded_label": "hc_binsup",
   "unbinarized_recorded_label": "honeycomb_rot90",

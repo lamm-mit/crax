@@ -41,7 +41,7 @@ from .specimens import SPECIMENS, Specimen, design_masks, make_solver, make_spec
 from .statistics import (direction_dependence, holm, paired_comparison, spearman_exact,  # noqa: E402
                          unpaired_comparison)
 
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 __all__ = [
     "CERTIFICATION_LOADING", "CERTIFICATION_PROTOCOL", "OPTIMIZATION_LOADING", "ROSE_ANGLES", "ROSE_PROTOCOL",

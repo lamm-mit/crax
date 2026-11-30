@@ -18,7 +18,7 @@ NAME = "si_fig06_scale_transfer"
 RC = {"axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.4,
       "ytick.major.size": 2.4, "xtick.major.pad": 2.0, "ytick.major.pad": 2.0, "lines.solid_capstyle": "butt"}
 ORDER = ["crax_womega", "crax_wu", "crax_wu_lv", "running_bond", "squashed_honeycomb", "regular_hexagon",
-         "simp_komega", "simp_ku"]                  # legend order = Fig. 6 legend order
+         "simp_komega", "simp_ku"]                  # legend order of the former main-text ladder
 SIZES = [1, 2, 4, 8, 16]
 W, H = 6.5, 2.30
 DODGE = 0.16                                        # total horizontal spread of the designs, in log4 units

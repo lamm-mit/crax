@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """12-direction roses of single cells (per-realization rows) and the homogenized Young's-modulus roses.
 
-Produces: the rows behind main-text Fig. 3 (direction dependence D of work and strength), Fig. 2e (omnidirectional
+Produces: the rows behind main-text Fig. 3 (direction dependence D of work and strength), SI Fig. S7 (omnidirectional
 certification of CRAX-WΩ) and SI Tables S14 (directional profile), S15 (omnidirectional certification), S16 (specific
 work per direction) and S38 (size of the direction effect: the simulated blocks at l_ch/L = 1.64 and, with
 ``--regime printed``, at l_ch/L = 0.103; ``--stiffness``: the Young's-modulus rows). ``analyze_roses.py`` turns the

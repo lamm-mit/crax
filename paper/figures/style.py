@@ -1,4 +1,4 @@
-"""Shared style of every figure of the paper (main Figs. 1-6 and the SI figures).
+"""Shared style of every figure of the paper (main Figs. 1-5 and the SI figures).
 
 One place for what sets the look:
 

@@ -11,14 +11,14 @@
 * :func:`direction_dependence` -- ``D``, the noise-corrected standard deviation of the log direction means over a
   rose, with a bias-centred bootstrap interval.
 
-Rose statistics (SI Section S9; main-text Figs. 2e and 3), used by ``reproduce/analyze_roses.py`` for the paper's
-tables and by the ``crax certify`` / ``crax evaluate`` commands, so that both give the same numbers:
+Rose statistics (SI Section S9; main-text Fig. 3, SI Figs. S7 and S8), used by ``reproduce/analyze_roses.py`` for the
+paper's tables and by the ``crax certify`` / ``crax evaluate`` commands, so that both give the same numbers:
 
 * :func:`rose_profile` -- direction means, worst direction, swing, noise-corrected coefficient of variation over
   directions with a bootstrap interval, ``CVaR_0.5`` over all simulations (SI Tables S14, S16).
 * :func:`omnidirectional_comparison` -- design ``a`` against design ``b`` over a rose: omnidirectional mean,
   worst-direction mean and ``CVaR_0.5`` over all simulations, whole realizations resampled and sign-flipped jointly
-  across directions (SI Table S15, Fig. 2e).
+  across directions (SI Table S15, SI Fig. S7).
 * :func:`direction_dependence_contrasts` -- ``D`` of several designs on one shared bootstrap and the contrasts of one
   design against references: ``D^2_ref - D^2_design`` with a one-sided p, the ratio ``D_design / D_ref`` with a
   Fieller-type interval, Holm across quantities and references (SI Table S38, Fig. 3).
@@ -231,7 +231,7 @@ OMNIDIRECTIONAL_STATISTICS = (
 
 def omnidirectional_comparison(Wa, Wb, paired: bool = True, n_resamples: int = 10000,
                                rng: Optional[np.random.Generator] = None) -> dict:
-    """Design ``a`` against design ``b`` over a rose (SI Table S15, main-text Fig. 2e).
+    """Design ``a`` against design ``b`` over a rose (SI Table S15, SI Fig. S7).
 
     ``Wa``, ``Wb`` are ``(n_directions, n)`` values. For each statistic of :data:`OMNIDIRECTIONAL_STATISTICS`
     (omnidirectional mean ``omni_mean``, worst-direction mean ``worst``, ``CVaR_0.5`` over all simulations

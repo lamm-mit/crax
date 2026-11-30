@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Step 5: motif-distance scores with random controls, class votes and Mantel tests (SI "Image embeddings", Table
-"Motif-distance scores with random controls"; main-text Fig. 5a). CPU only; reads stored embeddings.
+"Motif-distance scores with random controls"; SI Fig. S17a). CPU only; reads stored embeddings.
 
 With unit vectors u_i (step 4) and the cosine distance D_ij = 1 - u_i . u_j, the motif-distance score of structure i is
     s_i = min_{m in M, m != i} D_im / D_ref,    D_ref = median_{m in M} min_{m' in M, m' != m} D_mm',
