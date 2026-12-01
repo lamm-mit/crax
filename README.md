@@ -19,7 +19,7 @@ protocol. It runs on GPUs in double precision. The model and its limits are desc
 
 > J. A. Berkovich and M. J. Buehler. *Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization
 > Converges on and Rivals Bioinspired Architected Materials.*
-> [alphaXiv](https://www.alphaxiv.org/abs/2611.crax-stochastic-fracture-topology-optimization); arXiv (link pending).
+> [arXiv:2611.41498](https://arxiv.org/abs/2611.41498); [alphaXiv](https://www.alphaxiv.org/abs/2611.crax-stochastic-fracture-topology-optimization).
 
 This repository is the code and data release of the paper: every figure and number in it can be regenerated from here
 (see [Reproduce the paper](#reproduce-the-paper)). It is also a library that people and their agents can use for their
@@ -197,8 +197,10 @@ If you use CRAX, please cite the paper ([CITATION.cff](CITATION.cff)):
   title   = {Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization Converges on and Rivals
              Bioinspired Architected Materials},
   author  = {Berkovich, Jaime A. and Buehler, Markus J.},
-  journal = {arXiv preprint},
-  note    = {arXiv identifier pending},
+  journal = {arXiv preprint arXiv:2611.41498},
+  eprint  = {2611.41498},
+  archivePrefix = {arXiv},
+  url     = {https://arxiv.org/abs/2611.41498},
   year    = {2026}
 }
 ```

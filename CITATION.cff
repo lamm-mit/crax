@@ -43,4 +43,8 @@ preferred-citation:
       affiliation: "Massachusetts Institute of Technology"
   year: 2026
   journal: "arXiv preprint"
-  # arXiv identifier pending: add `identifiers: [{type: other, value: "arXiv:XXXX.XXXXX"}]` and `url` when assigned.
+  identifiers:
+    - type: other
+      value: "arXiv:2611.41498"
+      description: "arXiv identifier"
+  url: "https://arxiv.org/abs/2611.41498"

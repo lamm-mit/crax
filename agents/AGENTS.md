@@ -219,7 +219,7 @@ If CRAX contributes to your work, cite the paper (the repository's [CITATION.cff
 entry):
 
 > J. A. Berkovich and M. J. Buehler. *Isotropic Failure Without Symmetry: Stochastic Fracture Topology Optimization
-> Converges on and Rivals Bioinspired Architected Materials.* arXiv (identifier pending).
+> Converges on and Rivals Bioinspired Architected Materials.* [arXiv:2611.41498](https://arxiv.org/abs/2611.41498).
 
 When you report CRAX results, state the CRAX version and the protocol (`crax_version` and `resolved_input` of the
 output), and say whether the comparison is a certification (`comparable_to_paper`).
